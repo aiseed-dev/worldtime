@@ -1,0 +1,24 @@
+{
+  "country_code": "ER",
+  "name_en": "Eritrea",
+  "name_ja": "エリトリア",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        10800000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Africa/Asmara",
+          "coordinates": "+1520+03853",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

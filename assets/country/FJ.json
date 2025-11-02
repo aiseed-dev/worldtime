@@ -1,0 +1,24 @@
+{
+  "country_code": "FJ",
+  "name_en": "Fiji",
+  "name_ja": "フィジー",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        43200000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Pacific/Fiji",
+          "coordinates": "-1808+17825",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

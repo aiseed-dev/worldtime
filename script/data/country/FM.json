@@ -1,0 +1,45 @@
+{
+  "country_code": "FM",
+  "name_en": "Micronesia",
+  "name_ja": "ミクロネシア連邦",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        36000000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Pacific/Chuuk",
+          "coordinates": "+0725+15147",
+          "comment": "Chuuk/Truk, Yap"
+        }
+      ]
+    },
+    {
+      "comment": "",
+      "offset": [
+        39600000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Pacific/Pohnpei",
+          "coordinates": "+0658+15813",
+          "comment": "Pohnpei/Ponape"
+        },
+        {
+          "name": "Pacific/Kosrae",
+          "coordinates": "+0519+16259",
+          "comment": "Kosrae"
+        }
+      ]
+    }
+  ]
+}

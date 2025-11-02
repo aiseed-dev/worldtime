@@ -1,0 +1,950 @@
+[
+  {
+    "country": "アメリカ合衆国(ハワイ州)",
+    "country_code": "US",
+    "city": "ホノルル",
+    "iata_code": "HNL"
+  },
+  {
+    "country": "アメリカ合衆国(ハワイ州)",
+    "country_code": "US",
+    "city": "ハワイ島／コナ",
+    "iata_code": "KOA"
+  },
+  {
+    "country": "アメリカ合衆国(ハワイ州)",
+    "country_code": "US",
+    "city": "カウアイ島／リフエ",
+    "iata_code": "LIH"
+  },
+  {
+    "country": "アメリカ合衆国(ハワイ州)",
+    "country_code": "US",
+    "city": "マウイ島／カフルイ",
+    "iata_code": "OGG"
+  },
+  {
+    "country": "アメリカ合衆国(ハワイ州)",
+    "country_code": "US",
+    "city": "コオリナ",
+    "iata_code": "KOF"
+  },
+  {
+    "country": "パラオ共和国",
+    "country_code": "PW",
+    "city": "パラオ",
+    "iata_code": "ROR"
+  },
+  {
+    "country": "北マリアナ諸島",
+    "country_code": "MP",
+    "city": "サイパン",
+    "iata_code": "SPN"
+  },
+  {
+    "country": "グアム",
+    "country_code": "GU",
+    "city": "グアム",
+    "iata_code": "GUM"
+  },
+  {
+    "country": "カナダ",
+    "country_code": "CA",
+    "city": "バンフ",
+    "iata_code": "YBA"
+  },
+  {
+    "country": "カナダ",
+    "country_code": "CA",
+    "city": "キャベンディッシュ",
+    "iata_code": "CVD"
+  },
+  {
+    "country": "カナダ",
+    "country_code": "CA",
+    "city": "シャーロットタウン",
+    "iata_code": "YYG"
+  },
+  {
+    "country": "カナダ",
+    "country_code": "CA",
+    "city": "レイクルイーズ",
+    "iata_code": "LKH"
+  },
+  {
+    "country": "カナダ",
+    "country_code": "CA",
+    "city": "モントリオール",
+    "iata_code": "YUL"
+  },
+  {
+    "country": "カナダ",
+    "country_code": "CA",
+    "city": "ナイアガラフォールズ",
+    "iata_code": "IAG"
+  },
+  {
+    "country": "カナダ",
+    "country_code": "CA",
+    "city": "ケベック",
+    "iata_code": "YQB"
+  },
+  {
+    "country": "カナダ",
+    "country_code": "CA",
+    "city": "トロント",
+    "iata_code": "YYZ"
+  },
+  {
+    "country": "カナダ",
+    "country_code": "CA",
+    "city": "バンクーバー",
+    "iata_code": "YVR"
+  },
+  {
+    "country": "カナダ",
+    "country_code": "CA",
+    "city": "ビクトリア",
+    "iata_code": "YYJ"
+  },
+  {
+    "country": "カナダ",
+    "country_code": "CA",
+    "city": "ウィスラー",
+    "iata_code": "ZWH"
+  },
+  {
+    "country": "カナダ",
+    "country_code": "CA",
+    "city": "イエローナイフ",
+    "iata_code": "YZF"
+  },
+  {
+    "country": "アメリカ合衆国",
+    "country_code": "US",
+    "city": "アナハイム",
+    "iata_code": "ANA"
+  },
+  {
+    "country": "アメリカ合衆国",
+    "country_code": "US",
+    "city": "ラスベガス",
+    "iata_code": "LAS"
+  },
+  {
+    "country": "アメリカ合衆国",
+    "country_code": "US",
+    "city": "ロサンゼルス",
+    "iata_code": "LAX"
+  },
+  {
+    "country": "アメリカ合衆国",
+    "country_code": "US",
+    "city": "サンディエゴ",
+    "iata_code": "SAN"
+  },
+  {
+    "country": "アメリカ合衆国",
+    "country_code": "US",
+    "city": "サンフランシスコ",
+    "iata_code": "SFO"
+  },
+  {
+    "country": "アメリカ合衆国",
+    "country_code": "US",
+    "city": "シアトル",
+    "iata_code": "SEA"
+  },
+  {
+    "country": "アメリカ合衆国",
+    "country_code": "US",
+    "city": "ボストン",
+    "iata_code": "BOS"
+  },
+  {
+    "country": "アメリカ合衆国",
+    "country_code": "US",
+    "city": "シカゴ",
+    "iata_code": "CHI"
+  },
+  {
+    "country": "アメリカ合衆国",
+    "country_code": "US",
+    "city": "ニューヨーク",
+    "iata_code": "NYC"
+  },
+  {
+    "country": "アメリカ合衆国",
+    "country_code": "US",
+    "city": "オーランド",
+    "iata_code": "ORL"
+  },
+  {
+    "country": "アメリカ合衆国",
+    "country_code": "US",
+    "city": "ウォルト・ディズニー・ワールド・リゾート",
+    "iata_code": "DSW"
+  },
+  {
+    "country": "アメリカ合衆国",
+    "country_code": "US",
+    "city": "ワシントン",
+    "iata_code": "WAS"
+  },
+  {
+    "country": "メキシコ合衆国",
+    "country_code": "MX",
+    "city": "カンクン",
+    "iata_code": "CUN"
+  },
+  {
+    "country": "中華人民共和国",
+    "country_code": "CN",
+    "city": "成都",
+    "iata_code": "CTU"
+  },
+  {
+    "country": "中華人民共和国",
+    "country_code": "CN",
+    "city": "上海",
+    "iata_code": "SHA"
+  },
+  {
+    "country": "台湾",
+    "country_code": "TW",
+    "city": "高雄",
+    "iata_code": "KHH"
+  },
+  {
+    "country": "台湾",
+    "country_code": "TW",
+    "city": "日月潭",
+    "iata_code": "SMT"
+  },
+  {
+    "country": "台湾",
+    "country_code": "TW",
+    "city": "台中",
+    "iata_code": "TXG"
+  },
+  {
+    "country": "台湾",
+    "country_code": "TW",
+    "city": "台南",
+    "iata_code": "TNN"
+  },
+  {
+    "country": "台湾",
+    "country_code": "TW",
+    "city": "台北",
+    "iata_code": "TPE"
+  },
+  {
+    "country": "台湾",
+    "country_code": "TW",
+    "city": "台北／北投",
+    "iata_code": "IZW"
+  },
+  {
+    "country": "香港特別行政区",
+    "country_code": "HK",
+    "city": "香港",
+    "iata_code": "HKG"
+  },
+  {
+    "country": "シンガポール共和国",
+    "country_code": "SG",
+    "city": "マンダイ",
+    "iata_code": "XLC"
+  },
+  {
+    "country": "シンガポール共和国",
+    "country_code": "SG",
+    "city": "セントーサ",
+    "iata_code": "SOS"
+  },
+  {
+    "country": "シンガポール共和国",
+    "country_code": "SG",
+    "city": "シンガポール",
+    "iata_code": "SIN"
+  },
+  {
+    "country": "インドネシア共和国",
+    "country_code": "ID",
+    "city": "デンパサール",
+    "iata_code": "DPS"
+  },
+  {
+    "country": "インドネシア共和国",
+    "country_code": "ID",
+    "city": "ウブド",
+    "iata_code": "UBD"
+  },
+  {
+    "country": "カンボジア王国",
+    "country_code": "KH",
+    "city": "シェムリアップ",
+    "iata_code": "REP"
+  },
+  {
+    "country": "マカオ特別行政区",
+    "country_code": "MO",
+    "city": "マカオ",
+    "iata_code": "MFM"
+  },
+  {
+    "country": "大韓民国",
+    "country_code": "KR",
+    "city": "済州",
+    "iata_code": "CJU"
+  },
+  {
+    "country": "大韓民国",
+    "country_code": "KR",
+    "city": "大邱",
+    "iata_code": "DEG"
+  },
+  {
+    "country": "大韓民国",
+    "country_code": "KR",
+    "city": "仁川",
+    "iata_code": "JCN"
+  },
+  {
+    "country": "大韓民国",
+    "country_code": "KR",
+    "city": "釜山",
+    "iata_code": "PUS"
+  },
+  {
+    "country": "大韓民国",
+    "country_code": "KR",
+    "city": "ソウル",
+    "iata_code": "SEL"
+  },
+  {
+    "country": "モルディブ共和国",
+    "country_code": "MV",
+    "city": "モルディブ",
+    "iata_code": "ZME"
+  },
+  {
+    "country": "モルディブ共和国",
+    "country_code": "MV",
+    "city": "マーレ",
+    "iata_code": "MLE"
+  },
+  {
+    "country": "マレーシア",
+    "country_code": "MY",
+    "city": "コタキナバル",
+    "iata_code": "BKI"
+  },
+  {
+    "country": "マレーシア",
+    "country_code": "MY",
+    "city": "クアラルンプール",
+    "iata_code": "KUL"
+  },
+  {
+    "country": "タイ王国",
+    "country_code": "TH",
+    "city": "バンコク",
+    "iata_code": "BKK"
+  },
+  {
+    "country": "タイ王国",
+    "country_code": "TH",
+    "city": "チェンマイ",
+    "iata_code": "CNX"
+  },
+  {
+    "country": "タイ王国",
+    "country_code": "TH",
+    "city": "サムイ島",
+    "iata_code": "USM"
+  },
+  {
+    "country": "タイ王国",
+    "country_code": "TH",
+    "city": "パタヤ",
+    "iata_code": "PXY"
+  },
+  {
+    "country": "タイ王国",
+    "country_code": "TH",
+    "city": "プーケット",
+    "iata_code": "HKT"
+  },
+  {
+    "country": "ベトナム社会主義共和国",
+    "country_code": "VN",
+    "city": "ダナン",
+    "iata_code": "DAD"
+  },
+  {
+    "country": "ベトナム社会主義共和国",
+    "country_code": "VN",
+    "city": "ハノイ",
+    "iata_code": "HAN"
+  },
+  {
+    "country": "ベトナム社会主義共和国",
+    "country_code": "VN",
+    "city": "ホーチミン",
+    "iata_code": "SGN"
+  },
+  {
+    "country": "ベトナム社会主義共和国",
+    "country_code": "VN",
+    "city": "ホイアン",
+    "iata_code": "HIQ"
+  },
+  {
+    "country": "フィリピン共和国",
+    "country_code": "PH",
+    "city": "ボホール",
+    "iata_code": "GWU"
+  },
+  {
+    "country": "フィリピン共和国",
+    "country_code": "PH",
+    "city": "セブ",
+    "iata_code": "CEB"
+  },
+  {
+    "country": "フィリピン共和国",
+    "country_code": "PH",
+    "city": "マニラ",
+    "iata_code": "MNL"
+  },
+  {
+    "country": "スリランカ民主社会主義共和国",
+    "country_code": "LK",
+    "city": "コロンボ",
+    "iata_code": "CMB"
+  },
+  {
+    "country": "ドイツ連邦共和国",
+    "country_code": "DE",
+    "city": "ベルリン",
+    "iata_code": "BER"
+  },
+  {
+    "country": "ドイツ連邦共和国",
+    "country_code": "DE",
+    "city": "デュッセルドルフ",
+    "iata_code": "DUS"
+  },
+  {
+    "country": "ドイツ連邦共和国",
+    "country_code": "DE",
+    "city": "フランクフルト",
+    "iata_code": "FRA"
+  },
+  {
+    "country": "ドイツ連邦共和国",
+    "country_code": "DE",
+    "city": "ミュンヘン",
+    "iata_code": "MUC"
+  },
+  {
+    "country": "ベルギー王国",
+    "country_code": "BE",
+    "city": "ブルージュ",
+    "iata_code": "ZBG"
+  },
+  {
+    "country": "ベルギー王国",
+    "country_code": "BE",
+    "city": "ブリュッセル",
+    "iata_code": "BRU"
+  },
+  {
+    "country": "ポルトガル共和国",
+    "country_code": "PT",
+    "city": "リスボン",
+    "iata_code": "LIS"
+  },
+  {
+    "country": "ポルトガル共和国",
+    "country_code": "PT",
+    "city": "ポルト",
+    "iata_code": "OPO"
+  },
+  {
+    "country": "ルクセンブルク大公国",
+    "country_code": "LU",
+    "city": "ルクセンブルク",
+    "iata_code": "LUX"
+  },
+  {
+    "country": "フランス共和国",
+    "country_code": "FR",
+    "city": "カーン",
+    "iata_code": "CFR"
+  },
+  {
+    "country": "フランス共和国",
+    "country_code": "FR",
+    "city": "ディズニーランド・パリ",
+    "iata_code": "EUR"
+  },
+  {
+    "country": "フランス共和国",
+    "country_code": "FR",
+    "city": "モンサンミッシェル",
+    "iata_code": "ZMS"
+  },
+  {
+    "country": "フランス共和国",
+    "country_code": "FR",
+    "city": "ニース",
+    "iata_code": "NCE"
+  },
+  {
+    "country": "フランス共和国",
+    "country_code": "FR",
+    "city": "パリ",
+    "iata_code": "PAR"
+  },
+  {
+    "country": "ハンガリー",
+    "country_code": "HU",
+    "city": "ブダペスト",
+    "iata_code": "BUD"
+  },
+  {
+    "country": "モロッコ王国",
+    "country_code": "MA",
+    "city": "カサブランカ",
+    "iata_code": "CAS"
+  },
+  {
+    "country": "モロッコ王国",
+    "country_code": "MA",
+    "city": "フェズ",
+    "iata_code": "FEZ"
+  },
+  {
+    "country": "モロッコ王国",
+    "country_code": "MA",
+    "city": "マラケシュ",
+    "iata_code": "RAK"
+  },
+  {
+    "country": "スロバキア共和国",
+    "country_code": "SK",
+    "city": "ブラチスラバ",
+    "iata_code": "BTS"
+  },
+  {
+    "country": "イギリス",
+    "country_code": "GB",
+    "city": "エディンバラ",
+    "iata_code": "EDI"
+  },
+  {
+    "country": "イギリス",
+    "country_code": "GB",
+    "city": "ロンドン",
+    "iata_code": "LON"
+  },
+  {
+    "country": "エジプト・アラブ共和国",
+    "country_code": "EG",
+    "city": "カイロ",
+    "iata_code": "CAI"
+  },
+  {
+    "country": "アラブ首長国連邦",
+    "country_code": "AE",
+    "city": "アブダビ",
+    "iata_code": "AUH"
+  },
+  {
+    "country": "アラブ首長国連邦",
+    "country_code": "AE",
+    "city": "ドバイ",
+    "iata_code": "DXB"
+  },
+  {
+    "country": "スイス連邦",
+    "country_code": "CH",
+    "city": "ジュネーブ",
+    "iata_code": "GVA"
+  },
+  {
+    "country": "スイス連邦",
+    "country_code": "CH",
+    "city": "マルティニー",
+    "iata_code": "ZMY"
+  },
+  {
+    "country": "スイス連邦",
+    "country_code": "CH",
+    "city": "チューリッヒ",
+    "iata_code": "ZRH"
+  },
+  {
+    "country": "マルタ共和国",
+    "country_code": "MT",
+    "city": "マルタ島",
+    "iata_code": "MLA"
+  },
+  {
+    "country": "モーリシャス共和国",
+    "country_code": "MU",
+    "city": "モーリシャス島／ポートルイス",
+    "iata_code": "MRU"
+  },
+  {
+    "country": "イタリア共和国",
+    "country_code": "IT",
+    "city": "アマルフィ",
+    "iata_code": "AQF"
+  },
+  {
+    "country": "イタリア共和国",
+    "country_code": "IT",
+    "city": "フィレンツェ",
+    "iata_code": "FLR"
+  },
+  {
+    "country": "イタリア共和国",
+    "country_code": "IT",
+    "city": "ミラノ",
+    "iata_code": "MIL"
+  },
+  {
+    "country": "イタリア共和国",
+    "country_code": "IT",
+    "city": "ミラノまたは代替都市",
+    "iata_code": "GFS"
+  },
+  {
+    "country": "イタリア共和国",
+    "country_code": "IT",
+    "city": "ナポリ",
+    "iata_code": "NAP"
+  },
+  {
+    "country": "イタリア共和国",
+    "country_code": "IT",
+    "city": "パレルモ",
+    "iata_code": "PMO"
+  },
+  {
+    "country": "イタリア共和国",
+    "country_code": "IT",
+    "city": "ローマ",
+    "iata_code": "ROM"
+  },
+  {
+    "country": "イタリア共和国",
+    "country_code": "IT",
+    "city": "ベネチア",
+    "iata_code": "VCE"
+  },
+  {
+    "country": "スペイン",
+    "country_code": "ES",
+    "city": "バルセロナ",
+    "iata_code": "BCN"
+  },
+  {
+    "country": "スペイン",
+    "country_code": "ES",
+    "city": "ビルバオ",
+    "iata_code": "BIO"
+  },
+  {
+    "country": "スペイン",
+    "country_code": "ES",
+    "city": "グラナダ",
+    "iata_code": "GRX"
+  },
+  {
+    "country": "スペイン",
+    "country_code": "ES",
+    "city": "マドリード",
+    "iata_code": "MAD"
+  },
+  {
+    "country": "スペイン",
+    "country_code": "ES",
+    "city": "パンプローナ",
+    "iata_code": "PNA"
+  },
+  {
+    "country": "スペイン",
+    "country_code": "ES",
+    "city": "サンセバスチャン",
+    "iata_code": "EAS"
+  },
+  {
+    "country": "オーストリア共和国",
+    "country_code": "AT",
+    "city": "ザルツブルク",
+    "iata_code": "SZG"
+  },
+  {
+    "country": "オーストリア共和国",
+    "country_code": "AT",
+    "city": "ウィーン",
+    "iata_code": "VIE"
+  },
+  {
+    "country": "チェコ共和国",
+    "country_code": "CZ",
+    "city": "プラハ",
+    "iata_code": "PRG"
+  },
+  {
+    "country": "オランダ王国",
+    "country_code": "NL",
+    "city": "アムステルダム",
+    "iata_code": "AMS"
+  },
+  {
+    "country": "トルコ共和国",
+    "country_code": "TR",
+    "city": "カッパドキア",
+    "iata_code": "CPP"
+  },
+  {
+    "country": "トルコ共和国",
+    "country_code": "TR",
+    "city": "イスタンブール",
+    "iata_code": "IST"
+  },
+  {
+    "country": "フィジー共和国",
+    "country_code": "FJ",
+    "city": "ビーチコマー島",
+    "iata_code": "IBC"
+  },
+  {
+    "country": "フィジー共和国",
+    "country_code": "FJ",
+    "city": "デナラウビーチ",
+    "iata_code": "DEA"
+  },
+  {
+    "country": "フィジー共和国",
+    "country_code": "FJ",
+    "city": "マロロ島",
+    "iata_code": "ZMI"
+  },
+  {
+    "country": "フィジー共和国",
+    "country_code": "FJ",
+    "city": "マナ島",
+    "iata_code": "MNF"
+  },
+  {
+    "country": "フィジー共和国",
+    "country_code": "FJ",
+    "city": "マタマノア島",
+    "iata_code": "WMM"
+  },
+  {
+    "country": "フィジー共和国",
+    "country_code": "FJ",
+    "city": "ナンディ",
+    "iata_code": "NAN"
+  },
+  {
+    "country": "フィジー共和国",
+    "country_code": "FJ",
+    "city": "トコリキ島",
+    "iata_code": "XTK"
+  },
+  {
+    "country": "フィジー共和国",
+    "country_code": "FJ",
+    "city": "トレジャー島",
+    "iata_code": "TQI"
+  },
+  {
+    "country": "フィジー共和国",
+    "country_code": "FJ",
+    "city": "ボモ島",
+    "iata_code": "VMI"
+  },
+  {
+    "country": "フィジー共和国",
+    "country_code": "FJ",
+    "city": "ヤサワ島",
+    "iata_code": "YAS"
+  },
+  {
+    "country": "ニュージーランド",
+    "country_code": "NZ",
+    "city": "オークランド",
+    "iata_code": "AKL"
+  },
+  {
+    "country": "ニュージーランド",
+    "country_code": "NZ",
+    "city": "クライストチャーチ",
+    "iata_code": "CHC"
+  },
+  {
+    "country": "ニュージーランド",
+    "country_code": "NZ",
+    "city": "クイーンズタウン",
+    "iata_code": "ZQN"
+  },
+  {
+    "country": "ニュージーランド",
+    "country_code": "NZ",
+    "city": "ロトルア",
+    "iata_code": "ROT"
+  },
+  {
+    "country": "ニュージーランド",
+    "country_code": "NZ",
+    "city": "テカポ",
+    "iata_code": "ZTP"
+  },
+  {
+    "country": "オーストラリア連邦",
+    "country_code": "AU",
+    "city": "エアーズロック",
+    "iata_code": "AYQ"
+  },
+  {
+    "country": "オーストラリア連邦",
+    "country_code": "AU",
+    "city": "ブリスベン",
+    "iata_code": "BNE"
+  },
+  {
+    "country": "オーストラリア連邦",
+    "country_code": "AU",
+    "city": "ケアンズ",
+    "iata_code": "CNS"
+  },
+  {
+    "country": "オーストラリア連邦",
+    "country_code": "AU",
+    "city": "グリーン島",
+    "iata_code": "GIX"
+  },
+  {
+    "country": "オーストラリア連邦",
+    "country_code": "AU",
+    "city": "ゴールドコースト",
+    "iata_code": "OOL"
+  },
+  {
+    "country": "オーストラリア連邦",
+    "country_code": "AU",
+    "city": "ハミルトン島",
+    "iata_code": "HTI"
+  },
+  {
+    "country": "オーストラリア連邦",
+    "country_code": "AU",
+    "city": "マンリービーチ",
+    "iata_code": "ZMB"
+  },
+  {
+    "country": "オーストラリア連邦",
+    "country_code": "AU",
+    "city": "メルボルン",
+    "iata_code": "MEL"
+  },
+  {
+    "country": "オーストラリア連邦",
+    "country_code": "AU",
+    "city": "モートン島",
+    "iata_code": "MET"
+  },
+  {
+    "country": "オーストラリア連邦",
+    "country_code": "AU",
+    "city": "モスマン",
+    "iata_code": "IXO"
+  },
+  {
+    "country": "オーストラリア連邦",
+    "country_code": "AU",
+    "city": "パース",
+    "iata_code": "PER"
+  },
+  {
+    "country": "オーストラリア連邦",
+    "country_code": "AU",
+    "city": "シドニー",
+    "iata_code": "SYD"
+  },
+  {
+    "country": "ニューカレドニア",
+    "country_code": "NC",
+    "city": "イルデパン",
+    "iata_code": "ILP"
+  },
+  {
+    "country": "ニューカレドニア",
+    "country_code": "NC",
+    "city": "メトル島",
+    "iata_code": "ECA"
+  },
+  {
+    "country": "ニューカレドニア",
+    "country_code": "NC",
+    "city": "ヌメア",
+    "iata_code": "NOU"
+  },
+  {
+    "country": "ニューカレドニア",
+    "country_code": "NC",
+    "city": "ウベア島",
+    "iata_code": "UVE"
+  },
+  {
+    "country": "フランス領ポリネシア",
+    "country_code": "PF",
+    "city": "ボラボラ",
+    "iata_code": "BOB"
+  },
+  {
+    "country": "フランス領ポリネシア",
+    "country_code": "PF",
+    "city": "フアヒネ島",
+    "iata_code": "HUH"
+  },
+  {
+    "country": "フランス領ポリネシア",
+    "country_code": "PF",
+    "city": "モーレア島",
+    "iata_code": "MOZ"
+  },
+  {
+    "country": "フランス領ポリネシア",
+    "country_code": "PF",
+    "city": "パペーテ",
+    "iata_code": "PPT"
+  },
+  {
+    "country": "フランス領ポリネシア",
+    "country_code": "PF",
+    "city": "ランギロア環礁",
+    "iata_code": "RGI"
+  },
+  {
+    "country": "フランス領ポリネシア",
+    "country_code": "PF",
+    "city": "タハア島",
+    "iata_code": "TYH"
+  },
+  {
+    "country": "フランス領ポリネシア",
+    "country_code": "PF",
+    "city": "ティケハウ島",
+    "iata_code": "TIH"
+  }
+]

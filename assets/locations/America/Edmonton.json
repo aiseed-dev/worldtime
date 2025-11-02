@@ -1,0 +1,14 @@
+{
+  "id": "America/Edmonton",
+  "timezone": "America/Edmonton",
+  "name": "エドモントン",
+  "name_en": "Edmonton",
+  "country_code": "CA",
+  "country_name": "カナダ",
+  "state_name": "AB",
+  "lat": 53.55,
+  "lon": -113.46667,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

@@ -1,0 +1,24 @@
+{
+  "country_code": "MU",
+  "name_en": "Mauritius",
+  "name_ja": "モーリシャス",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        14400000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Indian/Mauritius",
+          "coordinates": "-2010+05730",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

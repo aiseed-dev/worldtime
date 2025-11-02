@@ -1,0 +1,24 @@
+{
+  "country_code": "TR",
+  "name_en": "Turkey",
+  "name_ja": "トルコ",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        10800000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Europe/Istanbul",
+          "coordinates": "+4101+02858",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

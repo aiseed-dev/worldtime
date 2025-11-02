@@ -1,0 +1,24 @@
+{
+  "country_code": "PY",
+  "name_en": "Paraguay",
+  "name_ja": "パラグアイ",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        -10800000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "America/Asuncion",
+          "coordinates": "-2516-05740",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

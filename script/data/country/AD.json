@@ -1,0 +1,25 @@
+{
+  "country_code": "AD",
+  "name_en": "Andorra",
+  "name_ja": "アンドラ",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        3600000,
+        7200000
+      ],
+      "hasDst": true,
+      "end": 1761476400000,
+      "next_end": 1774778400000,
+      "timezones": [
+        {
+          "name": "Europe/Andorra",
+          "coordinates": "+4230+00131",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

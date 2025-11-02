@@ -1,0 +1,24 @@
+{
+  "country_code": "NC",
+  "name_en": "New Caledonia",
+  "name_ja": "ニューカレドニア",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        39600000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Pacific/Noumea",
+          "coordinates": "-2216+16627",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

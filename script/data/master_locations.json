@@ -1,0 +1,1199 @@
+[
+  {
+    "id": "jtb-HNL",
+    "name": "ホノルル",
+    "country": "アメリカ合衆国(ハワイ州)",
+    "lat": 21.30694,
+    "lon": -157.85834,
+    "timezone": "Pacific/Honolulu",
+    "country_code": "us"
+  },
+  {
+    "id": "jtb-KOA",
+    "name": "ハワイ島／コナ",
+    "country": "アメリカ合衆国(ハワイ州)",
+    "lat": 9.53795,
+    "lon": -13.67729,
+    "timezone": "Africa/Conakry",
+    "country_code": "gn"
+  },
+  {
+    "id": "jtb-LIH",
+    "name": "カウアイ島／リフエ",
+    "country": "アメリカ合衆国(ハワイ州)",
+    "lat": 21.98121,
+    "lon": -159.3721,
+    "timezone": "Pacific/Honolulu",
+    "country_code": "us"
+  },
+  {
+    "id": "jtb-OGG",
+    "name": "マウイ島／カフルイ",
+    "country": "アメリカ合衆国(ハワイ州)",
+    "lat": 20.88953,
+    "lon": -156.47432,
+    "timezone": "Pacific/Honolulu",
+    "country_code": "us"
+  },
+  {
+    "id": "jtb-ROR",
+    "name": "パラオ",
+    "country": "パラオ共和国",
+    "lat": 7.503,
+    "lon": 134.621,
+    "timezone": "Pacific/Palau",
+    "country_code": "pw"
+  },
+  {
+    "id": "jtb-SPN",
+    "name": "サイパン",
+    "country": "北マリアナ諸島",
+    "lat": 15.19434,
+    "lon": 145.74829,
+    "timezone": "Pacific/Saipan",
+    "country_code": "mp"
+  },
+  {
+    "id": "jtb-GUM",
+    "name": "グアム",
+    "country": "グアム",
+    "lat": 13.47861,
+    "lon": 144.81834,
+    "timezone": "Pacific/Guam",
+    "country_code": "gu"
+  },
+  {
+    "id": "jtb-YBA",
+    "name": "バンフ",
+    "country": "カナダ",
+    "lat": 51.17622,
+    "lon": -115.56982,
+    "timezone": "America/Edmonton",
+    "country_code": "ca"
+  },
+  {
+    "id": "jtb-YYG",
+    "name": "シャーロットタウン",
+    "country": "カナダ",
+    "lat": 46.23459,
+    "lon": -63.1256,
+    "timezone": "America/Halifax",
+    "country_code": "ca"
+  },
+  {
+    "id": "jtb-YUL",
+    "name": "モントリオール",
+    "country": "カナダ",
+    "lat": 45.50884,
+    "lon": -73.58781,
+    "timezone": "America/Toronto",
+    "country_code": "ca"
+  },
+  {
+    "id": "jtb-IAG",
+    "name": "ナイアガラフォールズ",
+    "country": "カナダ",
+    "lat": 43.10012,
+    "lon": -79.06627,
+    "timezone": "America/Toronto",
+    "country_code": "ca"
+  },
+  {
+    "id": "jtb-YQB",
+    "name": "ケベック",
+    "country": "カナダ",
+    "lat": 46.81228,
+    "lon": -71.21454,
+    "timezone": "America/Toronto",
+    "country_code": "ca"
+  },
+  {
+    "id": "jtb-YYZ",
+    "name": "トロント",
+    "country": "カナダ",
+    "lat": 43.70643,
+    "lon": -79.39864,
+    "timezone": "America/Toronto",
+    "country_code": "ca"
+  },
+  {
+    "id": "jtb-YVR",
+    "name": "バンクーバー",
+    "country": "カナダ",
+    "lat": 49.24966,
+    "lon": -123.11934,
+    "timezone": "America/Vancouver",
+    "country_code": "ca"
+  },
+  {
+    "id": "jtb-YYJ",
+    "name": "ビクトリア",
+    "country": "カナダ",
+    "lat": 48.4359,
+    "lon": -123.35155,
+    "timezone": "America/Vancouver",
+    "country_code": "ca"
+  },
+  {
+    "id": "jtb-ZWH",
+    "name": "ウィスラー",
+    "country": "カナダ",
+    "lat": 50.11817,
+    "lon": -122.95396,
+    "timezone": "America/Vancouver",
+    "country_code": "ca"
+  },
+  {
+    "id": "jtb-YZF",
+    "name": "イエローナイフ",
+    "country": "カナダ",
+    "lat": 62.45411,
+    "lon": -114.37248,
+    "timezone": "America/Edmonton",
+    "country_code": "ca"
+  },
+  {
+    "id": "jtb-ANA",
+    "name": "アナハイム",
+    "country": "アメリカ合衆国",
+    "lat": 33.83529,
+    "lon": -117.9145,
+    "timezone": "America/Los_Angeles",
+    "country_code": "us"
+  },
+  {
+    "id": "jtb-LAS",
+    "name": "ラスベガス",
+    "country": "アメリカ合衆国",
+    "lat": 36.17497,
+    "lon": -115.13722,
+    "timezone": "America/Los_Angeles",
+    "country_code": "us"
+  },
+  {
+    "id": "jtb-LAX",
+    "name": "ロサンゼルス",
+    "country": "アメリカ合衆国",
+    "lat": 34.05223,
+    "lon": -118.24368,
+    "timezone": "America/Los_Angeles",
+    "country_code": "us"
+  },
+  {
+    "id": "jtb-SAN",
+    "name": "サンディエゴ",
+    "country": "アメリカ合衆国",
+    "lat": 32.71571,
+    "lon": -117.16472,
+    "timezone": "America/Los_Angeles",
+    "country_code": "us"
+  },
+  {
+    "id": "jtb-SFO",
+    "name": "サンフランシスコ",
+    "country": "アメリカ合衆国",
+    "lat": 37.77493,
+    "lon": -122.41942,
+    "timezone": "America/Los_Angeles",
+    "country_code": "us"
+  },
+  {
+    "id": "jtb-SEA",
+    "name": "シアトル",
+    "country": "アメリカ合衆国",
+    "lat": 47.60621,
+    "lon": -122.33207,
+    "timezone": "America/Los_Angeles",
+    "country_code": "us"
+  },
+  {
+    "id": "jtb-BOS",
+    "name": "ボストン",
+    "country": "アメリカ合衆国",
+    "lat": 42.35843,
+    "lon": -71.05977,
+    "timezone": "America/New_York",
+    "country_code": "us"
+  },
+  {
+    "id": "jtb-CHI",
+    "name": "シカゴ",
+    "country": "アメリカ合衆国",
+    "lat": 41.85003,
+    "lon": -87.65005,
+    "timezone": "America/Chicago",
+    "country_code": "us"
+  },
+  {
+    "id": "jtb-NYC",
+    "name": "ニューヨーク",
+    "country": "アメリカ合衆国",
+    "lat": 36.98894,
+    "lon": -88.95256,
+    "timezone": "America/Chicago",
+    "country_code": "us"
+  },
+  {
+    "id": "jtb-ORL",
+    "name": "オーランド",
+    "country": "アメリカ合衆国",
+    "lat": 28.53834,
+    "lon": -81.37924,
+    "timezone": "America/New_York",
+    "country_code": "us"
+  },
+  {
+    "id": "jtb-DSW",
+    "name": "ウォルト・ディズニー・ワールド・リゾート",
+    "country": "アメリカ合衆国",
+    "lat": 28.3722,
+    "lon": -81.5494,
+    "timezone": "America/New_York",
+    "country_code": "us"
+  },
+  {
+    "id": "jtb-WAS",
+    "name": "ワシントン",
+    "country": "アメリカ合衆国",
+    "lat": 40.17396,
+    "lon": -80.24617,
+    "timezone": "America/New_York",
+    "country_code": "us"
+  },
+  {
+    "id": "jtb-CUN",
+    "name": "カンクン",
+    "country": "メキシコ合衆国",
+    "lat": 21.17429,
+    "lon": -86.84656,
+    "timezone": "America/Cancun",
+    "country_code": "mx"
+  },
+  {
+    "id": "jtb-CTU",
+    "name": "成都",
+    "country": "中華人民共和国",
+    "lat": 26.36828,
+    "lon": 115.34289,
+    "timezone": "Asia/Shanghai",
+    "country_code": "cn"
+  },
+  {
+    "id": "jtb-SHA",
+    "name": "上海",
+    "country": "中華人民共和国",
+    "lat": 31.22222,
+    "lon": 121.45806,
+    "timezone": "Asia/Shanghai",
+    "country_code": "cn"
+  },
+  {
+    "id": "jtb-KHH",
+    "name": "高雄",
+    "country": "台湾",
+    "lat": -5.41667,
+    "lon": 39.65,
+    "timezone": "Africa/Dar_es_Salaam",
+    "country_code": "tz"
+  },
+  {
+    "id": "jtb-TXG",
+    "name": "台中",
+    "country": "台湾",
+    "lat": 24.1469,
+    "lon": 120.6839,
+    "timezone": "Asia/Taipei",
+    "country_code": "tw"
+  },
+  {
+    "id": "jtb-TNN",
+    "name": "台南",
+    "country": "台湾",
+    "lat": 22.99083,
+    "lon": 120.21333,
+    "timezone": "Asia/Taipei",
+    "country_code": "tw"
+  },
+  {
+    "id": "jtb-TPE",
+    "name": "台北",
+    "country": "台湾",
+    "lat": 25.05306,
+    "lon": 121.52639,
+    "timezone": "Asia/Taipei",
+    "country_code": "tw"
+  },
+  {
+    "id": "jtb-HKG",
+    "name": "香港",
+    "country": "香港特別行政区",
+    "lat": 22.27832,
+    "lon": 114.17469,
+    "timezone": "Asia/Hong_Kong",
+    "country_code": "hk"
+  },
+  {
+    "id": "jtb-XLC",
+    "name": "マンダイ",
+    "country": "シンガポール共和国",
+    "lat": 3.03333,
+    "lon": 26.28333,
+    "timezone": "Africa/Lubumbashi",
+    "country_code": "cd"
+  },
+  {
+    "id": "jtb-SOS",
+    "name": "セントーサ",
+    "country": "シンガポール共和国",
+    "lat": 1.24972,
+    "lon": 103.8296,
+    "timezone": "Asia/Singapore",
+    "country_code": "sg"
+  },
+  {
+    "id": "jtb-SIN",
+    "name": "シンガポール",
+    "country": "シンガポール共和国",
+    "lat": 1.28967,
+    "lon": 103.85007,
+    "timezone": "Asia/Singapore",
+    "country_code": "sg"
+  },
+  {
+    "id": "jtb-DPS",
+    "name": "デンパサール",
+    "country": "インドネシア共和国",
+    "lat": -8.65,
+    "lon": 115.21667,
+    "timezone": "Asia/Makassar",
+    "country_code": "id"
+  },
+  {
+    "id": "jtb-UBD",
+    "name": "ウブド",
+    "country": "インドネシア共和国",
+    "lat": -8.5098,
+    "lon": 115.2654,
+    "timezone": "Asia/Makassar",
+    "country_code": "id"
+  },
+  {
+    "id": "jtb-REP",
+    "name": "シェムリアップ",
+    "country": "カンボジア王国",
+    "lat": 13.36179,
+    "lon": 103.86056,
+    "timezone": "Asia/Phnom_Penh",
+    "country_code": "kh"
+  },
+  {
+    "id": "jtb-MFM",
+    "name": "マカオ",
+    "country": "マカオ特別行政区",
+    "lat": 22.20056,
+    "lon": 113.54611,
+    "timezone": "Asia/Macau",
+    "country_code": "mo"
+  },
+  {
+    "id": "jtb-JCN",
+    "name": "仁川",
+    "country": "大韓民国",
+    "lat": 6.946,
+    "lon": 80.0883,
+    "timezone": "Asia/Colombo",
+    "country_code": "lk"
+  },
+  {
+    "id": "jtb-PUS",
+    "name": "釜山",
+    "country": "大韓民国",
+    "lat": -11.51895,
+    "lon": 33.62695,
+    "timezone": "Africa/Blantyre",
+    "country_code": "mw"
+  },
+  {
+    "id": "jtb-SEL",
+    "name": "ソウル",
+    "country": "大韓民国",
+    "lat": 37.566,
+    "lon": 126.9784,
+    "timezone": "Asia/Seoul",
+    "country_code": "kr"
+  },
+  {
+    "id": "jtb-ZME",
+    "name": "モルディブ",
+    "country": "モルディブ共和国",
+    "lat": 3.2,
+    "lon": 73.0,
+    "timezone": "Indian/Maldives",
+    "country_code": "mv"
+  },
+  {
+    "id": "jtb-MLE",
+    "name": "マーレ",
+    "country": "モルディブ共和国",
+    "lat": -12.69667,
+    "lon": 40.35389,
+    "timezone": "Africa/Maputo",
+    "country_code": "mz"
+  },
+  {
+    "id": "jtb-BKI",
+    "name": "コタキナバル",
+    "country": "マレーシア",
+    "lat": 5.9749,
+    "lon": 116.0724,
+    "timezone": "Asia/Kuching",
+    "country_code": "my"
+  },
+  {
+    "id": "jtb-KUL",
+    "name": "クアラルンプール",
+    "country": "マレーシア",
+    "lat": 3.1412,
+    "lon": 101.68653,
+    "timezone": "Asia/Kuala_Lumpur",
+    "country_code": "my"
+  },
+  {
+    "id": "jtb-BKK",
+    "name": "バンコク",
+    "country": "タイ王国",
+    "lat": 13.75398,
+    "lon": 100.50144,
+    "timezone": "Asia/Bangkok",
+    "country_code": "th"
+  },
+  {
+    "id": "jtb-CNX",
+    "name": "チェンマイ",
+    "country": "タイ王国",
+    "lat": 18.76667,
+    "lon": 98.96667,
+    "timezone": "Asia/Bangkok",
+    "country_code": "th"
+  },
+  {
+    "id": "jtb-USM",
+    "name": "サムイ島",
+    "country": "タイ王国",
+    "lat": 9.50376,
+    "lon": 99.99357,
+    "timezone": "Asia/Bangkok",
+    "country_code": "th"
+  },
+  {
+    "id": "jtb-PXY",
+    "name": "パタヤ",
+    "country": "タイ王国",
+    "lat": 17.63118,
+    "lon": 121.59062,
+    "timezone": "Asia/Manila",
+    "country_code": "ph"
+  },
+  {
+    "id": "jtb-HKT",
+    "name": "プーケット",
+    "country": "タイ王国",
+    "lat": 8.1132,
+    "lon": 98.31687,
+    "timezone": "Asia/Bangkok",
+    "country_code": "th"
+  },
+  {
+    "id": "jtb-DAD",
+    "name": "ダナン",
+    "country": "ベトナム社会主義共和国",
+    "lat": 16.06778,
+    "lon": 108.22083,
+    "timezone": "Asia/Ho_Chi_Minh",
+    "country_code": "vn"
+  },
+  {
+    "id": "jtb-HAN",
+    "name": "ハノイ",
+    "country": "ベトナム社会主義共和国",
+    "lat": 21.0245,
+    "lon": 105.84117,
+    "timezone": "Asia/Bangkok",
+    "country_code": "vn"
+  },
+  {
+    "id": "jtb-SGN",
+    "name": "ホーチミン",
+    "country": "ベトナム社会主義共和国",
+    "lat": 10.82302,
+    "lon": 106.62965,
+    "timezone": "Asia/Ho_Chi_Minh",
+    "country_code": "vn"
+  },
+  {
+    "id": "jtb-HIQ",
+    "name": "ホイアン",
+    "country": "ベトナム社会主義共和国",
+    "lat": 15.87944,
+    "lon": 108.335,
+    "timezone": "Asia/Ho_Chi_Minh",
+    "country_code": "vn"
+  },
+  {
+    "id": "jtb-GWU",
+    "name": "ボホール",
+    "country": "フィリピン共和国",
+    "lat": 9.83333,
+    "lon": 124.16667,
+    "timezone": "Asia/Manila",
+    "country_code": "ph"
+  },
+  {
+    "id": "jtb-CEB",
+    "name": "セブ",
+    "country": "フィリピン共和国",
+    "lat": 25.50005,
+    "lon": 96.57988,
+    "timezone": "Asia/Yangon",
+    "country_code": "mm"
+  },
+  {
+    "id": "jtb-MNL",
+    "name": "マニラ",
+    "country": "フィリピン共和国",
+    "lat": 14.6042,
+    "lon": 120.9822,
+    "timezone": "Asia/Manila",
+    "country_code": "ph"
+  },
+  {
+    "id": "jtb-CMB",
+    "name": "コロンボ",
+    "country": "スリランカ民主社会主義共和国",
+    "lat": 6.93548,
+    "lon": 79.84868,
+    "timezone": "Asia/Colombo",
+    "country_code": "lk"
+  },
+  {
+    "id": "jtb-BER",
+    "name": "ベルリン",
+    "country": "ドイツ連邦共和国",
+    "lat": 52.52437,
+    "lon": 13.41053,
+    "timezone": "Europe/Berlin",
+    "country_code": "de"
+  },
+  {
+    "id": "jtb-DUS",
+    "name": "デュッセルドルフ",
+    "country": "ドイツ連邦共和国",
+    "lat": 51.22172,
+    "lon": 6.77616,
+    "timezone": "Europe/Berlin",
+    "country_code": "de"
+  },
+  {
+    "id": "jtb-FRA",
+    "name": "フランクフルト",
+    "country": "ドイツ連邦共和国",
+    "lat": 52.34714,
+    "lon": 14.55062,
+    "timezone": "Europe/Berlin",
+    "country_code": "de"
+  },
+  {
+    "id": "jtb-MUC",
+    "name": "ミュンヘン",
+    "country": "ドイツ連邦共和国",
+    "lat": 48.13743,
+    "lon": 11.57549,
+    "timezone": "Europe/Berlin",
+    "country_code": "de"
+  },
+  {
+    "id": "jtb-BRU",
+    "name": "ブリュッセル",
+    "country": "ベルギー王国",
+    "lat": 50.85045,
+    "lon": 4.34878,
+    "timezone": "Europe/Brussels",
+    "country_code": "be"
+  },
+  {
+    "id": "jtb-LIS",
+    "name": "リスボン",
+    "country": "ポルトガル共和国",
+    "lat": 38.71667,
+    "lon": -9.13333,
+    "timezone": "Europe/Lisbon",
+    "country_code": "pt"
+  },
+  {
+    "id": "jtb-OPO",
+    "name": "ポルト",
+    "country": "ポルトガル共和国",
+    "lat": 41.14961,
+    "lon": -8.61099,
+    "timezone": "Europe/Lisbon",
+    "country_code": "pt"
+  },
+  {
+    "id": "jtb-LUX",
+    "name": "ルクセンブルク",
+    "country": "ルクセンブルク大公国",
+    "lat": 49.75,
+    "lon": 6.16667,
+    "timezone": "Europe/Luxembourg",
+    "country_code": "lu"
+  },
+  {
+    "id": "jtb-CFR",
+    "name": "カーン",
+    "country": "フランス共和国",
+    "lat": 49.18585,
+    "lon": -0.35912,
+    "timezone": "Europe/Paris",
+    "country_code": "fr"
+  },
+  {
+    "id": "jtb-NCE",
+    "name": "ニース",
+    "country": "フランス共和国",
+    "lat": 43.70313,
+    "lon": 7.26608,
+    "timezone": "Europe/Paris",
+    "country_code": "fr"
+  },
+  {
+    "id": "jtb-PAR",
+    "name": "パリ",
+    "country": "フランス共和国",
+    "lat": 48.85341,
+    "lon": 2.3488,
+    "timezone": "Europe/Paris",
+    "country_code": "fr"
+  },
+  {
+    "id": "jtb-BUD",
+    "name": "ブダペスト",
+    "country": "ハンガリー",
+    "lat": 47.49835,
+    "lon": 19.04045,
+    "timezone": "Europe/Budapest",
+    "country_code": "hu"
+  },
+  {
+    "id": "jtb-CAS",
+    "name": "カサブランカ",
+    "country": "モロッコ王国",
+    "lat": 33.58831,
+    "lon": -7.61138,
+    "timezone": "Africa/Casablanca",
+    "country_code": "ma"
+  },
+  {
+    "id": "jtb-FEZ",
+    "name": "フェズ",
+    "country": "モロッコ王国",
+    "lat": 34.03313,
+    "lon": -5.00028,
+    "timezone": "Africa/Casablanca",
+    "country_code": "ma"
+  },
+  {
+    "id": "jtb-RAK",
+    "name": "マラケシュ",
+    "country": "モロッコ王国",
+    "lat": 31.63416,
+    "lon": -7.99994,
+    "timezone": "Africa/Casablanca",
+    "country_code": "ma"
+  },
+  {
+    "id": "jtb-EDI",
+    "name": "エディンバラ",
+    "country": "イギリス",
+    "lat": 55.95206,
+    "lon": -3.19648,
+    "timezone": "Europe/London",
+    "country_code": "gb"
+  },
+  {
+    "id": "jtb-LON",
+    "name": "ロンドン",
+    "country": "イギリス",
+    "lat": 51.50853,
+    "lon": -0.12574,
+    "timezone": "Europe/London",
+    "country_code": "gb"
+  },
+  {
+    "id": "jtb-CAI",
+    "name": "カイロ",
+    "country": "エジプト・アラブ共和国",
+    "lat": 30.06263,
+    "lon": 31.24967,
+    "timezone": "Africa/Cairo",
+    "country_code": "eg"
+  },
+  {
+    "id": "jtb-AUH",
+    "name": "アブダビ",
+    "country": "アラブ首長国連邦",
+    "lat": 24.45118,
+    "lon": 54.39696,
+    "timezone": "Asia/Dubai",
+    "country_code": "ae"
+  },
+  {
+    "id": "jtb-DXB",
+    "name": "ドバイ",
+    "country": "アラブ首長国連邦",
+    "lat": 25.07725,
+    "lon": 55.30927,
+    "timezone": "Asia/Dubai",
+    "country_code": "ae"
+  },
+  {
+    "id": "jtb-GVA",
+    "name": "ジュネーブ",
+    "country": "スイス連邦",
+    "lat": 46.23756,
+    "lon": 6.10921,
+    "timezone": "Europe/Zurich",
+    "country_code": "ch"
+  },
+  {
+    "id": "jtb-ZRH",
+    "name": "チューリッヒ",
+    "country": "スイス連邦",
+    "lat": 47.36667,
+    "lon": 8.55,
+    "timezone": "Europe/Zurich",
+    "country_code": "ch"
+  },
+  {
+    "id": "jtb-MLA",
+    "name": "マルタ島",
+    "country": "マルタ共和国",
+    "lat": 35.88182,
+    "lon": 14.44908,
+    "timezone": "Europe/Malta",
+    "country_code": "mt"
+  },
+  {
+    "id": "jtb-MRU",
+    "name": "モーリシャス島／ポートルイス",
+    "country": "モーリシャス共和国",
+    "lat": -20.16194,
+    "lon": 57.49889,
+    "timezone": "Indian/Mauritius",
+    "country_code": "mu"
+  },
+  {
+    "id": "jtb-AQF",
+    "name": "アマルフィ",
+    "country": "イタリア共和国",
+    "lat": 40.6349,
+    "lon": 14.60238,
+    "timezone": "Europe/Rome",
+    "country_code": "it"
+  },
+  {
+    "id": "jtb-FLR",
+    "name": "フィレンツェ",
+    "country": "イタリア共和国",
+    "lat": 43.77925,
+    "lon": 11.24626,
+    "timezone": "Europe/Rome",
+    "country_code": "it"
+  },
+  {
+    "id": "jtb-MIL",
+    "name": "ミラノ",
+    "country": "イタリア共和国",
+    "lat": 45.46427,
+    "lon": 9.18951,
+    "timezone": "Europe/Rome",
+    "country_code": "it"
+  },
+  {
+    "id": "jtb-GFS",
+    "name": "ミラノまたは代替都市",
+    "country": "イタリア共和国",
+    "lat": 45.49458,
+    "lon": 12.10775,
+    "timezone": "Europe/Rome",
+    "country_code": "it"
+  },
+  {
+    "id": "jtb-NAP",
+    "name": "ナポリ",
+    "country": "イタリア共和国",
+    "lat": 40.85216,
+    "lon": 14.26811,
+    "timezone": "Europe/Rome",
+    "country_code": "it"
+  },
+  {
+    "id": "jtb-PMO",
+    "name": "パレルモ",
+    "country": "イタリア共和国",
+    "lat": 38.1166,
+    "lon": 13.3636,
+    "timezone": "Europe/Rome",
+    "country_code": "it"
+  },
+  {
+    "id": "jtb-ROM",
+    "name": "ローマ",
+    "country": "イタリア共和国",
+    "lat": 41.89193,
+    "lon": 12.51133,
+    "timezone": "Europe/Rome",
+    "country_code": "it"
+  },
+  {
+    "id": "jtb-BCN",
+    "name": "バルセロナ",
+    "country": "スペイン",
+    "lat": 41.38879,
+    "lon": 2.15899,
+    "timezone": "Europe/Madrid",
+    "country_code": "es"
+  },
+  {
+    "id": "jtb-BIO",
+    "name": "ビルバオ",
+    "country": "スペイン",
+    "lat": 43.26271,
+    "lon": -2.92528,
+    "timezone": "Europe/Madrid",
+    "country_code": "es"
+  },
+  {
+    "id": "jtb-MAD",
+    "name": "マドリード",
+    "country": "スペイン",
+    "lat": 40.4165,
+    "lon": -3.70256,
+    "timezone": "Europe/Madrid",
+    "country_code": "es"
+  },
+  {
+    "id": "jtb-PNA",
+    "name": "パンプローナ",
+    "country": "スペイン",
+    "lat": 42.81687,
+    "lon": -1.64323,
+    "timezone": "Europe/Madrid",
+    "country_code": "es"
+  },
+  {
+    "id": "jtb-SZG",
+    "name": "ザルツブルク",
+    "country": "オーストリア共和国",
+    "lat": 47.79941,
+    "lon": 13.04399,
+    "timezone": "Europe/Vienna",
+    "country_code": "at"
+  },
+  {
+    "id": "jtb-VIE",
+    "name": "ウィーン",
+    "country": "オーストリア共和国",
+    "lat": 48.1221,
+    "lon": 16.55751,
+    "timezone": "Europe/Vienna",
+    "country_code": "at"
+  },
+  {
+    "id": "jtb-PRG",
+    "name": "プラハ",
+    "country": "チェコ共和国",
+    "lat": 50.08804,
+    "lon": 14.42076,
+    "timezone": "Europe/Prague",
+    "country_code": "cz"
+  },
+  {
+    "id": "jtb-AMS",
+    "name": "アムステルダム",
+    "country": "オランダ王国",
+    "lat": 52.37403,
+    "lon": 4.88969,
+    "timezone": "Europe/Amsterdam",
+    "country_code": "nl"
+  },
+  {
+    "id": "jtb-IST",
+    "name": "イスタンブール",
+    "country": "トルコ共和国",
+    "lat": 41.01384,
+    "lon": 28.94966,
+    "timezone": "Europe/Istanbul",
+    "country_code": "tr"
+  },
+  {
+    "id": "jtb-ZMI",
+    "name": "マロロ島",
+    "country": "フィジー共和国",
+    "lat": -13.16972,
+    "lon": 40.55278,
+    "timezone": "Africa/Maputo",
+    "country_code": "mz"
+  },
+  {
+    "id": "jtb-MNF",
+    "name": "マナ島",
+    "country": "フィジー共和国",
+    "lat": -17.6731,
+    "lon": 177.098,
+    "timezone": "Pacific/Fiji",
+    "country_code": "fj"
+  },
+  {
+    "id": "jtb-WMM",
+    "name": "マタマノア島",
+    "country": "フィジー共和国",
+    "lat": -17.63804,
+    "lon": 177.06659,
+    "timezone": "Pacific/Fiji",
+    "country_code": "fj"
+  },
+  {
+    "id": "jtb-NAN",
+    "name": "ナンディ",
+    "country": "フィジー共和国",
+    "lat": -17.80309,
+    "lon": 177.41617,
+    "timezone": "Pacific/Fiji",
+    "country_code": "fj"
+  },
+  {
+    "id": "jtb-XTK",
+    "name": "トコリキ島",
+    "country": "フィジー共和国",
+    "lat": -17.5771,
+    "lon": 177.09154,
+    "timezone": "Pacific/Fiji",
+    "country_code": "fj"
+  },
+  {
+    "id": "jtb-VMI",
+    "name": "ボモ島",
+    "country": "フィジー共和国",
+    "lat": -18.14861,
+    "lon": 33.20667,
+    "timezone": "Africa/Maputo",
+    "country_code": "mz"
+  },
+  {
+    "id": "jtb-YAS",
+    "name": "ヤサワ島",
+    "country": "フィジー共和国",
+    "lat": -16.48333,
+    "lon": 179.65,
+    "timezone": "Pacific/Fiji",
+    "country_code": "fj"
+  },
+  {
+    "id": "jtb-AKL",
+    "name": "オークランド",
+    "country": "ニュージーランド",
+    "lat": -36.84853,
+    "lon": 174.76349,
+    "timezone": "Pacific/Auckland",
+    "country_code": "nz"
+  },
+  {
+    "id": "jtb-CHC",
+    "name": "クライストチャーチ",
+    "country": "ニュージーランド",
+    "lat": -43.53333,
+    "lon": 172.63333,
+    "timezone": "Pacific/Auckland",
+    "country_code": "nz"
+  },
+  {
+    "id": "jtb-ZQN",
+    "name": "クイーンズタウン",
+    "country": "ニュージーランド",
+    "lat": -45.03023,
+    "lon": 168.6627,
+    "timezone": "Pacific/Auckland",
+    "country_code": "nz"
+  },
+  {
+    "id": "jtb-ROT",
+    "name": "ロトルア",
+    "country": "ニュージーランド",
+    "lat": -38.13874,
+    "lon": 176.24516,
+    "timezone": "Pacific/Auckland",
+    "country_code": "nz"
+  },
+  {
+    "id": "jtb-ZTP",
+    "name": "テカポ",
+    "country": "ニュージーランド",
+    "lat": -44.00641,
+    "lon": 170.48033,
+    "timezone": "Pacific/Auckland",
+    "country_code": "nz"
+  },
+  {
+    "id": "jtb-BNE",
+    "name": "ブリスベン",
+    "country": "オーストラリア連邦",
+    "lat": -27.46794,
+    "lon": 153.02809,
+    "timezone": "Australia/Brisbane",
+    "country_code": "au"
+  },
+  {
+    "id": "jtb-CNS",
+    "name": "ケアンズ",
+    "country": "オーストラリア連邦",
+    "lat": -16.92366,
+    "lon": 145.76613,
+    "timezone": "Australia/Brisbane",
+    "country_code": "au"
+  },
+  {
+    "id": "jtb-OOL",
+    "name": "ゴールドコースト",
+    "country": "オーストラリア連邦",
+    "lat": -28.16444,
+    "lon": 153.50471,
+    "timezone": "Australia/Brisbane",
+    "country_code": "au"
+  },
+  {
+    "id": "jtb-HTI",
+    "name": "ハミルトン島",
+    "country": "オーストラリア連邦",
+    "lat": -20.35333,
+    "lon": 148.96194,
+    "timezone": "Australia/Lindeman",
+    "country_code": "au"
+  },
+  {
+    "id": "jtb-MEL",
+    "name": "メルボルン",
+    "country": "オーストラリア連邦",
+    "lat": -37.814,
+    "lon": 144.96332,
+    "timezone": "Australia/Melbourne",
+    "country_code": "au"
+  },
+  {
+    "id": "jtb-MET",
+    "name": "モートン島",
+    "country": "オーストラリア連邦",
+    "lat": 12.56667,
+    "lon": 125.08333,
+    "timezone": "Asia/Manila",
+    "country_code": "ph"
+  },
+  {
+    "id": "jtb-IXO",
+    "name": "モスマン",
+    "country": "オーストラリア連邦",
+    "lat": 1.23333,
+    "lon": 24.16667,
+    "timezone": "Africa/Lubumbashi",
+    "country_code": "cd"
+  },
+  {
+    "id": "jtb-PER",
+    "name": "パース",
+    "country": "オーストラリア連邦",
+    "lat": -31.95224,
+    "lon": 115.8614,
+    "timezone": "Australia/Perth",
+    "country_code": "au"
+  },
+  {
+    "id": "jtb-SYD",
+    "name": "シドニー",
+    "country": "オーストラリア連邦",
+    "lat": -33.86785,
+    "lon": 151.20732,
+    "timezone": "Australia/Sydney",
+    "country_code": "au"
+  },
+  {
+    "id": "jtb-NOU",
+    "name": "ヌメア",
+    "country": "ニューカレドニア",
+    "lat": -22.27407,
+    "lon": 166.44884,
+    "timezone": "Pacific/Noumea",
+    "country_code": "nc"
+  },
+  {
+    "id": "jtb-UVE",
+    "name": "ウベア島",
+    "country": "ニューカレドニア",
+    "lat": 5.96788,
+    "lon": 7.6299,
+    "timezone": "Africa/Lagos",
+    "country_code": "ng"
+  },
+  {
+    "id": "jtb-BOB",
+    "name": "ボラボラ",
+    "country": "フランス領ポリネシア",
+    "lat": -16.49956,
+    "lon": -151.73714,
+    "timezone": "Pacific/Tahiti",
+    "country_code": "pf"
+  },
+  {
+    "id": "jtb-HUH",
+    "name": "フアヒネ島",
+    "country": "フランス領ポリネシア",
+    "lat": -16.73979,
+    "lon": -151.0227,
+    "timezone": "Pacific/Tahiti",
+    "country_code": "pf"
+  },
+  {
+    "id": "jtb-MOZ",
+    "name": "モーレア島",
+    "country": "フランス領ポリネシア",
+    "lat": -17.53277,
+    "lon": -149.82796,
+    "timezone": "Pacific/Tahiti",
+    "country_code": "pf"
+  },
+  {
+    "id": "jtb-PPT",
+    "name": "パペーテ",
+    "country": "フランス領ポリネシア",
+    "lat": -17.5347,
+    "lon": -149.56844,
+    "timezone": "Pacific/Tahiti",
+    "country_code": "pf"
+  },
+  {
+    "id": "jtb-RGI",
+    "name": "ランギロア環礁",
+    "country": "フランス領ポリネシア",
+    "lat": -14.95428,
+    "lon": -147.6608,
+    "timezone": "Pacific/Tahiti",
+    "country_code": "pf"
+  },
+  {
+    "id": "jtb-TYH",
+    "name": "タハア島",
+    "country": "フランス領ポリネシア",
+    "lat": -8.98333,
+    "lon": 161.15,
+    "timezone": "Pacific/Guadalcanal",
+    "country_code": "sb"
+  }
+]

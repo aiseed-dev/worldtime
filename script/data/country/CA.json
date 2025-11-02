@@ -1,0 +1,239 @@
+{
+  "country_code": "CA",
+  "name_en": "Canada",
+  "name_ja": "カナダ",
+  "country_comment": "カナダには6つの主要なタイムゾーン（ニューファンドランド時間、大西洋時間、東部時間、中部時間、山岳時間、太平洋時間）があります。ほとんどの地域ではアメリカと同じサマータイムを採用していて、3月の第2日曜日の早朝に時計を1時間進め、11月の第1日曜日の早朝に1時間戻します。サスカチュワン州のほぼ全域やユーコン準州のように、サマータイムを採用していない地域も混在していて、非常に複雑です。カナダでは、タイムゾーンを州や準州が決めているためです。",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        -12600000,
+        -9000000
+      ],
+      "hasDst": true,
+      "end": 1762097400000,
+      "next_end": 1772980200000,
+      "timezones": [
+        {
+          "name": "America/St_Johns",
+          "coordinates": "+4734-05243",
+          "comment": "Newfoundland, Labrador (SE)"
+        }
+      ]
+    },
+    {
+      "comment": "",
+      "offset": [
+        -14400000,
+        -10800000
+      ],
+      "hasDst": true,
+      "end": 1762099200000,
+      "next_end": 1772982000000,
+      "timezones": [
+        {
+          "name": "America/Halifax",
+          "coordinates": "+4439-06336",
+          "comment": "Atlantic - NS (most areas), PE"
+        },
+        {
+          "name": "America/Glace_Bay",
+          "coordinates": "+4612-05957",
+          "comment": "Atlantic - NS (Cape Breton)"
+        },
+        {
+          "name": "America/Moncton",
+          "coordinates": "+4606-06447",
+          "comment": "Atlantic - New Brunswick"
+        },
+        {
+          "name": "America/Goose_Bay",
+          "coordinates": "+5320-06025",
+          "comment": "Atlantic - Labrador (most areas)"
+        }
+      ]
+    },
+    {
+      "comment": "",
+      "offset": [
+        -14400000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "America/Blanc-Sablon",
+          "coordinates": "+5125-05707",
+          "comment": "AST - QC (Lower North Shore)"
+        }
+      ]
+    },
+    {
+      "comment": "",
+      "offset": [
+        -18000000,
+        -14400000
+      ],
+      "hasDst": true,
+      "end": 1762102800000,
+      "next_end": 1772985600000,
+      "timezones": [
+        {
+          "name": "America/Toronto",
+          "coordinates": "+4339-07923",
+          "comment": "Eastern - ON & QC (most areas)"
+        },
+        {
+          "name": "America/Iqaluit",
+          "coordinates": "+6344-06828",
+          "comment": "Eastern - NU (most areas)"
+        }
+      ]
+    },
+    {
+      "comment": "",
+      "offset": [
+        -18000000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "America/Atikokan",
+          "coordinates": "+484531-0913718",
+          "comment": "EST - ON (Atikokan), NU (Coral H)"
+        }
+      ]
+    },
+    {
+      "comment": "",
+      "offset": [
+        -21600000,
+        -18000000
+      ],
+      "hasDst": true,
+      "end": 1762106400000,
+      "next_end": 1772989200000,
+      "timezones": [
+        {
+          "name": "America/Winnipeg",
+          "coordinates": "+4953-09709",
+          "comment": "Central - ON (west), Manitoba"
+        },
+        {
+          "name": "America/Resolute",
+          "coordinates": "+744144-0944945",
+          "comment": "Central - NU (Resolute)"
+        },
+        {
+          "name": "America/Rankin_Inlet",
+          "coordinates": "+624900-0920459",
+          "comment": "Central - NU (central)"
+        }
+      ]
+    },
+    {
+      "comment": "",
+      "offset": [
+        -21600000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "America/Regina",
+          "coordinates": "+5024-10439",
+          "comment": "CST - SK (most areas)"
+        },
+        {
+          "name": "America/Swift_Current",
+          "coordinates": "+5017-10750",
+          "comment": "CST - SK (midwest)"
+        }
+      ]
+    },
+    {
+      "comment": "",
+      "offset": [
+        -25200000,
+        -21600000
+      ],
+      "hasDst": true,
+      "end": 1762110000000,
+      "next_end": 1772992800000,
+      "timezones": [
+        {
+          "name": "America/Edmonton",
+          "coordinates": "+5333-11328",
+          "comment": "Mountain - AB, BC(E), NT(E), SK(W)"
+        },
+        {
+          "name": "America/Cambridge_Bay",
+          "coordinates": "+690650-1050310",
+          "comment": "Mountain - NU (west)"
+        },
+        {
+          "name": "America/Inuvik",
+          "coordinates": "+682059-1334300",
+          "comment": "Mountain - NT (west)"
+        }
+      ]
+    },
+    {
+      "comment": "",
+      "offset": [
+        -25200000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "America/Creston",
+          "coordinates": "+4906-11631",
+          "comment": "MST - BC (Creston)"
+        },
+        {
+          "name": "America/Dawson_Creek",
+          "coordinates": "+5546-12014",
+          "comment": "MST - BC (Dawson Cr, Ft St John)"
+        },
+        {
+          "name": "America/Fort_Nelson",
+          "coordinates": "+5848-12242",
+          "comment": "MST - BC (Ft Nelson)"
+        },
+        {
+          "name": "America/Whitehorse",
+          "coordinates": "+6043-13503",
+          "comment": "MST - Yukon (east)"
+        },
+        {
+          "name": "America/Dawson",
+          "coordinates": "+6404-13925",
+          "comment": "MST - Yukon (west)"
+        }
+      ]
+    },
+    {
+      "comment": "",
+      "offset": [
+        -28800000,
+        -25200000
+      ],
+      "hasDst": true,
+      "end": 1762113600000,
+      "next_end": 1772996400000,
+      "timezones": [
+        {
+          "name": "America/Vancouver",
+          "coordinates": "+4916-12307",
+          "comment": "Pacific - BC (most areas)"
+        }
+      ]
+    }
+  ]
+}

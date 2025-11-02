@@ -1,0 +1,25 @@
+{
+  "country_code": "EH",
+  "name_en": "Western Sahara",
+  "name_ja": "西サハラ",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        0,
+        3600000
+      ],
+      "hasDst": true,
+      "end": 1771156800000,
+      "next_end": 1774177200000,
+      "timezones": [
+        {
+          "name": "Africa/El_Aaiun",
+          "coordinates": "+2709-01312",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

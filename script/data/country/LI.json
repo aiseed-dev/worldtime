@@ -1,0 +1,25 @@
+{
+  "country_code": "LI",
+  "name_en": "Liechtenstein",
+  "name_ja": "リヒテンシュタイン",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        3600000,
+        7200000
+      ],
+      "hasDst": true,
+      "end": 1761476400000,
+      "next_end": 1774778400000,
+      "timezones": [
+        {
+          "name": "Europe/Vaduz",
+          "coordinates": "+4709+00931",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

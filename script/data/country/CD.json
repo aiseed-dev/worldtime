@@ -1,0 +1,40 @@
+{
+  "country_code": "CD",
+  "name_en": "Congo (Dem. Rep.)",
+  "name_ja": "コンゴ民主共和国",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        3600000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Africa/Kinshasa",
+          "coordinates": "-0418+01518",
+          "comment": "Dem. Rep. of Congo (west)"
+        }
+      ]
+    },
+    {
+      "comment": "",
+      "offset": [
+        7200000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Africa/Lubumbashi",
+          "coordinates": "-1140+02728",
+          "comment": "Dem. Rep. of Congo (east)"
+        }
+      ]
+    }
+  ]
+}

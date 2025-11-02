@@ -1,0 +1,24 @@
+{
+  "country_code": "GP",
+  "name_en": "Guadeloupe",
+  "name_ja": "グアドループ",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        -14400000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "America/Guadeloupe",
+          "coordinates": "+1614-06132",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

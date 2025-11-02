@@ -1,0 +1,24 @@
+{
+  "country_code": "UG",
+  "name_en": "Uganda",
+  "name_ja": "ウガンダ",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        10800000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Africa/Kampala",
+          "coordinates": "+0019+03225",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

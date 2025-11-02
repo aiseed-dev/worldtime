@@ -1,0 +1,24 @@
+{
+  "country_code": "GF",
+  "name_en": "French Guiana",
+  "name_ja": "フランス領ギアナ",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        -10800000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "America/Cayenne",
+          "coordinates": "+0456-05220",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

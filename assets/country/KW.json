@@ -1,0 +1,24 @@
+{
+  "country_code": "KW",
+  "name_en": "Kuwait",
+  "name_ja": "クウェート",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        10800000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Asia/Kuwait",
+          "coordinates": "+2920+04759",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

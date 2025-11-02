@@ -1,0 +1,24 @@
+{
+  "country_code": "KP",
+  "name_en": "Korea (North)",
+  "name_ja": "北朝鮮",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        32400000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Asia/Pyongyang",
+          "coordinates": "+3901+12545",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

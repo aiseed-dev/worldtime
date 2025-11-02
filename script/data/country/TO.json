@@ -1,0 +1,24 @@
+{
+  "country_code": "TO",
+  "name_en": "Tonga",
+  "name_ja": "トンガ",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        46800000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Pacific/Tongatapu",
+          "coordinates": "-210800-1751200",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

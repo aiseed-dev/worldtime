@@ -1,0 +1,24 @@
+{
+  "country_code": "ML",
+  "name_en": "Mali",
+  "name_ja": "マリ",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        0
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Africa/Bamako",
+          "coordinates": "+1239-00800",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

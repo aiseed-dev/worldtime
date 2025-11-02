@@ -1,0 +1,24 @@
+{
+  "country_code": "LY",
+  "name_en": "Libya",
+  "name_ja": "リビア",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        7200000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Africa/Tripoli",
+          "coordinates": "+3254+01311",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

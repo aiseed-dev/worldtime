@@ -1,0 +1,24 @@
+{
+  "country_code": "MO",
+  "name_en": "Macau",
+  "name_ja": "マカオ",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        28800000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Asia/Macau",
+          "coordinates": "+221150+1133230",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

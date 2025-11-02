@@ -1,0 +1,24 @@
+{
+  "country_code": "BD",
+  "name_en": "Bangladesh",
+  "name_ja": "バングラデシュ",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        21600000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Asia/Dhaka",
+          "coordinates": "+2343+09025",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

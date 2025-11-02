@@ -1,0 +1,24 @@
+{
+  "country_code": "IS",
+  "name_en": "Iceland",
+  "name_ja": "アイスランド",
+  "country_comment": "ヨーロッパ本土との経済的な結びつきを優先するため、UTC+0 を採用しています。",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        0
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Atlantic/Reykjavik",
+          "coordinates": "+6409-02151",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

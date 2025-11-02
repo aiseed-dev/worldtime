@@ -1,0 +1,24 @@
+{
+  "country_code": "TJ",
+  "name_en": "Tajikistan",
+  "name_ja": "タジキスタン",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        18000000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Asia/Dushanbe",
+          "coordinates": "+3835+06848",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

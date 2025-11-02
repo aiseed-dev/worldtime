@@ -1,0 +1,14 @@
+{
+  "id": "America/Dallas",
+  "timezone": "America/Chicago",
+  "name": "ダラス",
+  "name_en": "Dallas",
+  "country_code": "US",
+  "country_name": "アメリカ",
+  "state_name": "TX",
+  "lat": 32.782778,
+  "lon": -96.803889,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

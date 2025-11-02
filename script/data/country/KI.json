@@ -1,0 +1,56 @@
+{
+  "country_code": "KI",
+  "name_en": "Kiribati",
+  "name_ja": "キリバス",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        43200000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Pacific/Tarawa",
+          "coordinates": "+0125+17300",
+          "comment": "Gilbert Islands"
+        }
+      ]
+    },
+    {
+      "comment": "",
+      "offset": [
+        46800000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Pacific/Kanton",
+          "coordinates": "-0247-17143",
+          "comment": "Phoenix Islands"
+        }
+      ]
+    },
+    {
+      "comment": "",
+      "offset": [
+        50400000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Pacific/Kiritimati",
+          "coordinates": "+0152-15720",
+          "comment": "Line Islands"
+        }
+      ]
+    }
+  ]
+}

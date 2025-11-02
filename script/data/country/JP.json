@@ -1,0 +1,24 @@
+{
+  "country_code": "JP",
+  "name_en": "Japan",
+  "name_ja": "日本",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        32400000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Asia/Tokyo",
+          "coordinates": "+353916+1394441",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

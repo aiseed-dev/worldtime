@@ -1,0 +1,24 @@
+{
+  "country_code": "SS",
+  "name_en": "South Sudan",
+  "name_ja": "南スーダン",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        7200000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Africa/Juba",
+          "coordinates": "+0451+03137",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

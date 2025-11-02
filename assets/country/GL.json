@@ -1,0 +1,63 @@
+{
+  "country_code": "GL",
+  "name_en": "Greenland",
+  "name_ja": "グリーンランド",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        -7200000,
+        -3600000
+      ],
+      "hasDst": true,
+      "end": 1761487200000,
+      "next_end": 1774789200000,
+      "timezones": [
+        {
+          "name": "America/Nuuk",
+          "coordinates": "+6411-05144",
+          "comment": "most of Greenland"
+        },
+        {
+          "name": "America/Scoresbysund",
+          "coordinates": "+7029-02158",
+          "comment": "Scoresbysund/Ittoqqortoormiit"
+        }
+      ]
+    },
+    {
+      "comment": "",
+      "offset": [
+        0
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "America/Danmarkshavn",
+          "coordinates": "+7646-01840",
+          "comment": "National Park (east coast)"
+        }
+      ]
+    },
+    {
+      "comment": "",
+      "offset": [
+        -14400000,
+        -10800000
+      ],
+      "hasDst": true,
+      "end": 1762099200000,
+      "next_end": 1772982000000,
+      "timezones": [
+        {
+          "name": "America/Thule",
+          "coordinates": "+7634-06847",
+          "comment": "Thule/Pituffik"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "country_code": "CL",
+  "name_en": "Chile",
+  "name_ja": "チリ",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        -14400000,
+        -10800000
+      ],
+      "hasDst": true,
+      "end": 1775404800000,
+      "next_end": 1788706800000,
+      "timezones": [
+        {
+          "name": "America/Santiago",
+          "coordinates": "-3327-07040",
+          "comment": "most of Chile"
+        }
+      ]
+    },
+    {
+      "comment": "",
+      "offset": [
+        -10800000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "America/Coyhaique",
+          "coordinates": "-4534-07204",
+          "comment": "Aysen Region"
+        },
+        {
+          "name": "America/Punta_Arenas",
+          "coordinates": "-5309-07055",
+          "comment": "Magallanes Region"
+        }
+      ]
+    },
+    {
+      "comment": "",
+      "offset": [
+        -21600000,
+        -18000000
+      ],
+      "hasDst": true,
+      "end": 1775412000000,
+      "next_end": 1788714000000,
+      "timezones": [
+        {
+          "name": "Pacific/Easter",
+          "coordinates": "-2709-10926",
+          "comment": "Easter Island"
+        }
+      ]
+    }
+  ]
+}

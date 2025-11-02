@@ -1,0 +1,24 @@
+{
+  "country_code": "SD",
+  "name_en": "Sudan",
+  "name_ja": "スーダン",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        7200000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Africa/Khartoum",
+          "coordinates": "+1536+03232",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

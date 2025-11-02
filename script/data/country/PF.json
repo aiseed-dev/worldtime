@@ -1,0 +1,56 @@
+{
+  "country_code": "PF",
+  "name_en": "French Polynesia",
+  "name_ja": "フランス領ポリネシア",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        -36000000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Pacific/Tahiti",
+          "coordinates": "-1732-14934",
+          "comment": "Society Islands"
+        }
+      ]
+    },
+    {
+      "comment": "",
+      "offset": [
+        -34200000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Pacific/Marquesas",
+          "coordinates": "-0900-13930",
+          "comment": "Marquesas Islands"
+        }
+      ]
+    },
+    {
+      "comment": "",
+      "offset": [
+        -32400000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Pacific/Gambier",
+          "coordinates": "-2308-13457",
+          "comment": "Gambier Islands"
+        }
+      ]
+    }
+  ]
+}

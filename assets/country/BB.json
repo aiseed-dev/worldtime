@@ -1,0 +1,24 @@
+{
+  "country_code": "BB",
+  "name_en": "Barbados",
+  "name_ja": "バルバドス",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        -14400000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "America/Barbados",
+          "coordinates": "+1306-05937",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

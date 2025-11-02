@@ -1,0 +1,517 @@
+場所	alpha2	state	名前	wikipedia	時間帯	国別表示	lat	lng	area備考
+Africa/Abidjan	CI		アビジャン	アビジャン	Africa/Abidjan	1	5.31667	-4.03333	
+Africa/Accra	GH		アクラ	アクラ	Africa/Accra	1	5.55	-0.21667	
+Africa/Addis_Ababa	ET		アディスアベバ	アディスアベバ	Africa/Addis_Ababa	1	9.03333	38.7	
+Africa/Algiers	DZ		アルジェ	アルジェ	Africa/Algiers	1	36.78333	3.05	
+Africa/Asmara	ER		アスマラ	アスマラ	Africa/Asmara	1	15.33333	38.88333	
+Africa/Bamako	ML		バマコ	バマコ	Africa/Bamako	1	12.65	-8	
+Africa/Bangui	CF		バンギ	バンギ	Africa/Bangui	1	4.36667	18.58333	
+Africa/Banjul	GM		バンジュール	バンジュール	Africa/Banjul	1	13.46667	-16.65	
+Africa/Bissau	GW		ビサウ	ビサウ	Africa/Bissau	1	11.85	-15.58333	
+Africa/Blantyre	MW		ブランタイヤ	ブランタイヤ	Africa/Blantyre	1	-15.78333	35	
+Africa/Brazzaville	CG		ブラザビル	ブラザヴィル	Africa/Brazzaville	1	-4.26667	15.28333	
+Africa/Bujumbura	BI		ブジュンブラ	ブジュンブラ	Africa/Bujumbura	1	-3.38333	29.36667	
+Africa/Cairo	EG		カイロ	カイロ (エジプト)	Africa/Cairo	1	30.05	31.25	
+Africa/Cape_Town	ZA		ケープタウン	ケープタウン	Africa/Johannesburg	101	-33.916667	18.416667	
+Africa/Casablanca	MA		カサブランカ	カサブランカ	Africa/Casablanca	1	33.65	-7.58333	
+Africa/Ceuta	ES		セウタ	セウタ	Africa/Ceuta	2	35.88333	-5.31667	セウタ・メリリャ 
+Africa/Conakry	GN		コナクリ	コナクリ	Africa/Conakry	1	9.51667	-13.71667	
+Africa/Dakar	SN		ダカール	ダカール	Africa/Dakar	1	14.66667	-17.43333	
+Africa/Dar_es_Salaam	TZ		ダルエスサラーム	ダルエスサラーム	Africa/Dar_es_Salaam	1	-6.8	39.28333	
+Africa/Djibouti	DJ		ジブチ	ジブチ市	Africa/Djibouti	1	11.6	43.15	
+Africa/Douala	CM		ドゥアラ	ドゥアラ	Africa/Douala	1	4.05	9.7	
+Africa/El_Aaiun	EH		アイウン	アイウン	Africa/El_Aaiun	1	27.15	-13.2	
+Africa/Freetown	SL		フリータウン	フリータウン	Africa/Freetown	1	8.5	-13.25	
+Africa/Gaborone	BW		ハボローネ	ハボローネ	Africa/Gaborone	1	-24.65	25.91667	
+Africa/Harare	ZW		ハラレ	ハラレ	Africa/Harare	1	-17.83333	31.05	
+Africa/Johannesburg	ZA		ヨハネスブルグ	ヨハネスブルグ	Africa/Johannesburg	1	-26.25	28	
+Africa/Juba	SS		ジュバ	ジュバ	Africa/Juba	1	4.85	31.6	
+Africa/Kampala	UG		カンパラ	カンパラ	Africa/Kampala	1	0.31667	32.41667	
+Africa/Khartoum	SD		ハルツーム	ハルツーム	Africa/Khartoum	1	15.6	32.53333	
+Africa/Kigali	RW		キガリ	キガリ	Africa/Kigali	1	-1.95	30.06667	
+Africa/Kinshasa	CD		キンシャサ	キンシャサ	Africa/Kinshasa	1	-4.3	15.3	西部
+Africa/Lagos	NG		ラゴス	ラゴス	Africa/Lagos	1	6.45	3.4	
+Africa/Libreville	GA		リーブルヴィル	リーブルヴィル	Africa/Libreville	1	0.38333	9.45	
+Africa/Lome	TG		ロメ	ロメ	Africa/Lome	1	6.13333	1.21667	
+Africa/Luanda	AO		ルアンダ	ルアンダ	Africa/Luanda	1	-8.838333	13.234444	
+Africa/Lubumbashi	CD		ルブンバシ	ルブンバシ	Africa/Lubumbashi	2	-11.66667	27.46667	東部
+Africa/Lusaka	ZM		ルサカ	ルサカ	Africa/Lusaka	1	-15.41667	28.28333	
+Africa/Luxor	EG		ルクソール	ルクソール	Africa/Cairo	101	25.683333	32.65	
+Africa/Malabo	GQ		マラボ	マラボ	Africa/Malabo	1	3.75	8.78333	
+Africa/Maputo	MZ		マプト	マプト	Africa/Maputo	1	-25.96667	32.58333	
+Africa/Maseru	LS		マセル	マセル	Africa/Maseru	1	-29.46667	27.5	
+Africa/Mbabane	SZ		ムババーネ	ムババーネ	Africa/Mbabane	1	-26.3	31.1	
+Africa/Mogadishu	SO		モガディシュ	モガディシュ	Africa/Mogadishu	1	2.06667	45.36667	
+Africa/Monrovia	LR		モンロビア	モンロビア	Africa/Monrovia	1	6.3	-10.78333	
+Africa/Nairobi	KE		ナイロビ	ナイロビ	Africa/Nairobi	1	-1.28333	36.81667	
+Africa/Ndjamena	TD		ンジャメナ	ンジャメナ	Africa/Ndjamena	1	12.11667	15.05	
+Africa/Niamey	NE		ニアメ	ニアメ	Africa/Niamey	1	13.51667	2.11667	
+Africa/Nouakchott	MR		ヌアクショット	ヌアクショット	Africa/Nouakchott	1	18.1	-15.95	
+Africa/Ouagadougou	BF		ワガドゥグー	ワガドゥグー	Africa/Ouagadougou	1	12.36667	-1.51667	
+Africa/Porto-Novo	BJ		ポルトノボ	ポルトノボ	Africa/Porto-Novo	1	6.48333	2.61667	
+Africa/Sao_Tome	ST		サントメ	サントメ	Africa/Sao_Tome	1	0.33333	6.73333	
+Africa/Tripoli	LY		トリポリ	トリポリ (リビア)	Africa/Tripoli	1	32.9	13.18333	
+Africa/Tunis	TN		チュニス	チュニス	Africa/Tunis	1	36.8	10.18333	
+Africa/Windhoek	NA		ウィントフック	ウィントフック	Africa/Windhoek	1	-22.56667	17.1	
+America/Adak	US	AK	アダック	アダック島	America/Adak	101	51.86667	-176.65	アリューシャン西部
+America/Anchorage	US	AK	アンカレッジ（アラスカ）	アンカレッジ	America/Anchorage	6	61.21667	-149.9	アラスカ
+America/Anguilla	AI		アンギラ	アンギラ	America/Anguilla	1	18.220556	-63.068611	
+America/Antigua	AG		アンティグア島	アンティグア島	America/Antigua	1	17.116667	-61.85	
+America/Araguaina	BR	TO	アラグアイーナ		America/Araguaina	103	-7.2	-48.2	
+America/Argentina/Buenos_Aires	AR	BA	ブエノスアイレス	ブエノスアイレス	America/Argentina/Buenos_Aires	1	-34.61	-58.369997	
+America/Argentina/Catamarca	AR	CA	カタマルカ	カタマルカ州	America/Argentina/Catamarca	107	-28.4996	-65.7565	
+America/Argentina/Cordoba	AR	CD	コルドバ	コルドバ (アルゼンチン)	America/Argentina/Cordoba	101	-31.41647	-64.1689	
+America/Argentina/Jujuy	AR	PJ	フフイ	フフイ州	America/Argentina/Jujuy	106	-24.19887	-65.28955	
+America/Argentina/La_Rioja	AR	LR	ラ・リオハ	ラ・リオハ州 (アルゼンチン)	America/Argentina/La_Rioja	108	-29.43577	-66.86169	
+America/Argentina/Mendoza	AR	MD	メンドーサ	メンドーサ	America/Argentina/Mendoza	105	-32.90126	-68.83099	
+America/Argentina/Rio_Gallegos	AR	SC	リオ・ガジェゴス	パタゴニア	America/Argentina/Rio_Gallegos	131	-51.63745	-69.199	
+America/Argentina/Salta	AR	SA	サルタ	サルタ州	America/Argentina/Salta	103	-24.82014	-65.406	
+America/Argentina/San_Juan	AR	SJ	サンフアン	サンフアン州 (アルゼンチン)	America/Argentina/San_Juan	104	-31.55138	-68.52612	
+America/Argentina/San_Luis	AR	SL	サンルイス	サンルイス州	America/Argentina/San_Luis	130	-33.32777	-66.3387	
+America/Argentina/Tucuman	AR	TU	トゥクマン	サン・ミゲル・デ・トゥクマン	America/Argentina/Tucuman	102	-26.88679	-65.18847	
+America/Argentina/Ushuaia	AR	TF	ウシュアイア	ウシュアイア	America/Argentina/Ushuaia	132	-54.8	-68.3	
+America/Aruba	AW		アルバ	アルバ	America/Aruba	1	12.519	-70.037	
+America/Asuncion	PY		アスンシオン	アスンシオン	America/Asuncion	1	-25.26667	-57.66667	
+America/Atikokan	CA	ON	アティコカン		America/Atikokan	101	48.75	-91.61667	
+America/Atlanta	US	GA	アトランタ	アトランタ	America/New_York	101	33.755	-84.39	
+America/Bahia	BR	BA	バイーア（サルバドール）	サルヴァドール	America/Bahia	102	-12.98333	-38.51667	
+America/Barbados	BB		バルバドス	バルバドス	America/Barbados	1	13.1	-59.61667	
+America/Belem	BR	PA	ベレン	ベレン (パラー州)	America/Belem	101	-1.45	-48.48333	ブラジル時間
+America/Belize	BZ		ベリーズシティ	ベリーズシティ	America/Belize	1	17.5	-88.2	
+America/Belo_Horizonte	BR	MG	ベロオリゾンテ	ベロオリゾンテ	America/Sao_Paulo	103	-19.916667	-43.933333	
+America/Blanc-Sablon	CA	QC	ブラン・サブロン		America/Blanc-Sablon	101	51.41667	-57.11667	
+America/Boa_Vista	BR	RR	ボア・ヴィスタ	ロライマ州	America/Boa_Vista	103	2.81667	-60.66667	
+America/Bogota	CO		ボゴタ	ボゴタ	America/Bogota	1	4.6	-74.08333	
+America/Boise	US	ID	ボイシ	ボイシ	America/Boise	101	43.6	-116.2	
+America/Boston	US	MA	ボストン	ボストン	America/New_York	101	42.357778	-71.061667	
+America/Brasilia	BR	DF	ブラジリア	ブラジリア	America/Sao_Paulo	101	-15.798889	-47.866667	
+America/Calgary	CA	AB	カルガリー	カルガリー	America/Edmonton	101	51.045	-114.0572	
+America/Cambridge_Bay	CA	NU	ケンブリッジベイ		America/Cambridge_Bay	101	69.1	-105.05	
+America/Campo_Grande	BR	MS	カンポ・グランデ	カンポ・グランデ (マットグロッソ・ド・スル州)	America/Campo_Grande	101	-20.45	-54.61667	アマゾン時間
+America/Cancun	MX		カンクン	カンクン	America/Cancun	2	21.08333	-86.76667	東部時間
+America/Caracas	VE		カラカス	カラカス	America/Caracas	1	10.5	-66.93333	
+America/Cayenne	GF		カイエンヌ	カイエンヌ	America/Cayenne	1	4.93333	-52.33333	
+America/Cayman	KY		ケイマン諸島	ケイマン諸島	America/Cayman	1	19.3	-81.38333	
+America/Chicago	US	IL	シカゴ	シカゴ	America/Chicago	2	41.85	-87.65	中部時間
+America/Chihuahua	MX		チワワ	チワワ (チワワ州)	America/Chihuahua	101	28.63333	-106.08333	山岳部時間
+America/Costa_Rica	CR		サンホセ	サンホセ (コスタリカ)	America/Costa_Rica	1	9.93333	-84.08333	
+America/Cuiaba	BR	MT	クイアバ	クイアバ	America/Cuiaba	101	-15.58333	-56.08333	
+America/Curacao	CW		キュラソー	キュラソー島	America/Curacao	1	12.1833	-69	
+America/Curitiba	BR	PR	クリチバ	クリチバ	America/Sao_Paulo	104	-25.416667	-49.25	
+America/Dallas	US	TX	ダラス	ダラス	America/Chicago	101	32.782778	-96.803889	
+America/Danmarkshavn	GL		デンマークシャウン		America/Danmarkshavn	2	76.76667	-18.66667	デンマークシャウン
+America/Dawson	CA	YT	ドーソン・シティ	ドーソン・シティ	America/Dawson	102	64.06667	-139.41667	
+America/Dawson_Creek	CA	BC	ドーソン・クリーク		America/Dawson_Creek	101	55.75953	-120.2294	
+America/Denver	US	CO	デンバー	デンバー	America/Denver	3	39.73333	-104.98333	山岳部時間
+America/Detroit	US	MI	デトロイト	デトロイト	America/Detroit	101	42.31667	-83.03333	
+America/Dominica	DM		ドミニカ島	ドミニカ国	America/Dominica	1	15.3	-61.4	
+America/Edmonton	CA	AB	エドモントン	エドモントン	America/Edmonton	6	53.55	-113.46667	山岳部時間
+America/Eirunepe	BR	AM	エイルネペ		America/Eirunepe	104	-6.66667	-69.86667	
+America/El_Paso	US	TX	エル・パソ	エル・パソ_(テキサス州)	America/Denver	101	31.790278	-106.423333	
+America/El_Salvador	SV		サンサルバドル	サンサルバドル	America/El_Salvador	1	13.7	-89.2	
+America/Fairbanks	US	AK	フェアバンクス	フェアバンクス	America/Anchorage	101	64.843611	-147.723056	
+America/Fort_Nelson	CA	BC	フォート・ネルソン		America/Fort_Nelson	101	58.8057352	-122.696922	
+America/Fortaleza	BR	CE	フォルタレザ	フォルタレザ	America/Fortaleza	101	-3.71667	-38.5	
+America/Glace_Bay	CA	NS	グレースベイ		America/Glace_Bay	101	46.2	-59.95	
+America/Godthab	GL		ヌーク	ヌーク	America/Godthab	1	64.18333	-51.73333	主要部分
+America/Goose_Bay	CA	NL	ハッピーバレー・グースベイ		America/Goose_Bay	101	53.33333	-60.41667	
+America/Grand_Turk	TC		グランドターク島	タークス・カイコス諸島	America/Grand_Turk	1	21.46667	-71.13333	
+America/Grenada	GD		グレナダ	グレナダ	America/Grenada	1	12.05	-61.75	
+America/Guadalajara	MX		グアダラハラ	グアダラハラ_(メキシコ)	America/Mexico_City	101	20.666714	-103.350342	
+America/Guadeloupe	GP		グアドループ	グアドループ	America/Guadeloupe	1	16.23333	-61.53333	
+America/Guatemala	GT		グアテマラシティ	グアテマラシティ	America/Guatemala	1	14.63333	-90.51667	
+America/Guayaquil	EC		グアヤキル	グアヤキル	America/Guayaquil	1	-2.16667	-79.83333	本土
+America/Guyana	GY		ジョージタウン	ジョージタウン (ガイアナ)	America/Guyana	1	6.8	-58.16667	
+America/Halifax	CA	NS	ハリファックス	ハリファックス	America/Halifax	2	44.65	-63.6	大西洋時間
+America/Havana	CU		ハバナ	ハバナ	America/Havana	1	23.13333	-82.36667	
+America/Hermosillo	MX		エルモシージョ	エルモシージョ	America/Hermosillo	4	29.06667	-110.96667	山岳部時間（夏時間なし）
+America/Houston	US	TX	ヒューストン	ヒューストン	America/Chicago	101	29.7628	-95.383056	
+America/Indiana/Indianapolis	US	IN	インディアナポリス	インディアナポリス	America/Indiana/Indianapolis	101	39.76667	-86.15	
+America/Indiana/Knox	US	IN	ノックス郡		America/Indiana/Knox	101	41.28333	-86.61667	
+America/Indiana/Marengo	US	IN	マレンゴ		America/Indiana/Marengo	101	38.36667	-86.33333	
+America/Indiana/Petersburg	US	IN	ピーターズバーグ		America/Indiana/Petersburg	101	38.48333	-87.26667	
+America/Indiana/Tell_City	US	IN	テルシティ		America/Indiana/Tell_City	101	37.95	-86.75	
+America/Indiana/Vevay	US	IN	ベベイ		America/Indiana/Vevay	101	38.73333	-85.06667	
+America/Indiana/Vincennes	US	IN	ヴィンセンス		America/Indiana/Vincennes	101	38.66667	-87.51667	
+America/Indiana/Winamac	US	IN	ウィナマク		America/Indiana/Winamac	101	41.05	-86.6	
+America/Inuvik	CA	NT	イヌヴィック	イヌヴィック	America/Inuvik	103	68.33333	-133.71667	
+America/Iqaluit	CA	NU	イカルイト	イカルイト	America/Iqaluit	104	63.73333	-68.46667	
+America/Jamaica	JM		キングストン	キングストン (ジャマイカ)	America/Jamaica	1	18	-76.8	
+America/Juneau	US	AK	ジュノー	ジュノー (アラスカ州)	America/Juneau	101	58.3	-134.41667	
+America/Kansas_City	US	MO	カンザスシティ	カンザスシティ (ミズーリ州)	America/Chicago	101	39.1	-94.58	
+America/Kentucky/Louisville	US	KY	ルイビル	ルイビル	America/Kentucky/Louisville	101	38.25	-85.75	
+America/Kentucky/Monticello	US	KY	モンティチェロ		America/Kentucky/Monticello	101	36.81667	-84.83333	
+America/Kralendijk	BQ		ボネール島	ボネール島	America/Kralendijk	1	12.1507	-68.2767	
+America/La_Paz	BO		ラパス	ラパス	America/La_Paz	1	-16.5	-68.15	
+America/Las_Vegas	US	NV	ラスベガス	ラスベガス	America/Los_Angeles	101	36.176	-115.137	
+America/Lima	PE		リマ	リマ	America/Lima	1	-12.05	-77.05	
+America/Los_Angeles	US	CA	ロサンゼルス	ロサンゼルス	America/Los_Angeles	5	34.05	-118.23333	太平洋時間
+America/Lower_Princes	SX		シント・マールテン	シント・マールテン	America/Lower_Princes	1	18.0237	-63.0458	
+America/Maceio	BR	AL	マセイオ	マセイオ	America/Maceio	104	-9.66667	-35.71667	
+America/Managua	NI		マナグア	マナグア	America/Managua	1	12.15	-86.28333	
+America/Manaus	BR	AM	マナウス	マナウス	America/Manaus	4	-3.13333	-60.01667	アマゾン時間
+America/Marigot	MF		マリゴ	マリゴ	America/Marigot	1	18.06667	-63.08333	
+America/Martinique	MQ		マルティニーク	マルティニーク	America/Martinique	1	14.6	-61.08333	
+America/Matamoros	MX		マタモロス		America/Matamoros	105	25.83333	-97.5	
+America/Mazatlan	MX		マサトラン	マサトラン	America/Mazatlan	3	23.21667	-106.41667	山岳部時間
+America/Memphis	US	TN	メンフィス	メンフィス (テネシー州)	America/Chicago	101	35.1175	-89.971111	
+America/Menominee	US	MI	メノミニー		America/Menominee	101	45.1	-87.6	
+America/Merida	MX		メリダ	メリダ (ユカタン州)	America/Merida	103	20.96667	-89.61667	
+America/Mexico_City	MX		メキシコシティ	メキシコシティ	America/Mexico_City	1	19.4	-99.15	中部時間（ほとんどの部分）
+America/Miami	US	FL	マイアミ	マイアミ	America/New_York	101	25.787676	-80.224145	
+America/Minneapolis	US	MN	ミネアポリス	ミネアポリス	America/Chicago	101	44.983333	-93.266667	
+America/Miquelon	PM		サンピエール	サンピエール	America/Miquelon	1	46.777778	-56.177778	
+America/Moncton	CA	NB	モンクトン	モンクトン	America/Moncton	101	46.1	-64.78333	
+America/Monterrey	MX		モンテレー	モンテレー	America/Monterrey	104	25.66667	-100.31667	
+America/Montevideo	UY		モンテビデオ	モンテビデオ	America/Montevideo	1	-34.88333	-56.18333	
+America/Montreal	CA	QC	モントリオール	モントリオール	America/Toronto	101	45.51667	-73.56667	東部時間
+America/Montserrat	MS		モントセラト	モントセラト	America/Montserrat	1	16.71667	-62.21667	
+America/Nassau	BS		ナッソー	ナッソー	America/Nassau	1	25.08333	-77.35	
+America/Natal	BR	RN	ナタール	ナタール	America/Fortaleza	106	-5.766667	-35.2	
+America/New_York	US	NY	ニューヨーク	ニューヨーク	America/New_York	1	40.7	-74	東部時間
+America/Nipigon	CA	ON	ニピゴン		America/Nipigon	101	49.01667	-88.26667	
+America/Nome	US	AK	ノーム	ノーム (アラスカ州)	America/Nome	101	64.5	-165.4	
+America/Noronha	BR	PE	フェルナンド・デ・ノローニャ島	フェルナンド・デ・ノローニャ	America/Noronha	6	-3.85	-32.41667	フェルナンド・デ・ノローニャ島
+America/North_Dakota/Center	US	ND	センター		America/North_Dakota/Center	101	47.1	-101.28333	
+America/North_Dakota/New_Salem	US	ND	ニューセイレム		America/North_Dakota/New_Salem	101	46.83333	-101.4	
+America/Ojinaga	MX		オヒナガ		America/Ojinaga	102	29.56667	-104.41667	
+America/Oklahoma_City	US	OK	オクラホマシティ	オクラホマシティ	America/Chicago	101	35.471654	-97.521324	
+America/Ottawa	CA	ON	オタワ	オタワ	America/Toronto	102	45.417	-75.7	
+America/Panama	PA		パナマ市	パナマ市	America/Panama	1	8.96667	-79.53333	
+America/Pangnirtung	CA	NU	パングナータング		America/Pangnirtung	105	66.13333	-65.73333	
+America/Paramaribo	SR		パラマリボ	パラマリボ	America/Paramaribo	1	5.83333	-55.16667	
+America/Philadelphia	US	PA	フィラデルフィア	フィラデルフィア	America/New_York	101	39.9533	-75.17	
+America/Phoenix	US	AZ	フェニックス	フェニックス (アリゾナ州)	America/Phoenix	4	33.43333	-112.06667	山岳部時間（夏時間なし）
+America/Port-au-Prince	HT		ポルトープランス	ポルトープランス	America/Port-au-Prince	1	18.53333	-72.33333	
+America/Port_of_Spain	TT		ポートオブスペイン	ポートオブスペイン	America/Port_of_Spain	1	10.65	-61.51667	
+America/Portland	US	OR	ポートランド	ポートランド (オレゴン州)	America/Los_Angeles	101	45.52	-122.681944	
+America/Porto_Alegre	BR	RS	ポルト・アレグレ	ポルト・アレグレ	America/Sao_Paulo	105	-30.033056	-51.23	
+America/Porto_Velho	BR	RO	ポルト・ベーリョ	ロンドニア州	America/Porto_Velho	102	-8.76667	-63.9	
+America/Puerto_Rico	PR		サンフアン	サンフアン (プエルトリコ)	America/Puerto_Rico	1	18.46667	-66.1	
+America/Punta_Arenas	CL		プンタ・アレーナス	プンタ・アレーナス	America/Punta_Arenas	2	-53.16265	-70.90804	マガジャネス地方
+America/Quito	EC		キト	キト	America/Guayaquil	101	-0.216667	-78.516667	
+America/Rainy_River	CA	ON	レイニーリバー		America/Rainy_River	102	48.71667	-94.56667	
+America/Rankin_Inlet	CA	NU	ランキンインレット		America/Rankin_Inlet	101	62.81667	-92.06667	
+America/Recife	BR	PE	レシフェ	レシフェ	America/Recife	102	-8.05	-34.9	
+America/Regina	CA	SK	レジャイナ	レジャイナ	America/Regina	5	50.4	-104.65	中部時間（夏時間なし）
+America/Resolute	CA	NU	レゾリュート	レゾリュート	America/Resolute	103	74.68333	-94.81667	
+America/Rio_Branco	BR	AC	リオブランコ	リオブランコ (アクレ州)	America/Rio_Branco	5	-9.96667	-67.8	アクレ時間
+America/Rio_de_Janeiro	BR	RJ	リオデジャネイロ	リオデジャネイロ市	America/Sao_Paulo	101	-22.908333	-43.196389	
+America/Salt_Lake_City	US	UT	ソルトレイクシティ	ソルトレイクシティ	America/Denver	101	40.75	-111.883333	
+America/San_Francisco	US	CA	サンフランシスコ	サンフランシスコ	America/Los_Angeles	101	37.7793	-122.4192	
+America/Santarem	BR	PA	サンタレン	サンタレン (ブラジル)	America/Santarem	105	-2.43333	-54.86667	
+America/Santiago	CL		サンティアゴ	サンティアゴ (チリ)	America/Santiago	1	-33.45	-70.66667	主要部
+America/Santo_Domingo	DO		サントドミンゴ	サントドミンゴ	America/Santo_Domingo	1	18.46667	-69.9	
+America/Sao_Paulo	BR	SP	サンパウロ	サンパウロ市	America/Sao_Paulo	1	-23.53333	-46.61667	ブラジル時間
+America/Scoresbysund	GL		イトコルトルミット		America/Scoresbysund	3	70.48333	-21.96667	南東部
+America/Seattle	US	WA	シアトル	シアトル	America/Los_Angeles	101	47.609722	-122.333056	
+America/Shiprock	US	NM	シップロック		America/Denver	101	36.78333	-108.68333	
+America/St_Barthelemy	BL		サン・バルテルミー島	サン・バルテルミー島	America/St_Barthelemy	1	17.88333	-62.85	
+America/St_Johns	CA	NL	セント・ジョンズ	セントジョンズ (ニューファンドランド・ラブラドール州)	America/St_Johns	1	47.56667	-52.71667	ニューファンドランド時間
+America/St_Kitts	KN		セントクリストファー島	セントクリストファー島	America/St_Kitts	1	17.3	-62.71667	
+America/St_Lucia	LC		セントルシア	セントルシア	America/St_Lucia	1	14.01667	-61	
+America/St_Thomas	VI		セント・トーマス島	セント・トーマス島	America/St_Thomas	1	18.35	-64.93333	
+America/St_Vincent	VC		セントビンセント	セントビンセント島	America/St_Vincent	1	13.15	-61.23333	
+America/Swift_Current	CA	SK	スウィフトカレント		America/Swift_Current	101	50.28333	-107.83333	
+America/Tegucigalpa	HN		テグシガルパ	テグシガルパ	America/Tegucigalpa	1	14.1	-87.21667	
+America/Thule	GL		チューレ	チューレ空軍基地	America/Thule	4	76.56667	-68.78333	チューレ
+America/Thunder_Bay	CA	ON	サンダー・ベイ	サンダーベイ (オンタリオ州)	America/Thunder_Bay	103	48.38333	-89.25	
+America/Tijuana	MX		ティファナ	ティフアナ	America/Tijuana	5	32.53333	-117.01667	太平洋時間
+America/Toronto	CA	ON	トロント	トロント	America/Toronto	3	43.65	-79.38333	東部時間
+America/Tortola	VG		トルトラ島	トルトラ島	America/Tortola	1	18.45	-64.61667	
+America/Vancouver	CA	BC	バンクーバー	バンクーバー (ブリティッシュコロンビア州)	America/Vancouver	7	49.26667	-123.11667	太平洋時間
+America/Washington_DC	US		ワシントンD.C.	ワシントンD.C.	America/New_York	101	38.8951	-77.0367	
+America/Whitehorse	CA	YT	ホワイトホース	ホワイトホース (ユーコン準州)	America/Whitehorse	101	60.71667	-135.05	
+America/Winnipeg	CA	MB	ウィニペグ	ウィニペグ	America/Winnipeg	4	49.88333	-97.15	中部時間
+America/Yakutat	US	AK	ヤクタット		America/Yakutat	101	59.53333	-139.71667	
+America/Yellowknife	CA	NT	イエローナイフ	イエローナイフ	America/Yellowknife	102	62.45	-114.35	
+Antarctica/Casey	AQ		ケーシー基地		Antarctica/Casey	7	-66.28333	110.51667	ケーシー基地
+Antarctica/Davis	AQ		デービス基地		Antarctica/Davis	6	-68.58333	77.96667	デービス基地
+Antarctica/DumontDUrville	AQ		デュモン・デュルヴィル基地		Antarctica/DumontDUrville	9	-66.66667	140.01667	デュモン・デュルヴィル基地
+Antarctica/Macquarie	AU		マッコーリー島		Antarctica/Macquarie	101	-54.5	158.95	マッコーリー島
+Antarctica/Mawson	AQ		モーソン基地		Antarctica/Mawson	5	-67.6	62.88333	モーソン基地
+Antarctica/McMurdo	AQ		マクマード基地	マクマード基地	Antarctica/McMurdo	1	-77.85	166.666667	マクマード基地
+Antarctica/Palmer	AQ		パーマー基地		Antarctica/Palmer	4	-64.8	-64.1	パーマー基地
+Antarctica/Rothera	AQ		ロゼラ基地		Antarctica/Rothera	3	-67.56667	-68.13333	ロゼラ基地
+Antarctica/South_Pole	AQ		アムンゼン・スコット基地	アムンゼン・スコット基地	Antarctica/South_Pole	2	-90	0	アムンゼン・スコット基地
+Antarctica/Syowa	AQ		昭和基地	昭和基地	Antarctica/Syowa	10	-69.006111	39.59	昭和基地
+Antarctica/Troll	AQ		トロール基地		Antarctica/Troll	11	-72.01139	2.535	トロール基地
+Antarctica/Vostok	AQ		ボストーク基地	ボストーク基地	Antarctica/Vostok	8	-78.4	106.9	ボストーク基地
+Arctic/Longyearbyen	SJ		ロングイェールビーン	ロングイェールビーン	Arctic/Longyearbyen	1	78.223102	15.642652	
+Asia/Abu_Dhabi	AE		アブダビ	アブダビ	Asia/Dubai	101	24.466667	54.366667	
+Asia/Aden	YE		アデン	アデン	Asia/Aden	1	12.75	45.2	
+Asia/Almaty	KZ		アルマトイ	アルマトイ	Asia/Almaty	1	43.25	76.95	主要部分
+Asia/Amman	JO		アンマン	アンマン	Asia/Amman	1	31.95	35.93333	
+Asia/Anadyr	RU		アナディリ	アナディリ	Asia/Anadyr	102	64.75	177.48333	
+Asia/Ankara	TR		アンカラ	アンカラ	Europe/Istanbul	101	39.875	32.8333	
+Asia/Aqtau	KZ		アクタウ	アクタウ	Asia/Aqtau	103	43.635021	51.17564	
+Asia/Aqtobe	KZ		アクトベ	アクトベ	Asia/Aqtobe	2	50.28333	57.16667	西部
+Asia/Ashgabat	TM		アシガバート	アシガバート	Asia/Ashgabat	1	37.95	58.38333	
+Asia/Astana	KZ		アスタナ	アスタナ	Asia/Almaty	101	51.1807	71.461	
+Asia/Baghdad	IQ		バグダッド	バグダード	Asia/Baghdad	1	33.35	44.41667	
+Asia/Bahrain	BH		マナーマ	マナーマ	Asia/Bahrain	1	26.38333	50.58333	
+Asia/Baku	AZ		バクー	バクー	Asia/Baku	1	40.38333	49.85	
+Asia/Bali	ID		バリ島	バリ島	Asia/Makassar	101	-8.65	115.216667	中部時間
+Asia/Bangalore	IN		バンガロール	バンガロール	Asia/Kolkata	103	12.966667	77.566667	
+Asia/Bangkok	TH		バンコク	バンコク	Asia/Bangkok	1	13.75	100.51667	
+Asia/Beijing	CN		北京	北京市	Asia/Shanghai	101	39.913889	116.391667	
+Asia/Beirut	LB		ベイルート	ベイルート	Asia/Beirut	1	33.88333	35.5	
+Asia/Bishkek	KG		ビシュケク	ビシュケク	Asia/Bishkek	1	42.9	74.6	
+Asia/Brunei	BN		ブルネイ	ブルネイ	Asia/Brunei	1	4.93333	114.91667	
+Asia/Busan	KR		釜山	釜山広域市	Asia/Seoul	101	35.179444	129.075556	
+Asia/Cebu	PH		セブ島	セブ島	Asia/Manila	101	10.283333	123.9	
+Asia/Chengdu	CN		成都	成都市	Asia/Chongqing	106	30.659722	104.063333	
+Asia/Chennai	IN		チェンナイ	チェンナイ	Asia/Kolkata	104	13.083889	80.27	
+Asia/Chita	RU		チタ	チタ	Asia/Chita	101	52.05	113.466667	
+Asia/Choibalsan	MN		チョイバルサン	ドルノド県	Asia/Choibalsan	101	48.06667	114.5	
+Asia/Chongqing	CN		重慶	重慶市	Asia/Shanghai	102	29.56667	106.58333	
+Asia/Colombo	LK		コロンボ	コロンボ	Asia/Colombo	1	6.93333	79.85	
+Asia/Dalian	CN		大連	大連市	Asia/Shanghai	109	38.920833	121.639167	
+Asia/Damascus	SY		ダマスカス	ダマスカス	Asia/Damascus	1	33.5	36.3	
+Asia/Delhi	IN		ニューデリー	ニューデリー	Asia/Kolkata	101	28.61	77.23	
+Asia/Dhaka	BD		ダッカ	ダッカ	Asia/Dhaka	1	23.71667	90.41667	
+Asia/Dili	TL		ディリ	ディリ	Asia/Dili	1	-8.55	125.58333	
+Asia/Dubai	AE		ドバイ	ドバイ	Asia/Dubai	1	25.3	55.3	
+Asia/Dushanbe	TJ		ドゥシャンベ	ドゥシャンベ	Asia/Dushanbe	1	38.58333	68.8	
+Asia/Famagusta	CY		ファマグスタ	ファマグスタ	Asia/Famagusta	101	35.121	33.93879	北キプロス
+Asia/Gaza	PS		ガザ	ガザ	Asia/Gaza	1	31.5	34.46667	
+Asia/Guangzhou	CN		広州	広州市	Asia/Shanghai	103	23.108889	113.264722	
+Asia/Hanoi	VN		ハノイ	ハノイ	Asia/Ho_Chi_Minh	101	21.03333	105.85	
+Asia/Harbin	CN		ハルビン	ハルビン市	Asia/Shanghai	110	45.75	126.68333	
+Asia/Hebron	PS		ヨルダン川西岸地区	ヨルダン川西岸地区	Asia/Hebron	101	31.53281	35.0983	
+Asia/Ho_Chi_Minh	VN		ホーチミン	ホーチミン市	Asia/Ho_Chi_Minh	1	10.75	106.66667	
+Asia/Hong_Kong	HK		香港	香港	Asia/Hong_Kong	1	22.28333	114.15	
+Asia/Hovd	MN		ホブド		Asia/Hovd	2	48.01667	91.65	西部
+Asia/Irkutsk	RU		イルクーツク	イルクーツク	Asia/Irkutsk	7	52.26667	104.33333	イルクーツク時間
+Asia/Jakarta	ID		ジャカルタ	ジャカルタ	Asia/Jakarta	1	-6.16667	106.8	西部時間
+Asia/Jayapura	ID		ジャヤプラ	ジャヤプラ	Asia/Jayapura	3	-2.53333	140.7	東部時間
+Asia/Jeddah	SA		ジッダ	ジッダ	Asia/Riyadh	101	21.543333	39.172778	
+Asia/Jeju	KR		済州島	済州島	Asia/Seoul	102	33.5	126.516667	
+Asia/Jerusalem	IL		エルサレム	エルサレム	Asia/Jerusalem	1	31.76667	35.23333	
+Asia/Kabul	AF		カブール	カーブル	Asia/Kabul	1	34.5167	69.2	
+Asia/Kamchatka	RU		カムチャッカ	カムチャツカ地方	Asia/Kamchatka	11	53.01667	158.65	カムチャッカ時間
+Asia/Karachi	PK		カラチ	カラチ	Asia/Karachi	1	24.86667	67.05	
+Asia/Kashgar	CN		カシュガル	カシュガル市	Asia/Urumqi	113	39.48333	75.98333	
+Asia/Kathmandu	NP		カトマンズ	カトマンズ	Asia/Kathmandu	1	27.71667	85.31667	
+Asia/Kolkata	IN		コルカタ	コルカタ	Asia/Kolkata	1	22.53333	88.36667	
+Asia/Krasnoyarsk	RU		クラスノヤルスク	クラスノヤルスク	Asia/Krasnoyarsk	6	56.01667	92.83333	クラスノヤルスク時間
+Asia/Kuala_Lumpur	MY		クアラルンプール	クアラルンプール	Asia/Kuala_Lumpur	1	3.16667	101.7	
+Asia/Kuching	MY		クチン	クチン	Asia/Kuching	101	1.55	110.33333	
+Asia/Kuwait	KW		クウェート	クウェート (市)	Asia/Kuwait	1	29.33333	47.98333	
+Asia/Lahore	PK		ラホール	ラホール	Asia/Karachi	101	31.549722	74.343611	
+Asia/Macau	MO		マカオ	マカオ	Asia/Macau	1	22.23333	113.58333	
+Asia/Magadan	RU		マガダン	マガダン	Asia/Magadan	10	59.56667	150.8	マガダン時間
+Asia/Makassar	ID		マカッサル	マカッサル	Asia/Makassar	2	-5.11667	119.4	中部時間
+Asia/Manila	PH		マニラ	マニラ	Asia/Manila	1	14.58333	121	
+Asia/Mecca	SA		メッカ	メッカ	Asia/Riyadh	102	21.416667	39.816667	
+Asia/Mumbai	IN		ムンバイ	ムンバイ	Asia/Kolkata	102	18.975	72.825833	
+Asia/Muscat	OM		マスカット	マスカット	Asia/Muscat	1	23.6	58.58333	
+Asia/Nicosia	CY		ニコシア	ニコシア	Asia/Nicosia	1	35.16667	33.36667	
+Asia/Novokuznetsk	RU		ノヴォクズネツク	ノヴォクズネツク	Asia/Novokuznetsk	102	53.75	87.11667	
+Asia/Novosibirsk	RU		ノヴォシビルスク	ノヴォシビルスク	Asia/Novosibirsk	101	55.03333	82.91667	
+Asia/Omsk	RU		オムスク	オムスク	Asia/Omsk	5	55	73.4	オムスク時間
+Asia/Oral	KZ		オラル	オラル	Asia/Oral	104	51.21667	51.35	
+Asia/Phnom_Penh	KH		プノンペン	プノンペン	Asia/Phnom_Penh	1	11.55	104.91667	
+Asia/Phuket	TH		プーケット島	プーケット県	Asia/Bangkok	101	7.888056	98.3975	
+Asia/Pontianak	ID		ポンティアナック	ポンティアナック	Asia/Pontianak	102	-0.03333	109.33333	西カリマンタン、中央カリマンタン
+Asia/Pyeongchang	KR		平昌	平昌郡	Asia/Seoul	103	37.667222	128.706111	
+Asia/Pyongyang	KP		平壌	平壌	Asia/Pyongyang	1	39.01667	125.75	
+Asia/Qatar	QA		ドーハ	ドーハ	Asia/Qatar	1	25.28333	51.53333	
+Asia/Qingdao	CN		青島	青島市	Asia/Shanghai	108	36.066667	120.383333	
+Asia/Qyzylorda	KZ		クズルオルダ	クズロルダ	Asia/Qyzylorda	102	44.8	65.46667	
+Asia/Riyadh	SA		リヤド	リヤド	Asia/Riyadh	1	24.63333	46.71667	
+Asia/Sakhalin	RU		サハリン	ユジノサハリンスク	Asia/Sakhalin	101	46.96667	142.7	
+Asia/Samarkand	UZ		サマルカンド	サマルカンド	Asia/Samarkand	101	39.66667	66.8	
+Asia/Sanya	CN		三亜（ハイナン島）	三亜市	Asia/Shanghai	111	18.253333	109.503611	
+Asia/Seoul	KR		ソウル	ソウル特別市	Asia/Seoul	1	37.55	126.96667	
+Asia/Shanghai	CN		上海	上海市	Asia/Shanghai	1	31.23333	121.46667	
+Asia/Singapore	SG		シンガポール	シンガポール	Asia/Singapore	1	1.28333	103.85	
+Asia/Srednekolymsk	RU		スレドネコリムスク	スレドネコリムスク	Asia/Srednekolymsk	102	67.45	153.683333	スレドネコリムスク時間
+Asia/Taipei	TW		台北	台北市	Asia/Taipei	1	25.05	121.5	
+Asia/Tashkent	UZ		タシュケント	タシュケント	Asia/Tashkent	1	41.33333	69.3	
+Asia/Tbilisi	GE		トビリシ	トビリシ	Asia/Tbilisi	1	41.71667	44.81667	
+Asia/Tehran	IR		テヘラン	テヘラン	Asia/Tehran	1	35.66667	51.43333	
+Asia/Tel_Aviv	IL		テルアビブ	テルアビブ	Asia/Jerusalem	101	32.066667	34.783333	
+Asia/Thimphu	BT		ティンプー	ティンプー	Asia/Thimphu	1	27.46667	89.65	
+Asia/Tianjin	CN		天津	天津市	Asia/Shanghai	104	39.133333	117.183333	
+Asia/Tokyo	JP		東京	東京都	Asia/Tokyo	1	35.65	139.73333	
+Asia/Ulaanbaatar	MN		ウランバートル	ウランバートル	Asia/Ulaanbaatar	1	47.91667	106.88333	主要部分
+Asia/Urumqi	CN		ウルムチ	ウルムチ市	Asia/Urumqi	112	43.8	87.58333	
+Asia/Vientiane	LA		ヴィエンチャン	ヴィエンチャン	Asia/Vientiane	1	17.96667	102.6	
+Asia/Vladivostok	RU		ウラジオストク	ウラジオストク	Asia/Vladivostok	9	43.16667	131.93333	ウラジオストク時間
+Asia/Wuhan	CN		武漢	武漢市	Asia/Shanghai	105	30.5725	114.279167	
+Asia/Xian	CN		西安	西安市	Asia/Chongqing	107	34.266667	108.9	
+Asia/Yakutsk	RU		ヤクーツク	ヤクーツク	Asia/Yakutsk	8	62	129.66667	ヤクーツク時間
+Asia/Yangon	MM		ヤンゴン	ヤンゴン	Asia/Yangon	1	16.78333	96.16667	
+Asia/Yekaterinburg	RU		エカテリンブルグ	エカテリンブルク	Asia/Yekaterinburg	4	56.85	60.6	エカテリンブルグ時間
+Asia/Yerevan	AM		エレバン	エレバン	Asia/Yerevan	1	40.1833	44.5	
+Atlantic/Ascension	SH		アセンション島 	アセンション島 	Atlantic/St_Helena	101	-7.9333	-14.4167	
+Atlantic/Azores	PT		アゾレス諸島	アゾレス諸島	Atlantic/Azores	3	37.73333	-25.66667	アゾレス諸島
+Atlantic/Bermuda	BM		バミューダ諸島	バミューダ諸島	Atlantic/Bermuda	1	32.28333	-64.76667	
+Atlantic/Bouvet	BV		ブーベ島	ブーベ島	GMT	1	-54.4333	3.4	
+Atlantic/Canary	ES		グラン・カナリア島	カナリア諸島	Atlantic/Canary	3	28.1	-15.4	カナリア諸島
+Atlantic/Cape_Verde	CV		プライア	プライア	Atlantic/Cape_Verde	1	14.91667	-23.51667	
+Atlantic/Faroe	FO		フェロー諸島	フェロー諸島	Atlantic/Faroe	1	62.01667	-6.76667	
+Atlantic/Madeira	PT		マデイラ諸島	マデイラ諸島	Atlantic/Madeira	2	32.63333	-16.9	マデイラ諸島
+Atlantic/Reykjavik	IS		レイキャビク	レイキャヴィーク	Atlantic/Reykjavik	1	64.15	-21.85	
+Atlantic/South_Georgia	GS		サウスジョージア島	サウスジョージア・サウスサンドウィッチ諸島	Atlantic/South_Georgia	1	-54.26667	-36.53333	
+Atlantic/St_Helena	SH		セントヘレナ	セントヘレナ	Atlantic/St_Helena	1	-15.91667	-5.7	
+Atlantic/Stanley	FK		スタンリー	スタンリー (フォークランド諸島)	Atlantic/Stanley	1	-51.7	-57.85	
+Atlantic/Tristan_da_Cunha	SH		トリスタン・ダ・クーニャ	トリスタン・ダ・クーニャ	Atlantic/St_Helena	102	-37.066667	-12.316667	
+Australia/Adelaide	AU	SA	アデレード	アデレード	Australia/Adelaide	3	-34.91667	138.58333	中部時間（夏時間あり）
+Australia/Alice_Springs	AU	NT	アリススプリングス	アリススプリングス	Australia/Darwin	105	-23.7	133.87	
+Australia/Brisbane	AU	QL	ブリスベン	ブリスベン	Australia/Brisbane	2	-27.46667	153.03333	東部時間（夏時間なし）
+Australia/Broken_Hill	AU	NS	ブロークンヒル	ブロークンヒル	Australia/Broken_Hill	101	-31.95	141.45	
+Australia/Cairns	AU	QL	ケアンズ	ケアンズ	Australia/Brisbane	101	-16.925556	145.775278	
+Australia/Canberra	AU	AC	キャンベラ	キャンベラ	Australia/Sydney	101	-35.3075	149.124417	
+Australia/Currie	AU	TS	カレー（キング島）	キング島	Australia/Currie	104	-39.93333	143.86667	
+Australia/Darwin	AU	NT	ダーウィン	ダーウィン (オーストラリア)	Australia/Darwin	4	-12.46667	130.83333	中部時間（夏時間なし）
+Australia/Eucla	AU	WA	ユークラ		Australia/Eucla	101	-31.71667	128.86667	
+Australia/Hobart	AU	TS	ホバート	ホバート	Australia/Hobart	103	-42.88333	147.31667	
+Australia/Lindeman	AU	QL	ハミルトン島	ハミルトン島	Australia/Lindeman	102	-20.26667	149	
+Australia/Lord_Howe	AU	NS	ロード・ハウ島	ロード・ハウ島	Australia/Lord_Howe	6	-31.55	159.08333	ロード・ハウ島
+Australia/Melbourne	AU	VI	メルボルン	メルボルン	Australia/Melbourne	102	-37.81667	144.96667	
+Australia/Perth	AU	WA	パース	パース (西オーストラリア州)	Australia/Perth	5	-31.95	115.85	西部時間
+Australia/Sydney	AU	NS	シドニー	シドニー	Australia/Sydney	1	-33.86667	151.21667	東部時間（夏時間あり）
+Europe/Amsterdam	NL		アムステルダム	アムステルダム	Europe/Amsterdam	1	52.36667	4.9	
+Europe/Andorra	AD		アンドラ	アンドラ	Europe/Andorra	1	42.5	1.5167	
+Europe/Athens	GR		アテネ	アテネ	Europe/Athens	1	37.96667	23.71667	
+Europe/Barcelona	ES		バルセロナ	バルセロナ	Europe/Madrid	101	41.383333	2.183333	
+Europe/Belfast	GB		ベルファスト	ベルファスト	Europe/London	107	54.6	-5.916667	
+Europe/Belgrade	RS		ベオグラード	ベオグラード	Europe/Belgrade	1	44.83333	20.5	
+Europe/Berlin	DE		ベルリン	ベルリン	Europe/Berlin	1	52.5	13.36667	
+Europe/Birmingham	GB		バーミンガム	バーミンガム	Europe/London	102	52.4796	-1.903	
+Europe/Bordeaux	FR		ボルドー	ボルドー	Europe/Paris	106	44.838611	-0.578333	
+Europe/Bratislava	SK		ブラチスラヴァ	ブラチスラヴァ	Europe/Bratislava	1	48.15	17.11667	
+Europe/Brussels	BE		ブリュッセル	ブリュッセル	Europe/Brussels	1	50.83333	4.33333	
+Europe/Bucharest	RO		ブカレスト	ブカレスト	Europe/Bucharest	1	44.43333	26.1	
+Europe/Budapest	HU		ブダペスト	ブダペスト	Europe/Budapest	1	47.5	19.08333	
+Europe/Cardiff	GB		カーディフ	カーディフ	Europe/London	106	51.485278	-3.186667	
+Europe/Chisinau	MD		キシナウ	キシナウ	Europe/Chisinau	1	47	28.83333	
+Europe/Cologne	DE		ケルン	ケルン	Europe/Berlin	105	50.95	6.966667	
+Europe/Copenhagen	DK		コペンハーゲン	コペンハーゲン	Europe/Copenhagen	1	55.66667	12.58333	
+Europe/Dresden	DE		ドレスデン	ドレスデン	Europe/Berlin	108	51.033333	13.733333	
+Europe/Dublin	IE		ダブリン	ダブリン	Europe/Dublin	1	53.33333	-6.25	
+Europe/Edinburgh	GB		エディンバラ	エディンバラ	Europe/London	104	55.953056	-3.188889	
+Europe/Florence	IT		フィレンツェ	フィレンツェ	Europe/Rome	104	43.783333	11.25	
+Europe/Frankfurt	DE		フランクフルト	フランクフルト・アム・マイン	Europe/Berlin	101	50.110278	8.682222	
+Europe/Geneva	CH		ジュネーヴ	ジュネーヴ	Europe/Zurich	101	46.2	6.15	
+Europe/Gibraltar	GI		ジブラルタル	ジブラルタル	Europe/Gibraltar	1	36.13333	-5.35	
+Europe/Glasgow	GB		グラスゴー	グラスゴー	Europe/London	105	55.858	-4.259	
+Europe/Guernsey	GG		ガーンジー島	ガーンジー島	Europe/Guernsey	1	49.45	-2.53333	
+Europe/Hamburg	DE		ハンブルク	ハンブルク	Europe/Berlin	104	53.550278	9.992778	
+Europe/Hanover	DE		ハノーファー	ハノーファー	Europe/Berlin	106	52.374444	9.738611	
+Europe/Helsinki	FI		ヘルシンキ	ヘルシンキ	Europe/Helsinki	1	60.16667	24.96667	
+Europe/Isle_of_Man	IM		マン島	マン島	Europe/Isle_of_Man	1	54.15	-4.46667	
+Europe/Istanbul	TR		イスタンブル	イスタンブル	Europe/Istanbul	1	41.01667	28.96667	
+Europe/Jersey	JE		ジャージー島	ジャージー島	Europe/Jersey	1	49.2	-2.11667	
+Europe/Kaliningrad	RU		カリーニングラード	カリーニングラード	Europe/Kaliningrad	1	54.71667	20.5	カリーニングラード時間
+Europe/Kazan	RU		カザン	カザン	Europe/Moscow	105	55.783	49.1667	
+Europe/Kiev	UA		キエフ	キエフ	Europe/Kiev	1	50.43333	30.51667	
+Europe/Lille	FR		リール	リール (フランス)	Europe/Paris	103	50.6346	3.0629	
+Europe/Lisbon	PT		リスボン	リスボン	Europe/Lisbon	1	38.71667	-9.13333	本土
+Europe/Liverpool	GB		リヴァプール	リヴァプール	Europe/London	103	53.4	-3	
+Europe/Ljubljana	SI		リュブリャナ	リュブリャナ	Europe/Ljubljana	1	46.05	14.51667	
+Europe/London	GB		ロンドン	ロンドン	Europe/London	1	51.5	-0.11667	
+Europe/Luxembourg	LU		ルクセンブルク	ルクセンブルク	Europe/Luxembourg	1	49.6	6.15	
+Europe/Lyon	FR		リヨン	リヨン	Europe/Paris	101	45.759723	4.842223	
+Europe/Madrid	ES		マドリード	マドリード	Europe/Madrid	1	40.4	-3.68333	本土
+Europe/Malta	MT		マルタ	マルタ	Europe/Malta	1	35.9	14.51667	
+Europe/Manchester	GB		マンチェスター	マンチェスター	Europe/London	101	53.4667	-2.2333	
+Europe/Mariehamn	AX		マリエハムン	マリエハムン	Europe/Mariehamn	1	60.1	19.95	
+Europe/Marseille	FR		マルセイユ	マルセイユ	Europe/Paris	102	43.2975	5.377222	
+Europe/Milano	IT		ミラノ	ミラノ	Europe/Rome	101	45.464167	9.190278	
+Europe/Minsk	BY		ミンスク	ミンスク	Europe/Minsk	1	53.9	27.56667	
+Europe/Monaco	MC		モナコ	モナコ	Europe/Monaco	1	43.7	7.38333	
+Europe/Moscow	RU		モスクワ	モスクワ	Europe/Moscow	2	55.75	37.58333	モスクワ時間
+Europe/Munich	DE		ミュンヘン	ミュンヘン	Europe/Berlin	101	48.133333	11.566667	
+Europe/Nantes	FR		ナント	ナント	Europe/Paris	107	47.21806	-1.55278	
+Europe/Nice	FR		ニース	ニース	Europe/Paris	105	43.702778	7.269167	
+Europe/Nizhny_Novgorod	RU		ニジニ・ノヴゴロド	ニジニ・ノヴゴロド	Europe/Moscow	104	56.33	44	
+Europe/Oslo	NO		オスロ	オスロ	Europe/Oslo	1	59.91667	10.75	
+Europe/Paris	FR		パリ	パリ	Europe/Paris	1	48.86667	2.33333	
+Europe/Podgorica	ME		ポドゴリツァ	ポドゴリツァ	Europe/Podgorica	1	42.43333	19.26667	
+Europe/Prague	CZ		プラハ	プラハ	Europe/Prague	1	50.08333	14.43333	
+Europe/Riga	LV		リガ	リガ	Europe/Riga	1	56.95	24.1	
+Europe/Rome	IT		ローマ	ローマ	Europe/Rome	1	41.9	12.48333	
+Europe/Rostov-on-Don	RU		ロストフ・ナ・ドヌ	ロストフ・ナ・ドヌ	Europe/Moscow	101	47.216667	39.716667	
+Europe/Rovaniemi	FI		ロヴァニエミ	ロヴァニエミ	Europe/Helsinki	101	66.5	25.733333	
+Europe/Saint_Petersburg	RU		サンクトペテルブルク	サンクトペテルブルク	Europe/Moscow	101	59.657175	30.342169	
+Europe/Samara	RU		サマーラ	サマーラ	Europe/Samara	3	53.2	50.15	サマラ時間
+Europe/San_Marino	SM		サンマリノ	サンマリノ	Europe/San_Marino	1	43.91667	12.46667	
+Europe/Sarajevo	BA		サラエヴォ	サラエヴォ	Europe/Sarajevo	1	43.86667	18.41667	
+Europe/Saransk	RU		サランスク	サランスク	Europe/Moscow	101	54.183333	45.183333	
+Europe/Simferopol	UA		シンフェロポリ	シンフェロポリ	Europe/Simferopol	103	44.95	34.1	
+Europe/Skopje	MK		スコピエ	スコピエ	Europe/Skopje	1	41.98333	21.43333	
+Europe/Sochi	RU		ソチ	ソチ	Europe/Volgograd	103	43.585278	39.720278	
+Europe/Sofia	BG		ソフィア	ソフィア (ブルガリア)	Europe/Sofia	1	42.68333	23.31667	
+Europe/Stockholm	SE		ストックホルム	ストックホルム	Europe/Stockholm	1	59.33333	18.05	
+Europe/Stuttgart	DE		シュトゥットガルト	シュトゥットガルト	Europe/Berlin	107	48.778611	9.179444	
+Europe/Tallinn	EE		タリン	タリン	Europe/Tallinn	1	59.41667	24.75	
+Europe/Tirane	AL		ティラナ	ティラナ	Europe/Tirane	1	41.3333	19.8333	
+Europe/Toulouse	FR		トゥールーズ	トゥールーズ	Europe/Paris	104	43.604503	1.444026	
+Europe/Tromuso	NO		トロムソ	トロムソ	Europe/Oslo	101	69.682778	18.942778	
+Europe/Uzhgorod	UA		ウージュホロド	ウージュホロド	Europe/Uzhgorod	101	48.61667	22.3	
+Europe/Vaduz	LI		ファドゥーツ	ファドゥーツ	Europe/Vaduz	1	47.15	9.51667	
+Europe/Vatican	VA		バチカン	バチカン	Europe/Vatican	1	41.9	12.45	
+Europe/Vienna	AT		ウィーン	ウィーン	Europe/Vienna	1	48.21667	16.33333	
+Europe/Vilnius	LT		ビリニュス	ビリニュス	Europe/Vilnius	1	54.68333	25.31667	
+Europe/Volgograd	RU		ヴォルゴグラード	ヴォルゴグラード	Europe/Volgograd	102	48.73333	44.41667	
+Europe/Warsaw	PL		ワルシャワ	ワルシャワ	Europe/Warsaw	1	52.25	21	
+Europe/Zagreb	HR		ザグレブ	ザグレブ	Europe/Zagreb	1	45.8	15.96667	
+Europe/Zaporozhye	UA		ザポリージャ	ザポリージャ	Europe/Zaporozhye	102	47.83333	35.16667	
+Europe/Zurich	CH		チューリッヒ	チューリッヒ	Europe/Zurich	1	47.38333	8.53333	
+Indian/Antananarivo	MG		アンタナナリボ	アンタナナリボ	Indian/Antananarivo	1	-18.91667	47.51667	
+Indian/Chagos	IO		チャゴス諸島	チャゴス諸島	Indian/Chagos	1	-7.33333	72.41667	
+Indian/Christmas	CX		クリスマス島	クリスマス島 (オーストラリア)	Indian/Christmas	1	-10.41667	105.71667	
+Indian/Cocos	CC		ココス諸島	ココス諸島	Indian/Cocos	1	-12.16667	96.91667	
+Indian/Comoro	KM		モロニ	モロニ	Indian/Comoro	1	-11.68333	43.26667	
+Indian/Heard_Island	HM		ハード島	ハード島とマクドナルド諸島	Etc/GMT-5	1	-53.1	73.516667	
+Indian/Kerguelen	TF		ケルゲレン諸島	ケルゲレン諸島	Indian/Kerguelen	1	-49.35	70.21667	
+Indian/Mahe	SC		マヘ島	マヘ島	Indian/Mahe	1	-4.66667	55.46667	
+Indian/Maldives	MV		マレ島	マレ島	Indian/Maldives	1	4.16667	73.5	
+Indian/Mauritius	MU		ポートルイス	ポートルイス	Indian/Mauritius	1	-20.16667	57.5	
+Indian/Mayotte	YT		マヨット	マヨット	Indian/Mayotte	1	-12.78333	45.23333	
+Indian/Reunion	RE		レユニオン	レユニオン	Indian/Reunion	1	-20.86667	55.46667	
+Pacific/Apia	WS		アピア	アピア	Pacific/Apia	1	-13.83333	-171.73333	
+Pacific/Auckland	NZ		オークランド	オークランド (ニュージーランド)	Pacific/Auckland	1	-36.86667	174.76667	本島
+Pacific/Bougainville	PG		ブーゲンビル島	ブーゲンビル島	Pacific/Bougainville	2	-6.216667	155.566667	ブーゲンビル島
+Pacific/Chatham	NZ		チャタム島	チャタム島	Pacific/Chatham	2	-43.95	-176.55	チャタム諸島
+Pacific/Christchurch	NZ		クライストチャーチ	クライストチャーチ	Pacific/Auckland	101	-43.53	172.620278	
+Pacific/Chuuk	FM		チューク州	チューク諸島	Pacific/Chuuk	1	7.41667	151.78333	チューク州、ヤップ州
+Pacific/Clipperton	CP		クリッパートン島	クリッパートン島	Etc/GMT+8	1	10.3	-109.216667	
+Pacific/Easter	CL		イースター島	イースター島	Pacific/Easter	3	-27.15	-109.43333	イースター島
+Pacific/Efate	VU		ポートビラ	ポートビラ	Pacific/Efate	1	-17.66667	168.41667	
+Pacific/Enderbury	KI		エンダーベリー島	エンダーベリー島	Pacific/Enderbury	2	-3.13333	-171.08333	フェニックス諸島
+Pacific/Fakaofo	TK		ファカオフォ島	トケラウ	Pacific/Fakaofo	1	-9.36667	-171.23333	
+Pacific/Fiji	FJ		スバ	スバ	Pacific/Fiji	1	-18.13333	178.41667	
+Pacific/Funafuti	TV		フナフティ島	フナフティ島	Pacific/Funafuti	1	-8.51667	179.21667	
+Pacific/Galapagos	EC		ガラパゴス諸島	ガラパゴス諸島	Pacific/Galapagos	2	-0.9	-89.6	ガラパゴス諸島
+Pacific/Gambier	PF		ガンビエ諸島	ガンビエ諸島	Pacific/Gambier	3	-23.13333	-134.95	ガンビエ諸島
+Pacific/Guadalcanal	SB		ガダルカナル島	ガダルカナル島	Pacific/Guadalcanal	1	-9.53333	160.2	
+Pacific/Guam	GU		グアム	グアム	Pacific/Guam	1	13.46667	144.75	
+Pacific/Honolulu	US	HI	ホノルル（ハワイ）	ホノルル	Pacific/Honolulu	7	21.3	-157.85	ハワイ
+Pacific/Johnston	UM		ジョンストン島	ジョンストン島	Pacific/Johnston	1	16.75	-169.51667	ジョンストン島
+Pacific/Kiritimati	KI		キリスィマスィ島	キリスィマスィ島	Pacific/Kiritimati	3	1.86667	-157.33333	ライン諸島
+Pacific/Kosrae	FM		コスラエ州	コスラエ州	Pacific/Kosrae	101	5.31667	162.98333	コスラエ州
+Pacific/Kwajalein	MH		クェゼリン島	クェゼリン環礁	Pacific/Kwajalein	101	8.729731	167.738226	
+Pacific/Majuro	MH		マジュロ	マジュロ	Pacific/Majuro	1	7.15	171.2	
+Pacific/Marquesas	PF		マルキーズ諸島	マルキーズ諸島	Pacific/Marquesas	2	-9	-139.5	マルキーズ諸島
+Pacific/Maui	US	HI	マウイ島	マウイ島	Pacific/Honolulu	101	20.881667	-156.4675	
+Pacific/Midway	UM		ミッドウェー島	ミッドウェー島	Pacific/Midway	2	28.21667	-177.36667	ミッドウェー島
+Pacific/Nauru	NR		ナウル	ナウル	Pacific/Nauru	1	-0.51667	166.91667	
+Pacific/Niue	NU		ニウエ	ニウエ	Pacific/Niue	1	-19.01667	-169.91667	
+Pacific/Norfolk	NF		ノーフォーク島	ノーフォーク島	Pacific/Norfolk	1	-29.05	167.96667	
+Pacific/Noumea	NC		ヌメア	ヌメア	Pacific/Noumea	1	-22.26667	166.45	
+Pacific/Pago_Pago	AS		パゴパゴ	パゴパゴ	Pacific/Pago_Pago	1	-14.26667	-170.7	
+Pacific/Palau	PW		パラオ	パラオ	Pacific/Palau	1	7.33333	134.48333	
+Pacific/Pitcairn	PN		ピトケアン諸島	ピトケアン諸島	Pacific/Pitcairn	1	-25.06667	-130.08333	
+Pacific/Pohnpei	FM		ポンペイ州	ポンペイ島	Pacific/Pohnpei	2	6.96667	158.21667	ポンペイ州、コスラエ州
+Pacific/Port_Moresby	PG		ポートモレスビー	ポートモレスビー	Pacific/Port_Moresby	1	-9.5	147.16667	主要部
+Pacific/Rarotonga	CK		ラロトンガ島	ラロトンガ島	Pacific/Rarotonga	1	-21.23333	-159.76667	
+Pacific/Saipan	MP		サイパン島	サイパン島	Pacific/Saipan	1	15.2	145.75	
+Pacific/Tahiti	PF		タヒチ島	タヒチ島	Pacific/Tahiti	1	-17.53333	-149.56667	ソシエテ諸島
+Pacific/Tarawa	KI		タラワ環礁	タラワ	Pacific/Tarawa	1	1.41667	173	ギルバート諸島
+Pacific/Tongatapu	TO		トンガタプ島	トンガ	Pacific/Tongatapu	1	-21.16667	-175.16667	
+Pacific/Wake	UM		ウェーク島	ウェーク島	Pacific/Wake	3	19.28333	166.61667	ウェーク島
+Pacific/Wallis	WF		ウォリス島	ウォリス・フツナ	Pacific/Wallis	1	-13.3	-176.16667	

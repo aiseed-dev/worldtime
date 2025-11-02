@@ -1,0 +1,24 @@
+{
+  "country_code": "SG",
+  "name_en": "Singapore",
+  "name_ja": "シンガポール",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        28800000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Asia/Singapore",
+          "coordinates": "+0117+10351",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

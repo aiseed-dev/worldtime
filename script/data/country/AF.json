@@ -1,0 +1,24 @@
+{
+  "country_code": "AF",
+  "name_en": "Afghanistan",
+  "name_ja": "アフガニスタン",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        16200000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Asia/Kabul",
+          "coordinates": "+3431+06912",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

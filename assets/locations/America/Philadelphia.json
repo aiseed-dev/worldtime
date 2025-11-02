@@ -1,0 +1,14 @@
+{
+  "id": "America/Philadelphia",
+  "timezone": "America/New_York",
+  "name": "フィラデルフィア",
+  "name_en": "Philadelphia",
+  "country_code": "US",
+  "country_name": "アメリカ",
+  "state_name": "PA",
+  "lat": 39.9533,
+  "lon": -75.17,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

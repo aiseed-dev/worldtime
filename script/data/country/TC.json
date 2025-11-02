@@ -1,0 +1,25 @@
+{
+  "country_code": "TC",
+  "name_en": "Turks & Caicos Is",
+  "name_ja": "タークス・カイコス諸島",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        -18000000,
+        -14400000
+      ],
+      "hasDst": true,
+      "end": 1762102800000,
+      "next_end": 1772985600000,
+      "timezones": [
+        {
+          "name": "America/Grand_Turk",
+          "coordinates": "+2128-07108",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

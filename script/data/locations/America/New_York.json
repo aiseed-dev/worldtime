@@ -1,0 +1,14 @@
+{
+  "id": "America/New_York",
+  "timezone": "America/New_York",
+  "name": "ニューヨーク",
+  "name_en": "New_York",
+  "country_code": "US",
+  "country_name": "アメリカ",
+  "state_name": "NY",
+  "lat": 40.7,
+  "lon": -74.0,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

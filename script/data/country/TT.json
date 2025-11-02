@@ -1,0 +1,24 @@
+{
+  "country_code": "TT",
+  "name_en": "Trinidad & Tobago",
+  "name_ja": "トリニダード・トバゴ",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        -14400000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "America/Port_of_Spain",
+          "coordinates": "+1039-06131",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "country_code": "FO",
+  "name_en": "Faroe Islands",
+  "name_ja": "フェロー諸島",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        0,
+        3600000
+      ],
+      "hasDst": true,
+      "end": 1761480000000,
+      "next_end": 1774782000000,
+      "timezones": [
+        {
+          "name": "Atlantic/Faroe",
+          "coordinates": "+6201-00646",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "Asia/Tianjin",
+  "timezone": "Asia/Shanghai",
+  "name": "天津",
+  "name_en": "Tianjin",
+  "country_code": "CN",
+  "country_name": "中国",
+  "state_name": "",
+  "lat": 39.133333,
+  "lon": 117.183333,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

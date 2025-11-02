@@ -1,0 +1,24 @@
+{
+  "country_code": "VU",
+  "name_en": "Vanuatu",
+  "name_ja": "バヌアツ",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        39600000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Pacific/Efate",
+          "coordinates": "-1740+16825",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

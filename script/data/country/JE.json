@@ -1,0 +1,25 @@
+{
+  "country_code": "JE",
+  "name_en": "Jersey",
+  "name_ja": "ジャージー島",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        0,
+        3600000
+      ],
+      "hasDst": true,
+      "end": 1761480000000,
+      "next_end": 1774782000000,
+      "timezones": [
+        {
+          "name": "Europe/Jersey",
+          "coordinates": "+491101-0020624",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

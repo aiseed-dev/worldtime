@@ -1,0 +1,24 @@
+{
+  "country_code": "GN",
+  "name_en": "Guinea",
+  "name_ja": "ギニア",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        0
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Africa/Conakry",
+          "coordinates": "+0931-01343",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

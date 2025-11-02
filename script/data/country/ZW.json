@@ -1,0 +1,24 @@
+{
+  "country_code": "ZW",
+  "name_en": "Zimbabwe",
+  "name_ja": "ジンバブエ",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        7200000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Africa/Harare",
+          "coordinates": "-1750+03103",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

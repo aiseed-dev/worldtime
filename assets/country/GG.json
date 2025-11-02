@@ -1,0 +1,25 @@
+{
+  "country_code": "GG",
+  "name_en": "Guernsey",
+  "name_ja": "ガーンジー島",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        0,
+        3600000
+      ],
+      "hasDst": true,
+      "end": 1761480000000,
+      "next_end": 1774782000000,
+      "timezones": [
+        {
+          "name": "Europe/Guernsey",
+          "coordinates": "+492717-0023210",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

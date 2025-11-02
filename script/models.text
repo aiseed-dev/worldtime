@@ -1,0 +1,42 @@
+データを次のようにするので、コードを修正してください。
+
+お気に入りとして保存するのは、次のようにlocationのidのみとする。
+
+favoriteLocatios = [
+    'Asia/Tokyo',
+    'America/Los_Angeles',
+    'America/New_York',
+    'Europe/London',
+    'America/Asuncion',
+  ]
+
+locationデータは当面は、assets/locations/id.jsonに保存
+最終的には、サーバーから更新可能とする
+
+Class LocationData{
+  final String id; // "Asia/Tokyo", "America/Los_Angeles"
+  final String timezone; // "Asia/Tokyo", "America/Los_Angeles"
+  final String name; // "東京", "ロサンゼルス"
+  final String name_en;
+  final String country_code; // "JP", "US"
+  final String country_name;
+  final String state_name; // 存在しない場合は null "" どちらがいい？
+  final double lat;
+  final double lon;
+  final String note1; // 詳細画面で追加
+  final String note2;
+  final String note3;
+}
+
+検索用に使うファイルは、assets/locations/search.jsonに保存
+最終的には、サーバーから更新可能とする
+
+Class SearchedLocation{
+  final int id;  // "Asia/Tokyo", "America/Los_Angeles"
+  final String name; // "東京", "ロサンゼルス"
+  final String country_code; // "JP", "US"
+  // offset順も検討
+ }
+
+
+

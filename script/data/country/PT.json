@@ -1,0 +1,47 @@
+{
+  "country_code": "PT",
+  "name_en": "Portugal",
+  "name_ja": "ポルトガル",
+  "country_comment": "EU（欧州連合）のサマータイムは、以下の統一ルールで実施されています。\n開始日: 3月の最終日曜日 （この日の早朝に時計を1時間進めます）\n終了日: 10月の最終日曜日 （この日の早朝に時計を1時間戻します）",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        0,
+        3600000
+      ],
+      "hasDst": true,
+      "end": 1761480000000,
+      "next_end": 1774782000000,
+      "timezones": [
+        {
+          "name": "Europe/Lisbon",
+          "coordinates": "+3843-00908",
+          "comment": "Portugal (mainland)"
+        },
+        {
+          "name": "Atlantic/Madeira",
+          "coordinates": "+3238-01654",
+          "comment": "Madeira Islands"
+        }
+      ]
+    },
+    {
+      "comment": "",
+      "offset": [
+        -3600000,
+        0
+      ],
+      "hasDst": true,
+      "end": 1761483600000,
+      "next_end": 1774785600000,
+      "timezones": [
+        {
+          "name": "Atlantic/Azores",
+          "coordinates": "+3744-02540",
+          "comment": "Azores"
+        }
+      ]
+    }
+  ]
+}

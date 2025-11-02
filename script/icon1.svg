@@ -1,0 +1,48 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+    <!-- 外側の円（文字盤の枠） -->
+    <circle cx="512" cy="512" r="400" fill="#2196F3" stroke="#1976D2" stroke-width="20"/>
+
+    <!-- 内側の円（文字盤） -->
+    <circle cx="512" cy="512" r="360" fill="#FFFFFF"/>
+
+    <!-- 12時間の目盛り -->
+    <g stroke="#333333" stroke-width="8" stroke-linecap="round">
+        <line x1="512" y1="172" x2="512" y2="212"/>
+        <line x1="667" y1="212" x2="642" y2="247"/>
+        <line x1="780" y1="325" x2="750" y2="355"/>
+        <line x1="832" y1="512" x2="792" y2="512"/>
+        <line x1="780" y1="699" x2="750" y2="669"/>
+        <line x1="667" y1="812" x2="642" y2="777"/>
+        <line x1="512" y1="852" x2="512" y2="812"/>
+        <line x1="357" y1="812" x2="382" y2="777"/>
+        <line x1="244" y1="699" x2="274" y2="669"/>
+        <line x1="192" y1="512" x2="232" y2="512"/>
+        <line x1="244" y1="325" x2="274" y2="355"/>
+        <line x1="357" y1="212" x2="382" y2="247"/>
+    </g>
+
+    <!-- ★ワンポイント：地球儀★ -->
+    <!-- 地球本体 -->
+    <circle cx="512" cy="580" r="80" fill="#4CAF50" opacity="0.9"/>
+    <!-- 海 -->
+    <circle cx="512" cy="580" r="80" fill="#2196F3" opacity="0.5"/>
+    <!-- 大陸（簡略化） -->
+    <path d="M 480,560 Q 490,550 500,555 L 510,560 Q 515,565 520,560 L 530,555 Q 540,550 545,560 L 540,580 Q 535,590 525,585 L 515,580 Q 510,575 500,580 L 490,585 Q 485,590 480,580 Z"
+          fill="#4CAF50"/>
+    <!-- 経緯線 -->
+    <ellipse cx="512" cy="580" rx="80" ry="30" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.6"/>
+    <line x1="512" y1="500" x2="512" y2="660" stroke="#FFFFFF" stroke-width="2" opacity="0.6"/>
+
+    <!-- 時針（10時を指す） -->
+    <line x1="512" y1="512" x2="512" y2="312"
+          stroke="#333333" stroke-width="24" stroke-linecap="round"
+          transform="rotate(-60 512 512)"/>
+
+    <!-- 分針（10分を指す） -->
+    <line x1="512" y1="512" x2="512" y2="232"
+          stroke="#555555" stroke-width="16" stroke-linecap="round"
+          transform="rotate(60 512 512)"/>
+
+    <!-- 中心の円 -->
+    <circle cx="512" cy="512" r="24" fill="#2196F3"/>
+</svg>

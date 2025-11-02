@@ -1,0 +1,40 @@
+{
+  "country_code": "PG",
+  "name_en": "Papua New Guinea",
+  "name_ja": "パプアニューギニア",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        36000000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Pacific/Port_Moresby",
+          "coordinates": "-0930+14710",
+          "comment": "most of Papua New Guinea"
+        }
+      ]
+    },
+    {
+      "comment": "",
+      "offset": [
+        39600000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Pacific/Bougainville",
+          "coordinates": "-0613+15534",
+          "comment": "Bougainville"
+        }
+      ]
+    }
+  ]
+}

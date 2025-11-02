@@ -1,0 +1,14 @@
+{
+  "id": "America/Atlanta",
+  "timezone": "America/New_York",
+  "name": "アトランタ",
+  "name_en": "Atlanta",
+  "country_code": "US",
+  "country_name": "アメリカ",
+  "state_name": "GA",
+  "lat": 33.755,
+  "lon": -84.39,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

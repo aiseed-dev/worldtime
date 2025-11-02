@@ -1,0 +1,24 @@
+{
+  "country_code": "GU",
+  "name_en": "Guam",
+  "name_ja": "グアム",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        36000000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Pacific/Guam",
+          "coordinates": "+1328+14445",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "America/Seattle",
+  "timezone": "America/Los_Angeles",
+  "name": "シアトル",
+  "name_en": "Seattle",
+  "country_code": "US",
+  "country_name": "アメリカ",
+  "state_name": "WA",
+  "lat": 47.609722,
+  "lon": -122.333056,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

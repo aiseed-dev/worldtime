@@ -1,0 +1,24 @@
+{
+  "country_code": "CX",
+  "name_en": "Christmas Island",
+  "name_ja": "クリスマス島",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        25200000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Indian/Christmas",
+          "coordinates": "-1025+10543",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

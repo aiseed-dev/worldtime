@@ -1,0 +1,14 @@
+{
+  "id": "America/Boston",
+  "timezone": "America/New_York",
+  "name": "ボストン",
+  "name_en": "Boston",
+  "country_code": "US",
+  "country_name": "アメリカ",
+  "state_name": "MA",
+  "lat": 42.357778,
+  "lon": -71.061667,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

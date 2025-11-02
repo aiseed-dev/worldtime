@@ -1,0 +1,24 @@
+{
+  "country_code": "TH",
+  "name_en": "Thailand",
+  "name_ja": "タイ",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        25200000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Asia/Bangkok",
+          "coordinates": "+1345+10031",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

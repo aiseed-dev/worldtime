@@ -1,0 +1,24 @@
+{
+  "country_code": "BN",
+  "name_en": "Brunei",
+  "name_ja": "ブルネイ",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        28800000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Asia/Brunei",
+          "coordinates": "+0456+11455",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

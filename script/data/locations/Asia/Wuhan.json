@@ -1,0 +1,14 @@
+{
+  "id": "Asia/Wuhan",
+  "timezone": "Asia/Shanghai",
+  "name": "武漢",
+  "name_en": "Wuhan",
+  "country_code": "CN",
+  "country_name": "中国",
+  "state_name": "",
+  "lat": 30.5725,
+  "lon": 114.279167,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

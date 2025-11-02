@@ -1,0 +1,24 @@
+{
+  "country_code": "OM",
+  "name_en": "Oman",
+  "name_ja": "オマーン",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        14400000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Asia/Muscat",
+          "coordinates": "+2336+05835",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

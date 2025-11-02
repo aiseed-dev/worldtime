@@ -1,0 +1,24 @@
+{
+  "country_code": "BL",
+  "name_en": "St Barthelemy",
+  "name_ja": "サン・バルテルミー島",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        -14400000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "America/St_Barthelemy",
+          "coordinates": "+1753-06251",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

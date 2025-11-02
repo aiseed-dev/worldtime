@@ -1,0 +1,25 @@
+{
+  "country_code": "MD",
+  "name_en": "Moldova",
+  "name_ja": "モルドバ",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        7200000,
+        10800000
+      ],
+      "hasDst": true,
+      "end": 1761472800000,
+      "next_end": 1774774800000,
+      "timezones": [
+        {
+          "name": "Europe/Chisinau",
+          "coordinates": "+4700+02850",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

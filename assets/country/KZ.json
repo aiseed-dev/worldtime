@@ -1,0 +1,54 @@
+{
+  "country_code": "KZ",
+  "name_en": "Kazakhstan",
+  "name_ja": "カザフスタン",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        18000000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Asia/Almaty",
+          "coordinates": "+4315+07657",
+          "comment": "most of Kazakhstan"
+        },
+        {
+          "name": "Asia/Qyzylorda",
+          "coordinates": "+4448+06528",
+          "comment": "Qyzylorda/Kyzylorda/Kzyl-Orda"
+        },
+        {
+          "name": "Asia/Qostanay",
+          "coordinates": "+5312+06337",
+          "comment": "Qostanay/Kostanay/Kustanay"
+        },
+        {
+          "name": "Asia/Aqtobe",
+          "coordinates": "+5017+05710",
+          "comment": "Aqtobe/Aktobe"
+        },
+        {
+          "name": "Asia/Aqtau",
+          "coordinates": "+4431+05016",
+          "comment": "Mangghystau/Mankistau"
+        },
+        {
+          "name": "Asia/Atyrau",
+          "coordinates": "+4707+05156",
+          "comment": "Atyrau/Atirau/Gur'yev"
+        },
+        {
+          "name": "Asia/Oral",
+          "coordinates": "+5113+05121",
+          "comment": "West Kazakhstan"
+        }
+      ]
+    }
+  ]
+}

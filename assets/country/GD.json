@@ -1,0 +1,24 @@
+{
+  "country_code": "GD",
+  "name_en": "Grenada",
+  "name_ja": "グレナダ",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        -14400000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "America/Grenada",
+          "coordinates": "+1203-06145",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

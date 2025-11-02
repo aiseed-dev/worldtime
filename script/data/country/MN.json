@@ -1,0 +1,40 @@
+{
+  "country_code": "MN",
+  "name_en": "Mongolia",
+  "name_ja": "モンゴル",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        28800000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Asia/Ulaanbaatar",
+          "coordinates": "+4755+10653",
+          "comment": "most of Mongolia"
+        }
+      ]
+    },
+    {
+      "comment": "",
+      "offset": [
+        25200000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Asia/Hovd",
+          "coordinates": "+4801+09139",
+          "comment": "Bayan-Olgii, Hovd, Uvs"
+        }
+      ]
+    }
+  ]
+}

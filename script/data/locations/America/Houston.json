@@ -1,0 +1,14 @@
+{
+  "id": "America/Houston",
+  "timezone": "America/Chicago",
+  "name": "ヒューストン",
+  "name_en": "Houston",
+  "country_code": "US",
+  "country_name": "アメリカ",
+  "state_name": "TX",
+  "lat": 29.7628,
+  "lon": -95.383056,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

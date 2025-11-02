@@ -1,0 +1,24 @@
+{
+  "country_code": "AZ",
+  "name_en": "Azerbaijan",
+  "name_ja": "アゼルバイジャン",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        14400000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Asia/Baku",
+          "coordinates": "+4023+04951",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

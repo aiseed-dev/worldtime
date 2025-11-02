@@ -1,0 +1,25 @@
+{
+  "country_code": "SM",
+  "name_en": "San Marino",
+  "name_ja": "サンマリノ",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        3600000,
+        7200000
+      ],
+      "hasDst": true,
+      "end": 1761476400000,
+      "next_end": 1774778400000,
+      "timezones": [
+        {
+          "name": "Europe/San_Marino",
+          "coordinates": "+4355+01228",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

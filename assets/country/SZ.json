@@ -1,0 +1,24 @@
+{
+  "country_code": "SZ",
+  "name_en": "Eswatini (Swaziland)",
+  "name_ja": "スワジランド",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        7200000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Africa/Mbabane",
+          "coordinates": "-2618+03106",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

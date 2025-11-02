@@ -1,0 +1,14 @@
+{
+  "id": "America/Vancouver",
+  "timezone": "America/Vancouver",
+  "name": "バンクーバー",
+  "name_en": "Vancouver",
+  "country_code": "CA",
+  "country_name": "カナダ",
+  "state_name": "BC",
+  "lat": 49.26667,
+  "lon": -123.11667,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

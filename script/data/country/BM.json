@@ -1,0 +1,25 @@
+{
+  "country_code": "BM",
+  "name_en": "Bermuda",
+  "name_ja": "バミューダ諸島",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        -14400000,
+        -10800000
+      ],
+      "hasDst": true,
+      "end": 1762099200000,
+      "next_end": 1772982000000,
+      "timezones": [
+        {
+          "name": "Atlantic/Bermuda",
+          "coordinates": "+3217-06446",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

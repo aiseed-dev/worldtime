@@ -1,0 +1,2138 @@
+[
+  {
+    "id": "Africa/El_Aaiun",
+    "name": "アイウン",
+    "country_code": "EH",
+    "country_name": "西サハラ"
+  },
+  {
+    "id": "Africa/Accra",
+    "name": "アクラ",
+    "country_code": "GH",
+    "country_name": "ガーナ"
+  },
+  {
+    "id": "Asia/Ashgabat",
+    "name": "アシガバート",
+    "country_code": "TM",
+    "country_name": "トルクメニスタン"
+  },
+  {
+    "id": "Asia/Astana",
+    "name": "アスタナ",
+    "country_code": "KZ",
+    "country_name": "カザフスタン"
+  },
+  {
+    "id": "Africa/Asmara",
+    "name": "アスマラ",
+    "country_code": "ER",
+    "country_name": "エリトリア"
+  },
+  {
+    "id": "America/Asuncion",
+    "name": "アスンシオン",
+    "country_code": "PY",
+    "country_name": "パラグアイ"
+  },
+  {
+    "id": "Africa/Addis_Ababa",
+    "name": "アディスアベバ",
+    "country_code": "ET",
+    "country_name": "エチオピア"
+  },
+  {
+    "id": "Europe/Athens",
+    "name": "アテネ",
+    "country_code": "GR",
+    "country_name": "ギリシャ"
+  },
+  {
+    "id": "Australia/Adelaide",
+    "name": "アデレード",
+    "country_code": "AU",
+    "country_name": "オーストラリア"
+  },
+  {
+    "id": "Asia/Aden",
+    "name": "アデン",
+    "country_code": "YE",
+    "country_name": "イエメン"
+  },
+  {
+    "id": "America/Atlanta",
+    "name": "アトランタ",
+    "country_code": "US",
+    "country_name": "アメリカ"
+  },
+  {
+    "id": "Pacific/Apia",
+    "name": "アピア",
+    "country_code": "WS",
+    "country_name": "サモア"
+  },
+  {
+    "id": "Africa/Abidjan",
+    "name": "アビジャン",
+    "country_code": "CI",
+    "country_name": "コートジボワール"
+  },
+  {
+    "id": "Asia/Abu_Dhabi",
+    "name": "アブダビ",
+    "country_code": "AE",
+    "country_name": "アラブ首長国連邦"
+  },
+  {
+    "id": "Europe/Amsterdam",
+    "name": "アムステルダム",
+    "country_code": "NL",
+    "country_name": "オランダ"
+  },
+  {
+    "id": "Australia/Alice_Springs",
+    "name": "アリススプリングス",
+    "country_code": "AU",
+    "country_name": "オーストラリア"
+  },
+  {
+    "id": "Africa/Algiers",
+    "name": "アルジェ",
+    "country_code": "DZ",
+    "country_name": "アルジェリア"
+  },
+  {
+    "id": "Asia/Almaty",
+    "name": "アルマトイ",
+    "country_code": "KZ",
+    "country_name": "カザフスタン"
+  },
+  {
+    "id": "Asia/Ankara",
+    "name": "アンカラ",
+    "country_code": "TR",
+    "country_name": "トルコ"
+  },
+  {
+    "id": "America/Anchorage",
+    "name": "アンカレッジ（アラスカ）",
+    "country_code": "US",
+    "country_name": "アメリカ"
+  },
+  {
+    "id": "Indian/Antananarivo",
+    "name": "アンタナナリボ",
+    "country_code": "MG",
+    "country_name": "マダガスカル"
+  },
+  {
+    "id": "Asia/Amman",
+    "name": "アンマン",
+    "country_code": "JO",
+    "country_name": "ヨルダン"
+  },
+  {
+    "id": "America/Yellowknife",
+    "name": "イエローナイフ",
+    "country_code": "CA",
+    "country_name": "カナダ"
+  },
+  {
+    "id": "America/Iqaluit",
+    "name": "イカルイト",
+    "country_code": "CA",
+    "country_name": "カナダ"
+  },
+  {
+    "id": "Europe/Istanbul",
+    "name": "イスタンブル",
+    "country_code": "TR",
+    "country_name": "トルコ"
+  },
+  {
+    "id": "Asia/Irkutsk",
+    "name": "イルクーツク",
+    "country_code": "RU",
+    "country_name": "ロシア"
+  },
+  {
+    "id": "America/Indiana/Indianapolis",
+    "name": "インディアナポリス",
+    "country_code": "US",
+    "country_name": "アメリカ"
+  },
+  {
+    "id": "Europe/Vienna",
+    "name": "ウィーン",
+    "country_code": "AT",
+    "country_name": "オーストリア"
+  },
+  {
+    "id": "Asia/Vientiane",
+    "name": "ヴィエンチャン",
+    "country_code": "LA",
+    "country_name": "ラオス"
+  },
+  {
+    "id": "America/Winnipeg",
+    "name": "ウィニペグ",
+    "country_code": "CA",
+    "country_name": "カナダ"
+  },
+  {
+    "id": "Africa/Windhoek",
+    "name": "ウィントフック",
+    "country_code": "NA",
+    "country_name": "ナミビア"
+  },
+  {
+    "id": "Europe/Volgograd",
+    "name": "ヴォルゴグラード",
+    "country_code": "RU",
+    "country_name": "ロシア"
+  },
+  {
+    "id": "Asia/Vladivostok",
+    "name": "ウラジオストク",
+    "country_code": "RU",
+    "country_name": "ロシア"
+  },
+  {
+    "id": "Asia/Ulaanbaatar",
+    "name": "ウランバートル",
+    "country_code": "MN",
+    "country_name": "モンゴル"
+  },
+  {
+    "id": "Asia/Urumqi",
+    "name": "ウルムチ",
+    "country_code": "CN",
+    "country_name": "中国"
+  },
+  {
+    "id": "Asia/Yekaterinburg",
+    "name": "エカテリンブルグ",
+    "country_code": "RU",
+    "country_name": "ロシア"
+  },
+  {
+    "id": "Europe/Edinburgh",
+    "name": "エディンバラ",
+    "country_code": "GB",
+    "country_name": "イギリス"
+  },
+  {
+    "id": "America/Edmonton",
+    "name": "エドモントン",
+    "country_code": "CA",
+    "country_name": "カナダ"
+  },
+  {
+    "id": "America/El_Paso",
+    "name": "エル・パソ",
+    "country_code": "US",
+    "country_name": "アメリカ"
+  },
+  {
+    "id": "Asia/Jerusalem",
+    "name": "エルサレム",
+    "country_code": "IL",
+    "country_name": "イスラエル"
+  },
+  {
+    "id": "Asia/Yerevan",
+    "name": "エレバン",
+    "country_code": "AM",
+    "country_name": "アルメニア"
+  },
+  {
+    "id": "Pacific/Auckland",
+    "name": "オークランド",
+    "country_code": "NZ",
+    "country_name": "ニュージーランド"
+  },
+  {
+    "id": "America/Oklahoma_City",
+    "name": "オクラホマシティ",
+    "country_code": "US",
+    "country_name": "アメリカ"
+  },
+  {
+    "id": "Europe/Oslo",
+    "name": "オスロ",
+    "country_code": "NO",
+    "country_name": "ノルウェー"
+  },
+  {
+    "id": "America/Ottawa",
+    "name": "オタワ",
+    "country_code": "CA",
+    "country_name": "カナダ"
+  },
+  {
+    "id": "Asia/Omsk",
+    "name": "オムスク",
+    "country_code": "RU",
+    "country_name": "ロシア"
+  },
+  {
+    "id": "Europe/Cardiff",
+    "name": "カーディフ",
+    "country_code": "GB",
+    "country_name": "イギリス"
+  },
+  {
+    "id": "Africa/Cairo",
+    "name": "カイロ",
+    "country_code": "EG",
+    "country_name": "エジプト"
+  },
+  {
+    "id": "Asia/Gaza",
+    "name": "ガザ",
+    "country_code": "PS",
+    "country_name": "パレスチナ"
+  },
+  {
+    "id": "Africa/Casablanca",
+    "name": "カサブランカ",
+    "country_code": "MA",
+    "country_name": "モロッコ"
+  },
+  {
+    "id": "Europe/Kazan",
+    "name": "カザン",
+    "country_code": "RU",
+    "country_name": "ロシア"
+  },
+  {
+    "id": "Asia/Kashgar",
+    "name": "カシュガル",
+    "country_code": "CN",
+    "country_name": "中国"
+  },
+  {
+    "id": "Pacific/Guadalcanal",
+    "name": "ガダルカナル島",
+    "country_code": "SB",
+    "country_name": "ソロモン諸島"
+  },
+  {
+    "id": "Asia/Kathmandu",
+    "name": "カトマンズ",
+    "country_code": "NP",
+    "country_name": "ネパール"
+  },
+  {
+    "id": "Asia/Kabul",
+    "name": "カブール",
+    "country_code": "AF",
+    "country_name": "アフガニスタン"
+  },
+  {
+    "id": "Asia/Kamchatka",
+    "name": "カムチャッカ",
+    "country_code": "RU",
+    "country_name": "ロシア"
+  },
+  {
+    "id": "America/Caracas",
+    "name": "カラカス",
+    "country_code": "VE",
+    "country_name": "ベネズエラ"
+  },
+  {
+    "id": "Asia/Karachi",
+    "name": "カラチ",
+    "country_code": "PK",
+    "country_name": "パキスタン"
+  },
+  {
+    "id": "Europe/Kaliningrad",
+    "name": "カリーニングラード",
+    "country_code": "RU",
+    "country_name": "ロシア"
+  },
+  {
+    "id": "America/Calgary",
+    "name": "カルガリー",
+    "country_code": "CA",
+    "country_name": "カナダ"
+  },
+  {
+    "id": "America/Cancun",
+    "name": "カンクン",
+    "country_code": "MX",
+    "country_name": "メキシコ"
+  },
+  {
+    "id": "America/Kansas_City",
+    "name": "カンザスシティ",
+    "country_code": "US",
+    "country_name": "アメリカ"
+  },
+  {
+    "id": "Africa/Kampala",
+    "name": "カンパラ",
+    "country_code": "UG",
+    "country_name": "ウガンダ"
+  },
+  {
+    "id": "Europe/Kiev",
+    "name": "キエフ",
+    "country_code": "UA",
+    "country_name": "ウクライナ"
+  },
+  {
+    "id": "Africa/Kigali",
+    "name": "キガリ",
+    "country_code": "RW",
+    "country_name": "ルワンダ"
+  },
+  {
+    "id": "Europe/Chisinau",
+    "name": "キシナウ",
+    "country_code": "MD",
+    "country_name": "モルドバ"
+  },
+  {
+    "id": "America/Quito",
+    "name": "キト",
+    "country_code": "EC",
+    "country_name": "エクアドル"
+  },
+  {
+    "id": "Australia/Canberra",
+    "name": "キャンベラ",
+    "country_code": "AU",
+    "country_name": "オーストラリア"
+  },
+  {
+    "id": "America/Jamaica",
+    "name": "キングストン",
+    "country_code": "JM",
+    "country_name": "ジャマイカ"
+  },
+  {
+    "id": "Africa/Kinshasa",
+    "name": "キンシャサ",
+    "country_code": "CD",
+    "country_name": "コンゴ民主共和国"
+  },
+  {
+    "id": "America/Guadalajara",
+    "name": "グアダラハラ",
+    "country_code": "MX",
+    "country_name": "メキシコ"
+  },
+  {
+    "id": "America/Guatemala",
+    "name": "グアテマラシティ",
+    "country_code": "GT",
+    "country_name": "グアテマラ"
+  },
+  {
+    "id": "Pacific/Guam",
+    "name": "グアム",
+    "country_code": "GU",
+    "country_name": "グアム"
+  },
+  {
+    "id": "America/Guayaquil",
+    "name": "グアヤキル",
+    "country_code": "EC",
+    "country_name": "エクアドル"
+  },
+  {
+    "id": "Asia/Kuala_Lumpur",
+    "name": "クアラルンプール",
+    "country_code": "MY",
+    "country_name": "マレーシア"
+  },
+  {
+    "id": "America/Cuiaba",
+    "name": "クイアバ",
+    "country_code": "BR",
+    "country_name": "ブラジル"
+  },
+  {
+    "id": "Asia/Kuwait",
+    "name": "クウェート",
+    "country_code": "KW",
+    "country_name": "クウェート"
+  },
+  {
+    "id": "Asia/Kuching",
+    "name": "クチン",
+    "country_code": "MY",
+    "country_name": "マレーシア"
+  },
+  {
+    "id": "Pacific/Christchurch",
+    "name": "クライストチャーチ",
+    "country_code": "NZ",
+    "country_name": "ニュージーランド"
+  },
+  {
+    "id": "Europe/Glasgow",
+    "name": "グラスゴー",
+    "country_code": "GB",
+    "country_name": "イギリス"
+  },
+  {
+    "id": "America/Curitiba",
+    "name": "クリチバ",
+    "country_code": "BR",
+    "country_name": "ブラジル"
+  },
+  {
+    "id": "America/Grenada",
+    "name": "グレナダ",
+    "country_code": "GD",
+    "country_name": "グレナダ"
+  },
+  {
+    "id": "Africa/Cape_Town",
+    "name": "ケープタウン",
+    "country_code": "ZA",
+    "country_name": "南アフリカ"
+  },
+  {
+    "id": "Australia/Cairns",
+    "name": "ケアンズ",
+    "country_code": "AU",
+    "country_name": "オーストラリア"
+  },
+  {
+    "id": "Europe/Cologne",
+    "name": "ケルン",
+    "country_code": "DE",
+    "country_name": "ドイツ"
+  },
+  {
+    "id": "Africa/Conakry",
+    "name": "コナクリ",
+    "country_code": "GN",
+    "country_name": "ギニア"
+  },
+  {
+    "id": "Europe/Copenhagen",
+    "name": "コペンハーゲン",
+    "country_code": "DK",
+    "country_name": "デンマーク"
+  },
+  {
+    "id": "Asia/Kolkata",
+    "name": "コルカタ",
+    "country_code": "IN",
+    "country_name": "インド"
+  },
+  {
+    "id": "America/Argentina/Cordoba",
+    "name": "コルドバ",
+    "country_code": "AR",
+    "country_name": "アルゼンチン"
+  },
+  {
+    "id": "Asia/Colombo",
+    "name": "コロンボ",
+    "country_code": "LK",
+    "country_name": "スリランカ"
+  },
+  {
+    "id": "Pacific/Saipan",
+    "name": "サイパン島",
+    "country_code": "MP",
+    "country_name": "北マリアナ諸島"
+  },
+  {
+    "id": "Europe/Zagreb",
+    "name": "ザグレブ",
+    "country_code": "HR",
+    "country_name": "クロアチア"
+  },
+  {
+    "id": "Asia/Sakhalin",
+    "name": "サハリン",
+    "country_code": "RU",
+    "country_name": "ロシア"
+  },
+  {
+    "id": "Europe/Samara",
+    "name": "サマーラ",
+    "country_code": "RU",
+    "country_name": "ロシア"
+  },
+  {
+    "id": "Asia/Samarkand",
+    "name": "サマルカンド",
+    "country_code": "UZ",
+    "country_name": "ウズベキスタン"
+  },
+  {
+    "id": "Europe/Sarajevo",
+    "name": "サラエヴォ",
+    "country_code": "BA",
+    "country_name": "ボスニア・ヘルツェゴビナ"
+  },
+  {
+    "id": "Europe/Saransk",
+    "name": "サランスク",
+    "country_code": "RU",
+    "country_name": "ロシア"
+  },
+  {
+    "id": "America/Argentina/Salta",
+    "name": "サルタ",
+    "country_code": "AR",
+    "country_name": "アルゼンチン"
+  },
+  {
+    "id": "Europe/Saint_Petersburg",
+    "name": "サンクトペテルブルク",
+    "country_code": "RU",
+    "country_name": "ロシア"
+  },
+  {
+    "id": "America/El_Salvador",
+    "name": "サンサルバドル",
+    "country_code": "SV",
+    "country_name": "エルサルバドル"
+  },
+  {
+    "id": "America/Santiago",
+    "name": "サンティアゴ",
+    "country_code": "CL",
+    "country_name": "チリ"
+  },
+  {
+    "id": "America/Santo_Domingo",
+    "name": "サントドミンゴ",
+    "country_code": "DO",
+    "country_name": "ドミニカ共和国"
+  },
+  {
+    "id": "Africa/Sao_Tome",
+    "name": "サントメ",
+    "country_code": "ST",
+    "country_name": "サントメ・プリンシペ"
+  },
+  {
+    "id": "America/Sao_Paulo",
+    "name": "サンパウロ",
+    "country_code": "BR",
+    "country_name": "ブラジル"
+  },
+  {
+    "id": "America/Puerto_Rico",
+    "name": "サンフアン",
+    "country_code": "PR",
+    "country_name": "プエルトリコ"
+  },
+  {
+    "id": "America/San_Francisco",
+    "name": "サンフランシスコ",
+    "country_code": "US",
+    "country_name": "アメリカ"
+  },
+  {
+    "id": "America/Costa_Rica",
+    "name": "サンホセ",
+    "country_code": "CR",
+    "country_name": "コスタリカ"
+  },
+  {
+    "id": "Europe/San_Marino",
+    "name": "サンマリノ",
+    "country_code": "SM",
+    "country_name": "サンマリノ"
+  },
+  {
+    "id": "America/Seattle",
+    "name": "シアトル",
+    "country_code": "US",
+    "country_name": "アメリカ"
+  },
+  {
+    "id": "America/Chicago",
+    "name": "シカゴ",
+    "country_code": "US",
+    "country_name": "アメリカ"
+  },
+  {
+    "id": "Asia/Jeddah",
+    "name": "ジッダ",
+    "country_code": "SA",
+    "country_name": "サウジアラビア"
+  },
+  {
+    "id": "Australia/Sydney",
+    "name": "シドニー",
+    "country_code": "AU",
+    "country_name": "オーストラリア"
+  },
+  {
+    "id": "Africa/Djibouti",
+    "name": "ジブチ",
+    "country_code": "DJ",
+    "country_name": "ジブチ"
+  },
+  {
+    "id": "Europe/Gibraltar",
+    "name": "ジブラルタル",
+    "country_code": "GI",
+    "country_name": "ジブラルタル"
+  },
+  {
+    "id": "Asia/Jakarta",
+    "name": "ジャカルタ",
+    "country_code": "ID",
+    "country_name": "インドネシア"
+  },
+  {
+    "id": "Europe/Stuttgart",
+    "name": "シュトゥットガルト",
+    "country_code": "DE",
+    "country_name": "ドイツ"
+  },
+  {
+    "id": "Europe/Geneva",
+    "name": "ジュネーヴ",
+    "country_code": "CH",
+    "country_name": "スイス"
+  },
+  {
+    "id": "Africa/Juba",
+    "name": "ジュバ",
+    "country_code": "SS",
+    "country_name": "南スーダン"
+  },
+  {
+    "id": "America/Guyana",
+    "name": "ジョージタウン",
+    "country_code": "GY",
+    "country_name": "ガイアナ"
+  },
+  {
+    "id": "Asia/Singapore",
+    "name": "シンガポール",
+    "country_code": "SG",
+    "country_name": "シンガポール"
+  },
+  {
+    "id": "Europe/Skopje",
+    "name": "スコピエ",
+    "country_code": "MK",
+    "country_name": "マケドニア共和国"
+  },
+  {
+    "id": "Europe/Stockholm",
+    "name": "ストックホルム",
+    "country_code": "SE",
+    "country_name": "スウェーデン"
+  },
+  {
+    "id": "Pacific/Fiji",
+    "name": "スバ",
+    "country_code": "FJ",
+    "country_name": "フィジー"
+  },
+  {
+    "id": "Asia/Cebu",
+    "name": "セブ島",
+    "country_code": "PH",
+    "country_name": "フィリピン"
+  },
+  {
+    "id": "America/St_Johns",
+    "name": "セント・ジョンズ",
+    "country_code": "CA",
+    "country_name": "カナダ"
+  },
+  {
+    "id": "America/St_Kitts",
+    "name": "セントクリストファー島",
+    "country_code": "KN",
+    "country_name": "セントクリストファー・ネービス"
+  },
+  {
+    "id": "America/St_Vincent",
+    "name": "セントビンセント",
+    "country_code": "VC",
+    "country_name": "セントビンセントおよびグレナディーン諸島"
+  },
+  {
+    "id": "America/St_Lucia",
+    "name": "セントルシア",
+    "country_code": "LC",
+    "country_name": "セントルシア"
+  },
+  {
+    "id": "Asia/Seoul",
+    "name": "ソウル",
+    "country_code": "KR",
+    "country_name": "韓国"
+  },
+  {
+    "id": "Europe/Sochi",
+    "name": "ソチ",
+    "country_code": "RU",
+    "country_name": "ロシア"
+  },
+  {
+    "id": "Europe/Sofia",
+    "name": "ソフィア",
+    "country_code": "BG",
+    "country_name": "ブルガリア"
+  },
+  {
+    "id": "America/Salt_Lake_City",
+    "name": "ソルトレイクシティ",
+    "country_code": "US",
+    "country_name": "アメリカ"
+  },
+  {
+    "id": "Australia/Darwin",
+    "name": "ダーウィン",
+    "country_code": "AU",
+    "country_name": "オーストラリア"
+  },
+  {
+    "id": "Africa/Dakar",
+    "name": "ダカール",
+    "country_code": "SN",
+    "country_name": "セネガル"
+  },
+  {
+    "id": "Asia/Tashkent",
+    "name": "タシュケント",
+    "country_code": "UZ",
+    "country_name": "ウズベキスタン"
+  },
+  {
+    "id": "Asia/Dhaka",
+    "name": "ダッカ",
+    "country_code": "BD",
+    "country_name": "バングラデシュ"
+  },
+  {
+    "id": "Pacific/Tahiti",
+    "name": "タヒチ島",
+    "country_code": "PF",
+    "country_name": "フランス領ポリネシア"
+  },
+  {
+    "id": "Europe/Dublin",
+    "name": "ダブリン",
+    "country_code": "IE",
+    "country_name": "アイルランド"
+  },
+  {
+    "id": "Asia/Damascus",
+    "name": "ダマスカス",
+    "country_code": "SY",
+    "country_name": "シリア"
+  },
+  {
+    "id": "America/Dallas",
+    "name": "ダラス",
+    "country_code": "US",
+    "country_name": "アメリカ"
+  },
+  {
+    "id": "Pacific/Tarawa",
+    "name": "タラワ環礁",
+    "country_code": "KI",
+    "country_name": "キリバス "
+  },
+  {
+    "id": "Europe/Tallinn",
+    "name": "タリン",
+    "country_code": "EE",
+    "country_name": "エストニア"
+  },
+  {
+    "id": "Africa/Dar_es_Salaam",
+    "name": "ダルエスサラーム",
+    "country_code": "TZ",
+    "country_name": "タンザニア"
+  },
+  {
+    "id": "Asia/Chennai",
+    "name": "チェンナイ",
+    "country_code": "IN",
+    "country_name": "インド"
+  },
+  {
+    "id": "Asia/Chita",
+    "name": "チタ",
+    "country_code": "RU",
+    "country_name": "ロシア"
+  },
+  {
+    "id": "Pacific/Chuuk",
+    "name": "チューク州",
+    "country_code": "FM",
+    "country_name": "ミクロネシア連邦"
+  },
+  {
+    "id": "Europe/Zurich",
+    "name": "チューリッヒ",
+    "country_code": "CH",
+    "country_name": "スイス"
+  },
+  {
+    "id": "Africa/Tunis",
+    "name": "チュニス",
+    "country_code": "TN",
+    "country_name": "チュニジア"
+  },
+  {
+    "id": "America/Chihuahua",
+    "name": "チワワ",
+    "country_code": "MX",
+    "country_name": "メキシコ"
+  },
+  {
+    "id": "America/Tijuana",
+    "name": "ティファナ",
+    "country_code": "MX",
+    "country_name": "メキシコ"
+  },
+  {
+    "id": "Europe/Tirane",
+    "name": "ティラナ",
+    "country_code": "AL",
+    "country_name": "アルバニア"
+  },
+  {
+    "id": "Asia/Dili",
+    "name": "ディリ",
+    "country_code": "TL",
+    "country_name": "東ティモール"
+  },
+  {
+    "id": "Asia/Thimphu",
+    "name": "ティンプー",
+    "country_code": "BT",
+    "country_name": "ブータン"
+  },
+  {
+    "id": "America/Tegucigalpa",
+    "name": "テグシガルパ",
+    "country_code": "HN",
+    "country_name": "ホンジュラス"
+  },
+  {
+    "id": "America/Detroit",
+    "name": "デトロイト",
+    "country_code": "US",
+    "country_name": "アメリカ"
+  },
+  {
+    "id": "Asia/Tehran",
+    "name": "テヘラン",
+    "country_code": "IR",
+    "country_name": "イラン"
+  },
+  {
+    "id": "Asia/Tel_Aviv",
+    "name": "テルアビブ",
+    "country_code": "IL",
+    "country_name": "イスラエル"
+  },
+  {
+    "id": "America/Denver",
+    "name": "デンバー",
+    "country_code": "US",
+    "country_name": "アメリカ"
+  },
+  {
+    "id": "Asia/Qatar",
+    "name": "ドーハ",
+    "country_code": "QA",
+    "country_name": "カタール"
+  },
+  {
+    "id": "Europe/Toulouse",
+    "name": "トゥールーズ",
+    "country_code": "FR",
+    "country_name": "フランス"
+  },
+  {
+    "id": "Africa/Douala",
+    "name": "ドゥアラ",
+    "country_code": "CM",
+    "country_name": "カメルーン"
+  },
+  {
+    "id": "Asia/Dushanbe",
+    "name": "ドゥシャンベ",
+    "country_code": "TJ",
+    "country_name": "タジキスタン"
+  },
+  {
+    "id": "Asia/Dubai",
+    "name": "ドバイ",
+    "country_code": "AE",
+    "country_name": "アラブ首長国連邦"
+  },
+  {
+    "id": "Asia/Tbilisi",
+    "name": "トビリシ",
+    "country_code": "GE",
+    "country_name": "ジョージア"
+  },
+  {
+    "id": "America/Dominica",
+    "name": "ドミニカ島",
+    "country_code": "DM",
+    "country_name": "ドミニカ国"
+  },
+  {
+    "id": "Africa/Tripoli",
+    "name": "トリポリ",
+    "country_code": "LY",
+    "country_name": "リビア"
+  },
+  {
+    "id": "Europe/Dresden",
+    "name": "ドレスデン",
+    "country_code": "DE",
+    "country_name": "ドイツ"
+  },
+  {
+    "id": "America/Toronto",
+    "name": "トロント",
+    "country_code": "CA",
+    "country_name": "カナダ"
+  },
+  {
+    "id": "Pacific/Tongatapu",
+    "name": "トンガタプ島",
+    "country_code": "TO",
+    "country_name": "トンガ"
+  },
+  {
+    "id": "Africa/Nairobi",
+    "name": "ナイロビ",
+    "country_code": "KE",
+    "country_name": "ケニア"
+  },
+  {
+    "id": "Pacific/Nauru",
+    "name": "ナウル",
+    "country_code": "NR",
+    "country_name": "ナウル"
+  },
+  {
+    "id": "America/Natal",
+    "name": "ナタール",
+    "country_code": "BR",
+    "country_name": "ブラジル"
+  },
+  {
+    "id": "America/Nassau",
+    "name": "ナッソー",
+    "country_code": "BS",
+    "country_name": "バハマ"
+  },
+  {
+    "id": "Europe/Nantes",
+    "name": "ナント",
+    "country_code": "FR",
+    "country_name": "フランス"
+  },
+  {
+    "id": "Europe/Nice",
+    "name": "ニース",
+    "country_code": "FR",
+    "country_name": "フランス"
+  },
+  {
+    "id": "Africa/Niamey",
+    "name": "ニアメ",
+    "country_code": "NE",
+    "country_name": "ニジェール"
+  },
+  {
+    "id": "Asia/Nicosia",
+    "name": "ニコシア",
+    "country_code": "CY",
+    "country_name": "キプロス"
+  },
+  {
+    "id": "Europe/Nizhny_Novgorod",
+    "name": "ニジニ・ノヴゴロド",
+    "country_code": "RU",
+    "country_name": "ロシア"
+  },
+  {
+    "id": "Asia/Delhi",
+    "name": "ニューデリー",
+    "country_code": "IN",
+    "country_name": "インド"
+  },
+  {
+    "id": "America/New_York",
+    "name": "ニューヨーク",
+    "country_code": "US",
+    "country_name": "アメリカ"
+  },
+  {
+    "id": "America/Godthab",
+    "name": "ヌーク",
+    "country_code": "GL",
+    "country_name": "グリーンランド"
+  },
+  {
+    "id": "Africa/Nouakchott",
+    "name": "ヌアクショット",
+    "country_code": "MR",
+    "country_name": "モーリタニア"
+  },
+  {
+    "id": "Asia/Novosibirsk",
+    "name": "ノヴォシビルスク",
+    "country_code": "RU",
+    "country_name": "ロシア"
+  },
+  {
+    "id": "Australia/Perth",
+    "name": "パース",
+    "country_code": "AU",
+    "country_name": "オーストラリア"
+  },
+  {
+    "id": "Europe/Birmingham",
+    "name": "バーミンガム",
+    "country_code": "GB",
+    "country_name": "イギリス"
+  },
+  {
+    "id": "America/Bahia",
+    "name": "バイーア（サルバドール）",
+    "country_code": "BR",
+    "country_name": "ブラジル"
+  },
+  {
+    "id": "Asia/Baku",
+    "name": "バクー",
+    "country_code": "AZ",
+    "country_name": "アゼルバイジャン"
+  },
+  {
+    "id": "Asia/Baghdad",
+    "name": "バグダッド",
+    "country_code": "IQ",
+    "country_name": "イラク"
+  },
+  {
+    "id": "Pacific/Pago_Pago",
+    "name": "パゴパゴ",
+    "country_code": "AS",
+    "country_name": "アメリカ領サモア"
+  },
+  {
+    "id": "Europe/Vatican",
+    "name": "バチカン",
+    "country_code": "VA",
+    "country_name": "バチカン "
+  },
+  {
+    "id": "America/Panama",
+    "name": "パナマ市",
+    "country_code": "PA",
+    "country_name": "パナマ"
+  },
+  {
+    "id": "Europe/Hanover",
+    "name": "ハノーファー",
+    "country_code": "DE",
+    "country_name": "ドイツ"
+  },
+  {
+    "id": "Asia/Hanoi",
+    "name": "ハノイ",
+    "country_code": "VN",
+    "country_name": "ベトナム "
+  },
+  {
+    "id": "America/Havana",
+    "name": "ハバナ",
+    "country_code": "CU",
+    "country_name": "キューバ"
+  },
+  {
+    "id": "Africa/Gaborone",
+    "name": "ハボローネ",
+    "country_code": "BW",
+    "country_name": "ボツワナ"
+  },
+  {
+    "id": "Africa/Bamako",
+    "name": "バマコ",
+    "country_code": "ML",
+    "country_name": "マリ"
+  },
+  {
+    "id": "Pacific/Palau",
+    "name": "パラオ",
+    "country_code": "PW",
+    "country_name": "パラオ"
+  },
+  {
+    "id": "America/Paramaribo",
+    "name": "パラマリボ",
+    "country_code": "SR",
+    "country_name": "スリナム "
+  },
+  {
+    "id": "Africa/Harare",
+    "name": "ハラレ",
+    "country_code": "ZW",
+    "country_name": "ジンバブエ"
+  },
+  {
+    "id": "Europe/Paris",
+    "name": "パリ",
+    "country_code": "FR",
+    "country_name": "フランス"
+  },
+  {
+    "id": "America/Halifax",
+    "name": "ハリファックス",
+    "country_code": "CA",
+    "country_name": "カナダ"
+  },
+  {
+    "id": "Asia/Bali",
+    "name": "バリ島",
+    "country_code": "ID",
+    "country_name": "インドネシア"
+  },
+  {
+    "id": "Europe/Barcelona",
+    "name": "バルセロナ",
+    "country_code": "ES",
+    "country_name": "スペイン"
+  },
+  {
+    "id": "Africa/Khartoum",
+    "name": "ハルツーム",
+    "country_code": "SD",
+    "country_name": "スーダン"
+  },
+  {
+    "id": "America/Barbados",
+    "name": "バルバドス",
+    "country_code": "BB",
+    "country_name": "バルバドス"
+  },
+  {
+    "id": "Asia/Harbin",
+    "name": "ハルビン",
+    "country_code": "CN",
+    "country_name": "中国"
+  },
+  {
+    "id": "Asia/Bangalore",
+    "name": "バンガロール",
+    "country_code": "IN",
+    "country_name": "インド"
+  },
+  {
+    "id": "Africa/Bangui",
+    "name": "バンギ",
+    "country_code": "CF",
+    "country_name": "中央アフリカ"
+  },
+  {
+    "id": "America/Vancouver",
+    "name": "バンクーバー",
+    "country_code": "CA",
+    "country_name": "カナダ"
+  },
+  {
+    "id": "Asia/Bangkok",
+    "name": "バンコク",
+    "country_code": "TH",
+    "country_name": "タイ"
+  },
+  {
+    "id": "Africa/Banjul",
+    "name": "バンジュール",
+    "country_code": "GM",
+    "country_name": "ガンビア"
+  },
+  {
+    "id": "Europe/Hamburg",
+    "name": "ハンブルク",
+    "country_code": "DE",
+    "country_name": "ドイツ"
+  },
+  {
+    "id": "Africa/Bissau",
+    "name": "ビサウ",
+    "country_code": "GW",
+    "country_name": "ギニアビサウ"
+  },
+  {
+    "id": "Asia/Bishkek",
+    "name": "ビシュケク",
+    "country_code": "KG",
+    "country_name": "キルギス"
+  },
+  {
+    "id": "America/Houston",
+    "name": "ヒューストン",
+    "country_code": "US",
+    "country_name": "アメリカ"
+  },
+  {
+    "id": "Europe/Vilnius",
+    "name": "ビリニュス",
+    "country_code": "LT",
+    "country_name": "リトアニア"
+  },
+  {
+    "id": "Asia/Phuket",
+    "name": "プーケット島",
+    "country_code": "TH",
+    "country_name": "タイ"
+  },
+  {
+    "id": "Europe/Vaduz",
+    "name": "ファドゥーツ",
+    "country_code": "LI",
+    "country_name": "リヒテンシュタイン"
+  },
+  {
+    "id": "America/Philadelphia",
+    "name": "フィラデルフィア",
+    "country_code": "US",
+    "country_name": "アメリカ"
+  },
+  {
+    "id": "Europe/Florence",
+    "name": "フィレンツェ",
+    "country_code": "IT",
+    "country_name": "イタリア "
+  },
+  {
+    "id": "America/Phoenix",
+    "name": "フェニックス",
+    "country_code": "US",
+    "country_name": "アメリカ"
+  },
+  {
+    "id": "America/Argentina/Buenos_Aires",
+    "name": "ブエノスアイレス",
+    "country_code": "AR",
+    "country_name": "アルゼンチン"
+  },
+  {
+    "id": "America/Fortaleza",
+    "name": "フォルタレザ",
+    "country_code": "BR",
+    "country_name": "ブラジル"
+  },
+  {
+    "id": "Europe/Bucharest",
+    "name": "ブカレスト",
+    "country_code": "RO",
+    "country_name": "ルーマニア"
+  },
+  {
+    "id": "Africa/Bujumbura",
+    "name": "ブジュンブラ",
+    "country_code": "BI",
+    "country_name": "ブルンジ"
+  },
+  {
+    "id": "Europe/Budapest",
+    "name": "ブダペスト",
+    "country_code": "HU",
+    "country_name": "ハンガリー"
+  },
+  {
+    "id": "Pacific/Funafuti",
+    "name": "フナフティ島",
+    "country_code": "TV",
+    "country_name": "ツバル"
+  },
+  {
+    "id": "Asia/Phnom_Penh",
+    "name": "プノンペン",
+    "country_code": "KH",
+    "country_name": "カンボジア"
+  },
+  {
+    "id": "Atlantic/Cape_Verde",
+    "name": "プライア",
+    "country_code": "CV",
+    "country_name": "カーボベルデ"
+  },
+  {
+    "id": "Africa/Brazzaville",
+    "name": "ブラザビル",
+    "country_code": "CG",
+    "country_name": "コンゴ共和国"
+  },
+  {
+    "id": "America/Brasilia",
+    "name": "ブラジリア",
+    "country_code": "BR",
+    "country_name": "ブラジル"
+  },
+  {
+    "id": "Europe/Bratislava",
+    "name": "ブラチスラヴァ",
+    "country_code": "SK",
+    "country_name": "スロバキア"
+  },
+  {
+    "id": "Europe/Prague",
+    "name": "プラハ",
+    "country_code": "CZ",
+    "country_name": "チェコ"
+  },
+  {
+    "id": "Europe/Frankfurt",
+    "name": "フランクフルト",
+    "country_code": "DE",
+    "country_name": "ドイツ"
+  },
+  {
+    "id": "Africa/Blantyre",
+    "name": "ブランタイヤ",
+    "country_code": "MW",
+    "country_name": "マラウイ"
+  },
+  {
+    "id": "Africa/Freetown",
+    "name": "フリータウン",
+    "country_code": "SL",
+    "country_name": "シエラレオネ"
+  },
+  {
+    "id": "Australia/Brisbane",
+    "name": "ブリスベン",
+    "country_code": "AU",
+    "country_name": "オーストラリア"
+  },
+  {
+    "id": "Europe/Brussels",
+    "name": "ブリュッセル",
+    "country_code": "BE",
+    "country_name": "ベルギー"
+  },
+  {
+    "id": "Asia/Brunei",
+    "name": "ブルネイ",
+    "country_code": "BN",
+    "country_name": "ブルネイ"
+  },
+  {
+    "id": "Asia/Beirut",
+    "name": "ベイルート",
+    "country_code": "LB",
+    "country_name": "レバノン"
+  },
+  {
+    "id": "Europe/Belgrade",
+    "name": "ベオグラード",
+    "country_code": "RS",
+    "country_name": "セルビア"
+  },
+  {
+    "id": "America/Belize",
+    "name": "ベリーズシティ",
+    "country_code": "BZ",
+    "country_name": "ベリーズ"
+  },
+  {
+    "id": "Europe/Helsinki",
+    "name": "ヘルシンキ",
+    "country_code": "FI",
+    "country_name": "フィンランド"
+  },
+  {
+    "id": "Europe/Belfast",
+    "name": "ベルファスト",
+    "country_code": "GB",
+    "country_name": "イギリス"
+  },
+  {
+    "id": "Europe/Berlin",
+    "name": "ベルリン",
+    "country_code": "DE",
+    "country_name": "ドイツ"
+  },
+  {
+    "id": "America/Belo_Horizonte",
+    "name": "ベロオリゾンテ",
+    "country_code": "BR",
+    "country_name": "ブラジル"
+  },
+  {
+    "id": "Asia/Ho_Chi_Minh",
+    "name": "ホーチミン",
+    "country_code": "VN",
+    "country_name": "ベトナム "
+  },
+  {
+    "id": "America/Port_of_Spain",
+    "name": "ポートオブスペイン",
+    "country_code": "TT",
+    "country_name": "トリニダード・トバゴ"
+  },
+  {
+    "id": "Pacific/Efate",
+    "name": "ポートビラ",
+    "country_code": "VU",
+    "country_name": "バヌアツ"
+  },
+  {
+    "id": "Pacific/Port_Moresby",
+    "name": "ポートモレスビー",
+    "country_code": "PG",
+    "country_name": "パプアニューギニア"
+  },
+  {
+    "id": "America/Portland",
+    "name": "ポートランド",
+    "country_code": "US",
+    "country_name": "アメリカ"
+  },
+  {
+    "id": "Indian/Mauritius",
+    "name": "ポートルイス",
+    "country_code": "MU",
+    "country_name": "モーリシャス"
+  },
+  {
+    "id": "America/Boa_Vista",
+    "name": "ボア・ヴィスタ",
+    "country_code": "BR",
+    "country_name": "ブラジル"
+  },
+  {
+    "id": "America/Bogota",
+    "name": "ボゴタ",
+    "country_code": "CO",
+    "country_name": "コロンビア"
+  },
+  {
+    "id": "America/Boston",
+    "name": "ボストン",
+    "country_code": "US",
+    "country_name": "アメリカ"
+  },
+  {
+    "id": "Europe/Podgorica",
+    "name": "ポドゴリツァ",
+    "country_code": "ME",
+    "country_name": "モンテネグロ"
+  },
+  {
+    "id": "Pacific/Honolulu",
+    "name": "ホノルル（ハワイ）",
+    "country_code": "US",
+    "country_name": "アメリカ"
+  },
+  {
+    "id": "Australia/Hobart",
+    "name": "ホバート",
+    "country_code": "AU",
+    "country_name": "オーストラリア"
+  },
+  {
+    "id": "America/Porto_Alegre",
+    "name": "ポルト・アレグレ",
+    "country_code": "BR",
+    "country_name": "ブラジル"
+  },
+  {
+    "id": "Europe/Bordeaux",
+    "name": "ボルドー",
+    "country_code": "FR",
+    "country_name": "フランス"
+  },
+  {
+    "id": "America/Port-au-Prince",
+    "name": "ポルトープランス",
+    "country_code": "HT",
+    "country_name": "ハイチ"
+  },
+  {
+    "id": "Africa/Porto-Novo",
+    "name": "ポルトノボ",
+    "country_code": "BJ",
+    "country_name": "ベナン"
+  },
+  {
+    "id": "America/Whitehorse",
+    "name": "ホワイトホース",
+    "country_code": "CA",
+    "country_name": "カナダ"
+  },
+  {
+    "id": "America/Miami",
+    "name": "マイアミ",
+    "country_code": "US",
+    "country_name": "アメリカ"
+  },
+  {
+    "id": "Pacific/Maui",
+    "name": "マウイ島",
+    "country_code": "US",
+    "country_name": "アメリカ"
+  },
+  {
+    "id": "Asia/Macau",
+    "name": "マカオ",
+    "country_code": "MO",
+    "country_name": "マカオ"
+  },
+  {
+    "id": "Asia/Magadan",
+    "name": "マガダン",
+    "country_code": "RU",
+    "country_name": "ロシア"
+  },
+  {
+    "id": "Asia/Muscat",
+    "name": "マスカット",
+    "country_code": "OM",
+    "country_name": "オマーン"
+  },
+  {
+    "id": "America/Maceio",
+    "name": "マセイオ",
+    "country_code": "BR",
+    "country_name": "ブラジル"
+  },
+  {
+    "id": "Africa/Maseru",
+    "name": "マセル",
+    "country_code": "LS",
+    "country_name": "レソト"
+  },
+  {
+    "id": "Europe/Madrid",
+    "name": "マドリード",
+    "country_code": "ES",
+    "country_name": "スペイン"
+  },
+  {
+    "id": "Asia/Bahrain",
+    "name": "マナーマ",
+    "country_code": "BH",
+    "country_name": "バーレーン"
+  },
+  {
+    "id": "America/Manaus",
+    "name": "マナウス",
+    "country_code": "BR",
+    "country_name": "ブラジル"
+  },
+  {
+    "id": "America/Managua",
+    "name": "マナグア",
+    "country_code": "NI",
+    "country_name": "ニカラグア"
+  },
+  {
+    "id": "Asia/Manila",
+    "name": "マニラ",
+    "country_code": "PH",
+    "country_name": "フィリピン"
+  },
+  {
+    "id": "Africa/Maputo",
+    "name": "マプト",
+    "country_code": "MZ",
+    "country_name": "モザンビーク"
+  },
+  {
+    "id": "Indian/Mahe",
+    "name": "マヘ島",
+    "country_code": "SC",
+    "country_name": "セーシェル"
+  },
+  {
+    "id": "Africa/Malabo",
+    "name": "マラボ",
+    "country_code": "GQ",
+    "country_name": "赤道ギニア"
+  },
+  {
+    "id": "Europe/Marseille",
+    "name": "マルセイユ",
+    "country_code": "FR",
+    "country_name": "フランス"
+  },
+  {
+    "id": "Europe/Malta",
+    "name": "マルタ",
+    "country_code": "MT",
+    "country_name": "マルタ"
+  },
+  {
+    "id": "Indian/Maldives",
+    "name": "マレ島",
+    "country_code": "MV",
+    "country_name": "モルディブ"
+  },
+  {
+    "id": "Europe/Manchester",
+    "name": "マンチェスター",
+    "country_code": "GB",
+    "country_name": "イギリス"
+  },
+  {
+    "id": "America/Minneapolis",
+    "name": "ミネアポリス",
+    "country_code": "US",
+    "country_name": "アメリカ"
+  },
+  {
+    "id": "Europe/Munich",
+    "name": "ミュンヘン",
+    "country_code": "DE",
+    "country_name": "ドイツ"
+  },
+  {
+    "id": "Europe/Milano",
+    "name": "ミラノ",
+    "country_code": "IT",
+    "country_name": "イタリア "
+  },
+  {
+    "id": "Europe/Minsk",
+    "name": "ミンスク",
+    "country_code": "BY",
+    "country_name": "ベラルーシ"
+  },
+  {
+    "id": "Africa/Mbabane",
+    "name": "ムババーネ",
+    "country_code": "SZ",
+    "country_name": "スワジランド"
+  },
+  {
+    "id": "Asia/Mumbai",
+    "name": "ムンバイ",
+    "country_code": "IN",
+    "country_name": "インド"
+  },
+  {
+    "id": "America/Mexico_City",
+    "name": "メキシコシティ",
+    "country_code": "MX",
+    "country_name": "メキシコ"
+  },
+  {
+    "id": "Asia/Mecca",
+    "name": "メッカ",
+    "country_code": "SA",
+    "country_name": "サウジアラビア"
+  },
+  {
+    "id": "America/Merida",
+    "name": "メリダ",
+    "country_code": "MX",
+    "country_name": "メキシコ"
+  },
+  {
+    "id": "Australia/Melbourne",
+    "name": "メルボルン",
+    "country_code": "AU",
+    "country_name": "オーストラリア"
+  },
+  {
+    "id": "America/Argentina/Mendoza",
+    "name": "メンドーサ",
+    "country_code": "AR",
+    "country_name": "アルゼンチン"
+  },
+  {
+    "id": "America/Memphis",
+    "name": "メンフィス",
+    "country_code": "US",
+    "country_name": "アメリカ"
+  },
+  {
+    "id": "Africa/Mogadishu",
+    "name": "モガディシュ",
+    "country_code": "SO",
+    "country_name": "ソマリア"
+  },
+  {
+    "id": "Europe/Moscow",
+    "name": "モスクワ",
+    "country_code": "RU",
+    "country_name": "ロシア"
+  },
+  {
+    "id": "Europe/Monaco",
+    "name": "モナコ",
+    "country_code": "MC",
+    "country_name": "モナコ"
+  },
+  {
+    "id": "Indian/Comoro",
+    "name": "モロニ",
+    "country_code": "KM",
+    "country_name": "コモロ"
+  },
+  {
+    "id": "America/Montevideo",
+    "name": "モンテビデオ",
+    "country_code": "UY",
+    "country_name": "ウルグアイ"
+  },
+  {
+    "id": "America/Monterrey",
+    "name": "モンテレー",
+    "country_code": "MX",
+    "country_name": "メキシコ"
+  },
+  {
+    "id": "America/Montreal",
+    "name": "モントリオール",
+    "country_code": "CA",
+    "country_name": "カナダ"
+  },
+  {
+    "id": "Africa/Monrovia",
+    "name": "モンロビア",
+    "country_code": "LR",
+    "country_name": "リベリア"
+  },
+  {
+    "id": "Asia/Yakutsk",
+    "name": "ヤクーツク",
+    "country_code": "RU",
+    "country_name": "ロシア"
+  },
+  {
+    "id": "Asia/Yangon",
+    "name": "ヤンゴン",
+    "country_code": "MM",
+    "country_name": "ミャンマー"
+  },
+  {
+    "id": "Africa/Johannesburg",
+    "name": "ヨハネスブルグ",
+    "country_code": "ZA",
+    "country_name": "南アフリカ"
+  },
+  {
+    "id": "Africa/Lagos",
+    "name": "ラゴス",
+    "country_code": "NG",
+    "country_name": "ナイジェリア"
+  },
+  {
+    "id": "America/Las_Vegas",
+    "name": "ラスベガス",
+    "country_code": "US",
+    "country_name": "アメリカ"
+  },
+  {
+    "id": "America/La_Paz",
+    "name": "ラパス",
+    "country_code": "BO",
+    "country_name": "ボリビア"
+  },
+  {
+    "id": "Asia/Lahore",
+    "name": "ラホール",
+    "country_code": "PK",
+    "country_name": "パキスタン"
+  },
+  {
+    "id": "Africa/Libreville",
+    "name": "リーブルヴィル",
+    "country_code": "GA",
+    "country_name": "ガボン"
+  },
+  {
+    "id": "Europe/Lille",
+    "name": "リール",
+    "country_code": "FR",
+    "country_name": "フランス"
+  },
+  {
+    "id": "Europe/Liverpool",
+    "name": "リヴァプール",
+    "country_code": "GB",
+    "country_name": "イギリス"
+  },
+  {
+    "id": "America/Rio_de_Janeiro",
+    "name": "リオデジャネイロ",
+    "country_code": "BR",
+    "country_name": "ブラジル"
+  },
+  {
+    "id": "America/Rio_Branco",
+    "name": "リオブランコ",
+    "country_code": "BR",
+    "country_name": "ブラジル"
+  },
+  {
+    "id": "Europe/Riga",
+    "name": "リガ",
+    "country_code": "LV",
+    "country_name": "ラトビア"
+  },
+  {
+    "id": "Europe/Lisbon",
+    "name": "リスボン",
+    "country_code": "PT",
+    "country_name": "ポルトガル"
+  },
+  {
+    "id": "America/Lima",
+    "name": "リマ",
+    "country_code": "PE",
+    "country_name": "ペルー"
+  },
+  {
+    "id": "Asia/Riyadh",
+    "name": "リヤド",
+    "country_code": "SA",
+    "country_name": "サウジアラビア"
+  },
+  {
+    "id": "Europe/Ljubljana",
+    "name": "リュブリャナ",
+    "country_code": "SI",
+    "country_name": "スロベニア"
+  },
+  {
+    "id": "Europe/Lyon",
+    "name": "リヨン",
+    "country_code": "FR",
+    "country_name": "フランス"
+  },
+  {
+    "id": "Africa/Luanda",
+    "name": "ルアンダ",
+    "country_code": "AO",
+    "country_name": "アンゴラ"
+  },
+  {
+    "id": "America/Kentucky/Louisville",
+    "name": "ルイビル",
+    "country_code": "US",
+    "country_name": "アメリカ"
+  },
+  {
+    "id": "Europe/Luxembourg",
+    "name": "ルクセンブルク",
+    "country_code": "LU",
+    "country_name": "ルクセンブルク"
+  },
+  {
+    "id": "Africa/Luxor",
+    "name": "ルクソール",
+    "country_code": "EG",
+    "country_name": "エジプト"
+  },
+  {
+    "id": "Africa/Lusaka",
+    "name": "ルサカ",
+    "country_code": "ZM",
+    "country_name": "ザンビア"
+  },
+  {
+    "id": "Africa/Lubumbashi",
+    "name": "ルブンバシ",
+    "country_code": "CD",
+    "country_name": "コンゴ民主共和国"
+  },
+  {
+    "id": "Atlantic/Reykjavik",
+    "name": "レイキャビク",
+    "country_code": "IS",
+    "country_name": "アイスランド"
+  },
+  {
+    "id": "America/Recife",
+    "name": "レシフェ",
+    "country_code": "BR",
+    "country_name": "ブラジル"
+  },
+  {
+    "id": "America/Regina",
+    "name": "レジャイナ",
+    "country_code": "CA",
+    "country_name": "カナダ"
+  },
+  {
+    "id": "Europe/Rome",
+    "name": "ローマ",
+    "country_code": "IT",
+    "country_name": "イタリア "
+  },
+  {
+    "id": "America/Los_Angeles",
+    "name": "ロサンゼルス",
+    "country_code": "US",
+    "country_name": "アメリカ"
+  },
+  {
+    "id": "Europe/Rostov-on-Don",
+    "name": "ロストフ・ナ・ドヌ",
+    "country_code": "RU",
+    "country_name": "ロシア"
+  },
+  {
+    "id": "Africa/Lome",
+    "name": "ロメ",
+    "country_code": "TG",
+    "country_name": "トーゴ"
+  },
+  {
+    "id": "Europe/London",
+    "name": "ロンドン",
+    "country_code": "GB",
+    "country_name": "イギリス"
+  },
+  {
+    "id": "Africa/Ouagadougou",
+    "name": "ワガドゥグー",
+    "country_code": "BF",
+    "country_name": "ブルキナファソ"
+  },
+  {
+    "id": "America/Washington_DC",
+    "name": "ワシントンD.C.",
+    "country_code": "US",
+    "country_name": "アメリカ"
+  },
+  {
+    "id": "Europe/Warsaw",
+    "name": "ワルシャワ",
+    "country_code": "PL",
+    "country_name": "ポーランド"
+  },
+  {
+    "id": "Africa/Ndjamena",
+    "name": "ンジャメナ",
+    "country_code": "TD",
+    "country_name": "チャド"
+  },
+  {
+    "id": "Asia/Sanya",
+    "name": "三亜（ハイナン島）",
+    "country_code": "CN",
+    "country_name": "中国"
+  },
+  {
+    "id": "Asia/Shanghai",
+    "name": "上海",
+    "country_code": "CN",
+    "country_name": "中国"
+  },
+  {
+    "id": "Asia/Beijing",
+    "name": "北京",
+    "country_code": "CN",
+    "country_name": "中国"
+  },
+  {
+    "id": "Asia/Taipei",
+    "name": "台北",
+    "country_code": "TW",
+    "country_name": "台湾"
+  },
+  {
+    "id": "Asia/Dalian",
+    "name": "大連",
+    "country_code": "CN",
+    "country_name": "中国"
+  },
+  {
+    "id": "Asia/Tianjin",
+    "name": "天津",
+    "country_code": "CN",
+    "country_name": "中国"
+  },
+  {
+    "id": "Asia/Pyongyang",
+    "name": "平壌",
+    "country_code": "KP",
+    "country_name": "北朝鮮"
+  },
+  {
+    "id": "Asia/Pyeongchang",
+    "name": "平昌",
+    "country_code": "KR",
+    "country_name": "韓国"
+  },
+  {
+    "id": "Asia/Guangzhou",
+    "name": "広州",
+    "country_code": "CN",
+    "country_name": "中国"
+  },
+  {
+    "id": "Asia/Chengdu",
+    "name": "成都",
+    "country_code": "CN",
+    "country_name": "中国"
+  },
+  {
+    "id": "Asia/Tokyo",
+    "name": "東京",
+    "country_code": "JP",
+    "country_name": "日本"
+  },
+  {
+    "id": "Asia/Wuhan",
+    "name": "武漢",
+    "country_code": "CN",
+    "country_name": "中国"
+  },
+  {
+    "id": "Asia/Jeju",
+    "name": "済州島",
+    "country_code": "KR",
+    "country_name": "韓国"
+  },
+  {
+    "id": "Asia/Xian",
+    "name": "西安",
+    "country_code": "CN",
+    "country_name": "中国"
+  },
+  {
+    "id": "Asia/Chongqing",
+    "name": "重慶",
+    "country_code": "CN",
+    "country_name": "中国"
+  },
+  {
+    "id": "Asia/Busan",
+    "name": "釜山",
+    "country_code": "KR",
+    "country_name": "韓国"
+  },
+  {
+    "id": "Asia/Qingdao",
+    "name": "青島",
+    "country_code": "CN",
+    "country_name": "中国"
+  },
+  {
+    "id": "Asia/Hong_Kong",
+    "name": "香港",
+    "country_code": "HK",
+    "country_name": "香港"
+  }
+]

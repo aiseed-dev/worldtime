@@ -1,0 +1,42 @@
+{
+  "country_code": "NZ",
+  "name_en": "New Zealand",
+  "name_ja": "ニュージーランド",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        43200000,
+        46800000
+      ],
+      "hasDst": true,
+      "end": 1775347200000,
+      "next_end": 1790463600000,
+      "timezones": [
+        {
+          "name": "Pacific/Auckland",
+          "coordinates": "-3652+17446",
+          "comment": "most of New Zealand"
+        }
+      ]
+    },
+    {
+      "comment": "",
+      "offset": [
+        45900000,
+        49500000
+      ],
+      "hasDst": true,
+      "end": 1775344500000,
+      "next_end": 1790460900000,
+      "timezones": [
+        {
+          "name": "Pacific/Chatham",
+          "coordinates": "-4357-17633",
+          "comment": "Chatham Islands"
+        }
+      ]
+    }
+  ]
+}

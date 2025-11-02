@@ -1,0 +1,24 @@
+{
+  "country_code": "QA",
+  "name_en": "Qatar",
+  "name_ja": "カタール",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        10800000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Asia/Qatar",
+          "coordinates": "+2517+05132",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "country_code": "ME",
+  "name_en": "Montenegro",
+  "name_ja": "モンテネグロ",
+  "country_comment": "サマータイムは、EU（欧州連合）にあわせて、実施されています。\n開始日: 3月の最終日曜日 （この日の早朝に時計を1時間進めます）\n終了日: 10月の最終日曜日 （この日の早朝に時計を1時間戻します）",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        3600000,
+        7200000
+      ],
+      "hasDst": true,
+      "end": 1761476400000,
+      "next_end": 1774778400000,
+      "timezones": [
+        {
+          "name": "Europe/Podgorica",
+          "coordinates": "+4226+01916",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

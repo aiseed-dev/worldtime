@@ -1,0 +1,24 @@
+{
+  "country_code": "CK",
+  "name_en": "Cook Islands",
+  "name_ja": "クック諸島",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        -36000000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Pacific/Rarotonga",
+          "coordinates": "-2114-15946",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

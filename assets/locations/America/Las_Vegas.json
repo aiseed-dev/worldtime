@@ -1,0 +1,14 @@
+{
+  "id": "America/Las_Vegas",
+  "timezone": "America/Los_Angeles",
+  "name": "ラスベガス",
+  "name_en": "Las_Vegas",
+  "country_code": "US",
+  "country_name": "アメリカ",
+  "state_name": "NV",
+  "lat": 36.176,
+  "lon": -115.137,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

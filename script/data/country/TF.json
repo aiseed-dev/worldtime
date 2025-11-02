@@ -1,0 +1,24 @@
+{
+  "country_code": "TF",
+  "name_en": "French S. Terr.",
+  "name_ja": "フランス領南方・南極地域",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        18000000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Indian/Kerguelen",
+          "coordinates": "-492110+0701303",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

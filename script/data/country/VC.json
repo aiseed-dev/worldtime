@@ -1,0 +1,24 @@
+{
+  "country_code": "VC",
+  "name_en": "St Vincent",
+  "name_ja": "セントビンセントおよびグレナディーン諸島",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        -14400000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "America/St_Vincent",
+          "coordinates": "+1309-06114",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

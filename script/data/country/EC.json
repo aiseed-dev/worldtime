@@ -1,0 +1,40 @@
+{
+  "country_code": "EC",
+  "name_en": "Ecuador",
+  "name_ja": "エクアドル",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        -18000000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "America/Guayaquil",
+          "coordinates": "-0210-07950",
+          "comment": "Ecuador (mainland)"
+        }
+      ]
+    },
+    {
+      "comment": "",
+      "offset": [
+        -21600000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Pacific/Galapagos",
+          "coordinates": "-0054-08936",
+          "comment": "Galapagos Islands"
+        }
+      ]
+    }
+  ]
+}

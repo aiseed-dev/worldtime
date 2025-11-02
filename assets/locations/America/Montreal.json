@@ -1,0 +1,14 @@
+{
+  "id": "America/Montreal",
+  "timezone": "America/Toronto",
+  "name": "モントリオール",
+  "name_en": "Montreal",
+  "country_code": "CA",
+  "country_name": "カナダ",
+  "state_name": "QC",
+  "lat": 45.51667,
+  "lon": -73.56667,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}
