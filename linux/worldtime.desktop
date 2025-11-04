@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=世界の時間
+Name[ja]=世界の時間
+Name[en]=World Time
+Comment=World clock and timezone converter
+Comment[ja]=世界時計とタイムゾーン変換
+Exec=worldtime
+Icon=worldtime
+Terminal=false
+Categories=Utility;Clock;
+Keywords=clock;time;timezone;world;
