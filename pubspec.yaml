@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.0.0+1
+version: 1.0.0+2
 
 environment:
   sdk: ^3.9.2
@@ -60,30 +60,33 @@ dev_dependencies:
 flutter_launcher_icons:
   android: true
   ios: true
-  image_path: "assets/icon/app_icon.png"
 
-  # Androidアダプティブアイコン（推奨）
-  adaptive_icon_foreground: "assets/icon/app_icon.png"
-  adaptive_icon_background: "#FFFFFF"
+  # Android用：透明背景 + 青い背景色を指定
+  image_path: "assets/icon/app_icon_ios.png"
+  adaptive_icon_foreground: "assets/icon/app_icon_android.png"
+  adaptive_icon_background: "#2196F3"
+
+  # iOS用：青背景が既に含まれているPNGを使用
+  image_path_ios: "assets/icon/app_icon_ios.png"
 
   # デスクトップ対応（追加）
   windows:
     generate: true
-    image_path: "assets/icon/app_icon.png"
+    image_path: "assets/icon/app_icon_ios.png"
     icon_size: 48  # 48, 64, 128, 256 などが選べる
 
   macos:
     generate: true
-    image_path: "assets/icon/app_icon.png"
+    image_path: "assets/icon/app_icon_ios.png"
 
   linux:
     generate: true
-    image_path: "assets/icon/app_icon.png"
+    image_path: "assets/icon/app_icon_ios.png"
 
 # スプラッシュスクリーン設定（ファイルの最後に追加）
 flutter_native_splash:
   # 背景色
-  color: "#2D3748"  # 白色背景
+  color: "#2D3748"
 
   # 中央に表示する画像（時計アイコンなど）
   image: assets/icon/app_icon.png

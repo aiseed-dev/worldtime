@@ -1,4 +1,5 @@
 /// 国別詳細画面 Country_detail_screen.dart
+library;
 import 'dart:convert';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter/material.dart';
@@ -100,7 +101,7 @@ class _CountryDetailScreenState extends State<CountryDetailScreen> {
             comment: group['comment'] ?? '',
             hasDst: group['hasDst'] ?? false,
           );
-        }).toList(),
+        }),
       ],
     );
   }
@@ -181,7 +182,7 @@ class _CountryDetailScreenState extends State<CountryDetailScreen> {
                 ),
               ),
             );
-          }).toList(),
+          }),
         ],
       ),
     );
@@ -267,12 +268,12 @@ class _CountryDetailScreenState extends State<CountryDetailScreen> {
                           ],
                         ),
                       );
-                    }).toList(),
+                    }),
                   ],
                 ),
               ),
             );
-          }).toList(),
+          }),
         ],
       ),
     );

@@ -62,9 +62,9 @@ class _AnalogClockWidgetState extends State<AnalogClockWidget> with LifecycleObs
       // timezone パッケージを使用して時刻を計算
       final location = tz.getLocation(widget.timezone);
       final tzInstant = location.lookupTimeZone(DateTime.now().millisecondsSinceEpoch);
-      final new_abbr = tzInstant.timeZone.abbreviation;
-      if (_abbr != new_abbr) {
-        _abbr = new_abbr;
+      final newAbbr = tzInstant.timeZone.abbreviation;
+      if (_abbr != newAbbr) {
+        _abbr = newAbbr;
         setState(() {
           _currentTime = tz.TZDateTime.now(location);
         });

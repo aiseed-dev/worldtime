@@ -105,11 +105,11 @@ Map<String, dynamic> caliculateTransitions(List<tz.Location> locs) {
       baseLoc,
       baseInstant.end - 1,
     );
-    final dt_next = tz.TZDateTime.fromMillisecondsSinceEpoch(
+    final dtNext = tz.TZDateTime.fromMillisecondsSinceEpoch(
       baseLoc,
       baseInstant.end,
     );
-    if (dt.day == dt_next.day) {
+    if (dt.day == dtNext.day) {
       final start = tz.TZDateTime(
         baseLoc,
         dt.year,
@@ -163,9 +163,9 @@ Map<String, dynamic> caliculateTransitions(List<tz.Location> locs) {
       final end2 =
           tz.TZDateTime(
             baseLoc,
-            dt_next.year,
-            dt_next.month,
-            dt_next.day,
+            dtNext.year,
+            dtNext.month,
+            dtNext.day,
             23,
             59,
             59,
@@ -202,8 +202,8 @@ List<List<Cell>> caliculateCell(Transition transition, List<tz.Location> locs){
   final List<int> h = [];
   final List<int> m = [];
   final List<int> t = [];
-  final List<int> next_h = [];
-  final List<int> next_m = [];
+  final List<int> nextH = [];
+  final List<int> nextM = [];
   final start = transition.start;
   final end = transition.end;
   final tableItem = transition.tableItem;
@@ -221,16 +221,16 @@ List<List<Cell>> caliculateCell(Transition transition, List<tz.Location> locs){
       final dm = (tableItem[i] - start) ~/ (60 * 1000);
       final dtt = start + ((dm + 59) ~/ 60) * 60 * 60 * 1000;
       t.add(dtt);
-      final next_dt = tz.TZDateTime.fromMillisecondsSinceEpoch(locs[i], dtt);
-      next_h.add(next_dt.hour);
-      next_m.add(next_dt.minute);
-      if (next_dt.minute > 0) {
+      final nextDt = tz.TZDateTime.fromMillisecondsSinceEpoch(locs[i], dtt);
+      nextH.add(nextDt.hour);
+      nextM.add(nextDt.minute);
+      if (nextDt.minute > 0) {
         hasMinuteOffset = true;
       }
     } else {
       t.add(0);
-      next_h.add(0);
-      next_m.add(0);
+      nextH.add(0);
+      nextM.add(0);
     }
   }
   for (int i = 0; i < locs.length; i++){
@@ -240,8 +240,8 @@ List<List<Cell>> caliculateCell(Transition transition, List<tz.Location> locs){
     for (int j = start; j < end; j += 60 * 60 * 1000){
       bool isTransition = false;
       if (j == t[i]) {
-        hour = next_h[i];
-        minute = hasMinuteOffset ? ':${next_m[i].toString().padLeft(2, '0')}' : '';
+        hour = nextH[i];
+        minute = hasMinuteOffset ? ':${nextM[i].toString().padLeft(2, '0')}' : '';
         isTransition = true;
       }
       final isDaytime = 8 <= hour && hour < 18;

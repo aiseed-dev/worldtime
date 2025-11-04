@@ -21,12 +21,18 @@ def kaiten():
 
 def main():
     cairosvg.svg2png(
-        url='時計アイコン2.svg',
-        write_to='app_icon.png',
+        url='app_icon_android.svg',
+        write_to='app_icon_android.png',
         output_width=1024,
         output_height=1024,
-        background_color='transparent'  # 背景透過を維持
     )
+    cairosvg.svg2png(
+        url='app_icon_iphone.svg',
+        write_to='app_icon_iphone.png',
+        output_width=1024,
+        output_height=1024,
+    )
+
 
 if __name__ == '__main__':
     main()

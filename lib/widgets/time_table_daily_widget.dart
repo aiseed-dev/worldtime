@@ -86,10 +86,10 @@ class TimeTableDailyWidget extends StatelessWidget {
                           isDaytime: cellData.isDaytime,
                           isDark: isDark,
                         );
-                      }).toList(),
+                      }),
                     ],
                   );
-                }).toList(),
+                }),
               ],
             ),
           ),

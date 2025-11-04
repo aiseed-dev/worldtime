@@ -116,13 +116,13 @@ class _TimeDifferenceWidgetState extends State<TimeDifferenceWidget> with Lifecy
   }
 
   String _getDiffText() {
-    final local_loc = tz.getLocation(_localTimezone);
-    final localTime = tz.TZDateTime.now(local_loc);
+    final localLoc = tz.getLocation(_localTimezone);
+    final localTime = tz.TZDateTime.now(localLoc);
     if (_locationID == _baseLocationID){
       return DateFormat('MM月dd日(E)', 'ja').format(localTime);
     }
-    final base_loc = tz.getLocation(_baseTimezone);
-    final baseTime = tz.TZDateTime.now(base_loc);
+    final baseLoc = tz.getLocation(_baseTimezone);
+    final baseTime = tz.TZDateTime.now(baseLoc);
     final diff = (localTime.timeZoneOffset - baseTime.timeZoneOffset);
     final dayDiff = localTime.day - baseTime.day;
     return '${getDayDiffText(dayDiff)} ${formatOffsetJA(diff)}';

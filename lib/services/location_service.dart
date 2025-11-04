@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/services.dart';
 import '../models/location_data.dart';
-import 'dart:convert';
 import '../models/searched_location.dart';
 
 /// 地点データを管理するサービス（シングルトン）

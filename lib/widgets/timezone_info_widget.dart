@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
-import 'package:timezone/timezone.dart' as tz;
 import '../mixins/lifecycle_observer_mixin.dart';
 import '../utils/timezone_utils.dart';
 

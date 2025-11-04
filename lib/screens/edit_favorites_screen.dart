@@ -22,7 +22,6 @@ class _EditFavoritesScreenState extends State<EditFavoritesScreen> {
   void _loadFavorites() {
     // 同期処理で取得
     _favorites = FavoriteService.instance.favorites;
-    ;
   }
 
   Future<void> _deleteFavorite(FavoriteData favorite) async {

@@ -181,8 +181,8 @@ String formatOffsetJA(Duration offsetDifference) {
   final minutes = absoluteDifference.inMinutes % 60;
 
   return (minutes == 0)
-      ? '$sign${hours}時間'
-      : '$sign${hours}時間${minutes}分';
+      ? '$sign$hours時間'
+      : '$sign$hours時間$minutes分';
 }
 
 String getDayDiffText(int dayDiff) {
@@ -193,7 +193,7 @@ String getDayDiffText(int dayDiff) {
   } else if (dayDiff == 1) {
     return '明日';
   } else {
-    return '${dayDiff}日差';
+    return '$dayDiff日差';
   }
 }
 

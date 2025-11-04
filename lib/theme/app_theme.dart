@@ -41,11 +41,9 @@ class AppTheme {
       primary: _primaryGray,
       secondary: _accentColor,
       surface: _surfaceLight,
-      background: _lightBg,
       onPrimary: Colors.white,
       onSecondary: Colors.white,
       onSurface: Color(0xFF1A202C),
-      onBackground: Color(0xFF1A202C),
     ),
 
     appBarTheme: AppBarTheme(
@@ -168,11 +166,9 @@ class AppTheme {
       primary: Color(0xFF90CDF4),
       secondary: Color(0xFF63B3ED),
       surface: _surfaceDark,
-      background: _darkBg,
       onPrimary: Color(0xFF1A202C),
       onSecondary: Color(0xFF1A202C),
       onSurface: Color(0xFFF7FAFC),
-      onBackground: Color(0xFFF7FAFC),
     ),
 
     appBarTheme: AppBarTheme(

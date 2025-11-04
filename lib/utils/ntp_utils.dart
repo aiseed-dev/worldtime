@@ -1,4 +1,3 @@
-import 'dart:io';
 import 'package:ntp/ntp.dart';
 
 /// NTPチェック結果
@@ -33,7 +32,7 @@ class NtpCheckResult {
       return '${offsetMs > 0 ? '遅れています' : '進んでいます'}: ${absMs}ms';
     } else {
       final seconds = (absMs / 1000).toStringAsFixed(1);
-      return '${offsetMs > 0 ? '遅れています' : '進んでいます'}: ${seconds}秒';
+      return '${offsetMs > 0 ? '遅れています' : '進んでいます'}: $seconds秒';
     }
   }
 }
@@ -73,7 +72,7 @@ Future<NtpCheckResult> checkTimeAccuracy({
     success: false,
     offsetMs: 0,
     rttMs: 0,
-    errorMessage: 'NTPサーバーに接続できませんでした\n（${maxRetries}回リトライしました）',
+    errorMessage: 'NTPサーバーに接続できませんでした\n（$maxRetries回リトライしました）',
     serverUsed: '',
   );
 }
