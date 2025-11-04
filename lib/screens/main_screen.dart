@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'world_clock_screen.dart';
 import 'location_search_screen.dart';
 import 'country_list_screen.dart';
+import 'alarm_list_screen.dart';
 
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
@@ -48,6 +49,7 @@ class _MainScreenState extends State<MainScreen> with SingleTickerProviderStateM
           Tab(icon: Icon(Icons.schedule), text: '世界時計'),
           Tab(icon: Icon(Icons.location_city), text: '主要都市'),
           Tab(icon: Icon(Icons.public), text: '国別情報'),
+          Tab(icon: Icon(Icons.alarm), text: 'アラーム'),
         ],
       ),
     );
