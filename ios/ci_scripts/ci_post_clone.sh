@@ -86,8 +86,9 @@ fi
 # 10. CocoaPodsの依存関係を更新
 echo ""
 echo "📦 Installing CocoaPods dependencies..."
-cd ios
-pod repo update || echo "⚠️ Pod repo update failed, continuing..."
+# 重要: リポジトリのルートから ios ディレクトリに移動
+cd "$CI_WORKSPACE/ios"
+echo "📂 CocoaPods directory: $(pwd)"
 pod install --repo-update
 echo "✅ CocoaPods dependencies installed"
 
