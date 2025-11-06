@@ -1,5 +1,6 @@
 // lib/screens/edit_favorites_screen.dart
 import 'package:flutter/material.dart';
+import '../models/favorite_data.dart';
 import '../services/favorite_service.dart';
 
 /// お気に入り編集画面

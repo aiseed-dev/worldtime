@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../models/favorite_data.dart';
 import '../services/favorite_service.dart';
 import '../services/location_service.dart';
 import '../main.dart';

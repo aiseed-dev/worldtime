@@ -8,11 +8,17 @@ import 'infinite_slider_widget.dart';
 class TimeConverterWidget extends StatefulWidget {
   final List<String> names;      // 地点名リスト
   final List<String> timezones;  // タイムゾーンリスト
+  final int? initialMillis;      // 初期時刻（オプション）
+  final Function(int)? onTimeChanged; // 時刻変更のコールバック（アラーム用）
+  final String? title;
 
   const TimeConverterWidget({
     super.key,
     required this.names,
     required this.timezones,
+    this.initialMillis,
+    this.onTimeChanged,
+    this.title,
   }) : assert(names.length == timezones.length, 'names and timezones must have the same length');
 
   @override
@@ -26,8 +32,8 @@ class _TimeConverterWidgetState extends State<TimeConverterWidget> {
 
   @override
   void initState() {
-    super.initState();
-    _millisecondFromEpoch = DateTime.now().millisecondsSinceEpoch;
+    // initialMillisが指定されていればそれを使用、なければ現在時刻
+    _millisecondFromEpoch = widget.initialMillis ?? DateTime.now().millisecondsSinceEpoch;
     _initializeTimezones();
   }
 
@@ -39,6 +45,15 @@ class _TimeConverterWidgetState extends State<TimeConverterWidget> {
       debugPrint('Error initializing timezones: $e');
       _hasError = true;
     }
+  }
+
+  /// 時刻を更新し、コールバックを呼ぶ
+  void _updateTime(int newMillis) {
+    setState(() {
+      _millisecondFromEpoch = newMillis;
+    });
+    // コールバックが設定されていれば呼ぶ（アラーム作成時など）
+    widget.onTimeChanged?.call(newMillis);
   }
 
   /// カレンダーで時刻を選択
@@ -80,9 +95,7 @@ class _TimeConverterWidgetState extends State<TimeConverterWidget> {
       time.minute,
     );
 
-    setState(() {
-      _millisecondFromEpoch = selectedTime.millisecondsSinceEpoch;
-    });
+    _updateTime(selectedTime.millisecondsSinceEpoch);
   }
 
   /// テキストフィールドから時刻を編集
@@ -140,9 +153,8 @@ class _TimeConverterWidgetState extends State<TimeConverterWidget> {
         parsedTime.minute,
       );
 
-      setState(() {
-        _millisecondFromEpoch = selectedTime.millisecondsSinceEpoch;
-      });
+      _updateTime(selectedTime.millisecondsSinceEpoch);
+
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
@@ -156,9 +168,7 @@ class _TimeConverterWidgetState extends State<TimeConverterWidget> {
     const pixelsPerMinute = 1.0;
     final millisecondFromEpoch = _millisecondFromEpoch + (offsetPixels / pixelsPerMinute).toInt() * 60 * 1000;
     final roundedMillisecondsFromEpoch = millisecondFromEpoch ~/ (5 * 60 * 1000) * (5 * 60 * 1000);
-    setState(() {
-      _millisecondFromEpoch = roundedMillisecondsFromEpoch;
-    });
+    _updateTime(roundedMillisecondsFromEpoch);
   }
 
   @override
@@ -189,13 +199,15 @@ class _TimeConverterWidgetState extends State<TimeConverterWidget> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  '時差計算',
-                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                    fontWeight: FontWeight.bold,
+                if (widget.title != null) ...[
+                  Text(
+                    widget.title!,
+                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
-                ),
-                const SizedBox(height: 16),
+                  const SizedBox(height: 16),
+                ],
                 ListView.separated(
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),

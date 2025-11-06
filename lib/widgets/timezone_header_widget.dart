@@ -3,7 +3,7 @@ import 'dart:async';
 import 'dart:io' show Platform;
 import 'package:intl/intl.dart';
 import 'package:flutter/material.dart';
-import '../services/favorite_service.dart';
+import '../models/favorite_data.dart';
 import '../mixins/lifecycle_observer_mixin.dart';
 import '../theme/app_theme.dart';
 import '../utils/timezone_utils.dart';

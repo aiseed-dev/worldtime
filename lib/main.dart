@@ -4,6 +4,7 @@ import 'package:worldtime/screens/main_screen.dart';
 import 'services/favorite_service.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'theme/app_theme.dart';
+import 'services/database_helper.dart';
 
 final RouteObserver<PageRoute> routeObserver = RouteObserver<PageRoute>();
 
@@ -18,6 +19,7 @@ void main() async {
   await initializeDateFormatting('ja_JP', null);
   // お気に入りサービスの初期化（SharedPreferences読み込み）
   await FavoriteService.instance.initialize();
+  DatabaseHelper.initializeFfi();
 
   runApp(const MyApp());
 }

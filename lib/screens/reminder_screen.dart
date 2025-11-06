@@ -1,0 +1,441 @@
+// lib/screens/reminder_screen.dart
+import 'dart:async';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:intl/intl.dart';
+import 'package:timezone/timezone.dart' as tz;
+import '../models/reminder.dart';
+import '../services/reminder_service.dart';
+import '../widgets/reminder_form_widget.dart';
+import '../widgets/reminder_detail_widget.dart';
+
+class ReminderScreen extends StatefulWidget {
+  const ReminderScreen({super.key});
+
+  @override
+  State<ReminderScreen> createState() => _ReminderScreenState();
+}
+
+class _ReminderScreenState extends State<ReminderScreen> {
+  final ReminderService _reminderService = ReminderService.instance;
+  bool _isInitialized = false;
+  bool _hasError = false;
+  Timer? _updateTimer;
+  List<Reminder> _reminders = [];
+
+  @override
+  void initState() {
+    super.initState();
+    _initializeService();
+    // 1分ごとに画面を更新
+    _updateTimer = Timer.periodic(const Duration(seconds: 60), (timer) {
+      if (mounted) {
+        _loadReminders();
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _updateTimer?.cancel();
+    super.dispose();
+  }
+
+  Future<void> _initializeService() async {
+    try {
+      await _reminderService.initialize();
+      if (mounted) {
+        await _loadReminders();
+        setState(() {
+          _isInitialized = true;
+        });
+      }
+    } catch (e) {
+      debugPrint('Error initializing ReminderService: $e');
+      if (mounted) {
+        setState(() {
+          _hasError = true;
+          _isInitialized = true;
+        });
+      }
+    }
+  }
+
+  /// リマインダーを読み込み
+  Future<void> _loadReminders() async {
+    try {
+      final reminders = await _reminderService.getAllReminders(ascending: true);
+      if (mounted) {
+        setState(() {
+          _reminders = reminders;
+        });
+      }
+    } catch (e) {
+      debugPrint('Error loading reminders: $e');
+    }
+  }
+
+  /// リマインダー作成画面を表示
+  Future<void> _showCreateReminderDialog() async {
+    final result = await showDialog<bool>(
+      context: context,
+      builder: (context) => const ReminderFormWidget(),
+    );
+
+    if (result == true && mounted) {
+      await _loadReminders();
+    }
+  }
+
+  /// リマインダー編集画面を表示
+  Future<void> _showEditReminderDialog(Reminder reminder) async {
+    final result = await showDialog<bool>(
+      context: context,
+      builder: (context) => ReminderFormWidget(reminder: reminder),
+    );
+
+    if (result == true && mounted) {
+      await _loadReminders();
+    }
+  }
+
+  /// リマインダー詳細を表示
+  void _showReminderDetail(Reminder reminder) {
+    showDialog(
+      context: context,
+      builder: (context) => ReminderDetailWidget(reminder: reminder),
+    );
+  }
+
+  /// リマインダー削除確認
+  Future<void> _confirmDelete(Reminder reminder) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('削除確認'),
+        content: Text('「${reminder.name}」を削除しますか?'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('キャンセル'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text(
+              '削除',
+              style: TextStyle(color: Colors.red),
+            ),
+          ),
+        ],
+      ),
+    );
+
+    if (confirmed == true) {
+      try {
+        await _reminderService.deleteReminder(reminder.eventTimeMillis);
+        if (mounted) {
+          await _loadReminders();
+        }
+      } catch (e) {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text('削除に失敗しました: $e')),
+          );
+        }
+      }
+    }
+  }
+
+  /// テキスト形式でフォーマット
+  String _formatReminderText(Reminder reminder) {
+    final buffer = StringBuffer();
+    buffer.writeln(reminder.name);
+
+    if (reminder.memo != null && reminder.memo!.isNotEmpty) {
+      buffer.writeln(reminder.memo);
+    }
+    buffer.writeln();
+
+    for (final loc in reminder.locations) {
+      try {
+        final tzLocation = tz.getLocation(loc.timezone);
+        final time = tz.TZDateTime.fromMillisecondsSinceEpoch(
+          tzLocation,
+          reminder.eventTimeMillis,
+        );
+        buffer.writeln('${loc.name}: ${DateFormat('yyyy/MM/dd HH:mm').format(time)}');
+      } catch (e) {
+        debugPrint('Error formatting location: $e');
+      }
+    }
+
+    return buffer.toString();
+  }
+
+  /// クリップボードにコピー
+  void _copyToClipboard(Reminder reminder) {
+    final text = _formatReminderText(reminder);
+    Clipboard.setData(ClipboardData(text: text));
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('コピーしました'),
+        duration: Duration(seconds: 2),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    // 初期化中はローディング表示
+    if (!_isInitialized) {
+      return const Scaffold(
+        body: Center(
+          child: CircularProgressIndicator(),
+        ),
+      );
+    }
+
+    // エラーが発生した場合
+    if (_hasError) {
+      return Scaffold(
+        body: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Icon(Icons.error_outline, size: 48, color: Colors.red),
+              const SizedBox(height: 16),
+              const Text(
+                '読み込みに失敗しました',
+                style: TextStyle(fontSize: 16),
+              ),
+              const SizedBox(height: 8),
+              ElevatedButton(
+                onPressed: () {
+                  setState(() {
+                    _isInitialized = false;
+                    _hasError = false;
+                  });
+                  _initializeService();
+                },
+                child: const Text('再試行'),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('リマインダー'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.add),
+            onPressed: _showCreateReminderDialog,
+            tooltip: 'リマインダーを追加',
+          ),
+        ],
+      ),
+      body: _reminders.isEmpty
+          ? _buildEmptyState()
+          : _buildReminderList(_reminders),
+    );
+  }
+
+  /// 空の状態
+  Widget _buildEmptyState() {
+    return Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(
+            Icons.notifications_none,
+            size: 64,
+            color: Colors.grey.shade400,
+          ),
+          const SizedBox(height: 16),
+          Text(
+            'リマインダーがありません',
+            style: TextStyle(
+              fontSize: 18,
+              color: Colors.grey.shade600,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            '右上の「+」ボタンから\nリマインダーを追加できます',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 14,
+              color: Colors.grey.shade500,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// リマインダーリスト
+  Widget _buildReminderList(List<Reminder> reminders) {
+    return ListView.builder(
+      padding: const EdgeInsets.all(16),
+      itemCount: reminders.length,
+      itemBuilder: (context, index) => _buildReminderCard(reminders[index]),
+    );
+  }
+
+  /// リマインダーカード
+  Widget _buildReminderCard(Reminder reminder) {
+    final dateFormat = DateFormat('MM/dd (E) HH:mm', 'ja');
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
+    return Card(
+      margin: const EdgeInsets.only(bottom: 12),
+      child: InkWell(
+        onTap: () => _showReminderDetail(reminder),
+        borderRadius: BorderRadius.circular(8),
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // アイコン
+              Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: reminder.isPast
+                      ? (isDark ? Colors.grey.shade800 : Colors.grey.withOpacity(0.1))
+                      : (isDark ? Colors.blue.shade900 : Colors.blue.shade50),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Icon(
+                  reminder.isPast ? Icons.event_busy : Icons.event_available,
+                  color: reminder.isPast
+                      ? (isDark ? Colors.grey.shade500 : Colors.grey.shade600)
+                      : (isDark ? Colors.blue.shade300 : Colors.blue.shade700),
+                  size: 24,
+                ),
+              ),
+              const SizedBox(width: 16),
+
+              // コンテンツ
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // リマインダー名
+                    Text(
+                      reminder.name,
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.bold,
+                        color: reminder.isPast
+                            ? (isDark ? Colors.grey.shade500 : Colors.grey.shade600)
+                            : null,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+
+                    // 各都市の時刻
+                    ...reminder.locations.map((loc) {
+                      try {
+                        final tzLocation = tz.getLocation(loc.timezone);
+                        final tzTime = tz.TZDateTime.fromMillisecondsSinceEpoch(
+                          tzLocation,
+                          reminder.eventTimeMillis,
+                        );
+                        final isFirst = reminder.locations.indexOf(loc) == 0;
+
+                        return Padding(
+                          padding: const EdgeInsets.only(bottom: 4),
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  loc.name,
+                                  style: TextStyle(
+                                    fontSize: 13,
+                                    fontWeight: isFirst ? FontWeight.w600 : FontWeight.normal,
+                                    color: isFirst
+                                        ? (isDark ? Colors.blue.shade300 : Colors.blue.shade700)
+                                        : Theme.of(context).textTheme.bodyMedium?.color,
+                                  ),
+                                ),
+                              ),
+                              Text(
+                                dateFormat.format(tzTime),
+                                style: TextStyle(
+                                  fontSize: 13,
+                                  fontWeight: isFirst ? FontWeight.w600 : FontWeight.normal,
+                                  color: isFirst
+                                      ? (isDark ? Colors.blue.shade300 : Colors.blue.shade700)
+                                      : Theme.of(context).textTheme.bodyMedium?.color,
+                                ),
+                              ),
+                            ],
+                          ),
+                        );
+                      } catch (e) {
+                        return const SizedBox.shrink();
+                      }
+                    }).toList(),
+                  ],
+                ),
+              ),
+
+              // メニューボタン
+              PopupMenuButton<String>(
+                onSelected: (value) {
+                  switch (value) {
+                    case 'copy':
+                      _copyToClipboard(reminder);
+                      break;
+                    case 'edit':
+                      _showEditReminderDialog(reminder);
+                      break;
+                    case 'delete':
+                      _confirmDelete(reminder);
+                      break;
+                  }
+                },
+                itemBuilder: (context) => [
+                  const PopupMenuItem(
+                    value: 'copy',
+                    child: Row(
+                      children: [
+                        Icon(Icons.copy, size: 20),
+                        SizedBox(width: 8),
+                        Text('コピー'),
+                      ],
+                    ),
+                  ),
+                  const PopupMenuItem(
+                    value: 'edit',
+                    child: Row(
+                      children: [
+                        Icon(Icons.edit, size: 20),
+                        SizedBox(width: 8),
+                        Text('編集'),
+                      ],
+                    ),
+                  ),
+                  const PopupMenuItem(
+                    value: 'delete',
+                    child: Row(
+                      children: [
+                        Icon(Icons.delete, size: 20, color: Colors.red),
+                        SizedBox(width: 8),
+                        Text('削除', style: TextStyle(color: Colors.red)),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../models/favorite_data.dart';
 import '../services/favorite_service.dart';
 import '../widgets/timezone_header_widget.dart';
 import '../widgets/dst_schedule_widget.dart';
@@ -70,6 +71,7 @@ class LocationDetailScreen extends StatelessWidget {
             TimeConverterWidget(
               names: names,
               timezones: timezones,
+              title: "時差変換",
             ),
             const SizedBox(height: 24),
           ],
