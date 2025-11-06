@@ -34,11 +34,11 @@ class Reminder {
       // 過去の場合
       final duration = Duration(milliseconds: -remainingMillis);
       final days = duration.inDays;
-      if (days > 0) return '${days}日前';
+      if (days > 0) return '$days日前';
       final hours = duration.inHours;
-      if (hours > 0) return '${hours}時間前';
+      if (hours > 0) return '$hours時間前';
       final minutes = duration.inMinutes;
-      return '${minutes}分前';
+      return '$minutes分前';
     }
 
     // 未来の場合
@@ -48,11 +48,11 @@ class Reminder {
     final minutes = duration.inMinutes % 60;
 
     if (days > 0) {
-      return '${days}日${hours}時間後';
+      return '$days日$hours時間後';
     } else if (hours > 0) {
-      return '${hours}時間${minutes}分後';
+      return '$hours時間$minutes分後';
     } else {
-      return '${minutes}分後';
+      return '$minutes分後';
     }
   }
 

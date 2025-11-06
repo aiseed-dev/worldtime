@@ -379,7 +379,7 @@ class _ReminderScreenState extends State<ReminderScreen> {
                       } catch (e) {
                         return const SizedBox.shrink();
                       }
-                    }).toList(),
+                    }),
                   ],
                 ),
               ),

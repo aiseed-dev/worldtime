@@ -160,11 +160,11 @@ class NotificationService {
 
     String timeText;
     if (days > 0) {
-      timeText = '${days}日前';
+      timeText = '$days日前';
     } else if (hours > 0) {
-      timeText = '${hours}時間前';
+      timeText = '$hours時間前';
     } else {
-      timeText = '${minutes}分前';
+      timeText = '$minutes分前';
     }
 
     // 最初の場所の時刻を表示

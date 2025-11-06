@@ -39,13 +39,13 @@ class ReminderDetailWidget extends StatelessWidget {
     final weeks = days ~/ 7;
 
     if (weeks > 0) {
-      return '${weeks}週間前';
+      return '$weeks週間前';
     } else if (days > 0) {
-      return '${days}日前';
+      return '$days日前';
     } else if (hours > 0) {
-      return '${hours}時間前';
+      return '$hours時間前';
     } else {
-      return '${minutes}分前';
+      return '$minutes分前';
     }
   }
 
