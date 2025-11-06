@@ -87,7 +87,7 @@ fi
 echo ""
 echo "📦 Installing CocoaPods dependencies..."
 # 重要: リポジトリのルートから ios ディレクトリに移動
-cd "$CI_WORKSPACE/ios"
+cd "/Volumes/workspace/repository/ios"
 echo "📂 CocoaPods directory: $(pwd)"
 pod install --repo-update
 echo "✅ CocoaPods dependencies installed"
