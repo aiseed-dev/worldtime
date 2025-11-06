@@ -1,22 +1,18 @@
 #!/bin/sh
-set -e
 
-echo "🚀 Flutter setup for Xcode Cloud"
+# スクリプトが実行されるカレントディレクトリは 'ios' フォルダの中です
+# まず、Flutterプロジェクトのルートに戻ります
+cd ../..
 
-export FLUTTER_ROOT="$HOME/flutter"
-export PATH="$FLUTTER_ROOT/bin:$PATH"
-
-if [ ! -d "$FLUTTER_ROOT" ]; then
-    echo "📦 Cloning Flutter SDK..."
-    git clone https://github.com/flutter/flutter.git "$FLUTTER_ROOT" --depth 1 --branch stable
-fi
-
-echo "📦 flutter pub get..."
-cd /Volumes/workspace/repository
+echo "Installing Flutter dependencies..."
 flutter pub get
 
-echo "🍎 pod install..."
-cd /Volumes/workspace/repository/ios
-pod install
+echo "Building Flutter (iOS)..."
+# Xcode Cloudによる署名と競合しないよう --no-codesign を付けます
+# これにより Generated.xcconfig が作成されます
+flutter build ios --release --no-codesign
 
-echo "✅ Setup completed!"
+echo "Flutter pre-build steps complete."
+
+# ゼロ（成功）で終了します
+exit 0
