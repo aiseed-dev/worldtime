@@ -3,10 +3,6 @@
     <!-- Android 13+ (API 33+) で通知を表示するために必要 -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
 
-    <!-- 正確なアラームをスケジュールするために必要 -->
-    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
-    <uses-permission android:name="android.permission.USE_EXACT_ALARM"/>
-
     <!-- デバイス再起動後に通知を再スケジュールするために必要 -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
 

@@ -244,7 +244,8 @@ class NotificationService {
         body,
         tzScheduledTime,
         androidDetails,
-        scheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+        // リマインダーなので正確なアラームは不要（バッテリー消耗を抑える）
+        // uiMode: UIMode.Full を指定しない場合、デフォルトでバッテリーに優しいモードが使用される
         payload: payload,
       );
     } else if (Platform.isIOS) {
