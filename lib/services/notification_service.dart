@@ -24,33 +24,29 @@ class NotificationService {
     if (_isInitialized) return;
 
     try {
-      // Android設定
-      const androidSettings = AndroidInitializationSettings('@mipmap/ic_launcher');
+      const androidSettings =
+      AndroidInitializationSettings('@mipmap/ic_launcher');
 
-      // iOS設定
       const iosSettings = DarwinInitializationSettings(
-        requestAlertPermission: true,
-        requestBadgePermission: true,
-        requestSoundPermission: true,
+        requestAlertPermission: false,
+        requestBadgePermission: false,
+        requestSoundPermission: false,
       );
 
-      // macOS設定
       const macOSSettings = DarwinInitializationSettings(
-        requestAlertPermission: true,
-        requestBadgePermission: true,
-        requestSoundPermission: true,
+        requestAlertPermission: false,
+        requestBadgePermission: false,
+        requestSoundPermission: false,
       );
 
-      // Linux設定
       const linuxSettings = LinuxInitializationSettings(
         defaultActionName: 'Open notification',
       );
 
-      // Windows設定
       const windowsSettings = WindowsInitializationSettings(
         appName: 'World Clock',
         appUserModelId: 'com.worldclock.app',
-        guid: 'a8c44d19-8f3f-4d73-9e67-a1e9c4a2b3d4', // アプリ固有のGUID
+        guid: 'a8c44d19-8f3f-4d73-9e67-a1e9c4a2b3d4',
       );
 
       const initSettings = InitializationSettings(
@@ -66,9 +62,9 @@ class NotificationService {
         onDidReceiveNotificationResponse: _onNotificationTapped,
       );
 
-      // 通知権限をリクエスト（iOSとAndroid 13+で必要）
-      if (Platform.isIOS || Platform.isAndroid || Platform.isMacOS) {
-        await _requestPermissions();
+      // Android通知チャンネルを作成
+      if (Platform.isAndroid) {
+        await _createAndroidNotificationChannel();
       }
 
       _isInitialized = true;
@@ -79,41 +75,77 @@ class NotificationService {
     }
   }
 
-  /// 通知権限をリクエスト
-  Future<void> _requestPermissions() async {
-    if (Platform.isIOS) {
-      await _notifications
-          .resolvePlatformSpecificImplementation<
-          IOSFlutterLocalNotificationsPlugin>()
-          ?.requestPermissions(
-        alert: true,
-        badge: true,
-        sound: true,
-      );
-    } else if (Platform.isMacOS) {
-      await _notifications
-          .resolvePlatformSpecificImplementation<
-          MacOSFlutterLocalNotificationsPlugin>()
-          ?.requestPermissions(
-        alert: true,
-        badge: true,
-        sound: true,
-      );
-    } else if (Platform.isAndroid) {
-      final androidPlugin = _notifications
-          .resolvePlatformSpecificImplementation<
-          AndroidFlutterLocalNotificationsPlugin>();
+  /// Android通知チャンネルを作成
+  Future<void> _createAndroidNotificationChannel() async {
+    const channel = AndroidNotificationChannel(
+      'reminder_channel',
+      'リマインダー',
+      description: 'リマインダーの通知を表示します',
+      importance: Importance.high,
+      playSound: true,
+      enableVibration: true,
+    );
 
-      // Android 13+ (API 33+) の場合
-      await androidPlugin?.requestNotificationsPermission();
+    await _notifications
+        .resolvePlatformSpecificImplementation<
+        AndroidFlutterLocalNotificationsPlugin>()
+        ?.createNotificationChannel(channel);
+
+    debugPrint('Android notification channel created');
+  }
+
+  /// 通知権限をリクエスト
+  Future<bool> requestPermissions() async {
+    try {
+      if (Platform.isIOS) {
+        final bool? result = await _notifications
+            .resolvePlatformSpecificImplementation<
+            IOSFlutterLocalNotificationsPlugin>()
+            ?.requestPermissions(
+          alert: true,
+          badge: true,
+          sound: true,
+        );
+        return result ?? false;
+      } else if (Platform.isMacOS) {
+        final bool? result = await _notifications
+            .resolvePlatformSpecificImplementation<
+            MacOSFlutterLocalNotificationsPlugin>()
+            ?.requestPermissions(
+          alert: true,
+          badge: true,
+          sound: true,
+        );
+        return result ?? false;
+      } else if (Platform.isAndroid) {
+        final bool? grantedNotificationPermission = await _notifications
+            .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin>()
+            ?.requestNotificationsPermission();
+
+        if (grantedNotificationPermission != true) {
+          debugPrint('Notification permission denied');
+          return false;
+        }
+
+        // 正確なアラーム権限をリクエスト
+        await _notifications
+            .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin>()
+            ?.requestExactAlarmsPermission();
+
+        return grantedNotificationPermission ?? false;
+      }
+      return true;
+    } catch (e) {
+      debugPrint('Error requesting permissions: $e');
+      return false;
     }
   }
 
   /// 通知がタップされた時の処理
   void _onNotificationTapped(NotificationResponse response) {
     debugPrint('Notification tapped: ${response.payload}');
-    // TODO: リマインダー詳細画面を開く
-    // payloadにはeventTimeMillisが入っている想定
   }
 
   /// リマインダーの通知をスケジュール
@@ -122,16 +154,29 @@ class NotificationService {
       await initialize();
     }
 
-    // 既存の通知をキャンセル
+    if (reminder.notifyBeforeMillis.isEmpty) {
+      debugPrint('No notifications to schedule for: ${reminder.name}');
+      return;
+    }
+
+    final hasPermission = await checkPermissions();
+    if (!hasPermission) {
+      debugPrint(
+          'Notification permission not granted. Skipping notification scheduling.');
+      return;
+    }
+
     await cancelReminderNotifications(reminder.eventTimeMillis);
 
-    // 各通知タイミングでスケジュール
+    int successCount = 0;
+    int errorCount = 0;
+
     for (int i = 0; i < reminder.notifyBeforeMillis.length; i++) {
       final beforeMillis = reminder.notifyBeforeMillis[i];
       final notifyTime = reminder.eventTimeMillis - beforeMillis;
 
-      // 過去の時刻はスキップ
       if (notifyTime < DateTime.now().millisecondsSinceEpoch) {
+        debugPrint('Skipping past notification time: $notifyTime');
         continue;
       }
 
@@ -140,16 +185,34 @@ class NotificationService {
         beforeMillis,
       );
 
-      await _scheduleNotification(
-        id: notificationId,
-        title: reminder.name,
-        body: _buildNotificationBody(reminder, beforeMillis),
-        scheduledTime: DateTime.fromMillisecondsSinceEpoch(notifyTime),
-        payload: reminder.eventTimeMillis.toString(),
-      );
+      try {
+        await _scheduleNotification(
+          id: notificationId,
+          title: reminder.name,
+          body: _buildNotificationBody(reminder, beforeMillis),
+          scheduledTime: DateTime.fromMillisecondsSinceEpoch(notifyTime),
+          payload: reminder.eventTimeMillis.toString(),
+        );
+        successCount++;
+      } catch (e) {
+        errorCount++;
+        debugPrint('Error scheduling notification $notificationId: $e');
+        if (i == 0) {
+          rethrow;
+        }
+      }
     }
 
-    debugPrint('Scheduled ${reminder.notifyBeforeMillis.length} notifications for: ${reminder.name}');
+    if (errorCount > 0) {
+      debugPrint(
+          'Scheduled $successCount notifications, $errorCount failed for: ${reminder.name}');
+    } else {
+      debugPrint('Scheduled $successCount notifications for: ${reminder.name}');
+    }
+
+    if (successCount == 0 && reminder.notifyBeforeMillis.isNotEmpty) {
+      throw Exception('Failed to schedule any notifications');
+    }
   }
 
   /// 通知本文を作成
@@ -167,7 +230,6 @@ class NotificationService {
       timeText = '$minutes分前';
     }
 
-    // 最初の場所の時刻を表示
     if (reminder.locations.isNotEmpty) {
       final location = reminder.locations.first;
       try {
@@ -176,10 +238,10 @@ class NotificationService {
           tzLocation,
           reminder.eventTimeMillis,
         );
-        final timeStr = '${tzTime.hour.toString().padLeft(2, '0')}:${tzTime.minute.toString().padLeft(2, '0')}';
+        final timeStr =
+            '${tzTime.hour.toString().padLeft(2, '0')}:${tzTime.minute.toString().padLeft(2, '0')}';
         return '$timeText • ${location.name} $timeStr';
       } catch (e) {
-        // エラーの場合はシンプルな表示
         return timeText;
       }
     }
@@ -187,9 +249,8 @@ class NotificationService {
     return timeText;
   }
 
-  /// 通知IDを生成（eventTimeMillisとbeforeMillisから一意なIDを作成）
+  /// 通知IDを生成
   int _generateNotificationId(int eventTimeMillis, int beforeMillis) {
-    // 32ビット整数の範囲内で一意なIDを生成
     final combined = '$eventTimeMillis-$beforeMillis';
     return combined.hashCode.abs() % 2147483647;
   }
@@ -202,35 +263,36 @@ class NotificationService {
     required DateTime scheduledTime,
     String? payload,
   }) async {
-    // Android通知詳細
-    const androidDetails = AndroidNotificationDetails(
-      'reminder_channel',
-      'リマインダー',
-      channelDescription: 'リマインダーの通知',
-      importance: Importance.high,
-      priority: Priority.high,
-      ticker: 'リマインダー',
-    );
+    try {
+      const notificationDetails = NotificationDetails(
+        android: AndroidNotificationDetails(
+          'reminder_channel',
+          'リマインダー',
+          channelDescription: 'リマインダーの通知',
+          importance: Importance.high,
+          priority: Priority.high,
+          ticker: 'リマインダー',
+        ),
+        iOS: DarwinNotificationDetails(
+          presentAlert: true,
+          presentBadge: true,
+          presentSound: true,
+        ),
+        macOS: DarwinNotificationDetails(
+          presentAlert: true,
+          presentBadge: true,
+          presentSound: true,
+        ),
+        windows: WindowsNotificationDetails(),
+      );
 
-    // iOS通知詳細
-    const iosDetails = DarwinNotificationDetails(
-      presentAlert: true,
-      presentBadge: true,
-      presentSound: true,
-    );
+      final tzScheduledTime = tz.TZDateTime.from(scheduledTime, tz.local);
 
-    // macOS通知詳細
-    const macOSDetails = DarwinNotificationDetails(
-      presentAlert: true,
-      presentBadge: true,
-      presentSound: true,
-    );
-
-    // Windows通知詳細
-    const windowsDetails = WindowsNotificationDetails();
-
-    // タイムゾーン対応の日時に変換
-    final tzScheduledTime = tz.TZDateTime.from(scheduledTime, tz.local);
+      if (Platform.isLinux) {
+        debugPrint(
+            'Warning: Linux does not support scheduled notifications.');
+        return;
+      }
 
     // プラットフォームごとにzonedScheduleを呼び出し
     // 注意: LinuxはzonedScheduleをサポートしていないため除外
@@ -257,56 +319,27 @@ class NotificationService {
         title,
         body,
         tzScheduledTime,
-        iosDetails,
+        notificationDetails,
+        androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
         payload: payload,
       );
-    } else if (Platform.isMacOS) {
-      await _notifications
-          .resolvePlatformSpecificImplementation<
-          MacOSFlutterLocalNotificationsPlugin>()
-          ?.zonedSchedule(
-        id,
-        title,
-        body,
-        tzScheduledTime,
-        macOSDetails,
-        payload: payload,
-      );
-    } else if (Platform.isWindows) {
-      await _notifications
-          .resolvePlatformSpecificImplementation<
-          FlutterLocalNotificationsWindows>()
-          ?.zonedSchedule(
-        id,
-        title,
-        body,
-        tzScheduledTime,
-        windowsDetails,
-        payload: payload,
-      );
-    } else if (Platform.isLinux) {
-      // Linux はスケジュール通知をサポートしていないため、即座に表示するか警告を出す
-      debugPrint('Warning: Linux does not support scheduled notifications. '
-          'Notification will not be shown.');
-      // 即座に通知を表示する場合（オプション）
-      // const linuxDetails = LinuxNotificationDetails();
-      // await _notifications.show(id, title, body,
-      //     const NotificationDetails(linux: linuxDetails), payload: payload);
-    } else {
-      debugPrint('Platform not supported for scheduled notifications');
+
+      debugPrint('Scheduled notification $id for $tzScheduledTime');
+    } catch (e) {
+      debugPrint('Error scheduling notification $id: $e');
+      rethrow;
     }
   }
 
   /// リマインダーの全通知をキャンセル
   Future<void> cancelReminderNotifications(int eventTimeMillis) async {
-    // すべての通知タイミングのIDを計算してキャンセル
     final possibleBeforeMillis = [
-      10 * 60 * 1000,      // 10分
-      30 * 60 * 1000,      // 30分
-      60 * 60 * 1000,      // 1時間
-      3 * 60 * 60 * 1000,  // 3時間
-      24 * 60 * 60 * 1000, // 1日
-      7 * 24 * 60 * 60 * 1000, // 1週間
+      10 * 60 * 1000,
+      30 * 60 * 1000,
+      60 * 60 * 1000,
+      3 * 60 * 60 * 1000,
+      24 * 60 * 60 * 1000,
+      7 * 24 * 60 * 60 * 1000,
     ];
 
     for (final beforeMillis in possibleBeforeMillis) {
@@ -323,13 +356,10 @@ class NotificationService {
   /// すべてのリマインダーの通知を再スケジュール
   Future<void> rescheduleAllNotifications() async {
     try {
-      // すべての通知をキャンセル
       await cancelAllNotifications();
 
-      // すべてのリマインダーを取得
       final reminders = await ReminderService.instance.getAllReminders();
 
-      // 未来のリマインダーのみスケジュール
       int scheduledCount = 0;
       for (final reminder in reminders) {
         if (!reminder.isPast && reminder.notifyBeforeMillis.isNotEmpty) {
@@ -342,6 +372,18 @@ class NotificationService {
     } catch (e) {
       debugPrint('Error rescheduling notifications: $e');
     }
+  }
+
+  /// 通知権限があるかチェック
+  Future<bool> checkPermissions() async {
+    if (Platform.isAndroid) {
+      final bool? areEnabled = await _notifications
+          .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin>()
+          ?.areNotificationsEnabled();
+      return areEnabled ?? false;
+    }
+    return true;
   }
 
   /// 保留中の通知を取得（デバッグ用）

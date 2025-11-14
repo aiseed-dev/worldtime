@@ -44,10 +44,18 @@ class ReminderService {
   Future<int> addReminder(Reminder reminder) async {
     final eventTime = await _dbHelper.insertReminder(reminder);
 
-    // 通知をスケジュール
-    final actualReminder = await getReminder(eventTime);
-    if (actualReminder != null && actualReminder.notifyBeforeMillis.isNotEmpty) {
-      await _notificationService.scheduleReminderNotifications(actualReminder);
+    // 通知をスケジュール（エラーでもロールバックしない）
+    if (reminder.notifyBeforeMillis.isNotEmpty) {
+      try {
+        final actualReminder = await getReminder(eventTime);
+        if (actualReminder != null && actualReminder.notifyBeforeMillis.isNotEmpty) {
+          await _notificationService.scheduleReminderNotifications(actualReminder);
+        }
+      } catch (e) {
+        // 通知のスケジュールに失敗してもリマインダーは保存する
+        debugPrint('Warning: Failed to schedule notifications: $e');
+        // エラーは投げない（通知なしでリマインダーは保存される）
+      }
     }
 
     return eventTime;
@@ -61,10 +69,18 @@ class ReminderService {
     // データベース更新
     final newEventTime = await _dbHelper.updateReminder(oldEventTimeMillis, newReminder);
 
-    // 新しい通知をスケジュール
-    final actualReminder = await getReminder(newEventTime);
-    if (actualReminder != null && actualReminder.notifyBeforeMillis.isNotEmpty) {
-      await _notificationService.scheduleReminderNotifications(actualReminder);
+    // 新しい通知をスケジュール（エラーでもロールバックしない）
+    if (newReminder.notifyBeforeMillis.isNotEmpty) {
+      try {
+        final actualReminder = await getReminder(newEventTime);
+        if (actualReminder != null && actualReminder.notifyBeforeMillis.isNotEmpty) {
+          await _notificationService.scheduleReminderNotifications(actualReminder);
+        }
+      } catch (e) {
+        // 通知のスケジュールに失敗してもリマインダーは保存する
+        debugPrint('Warning: Failed to schedule notifications for updated reminder: $e');
+        // エラーは投げない（通知なしでリマインダーは保存される）
+      }
     }
 
     return newEventTime;
