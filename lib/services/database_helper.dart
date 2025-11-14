@@ -1,218 +1,142 @@
 // lib/services/database_helper.dart
+import 'package:sqflite/sqflite.dart';
 import 'package:path/path.dart';
-import 'dart:convert';
-import 'dart:io';
+import 'package:flutter/foundation.dart';
 import '../models/reminder.dart';
-import '../models/favorite_data.dart';
 
-// デスクトップ対応
-import 'package:sqflite_common_ffi/sqflite_ffi.dart';
-
+/// データベースヘルパー（SQLiteの操作を担当）
 class DatabaseHelper {
   static final DatabaseHelper instance = DatabaseHelper._internal();
-  static Database? _database;
-  static bool _isInitialized = false;
 
   DatabaseHelper._internal();
 
   factory DatabaseHelper() => instance;
 
-  /// デスクトッププラットフォームの初期化
-  static void initializeFfi() {
-    if (_isInitialized) return;
+  static Database? _database;
+  static const String _dbName = 'worldclock.db';
+  static const int _dbVersion = 1;
 
-    // デスクトッププラットフォーム（Windows, Linux, macOS）の場合
-    if (Platform.isWindows || Platform.isLinux || Platform.isMacOS) {
-      sqfliteFfiInit();
-      databaseFactory = databaseFactoryFfi;
-    }
-
-    _isInitialized = true;
-  }
-
+  /// データベースインスタンスを取得
   Future<Database> get database async {
     if (_database != null) return _database!;
     _database = await _initDatabase();
     return _database!;
   }
 
+  /// データベースを初期化
   Future<Database> _initDatabase() async {
-    // デスクトッププラットフォームの初期化を確認
-    initializeFfi();
-
     final dbPath = await getDatabasesPath();
-    final path = join(dbPath, 'reminders.db');
+    final path = join(dbPath, _dbName);
+
+    debugPrint('Database path: $path');
 
     return await openDatabase(
       path,
-      version: 1,
+      version: _dbVersion,
       onCreate: _onCreate,
+      onUpgrade: _onUpgrade,
     );
   }
 
+  /// テーブル作成
   Future<void> _onCreate(Database db, int version) async {
-    // リマインダーテーブル
     await db.execute('''
       CREATE TABLE reminders (
-        eventTimeMillis INTEGER PRIMARY KEY,
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        event_time_millis INTEGER NOT NULL,
         name TEXT NOT NULL,
         memo TEXT,
-        locations TEXT NOT NULL,
-        createdAt INTEGER NOT NULL
+        notify_on_event INTEGER NOT NULL DEFAULT 0,
+        notify_before_millis INTEGER,
+        location_ids TEXT NOT NULL,
+        location_names_ja TEXT NOT NULL,
+        location_names_en TEXT NOT NULL,
+        timezones TEXT NOT NULL,
+        created_at INTEGER NOT NULL,
+        updated_at INTEGER NOT NULL
       )
     ''');
 
-    // イベント時刻でソートするためのインデックス
+    // インデックス作成（検索高速化）
     await db.execute('''
-      CREATE INDEX idx_event_time ON reminders(eventTimeMillis)
+      CREATE INDEX idx_reminders_event_time 
+      ON reminders(event_time_millis)
     ''');
 
-    // 通知スケジュールテーブル
-    await db.execute('''
-      CREATE TABLE notification_schedules (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        notifyTimeMillis INTEGER NOT NULL,
-        eventTimeMillis INTEGER NOT NULL,
-        notifyBeforeMillis INTEGER NOT NULL,
-        FOREIGN KEY (eventTimeMillis) REFERENCES reminders(eventTimeMillis) ON DELETE CASCADE
-      )
-    ''');
-
-    // 通知時刻で検索するためのインデックス
-    await db.execute('''
-      CREATE INDEX idx_notify_time ON notification_schedules(notifyTimeMillis)
-    ''');
-
-    // イベント時刻でグループ化するためのインデックス
-    await db.execute('''
-      CREATE INDEX idx_event_ref ON notification_schedules(eventTimeMillis)
-    ''');
+    debugPrint('Database tables created');
   }
 
-  /// リマインダーを挿入（同じ時刻の場合は+1ミリ秒）
+  /// データベースアップグレード
+  Future<void> _onUpgrade(Database db, int oldVersion, int newVersion) async {
+    debugPrint('Database upgrade: $oldVersion -> $newVersion');
+    // 将来のバージョンアップ時に使用
+  }
+
+  /// リマインダーを挿入
   Future<int> insertReminder(Reminder reminder) async {
     final db = await database;
-
-    // eventTimeMillis の重複チェックと調整
-    int eventTime = reminder.eventTimeMillis;
-    while (await _eventTimeExists(db, eventTime)) {
-      eventTime++; // +1ミリ秒
-    }
-
-    // リマインダー本体を挿入
-    await db.insert(
+    final id = await db.insert(
       'reminders',
-      {
-        'eventTimeMillis': eventTime,
-        'name': reminder.name,
-        'memo': reminder.memo,
-        'locations': jsonEncode(reminder.locations.map((l) => l.toJson()).toList()),
-        'createdAt': reminder.createdAt.millisecondsSinceEpoch,
-      },
+      reminder.toMap(),
       conflictAlgorithm: ConflictAlgorithm.replace,
     );
+    debugPrint('Inserted reminder with id: $id');
+    return id;
+  }
 
-    // 通知スケジュールを挿入
-    for (final beforeMillis in reminder.notifyBeforeMillis) {
-      final notifyTime = eventTime - beforeMillis;
-      await db.insert('notification_schedules', {
-        'notifyTimeMillis': notifyTime,
-        'eventTimeMillis': eventTime,
-        'notifyBeforeMillis': beforeMillis,
-      });
+  /// リマインダーを更新
+  Future<int> updateReminder(Reminder reminder) async {
+    if (reminder.id == null) {
+      throw ArgumentError('Reminder id cannot be null for update');
     }
 
-    return eventTime;
-  }
-
-  /// eventTimeMillis が既に存在するかチェック
-  Future<bool> _eventTimeExists(Database db, int eventTimeMillis) async {
-    final result = await db.query(
-      'reminders',
-      where: 'eventTimeMillis = ?',
-      whereArgs: [eventTimeMillis],
-      limit: 1,
+    final db = await database;
+    final updatedReminder = reminder.copyWith(
+      updatedAt: DateTime.now().millisecondsSinceEpoch,
     );
-    return result.isNotEmpty;
-  }
 
-  /// リマインダーを更新（削除して新規作成）
-  Future<int> updateReminder(int oldEventTimeMillis, Reminder newReminder) async {
-    await deleteReminder(oldEventTimeMillis);
-    return await insertReminder(newReminder);
+    final count = await db.update(
+      'reminders',
+      updatedReminder.toMap(),
+      where: 'id = ?',
+      whereArgs: [reminder.id],
+    );
+    debugPrint('Updated reminder id: ${reminder.id}, affected rows: $count');
+    return count;
   }
 
   /// リマインダーを削除
-  Future<void> deleteReminder(int eventTimeMillis) async {
+  Future<int> deleteReminder(int id) async {
     final db = await database;
-
-    // 通知スケジュールも自動削除される（CASCADE）
-    await db.delete(
+    final count = await db.delete(
       'reminders',
-      where: 'eventTimeMillis = ?',
-      whereArgs: [eventTimeMillis],
+      where: 'id = ?',
+      whereArgs: [id],
     );
+    debugPrint('Deleted reminder id: $id, affected rows: $count');
+    return count;
   }
 
-  /// 特定のリマインダーを取得
-  Future<Reminder?> getReminder(int eventTimeMillis) async {
+  /// IDでリマインダーを取得
+  Future<Reminder?> getReminder(int id) async {
     final db = await database;
-
-    final reminderMaps = await db.query(
+    final maps = await db.query(
       'reminders',
-      where: 'eventTimeMillis = ?',
-      whereArgs: [eventTimeMillis],
+      where: 'id = ?',
+      whereArgs: [id],
       limit: 1,
     );
 
-    if (reminderMaps.isEmpty) return null;
-
-    final reminderMap = reminderMaps.first;
-
-    // 通知スケジュールを取得
-    final scheduleMaps = await db.query(
-      'notification_schedules',
-      where: 'eventTimeMillis = ?',
-      whereArgs: [eventTimeMillis],
-      orderBy: 'notifyBeforeMillis DESC',
-    );
-
-    final notifyBeforeMillis = scheduleMaps
-        .map((s) => s['notifyBeforeMillis'] as int)
-        .toList();
-
-    return _reminderFromMap(reminderMap, notifyBeforeMillis);
+    if (maps.isEmpty) return null;
+    return Reminder.fromMap(maps.first);
   }
 
-  /// 全リマインダーを取得（eventTimeMillis順）
+  /// 全リマインダーを取得
   Future<List<Reminder>> getAllReminders({bool ascending = true}) async {
     final db = await database;
-
-    final reminderMaps = await db.query(
-      'reminders',
-      orderBy: 'eventTimeMillis ${ascending ? 'ASC' : 'DESC'}',
-    );
-
-    final reminders = <Reminder>[];
-    for (final map in reminderMaps) {
-      final eventTime = map['eventTimeMillis'] as int;
-
-      // 各リマインダーの通知スケジュールを取得
-      final scheduleMaps = await db.query(
-        'notification_schedules',
-        where: 'eventTimeMillis = ?',
-        whereArgs: [eventTime],
-        orderBy: 'notifyBeforeMillis DESC',
-      );
-
-      final notifyBeforeMillis = scheduleMaps
-          .map((s) => s['notifyBeforeMillis'] as int)
-          .toList();
-
-      reminders.add(_reminderFromMap(map, notifyBeforeMillis));
-    }
-
-    return reminders;
+    final orderBy = ascending ? 'event_time_millis ASC' : 'event_time_millis DESC';
+    final maps = await db.query('reminders', orderBy: orderBy);
+    return maps.map((map) => Reminder.fromMap(map)).toList();
   }
 
   /// 期間指定でリマインダーを取得
@@ -221,78 +145,99 @@ class DatabaseHelper {
     required int endMillis,
   }) async {
     final db = await database;
-
-    final reminderMaps = await db.query(
+    final maps = await db.query(
       'reminders',
-      where: 'eventTimeMillis >= ? AND eventTimeMillis <= ?',
+      where: 'event_time_millis >= ? AND event_time_millis < ?',
       whereArgs: [startMillis, endMillis],
-      orderBy: 'eventTimeMillis ASC',
+      orderBy: 'event_time_millis ASC',
     );
-
-    final reminders = <Reminder>[];
-    for (final map in reminderMaps) {
-      final eventTime = map['eventTimeMillis'] as int;
-
-      final scheduleMaps = await db.query(
-        'notification_schedules',
-        where: 'eventTimeMillis = ?',
-        whereArgs: [eventTime],
-        orderBy: 'notifyBeforeMillis DESC',
-      );
-
-      final notifyBeforeMillis = scheduleMaps
-          .map((s) => s['notifyBeforeMillis'] as int)
-          .toList();
-
-      reminders.add(_reminderFromMap(map, notifyBeforeMillis));
-    }
-
-    return reminders;
+    return maps.map((map) => Reminder.fromMap(map)).toList();
   }
 
-  /// 通知すべきリマインダーを取得（効率的なクエリ）
-  Future<List<Map<String, dynamic>>> getPendingNotifications(int currentTimeMillis) async {
+  /// 今後のリマインダーを取得
+  Future<List<Reminder>> getUpcomingReminders({int? limit}) async {
     final db = await database;
-
-    // 通知時刻が現在時刻以下のものを取得
-    final results = await db.rawQuery('''
-      SELECT 
-        n.notifyTimeMillis,
-        n.eventTimeMillis,
-        n.notifyBeforeMillis,
-        r.name,
-        r.memo,
-        r.locations
-      FROM notification_schedules n
-      INNER JOIN reminders r ON n.eventTimeMillis = r.eventTimeMillis
-      WHERE n.notifyTimeMillis <= ?
-      ORDER BY n.notifyTimeMillis ASC
-    ''', [currentTimeMillis]);
-
-    return results;
+    final now = DateTime.now().millisecondsSinceEpoch;
+    final maps = await db.query(
+      'reminders',
+      where: 'event_time_millis >= ?',
+      whereArgs: [now],
+      orderBy: 'event_time_millis ASC',
+      limit: limit,
+    );
+    return maps.map((map) => Reminder.fromMap(map)).toList();
   }
 
-  /// データベースをクリア（テスト用）
+  /// 過去のリマインダーを取得
+  Future<List<Reminder>> getPastReminders({int? limit}) async {
+    final db = await database;
+    final now = DateTime.now().millisecondsSinceEpoch;
+    final maps = await db.query(
+      'reminders',
+      where: 'event_time_millis < ?',
+      whereArgs: [now],
+      orderBy: 'event_time_millis DESC',
+      limit: limit,
+    );
+    return maps.map((map) => Reminder.fromMap(map)).toList();
+  }
+
+  /// 地点名で検索（日本語）
+  Future<List<Reminder>> searchByLocationJa(String query) async {
+    final db = await database;
+    final maps = await db.query(
+      'reminders',
+      where: 'location_names_ja LIKE ?',
+      whereArgs: ['%$query%'],
+      orderBy: 'event_time_millis ASC',
+    );
+    return maps.map((map) => Reminder.fromMap(map)).toList();
+  }
+
+  /// 地点名で検索（英語）
+  Future<List<Reminder>> searchByLocationEn(String query) async {
+    final db = await database;
+    final maps = await db.query(
+      'reminders',
+      where: 'location_names_en LIKE ?',
+      whereArgs: ['%$query%'],
+      orderBy: 'event_time_millis ASC',
+    );
+    return maps.map((map) => Reminder.fromMap(map)).toList();
+  }
+
+  /// リマインダー名で検索
+  Future<List<Reminder>> searchByName(String query) async {
+    final db = await database;
+    final maps = await db.query(
+      'reminders',
+      where: 'name LIKE ?',
+      whereArgs: ['%$query%'],
+      orderBy: 'event_time_millis ASC',
+    );
+    return maps.map((map) => Reminder.fromMap(map)).toList();
+  }
+
+  /// リマインダー数を取得
+  Future<int> getReminderCount() async {
+    final db = await database;
+    final result = await db.rawQuery('SELECT COUNT(*) as count FROM reminders');
+    return Sqflite.firstIntValue(result) ?? 0;
+  }
+
+  /// データベースをクリア（デバッグ用）
   Future<void> clearDatabase() async {
     final db = await database;
-    await db.delete('notification_schedules');
     await db.delete('reminders');
+    debugPrint('Database cleared');
   }
 
-  /// Mapからリマインダーオブジェクトを作成
-  Reminder _reminderFromMap(Map<String, dynamic> map, List<int> notifyBeforeMillis) {
-    final locationsJson = jsonDecode(map['locations'] as String) as List;
-    final locations = locationsJson
-        .map((l) => FavoriteData.fromJson(l as Map<String, dynamic>))
-        .toList();
-
-    return Reminder(
-      eventTimeMillis: map['eventTimeMillis'] as int,
-      name: map['name'] as String,
-      memo: map['memo'] as String?,
-      locations: locations,
-      notifyBeforeMillis: notifyBeforeMillis,
-      createdAt: DateTime.fromMillisecondsSinceEpoch(map['createdAt'] as int),
-    );
+  /// データベースを閉じる
+  Future<void> close() async {
+    if (_database != null) {
+      await _database!.close();
+      _database = null;
+      debugPrint('Database closed');
+    }
   }
 }

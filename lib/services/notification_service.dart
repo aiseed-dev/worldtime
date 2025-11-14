@@ -3,8 +3,6 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/timezone.dart' as tz;
 import 'dart:io';
-import '../models/reminder.dart';
-import '../services/reminder_service.dart';
 
 /// 通知管理サービス
 class NotificationService {
@@ -128,12 +126,6 @@ class NotificationService {
           return false;
         }
 
-        // 正確なアラーム権限をリクエスト
-        await _notifications
-            .resolvePlatformSpecificImplementation<
-            AndroidFlutterLocalNotificationsPlugin>()
-            ?.requestExactAlarmsPermission();
-
         return grantedNotificationPermission ?? false;
       }
       return true;
@@ -146,19 +138,28 @@ class NotificationService {
   /// 通知がタップされた時の処理
   void _onNotificationTapped(NotificationResponse response) {
     debugPrint('Notification tapped: ${response.payload}');
+    // TODO: リマインダー詳細画面を開く
   }
 
-  /// リマインダーの通知をスケジュール
-  Future<void> scheduleReminderNotifications(Reminder reminder) async {
+  /// リマインダーの通知をスケジュール（単一通知）
+  Future<void> scheduleReminderNotification({
+    required int id,
+    required String title,
+    required String body,
+    required DateTime scheduledTime,
+    String? payload,
+  }) async {
     if (!_isInitialized) {
       await initialize();
     }
 
-    if (reminder.notifyBeforeMillis.isEmpty) {
-      debugPrint('No notifications to schedule for: ${reminder.name}');
+    // 過去の時刻はスキップ
+    if (scheduledTime.isBefore(DateTime.now())) {
+      debugPrint('Skipping past notification time: $scheduledTime');
       return;
     }
 
+    // 権限をチェック
     final hasPermission = await checkPermissions();
     if (!hasPermission) {
       debugPrint(
@@ -166,103 +167,6 @@ class NotificationService {
       return;
     }
 
-    await cancelReminderNotifications(reminder.eventTimeMillis);
-
-    int successCount = 0;
-    int errorCount = 0;
-
-    for (int i = 0; i < reminder.notifyBeforeMillis.length; i++) {
-      final beforeMillis = reminder.notifyBeforeMillis[i];
-      final notifyTime = reminder.eventTimeMillis - beforeMillis;
-
-      if (notifyTime < DateTime.now().millisecondsSinceEpoch) {
-        debugPrint('Skipping past notification time: $notifyTime');
-        continue;
-      }
-
-      final notificationId = _generateNotificationId(
-        reminder.eventTimeMillis,
-        beforeMillis,
-      );
-
-      try {
-        await _scheduleNotification(
-          id: notificationId,
-          title: reminder.name,
-          body: _buildNotificationBody(reminder, beforeMillis),
-          scheduledTime: DateTime.fromMillisecondsSinceEpoch(notifyTime),
-          payload: reminder.eventTimeMillis.toString(),
-        );
-        successCount++;
-      } catch (e) {
-        errorCount++;
-        debugPrint('Error scheduling notification $notificationId: $e');
-        if (i == 0) {
-          rethrow;
-        }
-      }
-    }
-
-    if (errorCount > 0) {
-      debugPrint(
-          'Scheduled $successCount notifications, $errorCount failed for: ${reminder.name}');
-    } else {
-      debugPrint('Scheduled $successCount notifications for: ${reminder.name}');
-    }
-
-    if (successCount == 0 && reminder.notifyBeforeMillis.isNotEmpty) {
-      throw Exception('Failed to schedule any notifications');
-    }
-  }
-
-  /// 通知本文を作成
-  String _buildNotificationBody(Reminder reminder, int beforeMillis) {
-    final minutes = beforeMillis ~/ (60 * 1000);
-    final hours = minutes ~/ 60;
-    final days = hours ~/ 24;
-
-    String timeText;
-    if (days > 0) {
-      timeText = '$days日前';
-    } else if (hours > 0) {
-      timeText = '$hours時間前';
-    } else {
-      timeText = '$minutes分前';
-    }
-
-    if (reminder.locations.isNotEmpty) {
-      final location = reminder.locations.first;
-      try {
-        final tzLocation = tz.getLocation(location.timezone);
-        final tzTime = tz.TZDateTime.fromMillisecondsSinceEpoch(
-          tzLocation,
-          reminder.eventTimeMillis,
-        );
-        final timeStr =
-            '${tzTime.hour.toString().padLeft(2, '0')}:${tzTime.minute.toString().padLeft(2, '0')}';
-        return '$timeText • ${location.name} $timeStr';
-      } catch (e) {
-        return timeText;
-      }
-    }
-
-    return timeText;
-  }
-
-  /// 通知IDを生成
-  int _generateNotificationId(int eventTimeMillis, int beforeMillis) {
-    final combined = '$eventTimeMillis-$beforeMillis';
-    return combined.hashCode.abs() % 2147483647;
-  }
-
-  /// 通知をスケジュール
-  Future<void> _scheduleNotification({
-    required int id,
-    required String title,
-    required String body,
-    required DateTime scheduledTime,
-    String? payload,
-  }) async {
     try {
       const notificationDetails = NotificationDetails(
         android: AndroidNotificationDetails(
@@ -300,7 +204,7 @@ class NotificationService {
         body,
         tzScheduledTime,
         notificationDetails,
-        androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
         payload: payload,
       );
 
@@ -311,47 +215,16 @@ class NotificationService {
     }
   }
 
-  /// リマインダーの全通知をキャンセル
-  Future<void> cancelReminderNotifications(int eventTimeMillis) async {
-    final possibleBeforeMillis = [
-      10 * 60 * 1000,
-      30 * 60 * 1000,
-      60 * 60 * 1000,
-      3 * 60 * 60 * 1000,
-      24 * 60 * 60 * 1000,
-      7 * 24 * 60 * 60 * 1000,
-    ];
-
-    for (final beforeMillis in possibleBeforeMillis) {
-      final id = _generateNotificationId(eventTimeMillis, beforeMillis);
-      await _notifications.cancel(id);
-    }
+  /// リマインダーの通知をキャンセル
+  Future<void> cancelReminderNotifications(int reminderId) async {
+    await _notifications.cancel(reminderId);
+    debugPrint('Cancelled notification for reminder $reminderId');
   }
 
   /// すべての通知をキャンセル
   Future<void> cancelAllNotifications() async {
     await _notifications.cancelAll();
-  }
-
-  /// すべてのリマインダーの通知を再スケジュール
-  Future<void> rescheduleAllNotifications() async {
-    try {
-      await cancelAllNotifications();
-
-      final reminders = await ReminderService.instance.getAllReminders();
-
-      int scheduledCount = 0;
-      for (final reminder in reminders) {
-        if (!reminder.isPast && reminder.notifyBeforeMillis.isNotEmpty) {
-          await scheduleReminderNotifications(reminder);
-          scheduledCount++;
-        }
-      }
-
-      debugPrint('Rescheduled notifications for $scheduledCount reminders');
-    } catch (e) {
-      debugPrint('Error rescheduling notifications: $e');
-    }
+    debugPrint('Cancelled all notifications');
   }
 
   /// 通知権限があるかチェック

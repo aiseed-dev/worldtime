@@ -1,14 +1,12 @@
 // lib/services/reminder_service.dart
-import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 import '../models/reminder.dart';
-import '../models/favorite_data.dart';
 import '../services/database_helper.dart';
-import '../services/favorite_service.dart';
 import '../services/notification_service.dart';
+import '../services/favorite_service.dart';
 
 /// リマインダー管理サービス（データベースベース）
 class ReminderService {
-  // シングルトンパターン
   static final ReminderService instance = ReminderService._internal();
 
   ReminderService._internal();
@@ -31,73 +29,106 @@ class ReminderService {
       await _notificationService.initialize();
 
       // すべての通知を再スケジュール
-      await _notificationService.rescheduleAllNotifications();
+      await rescheduleAllNotifications();
 
       _isInitialized = true;
+      debugPrint('ReminderService initialized');
     } catch (e) {
       debugPrint('Error initializing ReminderService: $e');
       rethrow;
     }
   }
 
-  /// リマインダーを追加（同じ時刻の場合は自動調整）
-  Future<int> addReminder(Reminder reminder) async {
-    final eventTime = await _dbHelper.insertReminder(reminder);
-
-    // 通知をスケジュール（エラーでもロールバックしない）
-    if (reminder.notifyBeforeMillis.isNotEmpty) {
-      try {
-        final actualReminder = await getReminder(eventTime);
-        if (actualReminder != null && actualReminder.notifyBeforeMillis.isNotEmpty) {
-          await _notificationService.scheduleReminderNotifications(actualReminder);
-        }
-      } catch (e) {
-        // 通知のスケジュールに失敗してもリマインダーは保存する
-        debugPrint('Warning: Failed to schedule notifications: $e');
-        // エラーは投げない（通知なしでリマインダーは保存される）
-      }
+  /// 通知権限を確認し、必要に応じてリクエスト（UIから呼び出す）
+  Future<bool> ensureNotificationPermission(BuildContext context) async {
+    final hasPermission = await _notificationService.checkPermissions();
+    if (hasPermission) {
+      return true;
     }
 
-    return eventTime;
+    // 権限がない場合、ダイアログを表示
+    final shouldRequest = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('通知の許可'),
+        content: const Text(
+          'リマインダーの通知を受け取るには、通知権限が必要です。\n'
+              '通知を許可しますか？',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('後で'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('許可する'),
+          ),
+        ],
+      ),
+    );
+
+    if (shouldRequest == true) {
+      final granted = await _notificationService.requestPermissions();
+      if (!granted && context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('通知権限が拒否されました。\n設定アプリから変更できます。'),
+            duration: Duration(seconds: 3),
+          ),
+        );
+      }
+      return granted;
+    }
+
+    return false;
   }
 
-  /// リマインダーを更新（削除して新規作成）
-  Future<int> updateReminder(int oldEventTimeMillis, Reminder newReminder) async {
-    // 古い通知をキャンセル
-    await _notificationService.cancelReminderNotifications(oldEventTimeMillis);
+  /// リマインダーを追加
+  Future<int> addReminder(Reminder reminder) async {
+    final id = await _dbHelper.insertReminder(reminder);
 
-    // データベース更新
-    final newEventTime = await _dbHelper.updateReminder(oldEventTimeMillis, newReminder);
-
-    // 新しい通知をスケジュール（エラーでもロールバックしない）
-    if (newReminder.notifyBeforeMillis.isNotEmpty) {
-      try {
-        final actualReminder = await getReminder(newEventTime);
-        if (actualReminder != null && actualReminder.notifyBeforeMillis.isNotEmpty) {
-          await _notificationService.scheduleReminderNotifications(actualReminder);
-        }
-      } catch (e) {
-        // 通知のスケジュールに失敗してもリマインダーは保存する
-        debugPrint('Warning: Failed to schedule notifications for updated reminder: $e');
-        // エラーは投げない（通知なしでリマインダーは保存される）
+    // 通知をスケジュール
+    if (reminder.hasNotification) {
+      final savedReminder = await getReminder(id);
+      if (savedReminder != null) {
+        await _scheduleNotifications(savedReminder);
       }
     }
 
-    return newEventTime;
+    return id;
+  }
+
+  /// リマインダーを更新
+  Future<void> updateReminder(Reminder reminder) async {
+    if (reminder.id == null) {
+      throw ArgumentError('Reminder id cannot be null for update');
+    }
+
+    // 古い通知をキャンセル
+    await _cancelNotifications(reminder.id!);
+
+    // データベース更新
+    await _dbHelper.updateReminder(reminder);
+
+    // 新しい通知をスケジュール
+    if (reminder.hasNotification && !reminder.isPast) {
+      await _scheduleNotifications(reminder);
+    }
   }
 
   /// リマインダーを削除
-  Future<void> deleteReminder(int eventTimeMillis) async {
+  Future<void> deleteReminder(int id) async {
     // 通知をキャンセル
-    await _notificationService.cancelReminderNotifications(eventTimeMillis);
+    await _cancelNotifications(id);
 
     // データベースから削除
-    await _dbHelper.deleteReminder(eventTimeMillis);
+    await _dbHelper.deleteReminder(id);
   }
 
   /// 特定のリマインダーを取得
-  Future<Reminder?> getReminder(int eventTimeMillis) async {
-    return await _dbHelper.getReminder(eventTimeMillis);
+  Future<Reminder?> getReminder(int id) async {
+    return await _dbHelper.getReminder(id);
   }
 
   /// 全リマインダーを取得（時系列順）
@@ -106,17 +137,13 @@ class ReminderService {
   }
 
   /// 今後のリマインダー一覧（未来のみ）
-  Future<List<Reminder>> getUpcomingReminders() async {
-    final now = DateTime.now().millisecondsSinceEpoch;
-    final allReminders = await getAllReminders(ascending: true);
-    return allReminders.where((r) => r.eventTimeMillis >= now).toList();
+  Future<List<Reminder>> getUpcomingReminders({int? limit}) async {
+    return await _dbHelper.getUpcomingReminders(limit: limit);
   }
 
   /// 過去のリマインダー一覧
-  Future<List<Reminder>> getPastReminders() async {
-    final now = DateTime.now().millisecondsSinceEpoch;
-    final allReminders = await getAllReminders(ascending: false);
-    return allReminders.where((r) => r.eventTimeMillis < now).toList();
+  Future<List<Reminder>> getPastReminders({int? limit}) async {
+    return await _dbHelper.getPastReminders(limit: limit);
   }
 
   /// 期間指定でリマインダーを取得
@@ -146,7 +173,8 @@ class ReminderService {
   Future<List<Reminder>> getThisWeekReminders() async {
     final now = DateTime.now();
     final startOfWeek = now.subtract(Duration(days: now.weekday - 1));
-    final startOfWeekMidnight = DateTime(startOfWeek.year, startOfWeek.month, startOfWeek.day);
+    final startOfWeekMidnight =
+    DateTime(startOfWeek.year, startOfWeek.month, startOfWeek.day);
     final endOfWeek = startOfWeekMidnight.add(const Duration(days: 7));
 
     return await getRemindersByRange(
@@ -155,10 +183,19 @@ class ReminderService {
     );
   }
 
-  /// 通知すべきリマインダーを取得（通知システム用）
-  Future<List<Map<String, dynamic>>> getPendingNotifications() async {
-    final now = DateTime.now().millisecondsSinceEpoch;
-    return await _dbHelper.getPendingNotifications(now);
+  /// 地点名で検索（日本語）
+  Future<List<Reminder>> searchByLocationJa(String query) async {
+    return await _dbHelper.searchByLocationJa(query);
+  }
+
+  /// 地点名で検索（英語）
+  Future<List<Reminder>> searchByLocationEn(String query) async {
+    return await _dbHelper.searchByLocationEn(query);
+  }
+
+  /// リマインダー名で検索
+  Future<List<Reminder>> searchByName(String query) async {
+    return await _dbHelper.searchByName(query);
   }
 
   /// 現在のお気に入りからリマインダーを作成するヘルパー
@@ -166,17 +203,34 @@ class ReminderService {
     required String name,
     required int eventTimeMillis,
     String? memo,
-    List<int> notifyBeforeMillis = const [],
+    bool notifyOnEvent = false,
+    int? notifyBeforeMillis,
   }) {
     final favoriteService = FavoriteService.instance;
-    final locations = favoriteService.favorites; // スナップショット
+    final favorites = favoriteService.favorites;
+
+    final locationIds = <String>[];
+    final locationNamesJa = <String>[];
+    final locationNamesEn = <String>[];
+    final timezones = <String>[];
+
+    for (final fav in favorites) {
+      locationIds.add(fav.id);
+      locationNamesJa.add(fav.name); // TODO: 日本語名を取得
+      locationNamesEn.add(fav.nameEn ?? fav.name); // TODO: 英語名を取得
+      timezones.add(fav.timezone);
+    }
 
     return Reminder(
       eventTimeMillis: eventTimeMillis,
       name: name,
       memo: memo,
-      locations: locations,
+      notifyOnEvent: notifyOnEvent,
       notifyBeforeMillis: notifyBeforeMillis,
+      locationIds: locationIds,
+      locationNamesJa: locationNamesJa,
+      locationNamesEn: locationNamesEn,
+      timezones: timezones,
     );
   }
 
@@ -186,21 +240,138 @@ class ReminderService {
     required int eventTimeMillis,
     required List<String> selectedFavoriteIds,
     String? memo,
-    List<int> notifyBeforeMillis = const [],
+    bool notifyOnEvent = false,
+    int? notifyBeforeMillis,
   }) {
     final favoriteService = FavoriteService.instance;
-    final locations = selectedFavoriteIds
-        .map((id) => favoriteService.getFavorite(id))
-        .whereType<FavoriteData>()
-        .toList();
+
+    final locationIds = <String>[];
+    final locationNamesJa = <String>[];
+    final locationNamesEn = <String>[];
+    final timezones = <String>[];
+
+    for (final id in selectedFavoriteIds) {
+      final fav = favoriteService.getFavorite(id);
+      if (fav != null) {
+        locationIds.add(fav.id);
+        locationNamesJa.add(fav.name); // TODO: 日本語名を取得
+        locationNamesEn.add(fav.nameEn ?? fav.name); // TODO: 英語名を取得
+        timezones.add(fav.timezone);
+      }
+    }
 
     return Reminder(
       eventTimeMillis: eventTimeMillis,
       name: name,
       memo: memo,
-      locations: locations,
+      notifyOnEvent: notifyOnEvent,
       notifyBeforeMillis: notifyBeforeMillis,
+      locationIds: locationIds,
+      locationNamesJa: locationNamesJa,
+      locationNamesEn: locationNamesEn,
+      timezones: timezones,
     );
+  }
+
+  /// 通知をスケジュール（内部用）
+  Future<void> _scheduleNotifications(Reminder reminder) async {
+    if (reminder.id == null || !reminder.hasNotification) return;
+
+    try {
+      // イベント時刻の通知
+      if (reminder.notifyOnEvent) {
+        await _notificationService.scheduleReminderNotification(
+          id: reminder.id!,
+          title: reminder.name,
+          body: _buildEventNotificationBody(reminder),
+          scheduledTime: reminder.eventDateTime,
+          payload: reminder.id.toString(),
+        );
+      }
+
+      // 事前通知
+      if (reminder.hasPreNotification) {
+        // 事前通知のIDはリマインダーID + オフセットで区別
+        final preNotificationId = reminder.id! + 1000000;
+        await _notificationService.scheduleReminderNotification(
+          id: preNotificationId,
+          title: reminder.name,
+          body: _buildPreNotificationBody(reminder),
+          scheduledTime: DateTime.fromMillisecondsSinceEpoch(
+            reminder.preNotificationTimeMillis!,
+          ),
+          payload: reminder.id.toString(),
+        );
+      }
+    } catch (e) {
+      debugPrint('Error scheduling notifications for reminder ${reminder.id}: $e');
+    }
+  }
+
+  /// 通知をキャンセル（内部用）
+  Future<void> _cancelNotifications(int reminderId) async {
+    // イベント時刻の通知
+    await _notificationService.cancelReminderNotifications(reminderId);
+    // 事前通知
+    await _notificationService.cancelReminderNotifications(reminderId + 1000000);
+  }
+
+  /// イベント時刻通知の本文を作成
+  String _buildEventNotificationBody(Reminder reminder) {
+    if (reminder.locationNamesJa.isNotEmpty) {
+      return '${reminder.locationNamesJa.first}';
+    }
+    return 'リマインダー';
+  }
+
+  /// 事前通知の本文を作成
+  String _buildPreNotificationBody(Reminder reminder) {
+    if (reminder.notifyBeforeMillis == null) return '';
+
+    final minutes = reminder.notifyBeforeMillis! ~/ (60 * 1000);
+    final hours = minutes ~/ 60;
+    final days = hours ~/ 24;
+
+    String timeText;
+    if (days > 0) {
+      timeText = '$days日前';
+    } else if (hours > 0) {
+      timeText = '$hours時間前';
+    } else {
+      timeText = '$minutes分前';
+    }
+
+    if (reminder.locationNamesJa.isNotEmpty) {
+      return '$timeText • ${reminder.locationNamesJa.first}';
+    }
+
+    return timeText;
+  }
+
+  /// すべての通知を再スケジュール
+  Future<void> rescheduleAllNotifications() async {
+    try {
+      await _notificationService.cancelAllNotifications();
+
+      final reminders = await getAllReminders();
+
+      int scheduledCount = 0;
+      for (final reminder in reminders) {
+        if (!reminder.isPast && reminder.hasNotification) {
+          await _scheduleNotifications(reminder);
+          scheduledCount++;
+        }
+      }
+
+      debugPrint('Rescheduled notifications for $scheduledCount reminders');
+    } catch (e) {
+      debugPrint('Error rescheduling notifications: $e');
+    }
+  }
+
+  /// リマインダー数を取得
+  Future<int> getReminderCount() async {
+    return await _dbHelper.getReminderCount();
   }
 
   /// データベースをクリア（デバッグ用）
