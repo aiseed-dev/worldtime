@@ -1,0 +1,536 @@
+// lib/screens/about_screen.dart
+import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
+import '../models/clock_type.dart';
+import '../services/notification_service.dart';
+import '../services/settings_service.dart';
+
+class AboutScreen extends StatefulWidget {
+  const AboutScreen({super.key});
+
+  @override
+  State<AboutScreen> createState() => _AboutScreenState();
+}
+
+class _AboutScreenState extends State<AboutScreen> {
+  bool _notificationPermissionGranted = false;
+  bool _checkingPermission = true;
+  final SettingsService _settingsService = SettingsService.instance;
+
+  @override
+  void initState() {
+    super.initState();
+    _checkNotificationPermission();
+  }
+
+  Future<void> _checkNotificationPermission() async {
+    final hasPermission = await NotificationService.instance.checkPermissions();
+    if (mounted) {
+      setState(() {
+        _notificationPermissionGranted = hasPermission;
+        _checkingPermission = false;
+      });
+    }
+  }
+
+  Future<void> _requestNotificationPermission() async {
+    final granted = await NotificationService.instance.requestPermissions();
+
+    if (mounted) {
+      if (granted) {
+        setState(() {
+          _notificationPermissionGranted = true;
+        });
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('通知権限が許可されました'),
+            duration: Duration(seconds: 2),
+          ),
+        );
+      } else {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('通知権限が拒否されました。\n設定アプリから変更できます。'),
+            duration: Duration(seconds: 3),
+          ),
+        );
+      }
+    }
+  }
+
+  Future<void> _openPrivacyPolicy() async {
+    // プライバシーポリシーのURLを指定
+    // 公開時に実際のURLに変更してください
+    const url = 'https://app.timej.net/privacy';
+
+    final uri = Uri.parse(url);
+    if (await canLaunchUrl(uri)) {
+      await launchUrl(uri, mode: LaunchMode.externalApplication);
+    } else {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('プライバシーポリシーを開けませんでした'),
+          ),
+        );
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('About & 設定'),
+      ),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          // アプリアイコンとタイトル
+          Center(
+            child: Column(
+              children: [
+                // アプリアイコン
+                Container(
+                  width: 100,
+                  height: 100,
+                  decoration: BoxDecoration(
+                    color: isDark ? Colors.blue.shade900 : Colors.blue.shade50,
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: Icon(
+                    Icons.public,
+                    size: 60,
+                    color: isDark ? Colors.blue.shade300 : Colors.blue.shade700,
+                  ),
+                ),
+                const SizedBox(height: 16),
+
+                // アプリ名
+                Text(
+                  'World Clock',
+                  style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 8),
+
+                // バージョン
+                Text(
+                  'Version 1.0.0',
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: Colors.grey,
+                  ),
+                ),
+              ],
+            ),
+          ),
+
+          const SizedBox(height: 32),
+
+          // 設定セクション
+          _buildSettingsSection(context, isDark),
+
+          const SizedBox(height: 16),
+
+          // 通知設定
+          _buildNotificationSection(context, isDark),
+
+          const SizedBox(height: 16),
+
+          // 説明
+          _buildAboutSection(context, isDark),
+
+          const SizedBox(height: 16),
+
+          // プライバシーポリシー
+          Card(
+            child: ListTile(
+              leading: Icon(
+                Icons.policy,
+                color: isDark ? Colors.blue.shade300 : Colors.blue.shade700,
+              ),
+              title: const Text('プライバシーポリシー'),
+              subtitle: const Text('データの取り扱いについて'),
+              trailing: const Icon(Icons.open_in_new),
+              onTap: _openPrivacyPolicy,
+            ),
+          ),
+
+          const SizedBox(height: 32),
+
+          // フッター
+          Center(
+            child: Text(
+              '© 2025 World Clock',
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                color: Colors.grey,
+              ),
+            ),
+          ),
+          const SizedBox(height: 8),
+          Center(
+            child: Text(
+              'Made with Flutter',
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                color: Colors.grey,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// 設定セクション
+  Widget _buildSettingsSection(BuildContext context, bool isDark) {
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(
+                  Icons.settings,
+                  size: 24,
+                  color: isDark ? Colors.blue.shade300 : Colors.blue.shade700,
+                ),
+                const SizedBox(width: 12),
+                Text(
+                  '表示設定',
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 16),
+
+            // テーマモード設定
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: Icon(
+                _settingsService.themeMode == ThemeMode.dark
+                    ? Icons.dark_mode
+                    : _settingsService.themeMode == ThemeMode.light
+                    ? Icons.light_mode
+                    : Icons.brightness_auto,
+                size: 20,
+              ),
+              title: const Text('テーマ'),
+              subtitle: Text(_getThemeModeLabel(_settingsService.themeMode)),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => _showThemeModeDialog(context),
+            ),
+
+            const Divider(height: 1),
+
+            // 時計タイプ設定
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: Icon(
+                _settingsService.clockType.icon,
+                size: 20,
+              ),
+              title: const Text('時計の表示'),
+              subtitle: Text(_settingsService.clockType.displayName),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => _showClockTypeDialog(context),
+            ),
+
+            const Divider(height: 1),
+
+            // 秒表示設定
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              secondary: const Icon(Icons.timelapse, size: 20),
+              title: const Text('秒を表示'),
+              subtitle: Text(
+                _settingsService.showSeconds ? '秒を表示する' : '秒を表示しない',
+              ),
+              value: _settingsService.showSeconds,
+              onChanged: (value) {
+                _settingsService.setShowSeconds(value);
+                setState(() {});
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// 通知設定セクション
+  Widget _buildNotificationSection(BuildContext context, bool isDark) {
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(
+                  Icons.notifications_active,
+                  size: 24,
+                  color: isDark ? Colors.blue.shade300 : Colors.blue.shade700,
+                ),
+                const SizedBox(width: 12),
+                Text(
+                  '通知設定',
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            Text(
+              'リマインダーの通知を受け取るには、通知権限が必要です。',
+              style: Theme.of(context).textTheme.bodyMedium,
+            ),
+            const SizedBox(height: 16),
+
+            if (_checkingPermission)
+              const Center(child: CircularProgressIndicator())
+            else if (_notificationPermissionGranted)
+              Row(
+                children: [
+                  Icon(
+                    Icons.check_circle,
+                    color: Colors.green,
+                    size: 20,
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      '通知権限が許可されています',
+                      style: TextStyle(color: Colors.green),
+                    ),
+                  ),
+                ],
+              )
+            else
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
+                    children: [
+                      Icon(
+                        Icons.error_outline,
+                        color: Colors.orange,
+                        size: 20,
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          '通知権限が許可されていません',
+                          style: TextStyle(color: Colors.orange),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  ElevatedButton.icon(
+                    onPressed: _requestNotificationPermission,
+                    icon: const Icon(Icons.notifications),
+                    label: const Text('通知権限を許可'),
+                  ),
+                ],
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// このアプリについてセクション
+  Widget _buildAboutSection(BuildContext context, bool isDark) {
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(
+                  Icons.info_outline,
+                  size: 24,
+                  color: isDark ? Colors.blue.shade300 : Colors.blue.shade700,
+                ),
+                const SizedBox(width: 12),
+                Text(
+                  'このアプリについて',
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            Text(
+              'World Clockは、世界中の時間を簡単に確認できるアプリです。'
+                  'お気に入りの都市を登録して時差を一目で確認できます。'
+                  'リマインダー機能を使えば、異なるタイムゾーンでのイベントも簡単に管理できます。',
+              style: Theme.of(context).textTheme.bodyMedium,
+            ),
+            const SizedBox(height: 16),
+            _buildFeature(
+              context,
+              Icons.public,
+              '世界時計',
+              'お気に入りの都市の現在時刻を表示',
+            ),
+            const SizedBox(height: 8),
+            _buildFeature(
+              context,
+              Icons.notifications_outlined,
+              'リマインダー',
+              '複数のタイムゾーンでイベントを管理',
+            ),
+            const SizedBox(height: 8),
+            _buildFeature(
+              context,
+              Icons.storage,
+              'ローカル保存',
+              'すべてのデータはデバイス内に保存',
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildFeature(
+      BuildContext context,
+      IconData icon,
+      String title,
+      String description,
+      ) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Icon(
+          icon,
+          size: 20,
+          color: isDark ? Colors.blue.shade300 : Colors.blue.shade700,
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                title,
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              Text(
+                description,
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  color: Colors.grey.shade600,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  /// テーマモード選択ダイアログ
+  Future<void> _showThemeModeDialog(BuildContext context) async {
+    final result = await showDialog<ThemeMode>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('テーマ'),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            RadioListTile<ThemeMode>(
+              title: const Text('システム設定に従う'),
+              subtitle: const Text('端末の設定に合わせて自動切り替え'),
+              value: ThemeMode.system,
+              groupValue: _settingsService.themeMode,
+              onChanged: (value) => Navigator.pop(context, value),
+            ),
+            RadioListTile<ThemeMode>(
+              title: const Text('ライトモード'),
+              subtitle: const Text('常に明るいテーマを使用'),
+              value: ThemeMode.light,
+              groupValue: _settingsService.themeMode,
+              onChanged: (value) => Navigator.pop(context, value),
+            ),
+            RadioListTile<ThemeMode>(
+              title: const Text('ダークモード'),
+              subtitle: const Text('常に暗いテーマを使用'),
+              value: ThemeMode.dark,
+              groupValue: _settingsService.themeMode,
+              onChanged: (value) => Navigator.pop(context, value),
+            ),
+          ],
+        ),
+      ),
+    );
+
+    if (result != null && mounted) {
+      await _settingsService.setThemeMode(result);
+      setState(() {});
+    }
+  }
+
+  /// 時計タイプ選択ダイアログ
+  Future<void> _showClockTypeDialog(BuildContext context) async {
+    final result = await showDialog<ClockType>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('時計の表示'),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            RadioListTile<ClockType>(
+              title: const Text('デジタル時計'),
+              subtitle: const Text('数字で時刻を表示'),
+              secondary: const Icon(Icons.access_time),
+              value: ClockType.digital,
+              groupValue: _settingsService.clockType,
+              onChanged: (value) => Navigator.pop(context, value),
+            ),
+            RadioListTile<ClockType>(
+              title: const Text('アナログ時計'),
+              subtitle: const Text('針で時刻を表示'),
+              secondary: const Icon(Icons.access_time_outlined),
+              value: ClockType.analog,
+              groupValue: _settingsService.clockType,
+              onChanged: (value) => Navigator.pop(context, value),
+            ),
+          ],
+        ),
+      ),
+    );
+
+    if (result != null && mounted) {
+      await _settingsService.setClockType(result);
+      setState(() {});
+    }
+  }
+
+  String _getThemeModeLabel(ThemeMode mode) {
+    switch (mode) {
+      case ThemeMode.system:
+        return 'システム設定に従う';
+      case ThemeMode.light:
+        return 'ライトモード';
+      case ThemeMode.dark:
+        return 'ダークモード';
+    }
+  }
+}

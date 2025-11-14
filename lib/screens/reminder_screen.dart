@@ -103,7 +103,11 @@ class _ReminderScreenState extends State<ReminderScreen> {
   void _showReminderDetail(Reminder reminder) {
     showDialog(
       context: context,
-      builder: (context) => ReminderDetailWidget(reminder: reminder),
+      builder: (context) => ReminderDetailWidget(
+        reminder: reminder,
+        onEdit: () => _showEditReminderDialog(reminder),
+        onDelete: () => _loadReminders(),
+      )
     );
   }
 

@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:timezone/data/latest.dart' as tz;
 import 'package:worldtime/screens/main_screen.dart';
 import 'services/favorite_service.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'theme/app_theme.dart';
 import 'services/database_helper.dart';
+import 'services/settings_service.dart';
 
 final RouteObserver<PageRoute> routeObserver = RouteObserver<PageRoute>();
 
@@ -12,10 +14,15 @@ void main() async {
   // Flutter の初期化を確実に行う
   WidgetsFlutterBinding.ensureInitialized();
 
+  // 画面の向きを固定（必要に応じて）
+  await SystemChrome.setPreferredOrientations([
+    DeviceOrientation.portraitUp,
+    DeviceOrientation.portraitDown,
+  ]);
+
   // タイムゾーンデータベースの初期化
   tz.initializeTimeZones();
-  // 地点データの読み込み（locations.jsonから全地点）
-  // await LocationService.instance.initialize();
+  await SettingsService.instance.initialize();
   await initializeDateFormatting('ja_JP', null);
   // お気に入りサービスの初期化（SharedPreferences読み込み）
   await FavoriteService.instance.initialize();
@@ -24,18 +31,46 @@ void main() async {
   runApp(const MyApp());
 }
 
-class MyApp extends StatelessWidget {
+class MyApp extends StatefulWidget {
   const MyApp({super.key});
+
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+  final _settingsService = SettingsService.instance;
+
+  @override
+  void initState() {
+    super.initState();
+    // テーマ変更時にアプリ全体を再構築
+    _settingsService.onThemeChanged = () {
+      if (mounted) {
+        setState(() {});
+      }
+    };
+  }
+
+  @override
+  void dispose() {
+    _settingsService.onThemeChanged = null;
+    super.dispose();
+  }
+
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       title: '世界時計',
+      debugShowCheckedModeBanner: false,
+
+      // テーマ設定
+      themeMode: _settingsService.themeMode,
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
-      themeMode: ThemeMode.system, // システム設定に従う
-      navigatorObservers: [routeObserver],
+
+      // ホーム画面
       home: const MainScreen(),
     );
-  }
-}
+  }}
