@@ -1,4 +1,21 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 通知関連の権限 -->
+    <!-- Android 13+ (API 33+) で通知を表示するために必要 -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+
+    <!-- 正確なアラームをスケジュールするために必要 -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM"/>
+
+    <!-- デバイス再起動後に通知を再スケジュールするために必要 -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+
+    <!-- 通知で振動を使用する場合に必要 -->
+    <uses-permission android:name="android.permission.VIBRATE"/>
+
+    <!-- インターネット接続（タイムゾーンデータ取得など） -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+
     <application
         android:label="世界時計"
         android:name="${applicationName}"
@@ -30,6 +47,22 @@
         <meta-data
             android:name="flutterEmbedding"
             android:value="2" />
+
+        <!-- ブート時に通知を再スケジュールするReceiver -->
+        <receiver
+            android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationBootReceiver"
+            android:enabled="true"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+            </intent-filter>
+        </receiver>
+
+        <!-- 通知を受信するためのReceiver -->
+        <receiver
+            android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver"
+            android:enabled="true"
+            android:exported="false"/>
     </application>
     <!-- Required to query activities that can process text, see:
          https://developer.android.com/training/package-visibility and
