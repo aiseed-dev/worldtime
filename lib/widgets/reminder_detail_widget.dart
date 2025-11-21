@@ -59,14 +59,16 @@ class ReminderDetailWidget extends StatelessWidget {
     }
     buffer.writeln();
 
-    for (final loc in reminder.locations) {
+    for (int i = 0; i < reminder.timezones.length; i++) {
       try {
-        final tzLocation = tz.getLocation(loc.timezone);
+        final tzLocation = tz.getLocation(reminder.timezones[i]);
         final time = tz.TZDateTime.fromMillisecondsSinceEpoch(
           tzLocation,
           reminder.eventTimeMillis,
         );
-        buffer.writeln('${loc.name}: ${DateFormat('yyyy/MM/dd HH:mm').format(time)}');
+        final nameJa = reminder.locationNamesJa[i];
+        final nameEn = reminder.locationNamesEn[i];
+        buffer.writeln('$nameJa ($nameEn): ${DateFormat('yyyy/MM/dd HH:mm').format(time)}');
       } catch (e) {
         // エラーは無視
       }
@@ -74,6 +76,7 @@ class ReminderDetailWidget extends StatelessWidget {
 
     return buffer.toString();
   }
+
 
   /// クリップボードにコピー
   void _copyToClipboard(BuildContext context) {
@@ -119,11 +122,11 @@ class ReminderDetailWidget extends StatelessWidget {
       ),
     );
 
-    if (confirmed == true) {
+    if (confirmed == true && reminder.id != null) {
       try {
-        await ReminderService.instance.deleteReminder(reminder.eventTimeMillis);
+        await ReminderService.instance.deleteReminder(reminder.id!);
         if (context.mounted) {
-          Navigator.pop(context); // 詳細画面を閉じる
+          Navigator.pop(context);
           if (onDelete != null) {
             onDelete!();
           }
@@ -187,7 +190,7 @@ class ReminderDetailWidget extends StatelessWidget {
               ],
 
               // 通知設定
-              if (reminder.notifyBeforeMillis.isNotEmpty) ...[
+              if (reminder.hasNotification) ...[
                 Row(
                   children: [
                     Icon(
@@ -200,19 +203,24 @@ class ReminderDetailWidget extends StatelessWidget {
                       child: Wrap(
                         spacing: 8,
                         runSpacing: 8,
-                        children: reminder.notifyBeforeMillis.map((millis) {
-                          return Chip(
-                            label: Text(_formatNotifyBefore(millis)),
-                            visualDensity: VisualDensity.compact,
-                          );
-                        }).toList(),
+                        children: [
+                          if (reminder.notifyOnEvent)
+                            const Chip(
+                              label: Text('イベント時刻'),
+                              visualDensity: VisualDensity.compact,
+                            ),
+                          if (reminder.notifyBeforeMillis != null)
+                            Chip(
+                              label: Text(_formatNotifyBefore(reminder.notifyBeforeMillis!)),
+                              visualDensity: VisualDensity.compact,
+                            ),
+                        ],
                       ),
                     ),
                   ],
                 ),
                 const SizedBox(height: 24),
               ],
-
               const Divider(),
               const SizedBox(height: 16),
 
@@ -220,11 +228,14 @@ class ReminderDetailWidget extends StatelessWidget {
               ListView.separated(
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
-                itemCount: reminder.locations.length,
+                itemCount: reminder.timezones.length,
                 separatorBuilder: (context, index) => const Divider(height: 1),
                 itemBuilder: (context, index) {
-                  final location = reminder.locations[index];
-                  final tzLocation = tz.getLocation(location.timezone);
+                  final timezone = reminder.timezones[index];
+                  final nameJa = reminder.locationNamesJa[index];
+                  final nameEn = reminder.locationNamesEn[index];
+
+                  final tzLocation = tz.getLocation(timezone);
                   final tzTime = tz.TZDateTime.fromMillisecondsSinceEpoch(
                     tzLocation,
                     reminder.eventTimeMillis,
@@ -233,51 +244,64 @@ class ReminderDetailWidget extends StatelessWidget {
 
                   return ListTile(
                     contentPadding: EdgeInsets.zero,
-                    title: Text(
-                      location.name,
-                      style: TextStyle(
-                        fontWeight: isFirst ? FontWeight.bold : FontWeight.w500,
-                        color: isFirst
-                            ? (isDark ? Colors.blue.shade300 : Colors.blue.shade700)
-                            : null,
-                      ),
+                    title: Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            nameJa,
+                            style: TextStyle(
+                              fontWeight: isFirst ? FontWeight.bold : FontWeight.w500,
+                              color: isFirst
+                                  ? (isDark ? Colors.blue.shade300 : Colors.blue.shade700)
+                                  : null,
+                            ),
+                          ),
+                        ),
+                        Text(
+                          nameEn,
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: Colors.grey.shade600,
+                          ),
+                        ),
+                      ],
                     ),
                     subtitle: Text(
                       _formatTimezoneForReminder(tzLocation.timeZone(reminder.eventTimeMillis)),
                       style: Theme.of(context).textTheme.bodySmall,
                     ),
-                    trailing: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children: [
-                        // 日付と時刻を同じ扱い
-                        Text(
-                          DateFormat('yyyy/MM/dd (E)', 'ja').format(tzTime),
-                          style: TextStyle(
-                            fontSize: 14,
-                            fontWeight: isFirst ? FontWeight.bold : FontWeight.w500,
-                            color: isFirst
-                                ? (isDark ? Colors.blue.shade300 : Colors.blue.shade700)
-                                : null,
+                    trailing: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          Text(
+                            DateFormat('yyyy/MM/dd (E)', 'ja').format(tzTime),
+                            style: TextStyle(
+                              fontSize: 14,
+                              fontWeight: isFirst ? FontWeight.bold : FontWeight.w500,
+                              color: isFirst
+                                  ? (isDark ? Colors.blue.shade300 : Colors.blue.shade700)
+                                  : null,
+                            ),
                           ),
-                        ),
-                        Text(
-                          DateFormat('HH:mm').format(tzTime),
-                          style: TextStyle(
-                            fontSize: 14,
-                            fontWeight: isFirst ? FontWeight.bold : FontWeight.w500,
-                            color: isFirst
-                                ? (isDark ? Colors.blue.shade300 : Colors.blue.shade700)
-                                : null,
+                          Text(
+                            DateFormat('HH:mm').format(tzTime),
+                            style: TextStyle(
+                              fontSize: 14,
+                              fontWeight: isFirst ? FontWeight.bold : FontWeight.w500,
+                              color: isFirst
+                                  ? (isDark ? Colors.blue.shade300 : Colors.blue.shade700)
+                                  : null,
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   );
                 },
-              ),
-              const SizedBox(height: 24),
+              ),              const SizedBox(height: 24),
 
               // 操作ボタン
               Row(

@@ -19,7 +19,7 @@ samples, guidance on mobile development, and a full API reference.
 公開用ビルド
 
 ```bash
-flutter build appbundle --release
+`flutter build appbundle --release`
 ```
 
 ## iOS開発のワークフロー

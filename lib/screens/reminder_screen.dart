@@ -8,6 +8,7 @@ import '../models/reminder.dart';
 import '../services/reminder_service.dart';
 import '../widgets/reminder_form_widget.dart';
 import '../widgets/reminder_detail_widget.dart';
+import '../screens/about_screen.dart';
 
 class ReminderScreen extends StatefulWidget {
   const ReminderScreen({super.key});
@@ -134,9 +135,9 @@ class _ReminderScreenState extends State<ReminderScreen> {
       ),
     );
 
-    if (confirmed == true) {
+    if (confirmed == true && reminder.id != null) {
       try {
-        await _reminderService.deleteReminder(reminder.eventTimeMillis);
+        await _reminderService.deleteReminder(reminder.id!);
         if (mounted) {
           await _loadReminders();
         }
@@ -160,14 +161,15 @@ class _ReminderScreenState extends State<ReminderScreen> {
     }
     buffer.writeln();
 
-    for (final loc in reminder.locations) {
+    for (int i = 0; i < reminder.timezones.length; i++) {
       try {
-        final tzLocation = tz.getLocation(loc.timezone);
+        final tzLocation = tz.getLocation(reminder.timezones[i]);
         final time = tz.TZDateTime.fromMillisecondsSinceEpoch(
           tzLocation,
           reminder.eventTimeMillis,
         );
-        buffer.writeln('${loc.name}: ${DateFormat('yyyy/MM/dd HH:mm').format(time)}');
+        final nameJa = reminder.locationNamesJa[i];
+        buffer.writeln('$nameJa: ${DateFormat('yyyy/MM/dd HH:mm').format(time)}');
       } catch (e) {
         debugPrint('Error formatting location: $e');
       }
@@ -175,7 +177,6 @@ class _ReminderScreenState extends State<ReminderScreen> {
 
     return buffer.toString();
   }
-
   /// クリップボードにコピー
   void _copyToClipboard(Reminder reminder) {
     final text = _formatReminderText(reminder);
@@ -240,6 +241,38 @@ class _ReminderScreenState extends State<ReminderScreen> {
             tooltip: 'リマインダーを追加',
           ),
         ],
+      ),
+      drawer: Drawer(
+        child: ListView(
+          padding: EdgeInsets.zero,
+          children: [
+            DrawerHeader(
+              decoration: BoxDecoration(
+                color: Theme.of(context).primaryColor,
+              ),
+              child: const Text(
+                'World Clock',
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 24,
+                ),
+              ),
+            ),
+            ListTile(
+              leading: const Icon(Icons.info_outline),
+              title: const Text('About & 設定'),
+              onTap: () {
+                Navigator.pop(context);
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const AboutScreen(),
+                  ),
+                );
+              },
+            ),
+          ],
+        ),
       ),
       body: _reminders.isEmpty
           ? _buildEmptyState()
@@ -342,14 +375,15 @@ class _ReminderScreenState extends State<ReminderScreen> {
                     const SizedBox(height: 8),
 
                     // 各都市の時刻
-                    ...reminder.locations.map((loc) {
+                    ...List.generate(reminder.timezones.length, (i) {
                       try {
-                        final tzLocation = tz.getLocation(loc.timezone);
+                        final tzLocation = tz.getLocation(reminder.timezones[i]);
                         final tzTime = tz.TZDateTime.fromMillisecondsSinceEpoch(
                           tzLocation,
                           reminder.eventTimeMillis,
                         );
-                        final isFirst = reminder.locations.indexOf(loc) == 0;
+                        final nameJa = reminder.locationNamesJa[i];
+                        final isFirst = i == 0;
 
                         return Padding(
                           padding: const EdgeInsets.only(bottom: 4),
@@ -357,7 +391,7 @@ class _ReminderScreenState extends State<ReminderScreen> {
                             children: [
                               Expanded(
                                 child: Text(
-                                  loc.name,
+                                  nameJa,
                                   style: TextStyle(
                                     fontSize: 13,
                                     fontWeight: isFirst ? FontWeight.w600 : FontWeight.normal,

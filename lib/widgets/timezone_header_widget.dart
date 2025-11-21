@@ -61,7 +61,7 @@ class _TimezoneHeaderWidgetState extends State<TimezoneHeaderWidget>
     _timer?.cancel();
     // 15分おきに更新
     final now = DateTime.now();
-    final secondsUntilNext5Minute = 901 - (60 * (now.minute % 5) + now.second);
+    final secondsUntilNext5Minute = 901 - (60 * (now.minute % 15) + now.second);
     _timer = Timer(Duration(seconds: secondsUntilNext5Minute), () {
       if (mounted) {
         _updateStrings();

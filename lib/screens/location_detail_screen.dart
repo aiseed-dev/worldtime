@@ -231,16 +231,32 @@ class _TimeCalculatorTabState extends State<_TimeCalculatorTab> {
     if (result == null || !mounted) return;
 
     try {
-      // 表示中の地点（対象地点+お気に入り地点）からリマインダーを作成
-      final reminderService = ReminderService.instance;
+      // widget.locationsからデータを抽出
+      final locationIds = <String>[];
+      final locationNamesJa = <String>[];
+      final locationNamesEn = <String>[];
+      final timezones = <String>[];
+
+      for (final loc in widget.locations) {
+        locationIds.add(loc.id);
+        locationNamesJa.add(loc.name);
+        locationNamesEn.add(loc.nameEn ?? loc.name);
+        timezones.add(loc.timezone);
+      }
+
       final reminder = Reminder(
         eventTimeMillis: _currentTimeMillis,
         name: result,
         memo: null,
-        locations: widget.locations, // locationsを直接使用
-        notifyBeforeMillis: const [],
+        notifyOnEvent: false,
+        notifyBeforeMillis: null,
+        locationIds: locationIds,
+        locationNamesJa: locationNamesJa,
+        locationNamesEn: locationNamesEn,
+        timezones: timezones,
       );
 
+      final reminderService = ReminderService.instance;
       await reminderService.addReminder(reminder);
 
       if (!mounted) return;

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/favorite_data.dart';
 import '../services/favorite_service.dart';
-import '../models/clock_type.dart';
 import '../screens/location_detail_screen.dart';
 import '../main.dart';
 import 'clock_face_widget.dart';
@@ -88,7 +87,6 @@ class _ClockListItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    const clockType = ClockType.analog;
 
     return InkWell(
       onTap: () async {  // ← async 追加
@@ -154,7 +152,6 @@ class _ClockListItem extends StatelessWidget {
                 // 右側: 時計表示
                 ClockFaceWidget(
                   timezone: location.timezone,
-                  clockType: clockType,
                 ),
               ],
             ),

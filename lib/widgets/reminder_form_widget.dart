@@ -27,6 +27,10 @@ class _ReminderFormWidgetState extends State<ReminderFormWidget> {
   List<String> _favoriteTimezones = [];
   bool _hasError = false;
 
+  late bool _notifyOnEvent;
+  late int? _notifyBeforeMillis;
+
+
   // 通知オプション（ミリ秒）
   static const Map<String, int> _notificationOptions = {
     '10分前': 10 * 60 * 1000,
@@ -41,20 +45,20 @@ class _ReminderFormWidgetState extends State<ReminderFormWidget> {
   void initState() {
     super.initState();
 
-    // 既存のリマインダーがあれば編集モード
     if (widget.reminder != null) {
       _nameController = TextEditingController(text: widget.reminder!.name);
       _memoController = TextEditingController(text: widget.reminder!.memo ?? '');
       _selectedMillisFromEpoch = widget.reminder!.eventTimeMillis;
-      _selectedNotifications = Set.from(widget.reminder!.notifyBeforeMillis);
+      _notifyOnEvent = widget.reminder!.notifyOnEvent;
+      _notifyBeforeMillis = widget.reminder!.notifyBeforeMillis;
     } else {
       _nameController = TextEditingController();
       _memoController = TextEditingController();
-      // デフォルトは1時間後
       _selectedMillisFromEpoch = DateTime.now()
           .add(const Duration(hours: 1))
           .millisecondsSinceEpoch;
-      _selectedNotifications = {};
+      _notifyOnEvent = false;
+      _notifyBeforeMillis = null;
     }
 
     _initializeFavorites();
@@ -106,29 +110,64 @@ class _ReminderFormWidgetState extends State<ReminderFormWidget> {
       return;
     }
 
+    // 通知を有効にする場合、権限を確認
+    if (_notifyOnEvent || _notifyBeforeMillis != null) {
+      final hasPermission = await _reminderService.ensureNotificationPermission(context);
+      if (!hasPermission) {
+        // 権限がない場合、通知なしで保存するか確認
+        final saveWithoutNotification = await showDialog<bool>(
+          context: context,
+          builder: (context) => AlertDialog(
+            title: const Text('通知権限がありません'),
+            content: const Text(
+              '通知権限が許可されていないため、リマインダーの通知を受け取れません。\n\n'
+                  '通知なしでリマインダーを保存しますか？',
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(context, false),
+                child: const Text('キャンセル'),
+              ),
+              TextButton(
+                onPressed: () => Navigator.pop(context, true),
+                child: const Text('通知なしで保存'),
+              ),
+            ],
+          ),
+        );
+
+        if (saveWithoutNotification != true) {
+          return; // 保存をキャンセル
+        }
+
+        // 通知設定をオフにして保存
+        _notifyOnEvent = false;
+        _notifyBeforeMillis = null;
+      }
+    }
+
     final memo = _memoController.text.trim();
-    final notifyBeforeMillis = _selectedNotifications.toList()..sort();
 
     try {
       if (widget.reminder != null) {
-        // 編集モード：削除して新規作成
-        final newReminder = _reminderService.createReminderFromCurrentFavorites(
+        // 編集モード
+        final updatedReminder = _reminderService.createReminderFromCurrentFavorites(
           name: name,
           eventTimeMillis: _selectedMillisFromEpoch,
           memo: memo.isEmpty ? null : memo,
-          notifyBeforeMillis: notifyBeforeMillis,
-        );
-        await _reminderService.updateReminder(
-          widget.reminder!.eventTimeMillis,
-          newReminder,
-        );
+          notifyOnEvent: _notifyOnEvent,
+          notifyBeforeMillis: _notifyBeforeMillis,
+        ).copyWith(id: widget.reminder!.id);
+
+        await _reminderService.updateReminder(updatedReminder);
       } else {
         // 新規作成モード
         final reminder = _reminderService.createReminderFromCurrentFavorites(
           name: name,
           eventTimeMillis: _selectedMillisFromEpoch,
           memo: memo.isEmpty ? null : memo,
-          notifyBeforeMillis: notifyBeforeMillis,
+          notifyOnEvent: _notifyOnEvent,
+          notifyBeforeMillis: _notifyBeforeMillis,
         );
         await _reminderService.addReminder(reminder);
       }
@@ -338,39 +377,85 @@ class _ReminderFormWidgetState extends State<ReminderFormWidget> {
           ],
         ),
         const SizedBox(height: 12),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: _notificationOptions.entries.map((entry) {
-            final isSelected = _selectedNotifications.contains(entry.value);
-            return FilterChip(
-              label: Text(entry.key),
-              selected: isSelected,
-              onSelected: (selected) {
-                setState(() {
-                  if (selected) {
-                    _selectedNotifications.add(entry.value);
-                  } else {
-                    _selectedNotifications.remove(entry.value);
-                  }
-                });
-              },
-            );
-          }).toList(),
+
+        // イベント時刻に通知
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          title: const Text('イベント時刻に通知'),
+          subtitle: const Text('設定した時刻に通知を表示'),
+          value: _notifyOnEvent,
+          onChanged: (value) {
+            setState(() {
+              _notifyOnEvent = value;
+            });
+          },
         ),
-        if (_selectedNotifications.isEmpty)
+
+        const Divider(),
+
+        // 事前通知
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          title: const Text('事前通知'),
+          subtitle: Text(
+            _notifyBeforeMillis == null
+                ? 'なし'
+                : _notificationOptions.entries
+                .firstWhere(
+                  (e) => e.value == _notifyBeforeMillis,
+              orElse: () => const MapEntry('カスタム', 0),
+            )
+                .key,
+          ),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => _showPreNotificationDialog(),
+        ),
+
+        if (!_notifyOnEvent && _notifyBeforeMillis == null)
           Padding(
             padding: const EdgeInsets.only(top: 8),
             child: Text(
               '通知なし',
               style: TextStyle(
                 fontSize: 12,
-                color: Colors.grey.shade600,
+                color: Colors.orange.shade700,
               ),
             ),
           ),
       ],
     );
+  }
+
+  // 5. 事前通知選択ダイアログを追加
+  Future<void> _showPreNotificationDialog() async {
+    final result = await showDialog<int?>(
+      context: context,
+      builder: (context) => SimpleDialog(
+        title: const Text('事前通知'),
+        children: [
+          RadioListTile<int?>(
+            title: const Text('なし'),
+            value: null,
+            groupValue: _notifyBeforeMillis,
+            onChanged: (value) => Navigator.pop(context, value),
+          ),
+          ..._notificationOptions.entries.map((entry) {
+            return RadioListTile<int?>(
+              title: Text(entry.key),
+              value: entry.value,
+              groupValue: _notifyBeforeMillis,
+              onChanged: (value) => Navigator.pop(context, value),
+            );
+          }),
+        ],
+      ),
+    );
+
+    if (result != _notifyBeforeMillis) {
+      setState(() {
+        _notifyBeforeMillis = result;
+      });
+    }
   }
 
   /// フッター（デスクトップ用）

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../widgets/favorite_clock_list_widget.dart';
 import '../screens/edit_favorites_screen.dart';
-
+import '../screens/about_screen.dart';
 
 class WorldClockScreen extends StatelessWidget {
   const WorldClockScreen({super.key});
@@ -28,30 +28,20 @@ class WorldClockScreen extends StatelessWidget {
             );
           },
         ),
-        // 右上：ハンバーガーメニューのみ
+        // 右上：ハンバーガーメニュー
         actions: [
-          PopupMenuButton<String>(
-            icon: const Icon(Icons.menu, size: 28),
-            onSelected: (value) {
-              switch (value) {
-                case 'settings':
-                // 設定画面に遷移
-                  break;
-                case 'about':
-                // アプリについて画面に遷移
-                  break;
-              }
+          IconButton(
+            icon: const Icon(Icons.info_outline, size: 28), // 情報アイコン（例）
+            onPressed: () async {
+              if (!context.mounted) return;
+
+              await Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const AboutScreen(),
+                ),
+              );
             },
-            itemBuilder: (BuildContext context) => [
-              const PopupMenuItem<String>(
-                value: 'settings',
-                child: Text('設定'),
-              ),
-              const PopupMenuItem<String>(
-                value: 'about',
-                child: Text('アプリについて'),
-              ),
-            ],
           ),
         ],
       ),

@@ -20,16 +20,30 @@ class _AboutScreenState extends State<AboutScreen> {
   @override
   void initState() {
     super.initState();
-    _checkNotificationPermission();
+    _checkPermissions();
   }
 
-  Future<void> _checkNotificationPermission() async {
-    final hasPermission = await NotificationService.instance.checkPermissions();
-    if (mounted) {
-      setState(() {
-        _notificationPermissionGranted = hasPermission;
-        _checkingPermission = false;
-      });
+  Future<void> _checkPermissions() async {
+    setState(() {
+      _checkingPermission = true;
+    });
+
+    try {
+      final hasPermission = await NotificationService.instance.checkPermissions();
+      if (mounted) {
+        setState(() {
+          _notificationPermissionGranted = hasPermission;  // これに変更
+          _checkingPermission = false;  // これを追加
+        });
+      }
+    } catch (e) {
+      debugPrint('Error checking notification permission: $e');
+      if (mounted) {
+        setState(() {
+          _notificationPermissionGranted = false;
+          _checkingPermission = false;
+        });
+      }
     }
   }
 

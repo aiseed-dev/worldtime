@@ -4,7 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../models/clock_type.dart';
 
 /// 設定管理サービス（メモリベース、同期処理）
-class SettingsService {
+class SettingsService extends ChangeNotifier {
   // シングルトンパターン
   static final SettingsService instance = SettingsService._internal();
 
@@ -49,6 +49,7 @@ class SettingsService {
     _showSeconds = prefs.getBool(_showSecondsKey) ?? false;
 
     _isInitialized = true;
+    notifyListeners(); // 初期化完了を通知
   }
 
   // ゲッター
@@ -64,6 +65,7 @@ class SettingsService {
 
     // テーマ変更を通知
     onThemeChanged?.call();
+    notifyListeners(); // リスナーにも通知
   }
 
   /// 時計タイプを設定
@@ -71,6 +73,7 @@ class SettingsService {
     _clockType = type;
     final prefs = await SharedPreferences.getInstance();
     await prefs.setInt(_clockTypeKey, type.index);
+    notifyListeners(); // 変更を通知
   }
 
   /// 秒表示を設定
@@ -78,5 +81,6 @@ class SettingsService {
     _showSeconds = show;
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(_showSecondsKey, show);
+    notifyListeners(); // 変更を通知
   }
 }

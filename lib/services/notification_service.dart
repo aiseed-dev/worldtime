@@ -17,6 +17,7 @@ class NotificationService {
 
   bool _isInitialized = false;
 
+
   /// 初期化
   Future<void> initialize() async {
     if (_isInitialized) return;
@@ -88,8 +89,6 @@ class NotificationService {
         .resolvePlatformSpecificImplementation<
         AndroidFlutterLocalNotificationsPlugin>()
         ?.createNotificationChannel(channel);
-
-    debugPrint('Android notification channel created');
   }
 
   /// 通知権限をリクエスト
@@ -146,7 +145,7 @@ class NotificationService {
     required int id,
     required String title,
     required String body,
-    required DateTime scheduledTime,
+    required tz.TZDateTime scheduledTime,
     String? payload,
   }) async {
     if (!_isInitialized) {
@@ -154,7 +153,7 @@ class NotificationService {
     }
 
     // 過去の時刻はスキップ
-    if (scheduledTime.isBefore(DateTime.now())) {
+    if (scheduledTime.isBefore(tz.TZDateTime.now(tz.local))) {
       debugPrint('Skipping past notification time: $scheduledTime');
       return;
     }
@@ -190,8 +189,6 @@ class NotificationService {
         windows: WindowsNotificationDetails(),
       );
 
-      final tzScheduledTime = tz.TZDateTime.from(scheduledTime, tz.local);
-
       if (Platform.isLinux) {
         debugPrint(
             'Warning: Linux does not support scheduled notifications.');
@@ -202,13 +199,13 @@ class NotificationService {
         id,
         title,
         body,
-        tzScheduledTime,
+        scheduledTime,
         notificationDetails,
         androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
         payload: payload,
       );
 
-      debugPrint('Scheduled notification $id for $tzScheduledTime');
+      debugPrint('Scheduled notification $id for $scheduledTime');
     } catch (e) {
       debugPrint('Error scheduling notification $id: $e');
       rethrow;

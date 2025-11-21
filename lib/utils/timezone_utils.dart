@@ -131,18 +131,28 @@ String? getTimeDifferenceString(
     final tzBaseLocation = tz.getLocation(baseTimezoneName);
     final baseTimeZone = tzBaseLocation.lookupTimeZone(millisecondsSinceEpoch).timeZone;
 
-    final hours = timeZone.offset / (1000 * 3600);
-    final baseHours = baseTimeZone.offset / (1000 * 3600);
-    final diffHours = (hours - baseHours).abs();
+    final differ = timeZone.offset - baseTimeZone.offset;
+    final isAhead = differ > 0 ;
+    final absDiffer = differ.abs();
+    final diffHours = absDiffer ~/ (1000 * 3600);
+    final diffMinutes = (absDiffer % (1000 * 3600)) ~/ (1000 * 60);
 
-    if (diffHours == 0) {
+    if (differ == 0) {
       return null;
     }
 
-    final isAhead = hours > baseHours;
-    return '現在の$baseLocationNameと$locationNameとの時差は、${diffHours.toInt()}時間です。'
-        '$baseLocationNameの方が、${diffHours.toInt()}時間${isAhead ? '遅れて' : '進んで'}います。';
-  } catch (e) {
+    // 時間と分の表示を構築
+    String timeDiff = '';
+    if (diffHours > 0 && diffMinutes > 0) {
+      timeDiff = '$diffHours時間$diffMinutes分';
+    } else if (diffHours > 0) {
+      timeDiff = '$diffHours時間';
+    } else {
+      timeDiff = '$diffMinutes分';
+    }
+
+    return '現在の$baseLocationNameと$locationNameとの時差は、$timeDiffです。'
+        '$baseLocationNameの方が、$timeDiff${isAhead ? '遅れて' : '進んで'}います。';  } catch (e) {
     return null;  // またはエラーメッセージ
   }
 }
