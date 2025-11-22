@@ -76,12 +76,17 @@ class _TimezoneHeaderWidgetState extends State<TimezoneHeaderWidget>
     if (!mounted) return;
     _millisecondsSinceEpoch = DateTime.now().millisecondsSinceEpoch;
     // 新しい文字列を計算
-    final currentTime= getCurrentTimeInTimezone(widget.location.timezone);
+    final currentTime = getCurrentTimeInTimezone(widget.location.timezone);
     final newDateString = currentTime != null
         ? getDateString(currentTime)
         : 'Error';
-    final newTimezoneName = getTimezoneName(widget.location.timezone, _millisecondsSinceEpoch) ?? 'Error';
-    final newUtcOffsetString = getUtcOffsetString(widget.location.timezone, _millisecondsSinceEpoch);
+    final newTimezoneName =
+        getTimezoneName(widget.location.timezone, _millisecondsSinceEpoch) ??
+        'Error';
+    final newUtcOffsetString = getUtcOffsetString(
+      widget.location.timezone,
+      _millisecondsSinceEpoch,
+    );
     final newTimeDifferenceString = getTimeDifferenceString(
       widget.location.timezone,
       widget.location.name,
@@ -124,8 +129,7 @@ class _TimezoneHeaderWidgetState extends State<TimezoneHeaderWidget>
   }
 
   @override
-  void onAppInactive() {
-  }
+  void onAppInactive() {}
 
   @override
   Widget build(BuildContext context) {
@@ -136,7 +140,9 @@ class _TimezoneHeaderWidgetState extends State<TimezoneHeaderWidget>
         : (isDark ? Colors.lightBlueAccent : Colors.blue);
 
     return Container(
-      color: isDark ? AppTheme.detailScreenDarkBg : AppTheme.detailScreenLightBg,
+      color: isDark
+          ? AppTheme.detailScreenDarkBg
+          : AppTheme.detailScreenLightBg,
       padding: const EdgeInsets.all(24),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -186,7 +192,8 @@ class _TimezoneHeaderWidgetState extends State<TimezoneHeaderWidget>
                           ),
                           const SizedBox(width: 6),
                           // サマータイム表示
-                          if (_timezoneInfo!.hasDst && _timezoneInfo!.emoji != null)
+                          if (_timezoneInfo!.hasDst &&
+                              _timezoneInfo!.emoji != null)
                             Text(
                               _timezoneInfo!.emoji!,
                               style: TextStyle(
@@ -198,7 +205,7 @@ class _TimezoneHeaderWidgetState extends State<TimezoneHeaderWidget>
                                         ? Colors.black.withOpacity(0.5)
                                         : Colors.white.withOpacity(0.5),
                                     blurRadius: 2,
-                                  )
+                                  ),
                                 ],
                               ),
                             ),
@@ -219,10 +226,11 @@ class _TimezoneHeaderWidgetState extends State<TimezoneHeaderWidget>
                 ),
               ),
               const SizedBox(width: 16),
-              // 右側：アナログ時計
+              // 右側：アナログ時計（詳細画面では秒針を常に表示）
               AnalogClockWidget(
                 timezone: widget.location.timezone,
                 size: 150,
+                forceShowSeconds: true,
               ),
             ],
           ),
@@ -260,16 +268,22 @@ class _TimezoneHeaderWidgetState extends State<TimezoneHeaderWidget>
                 ),
               ],
               if (widget.location.timezone == widget.baseLocation?.timezone &&
-                  (Platform.isWindows || Platform.isMacOS || Platform.isLinux)) ...[
+                  (Platform.isWindows ||
+                      Platform.isMacOS ||
+                      Platform.isLinux)) ...[
                 // 基準地点の場合：NTPチェックボタン
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 8.0),
                   child: OutlinedButton.icon(
-                    onPressed: () => showNtpCheckDialog(context, widget.location.timezone),
+                    onPressed: () =>
+                        showNtpCheckDialog(context, widget.location.timezone),
                     icon: const Icon(Icons.access_time, size: 20),
                     label: const Text('時計の精度を確認'),
                     style: OutlinedButton.styleFrom(
-                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 8,
+                      ),
                     ),
                   ),
                 ),

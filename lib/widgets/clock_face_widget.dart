@@ -8,10 +8,7 @@ import 'digital_clock_widget.dart';
 class ClockFaceWidget extends StatefulWidget {
   final String timezone;
 
-  const ClockFaceWidget({
-    super.key,
-    required this.timezone,
-  });
+  const ClockFaceWidget({super.key, required this.timezone});
 
   @override
   State<ClockFaceWidget> createState() => _ClockFaceWidgetState();
@@ -41,11 +38,20 @@ class _ClockFaceWidgetState extends State<ClockFaceWidget> {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     // 設定から時計タイプを取得
     if (_settingsService.clockType == ClockType.analog) {
       return AnalogClockWidget(timezone: widget.timezone);
     } else {
-      return DigitalClockWidget(timezone: widget.timezone);
+      return DigitalClockWidget(
+        timezone: widget.timezone,
+        textStyle: TextStyle(
+          color: isDark ? Colors.white : Colors.black,
+          fontSize: 48,
+          fontWeight: FontWeight.w300,
+        ),
+      );
     }
   }
 }

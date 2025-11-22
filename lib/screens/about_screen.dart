@@ -29,11 +29,12 @@ class _AboutScreenState extends State<AboutScreen> {
     });
 
     try {
-      final hasPermission = await NotificationService.instance.checkPermissions();
+      final hasPermission = await NotificationService.instance
+          .checkPermissions();
       if (mounted) {
         setState(() {
-          _notificationPermissionGranted = hasPermission;  // これに変更
-          _checkingPermission = false;  // これを追加
+          _notificationPermissionGranted = hasPermission; // これに変更
+          _checkingPermission = false; // これを追加
         });
       }
     } catch (e) {
@@ -82,11 +83,9 @@ class _AboutScreenState extends State<AboutScreen> {
       await launchUrl(uri, mode: LaunchMode.externalApplication);
     } else {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('プライバシーポリシーを開けませんでした'),
-          ),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(const SnackBar(content: Text('プライバシーポリシーを開けませんでした')));
       }
     }
   }
@@ -96,9 +95,7 @@ class _AboutScreenState extends State<AboutScreen> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('About & 設定'),
-      ),
+      appBar: AppBar(title: const Text('About & 設定')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -134,9 +131,9 @@ class _AboutScreenState extends State<AboutScreen> {
                 // バージョン
                 Text(
                   'Version 1.0.0',
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: Colors.grey,
-                  ),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodyMedium?.copyWith(color: Colors.grey),
                 ),
               ],
             ),
@@ -173,24 +170,71 @@ class _AboutScreenState extends State<AboutScreen> {
             ),
           ),
 
-          const SizedBox(height: 32),
+          const SizedBox(height: 16),
 
-          // フッター
-          Center(
-            child: Text(
-              '© 2025 World Clock',
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: Colors.grey,
+          // OSSライセンス
+          Card(
+            child: ListTile(
+              leading: Icon(
+                Icons.description,
+                color: isDark ? Colors.blue.shade300 : Colors.blue.shade700,
               ),
+              title: const Text('オープンソースライセンス'),
+              subtitle: const Text('使用しているOSSパッケージのライセンス'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => LicensePage(
+                      applicationName: 'World Clock',
+                      applicationVersion: '1.0.0',
+                      applicationIcon: Padding(
+                        padding: const EdgeInsets.all(16.0),
+                        child: Icon(
+                          Icons.public,
+                          size: 48,
+                          color: isDark
+                              ? Colors.blue.shade300
+                              : Colors.blue.shade700,
+                        ),
+                      ),
+                    ),
+                  ),
+                );
+              },
             ),
           ),
-          const SizedBox(height: 8),
+
+          const SizedBox(height: 32),
+
+          // フッター - 著作権情報
           Center(
-            child: Text(
-              'Made with Flutter',
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: Colors.grey,
-              ),
+            child: Column(
+              children: [
+                Text(
+                  '© 2025 World Clock',
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: Colors.grey,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  'All rights reserved.',
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: Colors.grey,
+                    fontSize: 11,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Text(
+                  'Made with Flutter',
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodySmall?.copyWith(color: Colors.grey),
+                ),
+              ],
             ),
           ),
         ],
@@ -246,10 +290,7 @@ class _AboutScreenState extends State<AboutScreen> {
             // 時計タイプ設定
             ListTile(
               contentPadding: EdgeInsets.zero,
-              leading: Icon(
-                _settingsService.clockType.icon,
-                size: 20,
-              ),
+              leading: Icon(_settingsService.clockType.icon, size: 20),
               title: const Text('時計の表示'),
               subtitle: Text(_settingsService.clockType.displayName),
               trailing: const Icon(Icons.chevron_right),
@@ -314,11 +355,7 @@ class _AboutScreenState extends State<AboutScreen> {
             else if (_notificationPermissionGranted)
               Row(
                 children: [
-                  Icon(
-                    Icons.check_circle,
-                    color: Colors.green,
-                    size: 20,
-                  ),
+                  Icon(Icons.check_circle, color: Colors.green, size: 20),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
@@ -334,11 +371,7 @@ class _AboutScreenState extends State<AboutScreen> {
                 children: [
                   Row(
                     children: [
-                      Icon(
-                        Icons.error_outline,
-                        color: Colors.orange,
-                        size: 20,
-                      ),
+                      Icon(Icons.error_outline, color: Colors.orange, size: 20),
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
@@ -389,17 +422,12 @@ class _AboutScreenState extends State<AboutScreen> {
             const SizedBox(height: 12),
             Text(
               'World Clockは、世界中の時間を簡単に確認できるアプリです。'
-                  'お気に入りの都市を登録して時差を一目で確認できます。'
-                  'リマインダー機能を使えば、異なるタイムゾーンでのイベントも簡単に管理できます。',
+              'お気に入りの都市を登録して時差を一目で確認できます。'
+              'リマインダー機能を使えば、異なるタイムゾーンでのイベントも簡単に管理できます。',
               style: Theme.of(context).textTheme.bodyMedium,
             ),
             const SizedBox(height: 16),
-            _buildFeature(
-              context,
-              Icons.public,
-              '世界時計',
-              'お気に入りの都市の現在時刻を表示',
-            ),
+            _buildFeature(context, Icons.public, '世界時計', 'お気に入りの都市の現在時刻を表示'),
             const SizedBox(height: 8),
             _buildFeature(
               context,
@@ -408,12 +436,7 @@ class _AboutScreenState extends State<AboutScreen> {
               '複数のタイムゾーンでイベントを管理',
             ),
             const SizedBox(height: 8),
-            _buildFeature(
-              context,
-              Icons.storage,
-              'ローカル保存',
-              'すべてのデータはデバイス内に保存',
-            ),
+            _buildFeature(context, Icons.storage, 'ローカル保存', 'すべてのデータはデバイス内に保存'),
           ],
         ),
       ),
@@ -421,11 +444,11 @@ class _AboutScreenState extends State<AboutScreen> {
   }
 
   Widget _buildFeature(
-      BuildContext context,
-      IconData icon,
-      String title,
-      String description,
-      ) {
+    BuildContext context,
+    IconData icon,
+    String title,
+    String description,
+  ) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Row(
@@ -443,15 +466,15 @@ class _AboutScreenState extends State<AboutScreen> {
             children: [
               Text(
                 title,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  fontWeight: FontWeight.w600,
-                ),
+                style: Theme.of(
+                  context,
+                ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
               ),
               Text(
                 description,
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: Colors.grey.shade600,
-                ),
+                style: Theme.of(
+                  context,
+                ).textTheme.bodySmall?.copyWith(color: Colors.grey.shade600),
               ),
             ],
           ),

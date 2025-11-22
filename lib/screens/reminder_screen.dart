@@ -108,7 +108,7 @@ class _ReminderScreenState extends State<ReminderScreen> {
         reminder: reminder,
         onEdit: () => _showEditReminderDialog(reminder),
         onDelete: () => _loadReminders(),
-      )
+      ),
     );
   }
 
@@ -126,10 +126,7 @@ class _ReminderScreenState extends State<ReminderScreen> {
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text(
-              '削除',
-              style: TextStyle(color: Colors.red),
-            ),
+            child: const Text('削除', style: TextStyle(color: Colors.red)),
           ),
         ],
       ),
@@ -143,9 +140,9 @@ class _ReminderScreenState extends State<ReminderScreen> {
         }
       } catch (e) {
         if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('削除に失敗しました: $e')),
-          );
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text('削除に失敗しました: $e')));
         }
       }
     }
@@ -169,7 +166,9 @@ class _ReminderScreenState extends State<ReminderScreen> {
           reminder.eventTimeMillis,
         );
         final nameJa = reminder.locationNamesJa[i];
-        buffer.writeln('$nameJa: ${DateFormat('yyyy/MM/dd HH:mm').format(time)}');
+        buffer.writeln(
+          '$nameJa: ${DateFormat('yyyy/MM/dd HH:mm').format(time)}',
+        );
       } catch (e) {
         debugPrint('Error formatting location: $e');
       }
@@ -177,16 +176,14 @@ class _ReminderScreenState extends State<ReminderScreen> {
 
     return buffer.toString();
   }
+
   /// クリップボードにコピー
   void _copyToClipboard(Reminder reminder) {
     final text = _formatReminderText(reminder);
     Clipboard.setData(ClipboardData(text: text));
 
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('コピーしました'),
-        duration: Duration(seconds: 2),
-      ),
+      const SnackBar(content: Text('コピーしました'), duration: Duration(seconds: 2)),
     );
   }
 
@@ -194,11 +191,7 @@ class _ReminderScreenState extends State<ReminderScreen> {
   Widget build(BuildContext context) {
     // 初期化中はローディング表示
     if (!_isInitialized) {
-      return const Scaffold(
-        body: Center(
-          child: CircularProgressIndicator(),
-        ),
-      );
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
 
     // エラーが発生した場合
@@ -210,10 +203,7 @@ class _ReminderScreenState extends State<ReminderScreen> {
             children: [
               const Icon(Icons.error_outline, size: 48, color: Colors.red),
               const SizedBox(height: 16),
-              const Text(
-                '読み込みに失敗しました',
-                style: TextStyle(fontSize: 16),
-              ),
+              const Text('読み込みに失敗しました', style: TextStyle(fontSize: 16)),
               const SizedBox(height: 8),
               ElevatedButton(
                 onPressed: () {
@@ -240,39 +230,17 @@ class _ReminderScreenState extends State<ReminderScreen> {
             onPressed: _showCreateReminderDialog,
             tooltip: 'リマインダーを追加',
           ),
+          IconButton(
+            icon: const Icon(Icons.info_outline),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const AboutScreen()),
+              );
+            },
+            tooltip: 'About & 設定',
+          ),
         ],
-      ),
-      drawer: Drawer(
-        child: ListView(
-          padding: EdgeInsets.zero,
-          children: [
-            DrawerHeader(
-              decoration: BoxDecoration(
-                color: Theme.of(context).primaryColor,
-              ),
-              child: const Text(
-                'World Clock',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 24,
-                ),
-              ),
-            ),
-            ListTile(
-              leading: const Icon(Icons.info_outline),
-              title: const Text('About & 設定'),
-              onTap: () {
-                Navigator.pop(context);
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => const AboutScreen(),
-                  ),
-                );
-              },
-            ),
-          ],
-        ),
       ),
       body: _reminders.isEmpty
           ? _buildEmptyState()
@@ -286,11 +254,7 @@ class _ReminderScreenState extends State<ReminderScreen> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(
-            Icons.notifications_none,
-            size: 64,
-            color: Colors.grey.shade400,
-          ),
+          Icon(Icons.notifications_none, size: 64, color: Colors.grey.shade400),
           const SizedBox(height: 16),
           Text(
             'リマインダーがありません',
@@ -304,10 +268,7 @@ class _ReminderScreenState extends State<ReminderScreen> {
           Text(
             '右上の「+」ボタンから\nリマインダーを追加できます',
             textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 14,
-              color: Colors.grey.shade500,
-            ),
+            style: TextStyle(fontSize: 14, color: Colors.grey.shade500),
           ),
         ],
       ),
@@ -343,7 +304,9 @@ class _ReminderScreenState extends State<ReminderScreen> {
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
                   color: reminder.isPast
-                      ? (isDark ? Colors.grey.shade800 : Colors.grey.withOpacity(0.1))
+                      ? (isDark
+                            ? Colors.grey.shade800
+                            : Colors.grey.withOpacity(0.1))
                       : (isDark ? Colors.blue.shade900 : Colors.blue.shade50),
                   borderRadius: BorderRadius.circular(8),
                 ),
@@ -368,7 +331,9 @@ class _ReminderScreenState extends State<ReminderScreen> {
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.bold,
                         color: reminder.isPast
-                            ? (isDark ? Colors.grey.shade500 : Colors.grey.shade600)
+                            ? (isDark
+                                  ? Colors.grey.shade500
+                                  : Colors.grey.shade600)
                             : null,
                       ),
                     ),
@@ -377,7 +342,9 @@ class _ReminderScreenState extends State<ReminderScreen> {
                     // 各都市の時刻
                     ...List.generate(reminder.timezones.length, (i) {
                       try {
-                        final tzLocation = tz.getLocation(reminder.timezones[i]);
+                        final tzLocation = tz.getLocation(
+                          reminder.timezones[i],
+                        );
                         final tzTime = tz.TZDateTime.fromMillisecondsSinceEpoch(
                           tzLocation,
                           reminder.eventTimeMillis,
@@ -394,10 +361,16 @@ class _ReminderScreenState extends State<ReminderScreen> {
                                   nameJa,
                                   style: TextStyle(
                                     fontSize: 13,
-                                    fontWeight: isFirst ? FontWeight.w600 : FontWeight.normal,
+                                    fontWeight: isFirst
+                                        ? FontWeight.w600
+                                        : FontWeight.normal,
                                     color: isFirst
-                                        ? (isDark ? Colors.blue.shade300 : Colors.blue.shade700)
-                                        : Theme.of(context).textTheme.bodyMedium?.color,
+                                        ? (isDark
+                                              ? Colors.blue.shade300
+                                              : Colors.blue.shade700)
+                                        : Theme.of(
+                                            context,
+                                          ).textTheme.bodyMedium?.color,
                                   ),
                                 ),
                               ),
@@ -405,10 +378,16 @@ class _ReminderScreenState extends State<ReminderScreen> {
                                 dateFormat.format(tzTime),
                                 style: TextStyle(
                                   fontSize: 13,
-                                  fontWeight: isFirst ? FontWeight.w600 : FontWeight.normal,
+                                  fontWeight: isFirst
+                                      ? FontWeight.w600
+                                      : FontWeight.normal,
                                   color: isFirst
-                                      ? (isDark ? Colors.blue.shade300 : Colors.blue.shade700)
-                                      : Theme.of(context).textTheme.bodyMedium?.color,
+                                      ? (isDark
+                                            ? Colors.blue.shade300
+                                            : Colors.blue.shade700)
+                                      : Theme.of(
+                                          context,
+                                        ).textTheme.bodyMedium?.color,
                                 ),
                               ),
                             ],

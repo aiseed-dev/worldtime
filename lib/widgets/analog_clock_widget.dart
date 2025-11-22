@@ -3,48 +3,72 @@ import 'package:flutter/material.dart';
 import 'package:flutter_analog_clock/flutter_analog_clock.dart';
 import 'package:timezone/timezone.dart' as tz;
 import '../mixins/lifecycle_observer_mixin.dart';
+import '../services/settings_service.dart';
 
 /// アナログ時計Widget（タイマー内蔵）
 class AnalogClockWidget extends StatefulWidget {
   final String timezone;
   final double size; // 時計のサイズ
-  final bool? isDark; // ダークモード指定（nullの場合はThemeから取得）
+  final bool forceShowSeconds; // 設定に関わらず秒針を強制表示（詳細画面用）
 
   const AnalogClockWidget({
     super.key,
     required this.timezone,
     this.size = 120,
-    this.isDark,
+    this.forceShowSeconds = false,
   });
 
   @override
   State<AnalogClockWidget> createState() => _AnalogClockWidgetState();
 }
 
-class _AnalogClockWidgetState extends State<AnalogClockWidget> with LifecycleObserverMixin {
+class _AnalogClockWidgetState extends State<AnalogClockWidget>
+    with LifecycleObserverMixin {
   Timer? _timer;
   DateTime? _currentTime;
   String _abbr = '';
-
+  final SettingsService _settingsService = SettingsService.instance;
 
   @override
   void initState() {
     super.initState();
     _updateTime();
     _startTimer();
+    // SettingsServiceの変更を監視
+    _settingsService.addListener(_onSettingsChanged);
   }
 
   @override
   void dispose() {
     _stopTimer();
+    _settingsService.removeListener(_onSettingsChanged);
     super.dispose();
+  }
+
+  /// 設定変更時のコールバック
+  void _onSettingsChanged() {
+    if (mounted) {
+      setState(() {
+        // showSecondsの変更を反映するために再ビルド
+      });
+    }
   }
 
   /// タイマーを開始
   void _startTimer() {
     _stopTimer(); // 既存のタイマーを停止
-    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
+
+    // 最初のタイマー: 次の15分刻みの時刻まで待機
+    final now = DateTime.now();
+    final secondsUntilNext15Minute =
+        901 - (60 * (now.minute % 15) + now.second);
+    _timer = Timer(Duration(seconds: secondsUntilNext15Minute), () {
       _updateTime();
+
+      // 以降は15分毎に定期実行
+      _timer = Timer.periodic(const Duration(minutes: 15), (timer) {
+        _updateTime();
+      });
     });
   }
 
@@ -61,7 +85,9 @@ class _AnalogClockWidgetState extends State<AnalogClockWidget> with LifecycleObs
     try {
       // timezone パッケージを使用して時刻を計算
       final location = tz.getLocation(widget.timezone);
-      final tzInstant = location.lookupTimeZone(DateTime.now().millisecondsSinceEpoch);
+      final tzInstant = location.lookupTimeZone(
+        DateTime.now().millisecondsSinceEpoch,
+      );
       final newAbbr = tzInstant.timeZone.abbreviation;
       if (_abbr != newAbbr) {
         _abbr = newAbbr;
@@ -69,8 +95,7 @@ class _AnalogClockWidgetState extends State<AnalogClockWidget> with LifecycleObs
           _currentTime = tz.TZDateTime.now(location);
         });
       }
-    }catch (e) {
-    }
+    } catch (e) {}
   }
 
   @override
@@ -105,8 +130,8 @@ class _AnalogClockWidgetState extends State<AnalogClockWidget> with LifecycleObs
       );
     }
 
-    // ダークモード判定（明示的に指定されていればそれを使用、なければThemeから取得）
-    final isDark = widget.isDark ?? (Theme.of(context).brightness == Brightness.dark);
+    // ダークモード判定
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     // ダークモードに応じて色を設定
     final dialColor = isDark ? Color(0xFF2D3748) : Colors.white;
@@ -115,7 +140,12 @@ class _AnalogClockWidgetState extends State<AnalogClockWidget> with LifecycleObs
     final hourNumberColor = isDark ? Colors.white : Colors.black87;
     final hourHandColor = isDark ? Color(0xFFE2E8F0) : Colors.black87;
     final minuteHandColor = isDark ? Color(0xFFE2E8F0) : Colors.black87;
-    final secondHandColor = isDark ? Color(0xFFFF7070) : Colors.redAccent;
+    // 秒針の色: forceShowSecondsまたはshowSecondsがtrueの場合に表示
+    final shouldShowSeconds =
+        widget.forceShowSeconds || _settingsService.showSeconds;
+    final secondHandColor = shouldShowSeconds
+        ? (isDark ? Color(0xFFFF7070) : Colors.redAccent)
+        : Colors.transparent;
     final centerPointColor = isDark ? Colors.white : Colors.black87;
 
     return SizedBox(
@@ -126,7 +156,7 @@ class _AnalogClockWidgetState extends State<AnalogClockWidget> with LifecycleObs
         dateTime: _currentTime!,
         isKeepTime: true,
         dialColor: dialColor,
-        dialBorderColor: dialBorderColor,  // 追加した変数を使用
+        dialBorderColor: dialBorderColor, // 追加した変数を使用
         dialBorderWidthFactor: 0.02,
         markingColor: markingColor,
         hourNumberColor: hourNumberColor,
