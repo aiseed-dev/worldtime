@@ -6,14 +6,18 @@ import 'dart:async';
 /// 国別タイムゾーン時計（自己完結型Widget）
 class CountryTimezoneClock extends StatefulWidget {
   final String timezoneName;
+  final String displayName;
   final String comment;
   final bool hasDst;
+  final bool isDst;
 
   const CountryTimezoneClock({
     super.key,
     required this.timezoneName,
+    required this.displayName,
     this.comment = '',
     this.hasDst = false,
+    this.isDst = false,
   });
 
   @override
@@ -70,15 +74,15 @@ class _CountryTimezoneClockState extends State<CountryTimezoneClock> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // タイムゾーン名（都市名のみ表示）
+                  // タイムゾーン名（日本語名を表示）
                   Text(
-                    _formatTimezoneName(widget.timezoneName),
+                    widget.displayName,
                     style: const TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                  
+
                   // コメント
                   if (widget.comment.isNotEmpty)
                     Padding(
@@ -91,7 +95,7 @@ class _CountryTimezoneClockState extends State<CountryTimezoneClock> {
                         ),
                       ),
                     ),
-                  
+
                   // UTCオフセット
                   Padding(
                     padding: const EdgeInsets.only(top: 4),
@@ -104,14 +108,13 @@ class _CountryTimezoneClockState extends State<CountryTimezoneClock> {
                             color: isDark ? Colors.grey[400] : Colors.grey[600],
                           ),
                         ),
-                        
+
                         // サマータイムアイコン
                         if (widget.hasDst) ...[
                           const SizedBox(width: 6),
-                          Icon(
-                            Icons.wb_sunny,
-                            size: 14,
-                            color: isDark ? Colors.orangeAccent : Colors.orange,
+                          Text(
+                            widget.isDst ? '☀️' : '❄️',
+                            style: const TextStyle(fontSize: 14),
                           ),
                         ],
                       ],
@@ -120,7 +123,7 @@ class _CountryTimezoneClockState extends State<CountryTimezoneClock> {
                 ],
               ),
             ),
-            
+
             // 右側：時刻表示
             Column(
               crossAxisAlignment: CrossAxisAlignment.end,
@@ -134,7 +137,7 @@ class _CountryTimezoneClockState extends State<CountryTimezoneClock> {
                     fontFeatures: [FontFeature.tabularFigures()],
                   ),
                 ),
-                
+
                 // 日付
                 Text(
                   DateFormat('yyyy-MM-dd').format(now),
@@ -143,7 +146,7 @@ class _CountryTimezoneClockState extends State<CountryTimezoneClock> {
                     color: isDark ? Colors.grey[400] : Colors.grey[600],
                   ),
                 ),
-                
+
                 // 曜日
                 Text(
                   DateFormat('EEEE', 'ja').format(now),
@@ -160,22 +163,12 @@ class _CountryTimezoneClockState extends State<CountryTimezoneClock> {
     );
   }
 
-  /// タイムゾーン名をフォーマット（都市名のみ表示）
-  String _formatTimezoneName(String timezoneName) {
-    final parts = timezoneName.split('/');
-    if (parts.length >= 2) {
-      // "America/New_York" -> "New York"
-      return parts.last.replaceAll('_', ' ');
-    }
-    return timezoneName;
-  }
-
   /// UTCオフセットをフォーマット
   String _formatOffset(tz.TZDateTime dateTime) {
     final offset = dateTime.timeZoneOffset;
     final hours = offset.inHours;
     final minutes = offset.inMinutes.remainder(60).abs();
-    
+
     final sign = hours >= 0 ? '+' : '';
     if (minutes == 0) {
       return 'UTC$sign$hours';
@@ -207,10 +200,7 @@ class _CountryTimezoneClockState extends State<CountryTimezoneClock> {
                   const SizedBox(height: 4),
                   Text(
                     'タイムゾーンの読み込みに失敗しました',
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: Colors.grey[600],
-                    ),
+                    style: TextStyle(fontSize: 12, color: Colors.grey[600]),
                   ),
                 ],
               ),

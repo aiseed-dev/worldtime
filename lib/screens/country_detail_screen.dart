@@ -1,17 +1,18 @@
 /// 国別詳細画面 Country_detail_screen.dart
 library;
+
 import 'dart:convert';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter/material.dart';
+import 'package:timezone/timezone.dart' as tz;
+import '../models/favorite_data.dart';
 import '../widgets/country_timezone_clock.dart';
+import 'location_detail_screen.dart';
 
 class CountryDetailScreen extends StatefulWidget {
   final String countryCode;
 
-  const CountryDetailScreen({
-    super.key,
-    required this.countryCode,
-  });
+  const CountryDetailScreen({super.key, required this.countryCode});
 
   @override
   State<CountryDetailScreen> createState() => _CountryDetailScreenState();
@@ -19,6 +20,7 @@ class CountryDetailScreen extends StatefulWidget {
 
 class _CountryDetailScreenState extends State<CountryDetailScreen> {
   Map<String, dynamic>? _countryData;
+  Map<String, Map<String, dynamic>> _locationDataCache = {};
   bool _isLoading = true;
 
   @override
@@ -32,6 +34,19 @@ class _CountryDetailScreenState extends State<CountryDetailScreen> {
       'assets/country/${widget.countryCode}.json',
     );
     final Map<String, dynamic> data = json.decode(jsonString);
+
+    // 全てのタイムゾーンの地点データを事前に読み込み
+    final timezones = data['timezones'] as List;
+    for (final group in timezones) {
+      final tzList = group['timezones'] as List;
+      for (final tz in tzList) {
+        final timezoneName = tz['name'] as String;
+        final locationData = await _loadLocationName(timezoneName);
+        if (locationData != null) {
+          _locationDataCache[timezoneName] = locationData;
+        }
+      }
+    }
 
     setState(() {
       _countryData = data;
@@ -53,9 +68,7 @@ class _CountryDetailScreenState extends State<CountryDetailScreen> {
         : _countryData!['name_en'];
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text('$countryName (${widget.countryCode})'),
-      ),
+      appBar: AppBar(title: Text('$countryName (${widget.countryCode})')),
       body: ListView(
         children: [
           // セクション1: タイムゾーン一覧（時計表示）
@@ -86,24 +99,102 @@ class _CountryDetailScreenState extends State<CountryDetailScreen> {
           padding: EdgeInsets.all(16),
           child: Text(
             '現在のタイムゾーン',
-            style: TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
-            ),
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
           ),
         ),
         ...timezones.map((group) {
           final tzList = group['timezones'] as List;
           // 代表として最初のタイムゾーンを表示
           final mainTz = tzList[0];
-          return CountryTimezoneClock(
-            timezoneName: mainTz['name'],
-            comment: group['comment'] ?? '',
-            hasDst: group['hasDst'] ?? false,
+          final timezoneName = mainTz['name'] as String;
+
+          // キャッシュから地点データを取得
+          final locationData = _locationDataCache[timezoneName];
+          final displayName =
+              locationData?['name'] ?? _formatTimezoneName(timezoneName);
+          final isDst = _checkIsDst(timezoneName);
+
+          return InkWell(
+            onTap: () => _navigateToLocationDetail(timezoneName),
+            child: CountryTimezoneClock(
+              timezoneName: timezoneName,
+              displayName: displayName,
+              comment: group['comment'] ?? '',
+              hasDst: group['hasDst'] ?? false,
+              isDst: isDst,
+            ),
           );
         }),
       ],
     );
+  }
+
+  /// 地点データから日本語名を読み込み
+  Future<Map<String, dynamic>?> _loadLocationName(String timezoneName) async {
+    try {
+      final filePath = 'assets/locations/$timezoneName.json';
+      final String jsonString = await rootBundle.loadString(filePath);
+      final Map<String, dynamic> locationJson = json.decode(jsonString);
+      return locationJson;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  /// タイムゾーン名をフォーマット（フォールバック用）
+  String _formatTimezoneName(String timezoneName) {
+    final parts = timezoneName.split('/');
+    if (parts.length >= 2) {
+      return parts.last.replaceAll('_', ' ');
+    }
+    return timezoneName;
+  }
+
+  /// 現在サマータイム中かチェック
+  bool _checkIsDst(String timezoneName) {
+    try {
+      final location = tz.getLocation(timezoneName);
+      final now = tz.TZDateTime.now(location);
+      return now.timeZone.isDst;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  /// 地点詳細画面に遷移
+  Future<void> _navigateToLocationDetail(String timezoneName) async {
+    try {
+      // タイムゾーン名からファイルパスを構築（例: Asia/Tokyo -> assets/locations/Asia/Tokyo.json）
+      final filePath = 'assets/locations/$timezoneName.json';
+
+      // JSONファイルを読み込み
+      final String jsonString = await rootBundle.loadString(filePath);
+      final Map<String, dynamic> locationJson = json.decode(jsonString);
+
+      // FavoriteDataに変換
+      final favoriteData = FavoriteData.fromLocationData(locationJson);
+
+      // LocationDetailScreenに遷移
+      if (mounted) {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => LocationDetailScreen(location: favoriteData),
+          ),
+        );
+      }
+    } catch (e) {
+      // エラーハンドリング
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('地点データの読み込みに失敗しました: $timezoneName'),
+            backgroundColor: Colors.red,
+            duration: const Duration(seconds: 2),
+          ),
+        );
+      }
+    }
   }
 
   /// セクション2: コメント表示
@@ -118,10 +209,7 @@ class _CountryDetailScreenState extends State<CountryDetailScreen> {
         children: [
           const Text(
             'タイムゾーン情報',
-            style: TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
-            ),
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 16),
 
@@ -199,10 +287,7 @@ class _CountryDetailScreenState extends State<CountryDetailScreen> {
         children: [
           const Text(
             'タイムゾーン詳細',
-            style: TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
-            ),
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 16),
 
@@ -292,17 +377,16 @@ class _CountryDetailScreenState extends State<CountryDetailScreen> {
         ),
         const SizedBox(width: 8),
         Text(
-          offsets.map((o) {
-            final hours = (o as int) / 3600000;
-            return 'UTC${hours >= 0 ? '+' : ''}${hours.toStringAsFixed(1).replaceAll('.0', '')}';
-          }).join(' / '),
+          offsets
+              .map((o) {
+                final hours = (o as int) / 3600000;
+                return 'UTC${hours >= 0 ? '+' : ''}${hours.toStringAsFixed(1).replaceAll('.0', '')}';
+              })
+              .join(' / '),
         ),
         if (hasDst) ...[
           const SizedBox(width: 8),
-          const Text(
-            '(サマータイムあり)',
-            style: TextStyle(fontSize: 12),
-          ),
+          const Text('(サマータイムあり)', style: TextStyle(fontSize: 12)),
         ],
       ],
     );
