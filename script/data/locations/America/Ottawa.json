@@ -1,0 +1,16 @@
+{
+  "id": "America/Ottawa",
+  "name": "オタワ",
+  "name_en": "Ottawa",
+  "timezone": "America/Toronto",
+  "country_code": "CA",
+  "country_name": "カナダ",
+  "country_name_en": "Canada",
+  "state_name": "オンタリオ州",
+  "state_name_en": "Ontario",
+  "lat": 45.417,
+  "lon": -75.7,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

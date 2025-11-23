@@ -1,0 +1,16 @@
+{
+  "id": "Pacific/Rarotonga",
+  "name": "ラロトンガ島",
+  "name_en": "Rarotonga",
+  "timezone": "Pacific/Rarotonga",
+  "country_code": "CK",
+  "country_name": "クック諸島",
+  "country_name_en": "Cook Islands",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": -21.23333,
+  "lon": -159.76667,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

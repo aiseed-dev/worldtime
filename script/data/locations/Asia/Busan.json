@@ -1,0 +1,16 @@
+{
+  "id": "Asia/Busan",
+  "name": "釜山",
+  "name_en": "Busan",
+  "timezone": "Asia/Seoul",
+  "country_code": "KR",
+  "country_name": "韓国",
+  "country_name_en": "South Korea",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 35.179444,
+  "lon": 129.075556,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

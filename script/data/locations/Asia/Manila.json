@@ -1,0 +1,16 @@
+{
+  "id": "Asia/Manila",
+  "name": "マニラ",
+  "name_en": "Manila",
+  "timezone": "Asia/Manila",
+  "country_code": "PH",
+  "country_name": "フィリピン",
+  "country_name_en": "Philippines",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 14.58333,
+  "lon": 121.0,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

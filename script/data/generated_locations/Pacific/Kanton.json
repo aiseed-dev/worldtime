@@ -1,0 +1,16 @@
+{
+  "id": "Pacific/Kanton",
+  "name": "カントン島",
+  "name_en": "Kanton",
+  "timezone": "Pacific/Kanton",
+  "country_code": "KI",
+  "country_name": "キリバス",
+  "country_name_en": "Kiribati",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": -2.783333,
+  "lon": -171.716667,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

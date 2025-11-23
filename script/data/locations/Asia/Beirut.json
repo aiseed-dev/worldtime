@@ -1,0 +1,16 @@
+{
+  "id": "Asia/Beirut",
+  "name": "ベイルート",
+  "name_en": "Beirut",
+  "timezone": "Asia/Beirut",
+  "country_code": "LB",
+  "country_name": "レバノン",
+  "country_name_en": "Lebanon",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 33.88333,
+  "lon": 35.5,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

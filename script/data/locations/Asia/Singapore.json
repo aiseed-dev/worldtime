@@ -1,0 +1,16 @@
+{
+  "id": "Asia/Singapore",
+  "name": "シンガポール",
+  "name_en": "Singapore",
+  "timezone": "Asia/Singapore",
+  "country_code": "SG",
+  "country_name": "シンガポール",
+  "country_name_en": "Singapore",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 1.28333,
+  "lon": 103.85,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

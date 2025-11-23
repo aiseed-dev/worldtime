@@ -1,0 +1,16 @@
+{
+  "id": "Asia/Muscat",
+  "name": "マスカット",
+  "name_en": "Muscat",
+  "timezone": "Asia/Muscat",
+  "country_code": "OM",
+  "country_name": "オマーン",
+  "country_name_en": "Oman",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 23.6,
+  "lon": 58.58333,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

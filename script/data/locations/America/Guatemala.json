@@ -1,0 +1,16 @@
+{
+  "id": "America/Guatemala",
+  "name": "グアテマラシティ",
+  "name_en": "Guatemala",
+  "timezone": "America/Guatemala",
+  "country_code": "GT",
+  "country_name": "グアテマラ",
+  "country_name_en": "Guatemala",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 14.63333,
+  "lon": -90.51667,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

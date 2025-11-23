@@ -1,0 +1,16 @@
+{
+  "id": "America/Moncton",
+  "name": "モンクトン",
+  "name_en": "Moncton",
+  "timezone": "America/Moncton",
+  "country_code": "CA",
+  "country_name": "カナダ",
+  "country_name_en": "Canada",
+  "state_name": "ニューブランズウィック州",
+  "state_name_en": "New Brunswick",
+  "lat": 46.1,
+  "lon": -64.78333,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

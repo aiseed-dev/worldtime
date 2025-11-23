@@ -1,0 +1,16 @@
+{
+  "id": "Australia/Cairns",
+  "name": "ケアンズ",
+  "name_en": "Cairns",
+  "timezone": "Australia/Brisbane",
+  "country_code": "AU",
+  "country_name": "オーストラリア",
+  "country_name_en": "Australia",
+  "state_name": "クイーンズランド州",
+  "state_name_en": "Queensland ",
+  "lat": -16.925556,
+  "lon": 145.775278,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

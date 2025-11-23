@@ -1,0 +1,16 @@
+{
+  "id": "Africa/Luxor",
+  "name": "ルクソール",
+  "name_en": "Luxor",
+  "timezone": "Africa/Cairo",
+  "country_code": "EG",
+  "country_name": "エジプト",
+  "country_name_en": "Egypt",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 25.683333,
+  "lon": 32.65,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

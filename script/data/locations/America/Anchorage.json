@@ -1,0 +1,16 @@
+{
+  "id": "America/Anchorage",
+  "name": "アンカレッジ（アラスカ）",
+  "name_en": "Anchorage",
+  "timezone": "America/Anchorage",
+  "country_code": "US",
+  "country_name": "アメリカ",
+  "country_name_en": "United States",
+  "state_name": "アラスカ州",
+  "state_name_en": "Alaska",
+  "lat": 61.21667,
+  "lon": -149.9,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

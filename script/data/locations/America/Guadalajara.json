@@ -1,0 +1,16 @@
+{
+  "id": "America/Guadalajara",
+  "name": "グアダラハラ",
+  "name_en": "Guadalajara",
+  "timezone": "America/Mexico_City",
+  "country_code": "MX",
+  "country_name": "メキシコ",
+  "country_name_en": "Mexico",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 20.666714,
+  "lon": -103.350342,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

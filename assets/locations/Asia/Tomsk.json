@@ -1,0 +1,16 @@
+{
+  "id": "Asia/Tomsk",
+  "name": "トムスク",
+  "name_en": "Tomsk",
+  "timezone": "Asia/Tomsk",
+  "country_code": "RU",
+  "country_name": "ロシア",
+  "country_name_en": "Russia",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 56.5,
+  "lon": 84.966667,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

@@ -1,0 +1,16 @@
+{
+  "id": "Asia/Hong_Kong",
+  "name": "香港",
+  "name_en": "Hong Kong",
+  "timezone": "Asia/Hong_Kong",
+  "country_code": "HK",
+  "country_name": "香港",
+  "country_name_en": "Hong Kong",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 22.28333,
+  "lon": 114.15,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

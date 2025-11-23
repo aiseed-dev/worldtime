@@ -1,0 +1,16 @@
+{
+  "id": "Pacific/Galapagos",
+  "name": "ガラパゴス諸島",
+  "name_en": "Galapagos",
+  "timezone": "Pacific/Galapagos",
+  "country_code": "EC",
+  "country_name": "エクアドル",
+  "country_name_en": "Ecuador",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": -0.9,
+  "lon": -89.6,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

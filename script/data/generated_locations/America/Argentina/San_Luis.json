@@ -1,0 +1,16 @@
+{
+  "id": "America/Argentina/San_Luis",
+  "name": "サンルイス",
+  "name_en": "San Luis",
+  "timezone": "America/Argentina/San_Luis",
+  "country_code": "AR",
+  "country_name": "アルゼンチン",
+  "country_name_en": "Argentina",
+  "state_name": "サンルイス州",
+  "state_name_en": "San Luis Province",
+  "lat": -33.32777,
+  "lon": -66.3387,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

@@ -1,0 +1,16 @@
+{
+  "id": "Antarctica/Casey",
+  "name": "ケーシー基地",
+  "name_en": "Casey",
+  "timezone": "Antarctica/Casey",
+  "country_code": "AQ",
+  "country_name": "南極",
+  "country_name_en": "Antarctica",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": -66.28333,
+  "lon": 110.51667,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

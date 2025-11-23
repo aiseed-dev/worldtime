@@ -1,0 +1,16 @@
+{
+  "id": "Europe/Saint_Petersburg",
+  "name": "サンクトペテルブルク",
+  "name_en": "Saint Petersburg",
+  "timezone": "Europe/Moscow",
+  "country_code": "RU",
+  "country_name": "ロシア",
+  "country_name_en": "Russia",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 59.657175,
+  "lon": 30.342169,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

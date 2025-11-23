@@ -1,0 +1,16 @@
+{
+  "id": "America/Whitehorse",
+  "name": "ホワイトホース",
+  "name_en": "Whitehorse",
+  "timezone": "America/Whitehorse",
+  "country_code": "CA",
+  "country_name": "カナダ",
+  "country_name_en": "Canada",
+  "state_name": "ユーコン準州",
+  "state_name_en": "Yukon",
+  "lat": 60.71667,
+  "lon": -135.05,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

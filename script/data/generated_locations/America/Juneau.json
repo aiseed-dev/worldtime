@@ -1,0 +1,16 @@
+{
+  "id": "America/Juneau",
+  "name": "ジュノー",
+  "name_en": "Juneau",
+  "timezone": "America/Juneau",
+  "country_code": "US",
+  "country_name": "アメリカ",
+  "country_name_en": "United States",
+  "state_name": "アラスカ州",
+  "state_name_en": "Alaska",
+  "lat": 58.3,
+  "lon": -134.41667,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

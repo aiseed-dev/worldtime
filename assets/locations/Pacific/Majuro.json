@@ -1,0 +1,16 @@
+{
+  "id": "Pacific/Majuro",
+  "name": "マジュロ",
+  "name_en": "Majuro",
+  "timezone": "Pacific/Majuro",
+  "country_code": "MH",
+  "country_name": "マーシャル諸島",
+  "country_name_en": "Marshall Islands",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 7.15,
+  "lon": 171.2,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

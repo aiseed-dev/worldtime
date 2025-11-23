@@ -1,11 +1,13 @@
 class LocationData {
   final String id;
   final String name;
+  final String nameEn;
   final String timezone;
   final String countryCode;
   final String countryName;
-  final String nameEn;
+  final String countryNameEn;
   final String stateName;
+  final String stateNameEn;
   final double lat;
   final double lon;
   final String note1;
@@ -18,8 +20,10 @@ class LocationData {
     required this.timezone,
     required this.countryCode,
     required this.countryName,
+    required this.countryNameEn,
     required this.nameEn,
     required this.stateName,
+    required this.stateNameEn,
     required this.lat,
     required this.lon,
     required this.note1,
@@ -35,8 +39,10 @@ class LocationData {
       timezone: json['timezone'] as String,
       countryCode: json['country_code'] as String,
       countryName: json['country_name'] as String,
+      countryNameEn: json['country_name_en'] as String? ?? '',
       nameEn: json['name_en'] as String,
       stateName: json['state_name'] as String? ?? '',
+      stateNameEn: json['state_name_en'] as String? ?? '',
       lat: (json['lat'] as num).toDouble(),
       lon: (json['lon'] as num).toDouble(),
       note1: json['note1'] as String? ?? '',
@@ -53,8 +59,10 @@ class LocationData {
       'timezone': timezone,
       'country_code': countryCode,
       'country_name': countryName,
+      'country_name_en': countryNameEn,
       'name_en': nameEn,
       'state_name': stateName,
+      'state_name_en': stateNameEn,
       'lat': lat,
       'lon': lon,
       'note1': note1,

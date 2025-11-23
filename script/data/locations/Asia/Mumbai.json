@@ -1,0 +1,16 @@
+{
+  "id": "Asia/Mumbai",
+  "name": "ムンバイ",
+  "name_en": "Mumbai",
+  "timezone": "Asia/Kolkata",
+  "country_code": "IN",
+  "country_name": "インド",
+  "country_name_en": "India",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 18.975,
+  "lon": 72.825833,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

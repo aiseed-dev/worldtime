@@ -1,0 +1,16 @@
+{
+  "id": "Antarctica/Macquarie",
+  "name": "マッコーリー島",
+  "name_en": "Macquarie",
+  "timezone": "Antarctica/Macquarie",
+  "country_code": "AU",
+  "country_name": "オーストラリア",
+  "country_name_en": "Australia",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": -54.5,
+  "lon": 158.95,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

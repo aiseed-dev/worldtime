@@ -1,0 +1,16 @@
+{
+  "id": "Europe/Vienna",
+  "name": "ウィーン",
+  "name_en": "Vienna",
+  "timezone": "Europe/Vienna",
+  "country_code": "AT",
+  "country_name": "オーストリア",
+  "country_name_en": "Austria",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 48.21667,
+  "lon": 16.33333,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

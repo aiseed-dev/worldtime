@@ -1,0 +1,16 @@
+{
+  "id": "America/La_Paz",
+  "name": "ラパス",
+  "name_en": "La Paz",
+  "timezone": "America/La_Paz",
+  "country_code": "BO",
+  "country_name": "ボリビア",
+  "country_name_en": "Bolivia",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": -16.5,
+  "lon": -68.15,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

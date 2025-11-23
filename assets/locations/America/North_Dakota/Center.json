@@ -1,0 +1,16 @@
+{
+  "id": "America/North_Dakota/Center",
+  "name": "センター",
+  "name_en": "Center",
+  "timezone": "America/North_Dakota/Center",
+  "country_code": "US",
+  "country_name": "アメリカ",
+  "country_name_en": "United States",
+  "state_name": "ノースダコタ州",
+  "state_name_en": "North Dakota",
+  "lat": 47.1,
+  "lon": -101.28333,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

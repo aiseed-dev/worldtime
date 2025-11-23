@@ -1,0 +1,16 @@
+{
+  "id": "America/Sitka",
+  "name": "シトカ",
+  "name_en": "Sitka",
+  "timezone": "America/Sitka",
+  "country_code": "US",
+  "country_name": "アメリカ",
+  "country_name_en": "United States",
+  "state_name": "アラスカ州",
+  "state_name_en": "Alaska",
+  "lat": 57.176389,
+  "lon": -135.301944,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

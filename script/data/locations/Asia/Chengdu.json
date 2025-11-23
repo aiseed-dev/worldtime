@@ -1,0 +1,16 @@
+{
+  "id": "Asia/Chengdu",
+  "name": "成都",
+  "name_en": "Chengdu",
+  "timezone": "Asia/Chongqing",
+  "country_code": "CN",
+  "country_name": "中国",
+  "country_name_en": "People's Republic of China",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 30.659722,
+  "lon": 104.063333,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

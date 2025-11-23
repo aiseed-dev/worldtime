@@ -1,0 +1,16 @@
+{
+  "id": "Europe/Geneva",
+  "name": "ジュネーヴ",
+  "name_en": "Geneva",
+  "timezone": "Europe/Zurich",
+  "country_code": "CH",
+  "country_name": "スイス",
+  "country_name_en": "Switzerland",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 46.2,
+  "lon": 6.15,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

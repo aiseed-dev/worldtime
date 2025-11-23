@@ -1,0 +1,16 @@
+{
+  "id": "Asia/Phuket",
+  "name": "プーケット島",
+  "name_en": "Phuket",
+  "timezone": "Asia/Bangkok",
+  "country_code": "TH",
+  "country_name": "タイ",
+  "country_name_en": "Thailand",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 7.888056,
+  "lon": 98.3975,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

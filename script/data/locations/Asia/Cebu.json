@@ -1,0 +1,16 @@
+{
+  "id": "Asia/Cebu",
+  "name": "セブ島",
+  "name_en": "Cebu",
+  "timezone": "Asia/Manila",
+  "country_code": "PH",
+  "country_name": "フィリピン",
+  "country_name_en": "Philippines",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 10.283333,
+  "lon": 123.9,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

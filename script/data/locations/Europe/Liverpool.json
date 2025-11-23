@@ -1,0 +1,16 @@
+{
+  "id": "Europe/Liverpool",
+  "name": "リヴァプール",
+  "name_en": "Liverpool",
+  "timezone": "Europe/London",
+  "country_code": "GB",
+  "country_name": "イギリス",
+  "country_name_en": "United Kingdom",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 53.4,
+  "lon": -3.0,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

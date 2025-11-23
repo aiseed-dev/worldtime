@@ -1,0 +1,16 @@
+{
+  "id": "Europe/Riga",
+  "name": "リガ",
+  "name_en": "Riga",
+  "timezone": "Europe/Riga",
+  "country_code": "LV",
+  "country_name": "ラトビア",
+  "country_name_en": "Latvia",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 56.95,
+  "lon": 24.1,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

@@ -1,0 +1,16 @@
+{
+  "id": "America/Cambridge_Bay",
+  "name": "ケンブリッジベイ",
+  "name_en": "Cambridge Bay",
+  "timezone": "America/Cambridge_Bay",
+  "country_code": "CA",
+  "country_name": "カナダ",
+  "country_name_en": "Canada",
+  "state_name": "ヌナブト準州",
+  "state_name_en": "Nunavut",
+  "lat": 69.1,
+  "lon": -105.05,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

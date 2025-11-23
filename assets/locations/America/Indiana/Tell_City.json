@@ -1,0 +1,16 @@
+{
+  "id": "America/Indiana/Tell_City",
+  "name": "テルシティ",
+  "name_en": "Tell City",
+  "timezone": "America/Indiana/Tell_City",
+  "country_code": "US",
+  "country_name": "アメリカ",
+  "country_name_en": "United States",
+  "state_name": "インディアナ州",
+  "state_name_en": "Indiana",
+  "lat": 37.95,
+  "lon": -86.75,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

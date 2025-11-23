@@ -1,0 +1,16 @@
+{
+  "id": "Atlantic/Canary",
+  "name": "グラン・カナリア島",
+  "name_en": "Canary",
+  "timezone": "Atlantic/Canary",
+  "country_code": "ES",
+  "country_name": "スペイン",
+  "country_name_en": "Spain",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 28.1,
+  "lon": -15.4,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

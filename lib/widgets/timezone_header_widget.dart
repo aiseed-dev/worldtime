@@ -211,13 +211,14 @@ class _TimezoneHeaderWidgetState extends State<TimezoneHeaderWidget>
                             ),
                         ],
                       ),
-                    // address
-                    if (widget.location.address != null) ...[
+                    // nameEn
+                    if (widget.location.nameEn != null) ...[
                       const SizedBox(height: 8),
                       Text(
-                        widget.location.address!,
+                        widget.location.nameEn!,
                         style: TextStyle(
-                          fontSize: 14,
+                          fontSize: 20,
+                          fontWeight: FontWeight.bold,
                           color: isDark ? Color(0xFFD1CDE0) : Color(0xFF4A5568),
                         ),
                       ),
@@ -239,15 +240,6 @@ class _TimezoneHeaderWidgetState extends State<TimezoneHeaderWidget>
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // タイムゾーン名称
-              Text(
-                'タイムゾーンの名称: $_timezoneName',
-                style: TextStyle(
-                  fontSize: 14,
-                  color: isDark ? Color(0xFFE8E3F5) : Color(0xFF1A202C),
-                ),
-              ),
-              const SizedBox(height: 8),
               // UTC差
               Text(
                 '協定世界時との時差: $_utcOffsetString',
@@ -273,7 +265,7 @@ class _TimezoneHeaderWidgetState extends State<TimezoneHeaderWidget>
                       Platform.isLinux)) ...[
                 // 基準地点の場合：NTPチェックボタン
                 Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 8.0),
+                  padding: const EdgeInsets.symmetric(vertical: 16.0),
                   child: OutlinedButton.icon(
                     onPressed: () =>
                         showNtpCheckDialog(context, widget.location.timezone),

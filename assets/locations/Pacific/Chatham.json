@@ -1,0 +1,16 @@
+{
+  "id": "Pacific/Chatham",
+  "name": "チャタム島",
+  "name_en": "Chatham",
+  "timezone": "Pacific/Chatham",
+  "country_code": "NZ",
+  "country_name": "ニュージーランド",
+  "country_name_en": "New Zealand",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": -43.95,
+  "lon": -176.55,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

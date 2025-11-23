@@ -1,0 +1,16 @@
+{
+  "id": "America/Glace_Bay",
+  "name": "グレースベイ",
+  "name_en": "Glace Bay",
+  "timezone": "America/Glace_Bay",
+  "country_code": "CA",
+  "country_name": "カナダ",
+  "country_name_en": "Canada",
+  "state_name": "ノバスコシア州",
+  "state_name_en": "Nova Scotia",
+  "lat": 46.2,
+  "lon": -59.95,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

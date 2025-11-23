@@ -1,0 +1,16 @@
+{
+  "id": "Australia/Melbourne",
+  "name": "メルボルン",
+  "name_en": "Melbourne",
+  "timezone": "Australia/Melbourne",
+  "country_code": "AU",
+  "country_name": "オーストラリア",
+  "country_name_en": "Australia",
+  "state_name": "ビクトリア州",
+  "state_name_en": "Victoria ",
+  "lat": -37.81667,
+  "lon": 144.96667,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

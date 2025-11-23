@@ -1,0 +1,16 @@
+{
+  "id": "America/San_Francisco",
+  "name": "サンフランシスコ",
+  "name_en": "San Francisco",
+  "timezone": "America/Los_Angeles",
+  "country_code": "US",
+  "country_name": "アメリカ",
+  "country_name_en": "United States",
+  "state_name": "カリフォルニア州",
+  "state_name_en": "California",
+  "lat": 37.7793,
+  "lon": -122.4192,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

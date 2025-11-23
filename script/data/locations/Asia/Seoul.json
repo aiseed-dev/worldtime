@@ -1,0 +1,16 @@
+{
+  "id": "Asia/Seoul",
+  "name": "ソウル",
+  "name_en": "Seoul",
+  "timezone": "Asia/Seoul",
+  "country_code": "KR",
+  "country_name": "韓国",
+  "country_name_en": "South Korea",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 37.55,
+  "lon": 126.96667,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

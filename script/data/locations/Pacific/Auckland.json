@@ -1,0 +1,16 @@
+{
+  "id": "Pacific/Auckland",
+  "name": "オークランド",
+  "name_en": "Auckland",
+  "timezone": "Pacific/Auckland",
+  "country_code": "NZ",
+  "country_name": "ニュージーランド",
+  "country_name_en": "New Zealand",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": -36.86667,
+  "lon": 174.76667,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

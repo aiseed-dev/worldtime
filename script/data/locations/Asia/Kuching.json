@@ -1,0 +1,16 @@
+{
+  "id": "Asia/Kuching",
+  "name": "クチン",
+  "name_en": "Kuching",
+  "timezone": "Asia/Kuching",
+  "country_code": "MY",
+  "country_name": "マレーシア",
+  "country_name_en": "Malaysia",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 1.55,
+  "lon": 110.33333,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

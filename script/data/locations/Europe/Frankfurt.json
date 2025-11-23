@@ -1,0 +1,16 @@
+{
+  "id": "Europe/Frankfurt",
+  "name": "フランクフルト",
+  "name_en": "Frankfurt",
+  "timezone": "Europe/Berlin",
+  "country_code": "DE",
+  "country_name": "ドイツ",
+  "country_name_en": "Germany",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 50.110278,
+  "lon": 8.682222,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

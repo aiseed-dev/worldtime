@@ -1,0 +1,16 @@
+{
+  "id": "America/Port_of_Spain",
+  "name": "ポートオブスペイン",
+  "name_en": "Port of Spain",
+  "timezone": "America/Port_of_Spain",
+  "country_code": "TT",
+  "country_name": "トリニダード・トバゴ",
+  "country_name_en": "Trinidad and Tobago",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 10.65,
+  "lon": -61.51667,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

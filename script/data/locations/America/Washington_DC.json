@@ -1,0 +1,16 @@
+{
+  "id": "America/Washington_DC",
+  "name": "ワシントンD.C.",
+  "name_en": "Washington DC",
+  "timezone": "America/New_York",
+  "country_code": "US",
+  "country_name": "アメリカ",
+  "country_name_en": "United States",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 38.8951,
+  "lon": -77.0367,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

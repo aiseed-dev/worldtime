@@ -1,0 +1,16 @@
+{
+  "id": "Europe/Dresden",
+  "name": "ドレスデン",
+  "name_en": "Dresden",
+  "timezone": "Europe/Berlin",
+  "country_code": "DE",
+  "country_name": "ドイツ",
+  "country_name_en": "Germany",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 51.033333,
+  "lon": 13.733333,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

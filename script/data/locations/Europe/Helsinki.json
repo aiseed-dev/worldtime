@@ -1,0 +1,16 @@
+{
+  "id": "Europe/Helsinki",
+  "name": "ヘルシンキ",
+  "name_en": "Helsinki",
+  "timezone": "Europe/Helsinki",
+  "country_code": "FI",
+  "country_name": "フィンランド",
+  "country_name_en": "Finland",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 60.16667,
+  "lon": 24.96667,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

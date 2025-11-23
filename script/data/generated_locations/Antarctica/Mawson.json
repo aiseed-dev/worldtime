@@ -1,0 +1,16 @@
+{
+  "id": "Antarctica/Mawson",
+  "name": "モーソン基地",
+  "name_en": "Mawson",
+  "timezone": "Antarctica/Mawson",
+  "country_code": "AQ",
+  "country_name": "南極",
+  "country_name_en": "Antarctica",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": -67.6,
+  "lon": 62.88333,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

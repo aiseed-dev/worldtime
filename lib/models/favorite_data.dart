@@ -61,18 +61,22 @@ class FavoriteData {
   /// LocationDataオブジェクトから変換
   factory FavoriteData.fromLocationDataObject(LocationData locationData) {
     final address = _buildAddressFromLocationData(locationData);
+    final addressEn = _buildAddressEnFromLocationData(locationData);
+    final memo = _buildMemoFromLocationData(locationData);
 
     return FavoriteData(
       id: locationData.id,
       name: locationData.name,
       nameEn: locationData.nameEn.isNotEmpty ? locationData.nameEn : null,
-      countryCode:
-      locationData.countryCode.isNotEmpty ? locationData.countryCode : null,
+      countryCode: locationData.countryCode.isNotEmpty
+          ? locationData.countryCode
+          : null,
       address: address,
-      addressEn: address,
+      addressEn: addressEn,
       timezone: locationData.timezone,
       latitude: locationData.lat,
       longitude: locationData.lon,
+      memo: memo,
     );
   }
 
@@ -87,12 +91,39 @@ class FavoriteData {
     return parts.isNotEmpty ? parts.join(' ') : null;
   }
 
+  static String? _buildAddressEnFromLocationData(LocationData locationData) {
+    final parts = <String>[];
+    // 英語では州, 国の順
+    if (locationData.stateNameEn.isNotEmpty) {
+      parts.add(locationData.stateNameEn);
+    }
+    if (locationData.countryNameEn.isNotEmpty) {
+      parts.add(locationData.countryNameEn);
+    }
+    return parts.isNotEmpty ? parts.join(', ') : null;
+  }
+
+  static String? _buildMemoFromLocationData(LocationData locationData) {
+    final notes = <String>[];
+    if (locationData.note1.isNotEmpty) {
+      notes.add(locationData.note1);
+    }
+    if (locationData.note2.isNotEmpty) {
+      notes.add(locationData.note2);
+    }
+    if (locationData.note3.isNotEmpty) {
+      notes.add(locationData.note3);
+    }
+    return notes.isNotEmpty ? notes.join('\n') : null;
+  }
+
   /// assets/locations/の個別データから変換
   factory FavoriteData.fromLocationData(Map<String, dynamic> locationData) {
     final countryName = locationData['country_name'] ?? '';
     final stateName = locationData['state_name'] ?? '';
-    final address =
-    stateName.isNotEmpty ? '$countryName $stateName' : countryName;
+    final address = stateName.isNotEmpty
+        ? '$countryName $stateName'
+        : countryName;
 
     return FavoriteData(
       id: locationData['id'],

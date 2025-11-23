@@ -1,0 +1,16 @@
+{
+  "id": "Pacific/Wallis",
+  "name": "ウォリス島",
+  "name_en": "Wallis",
+  "timezone": "Pacific/Wallis",
+  "country_code": "WF",
+  "country_name": "ウォリス・フツナ",
+  "country_name_en": "Wallis & Futuna",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": -13.3,
+  "lon": -176.16667,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

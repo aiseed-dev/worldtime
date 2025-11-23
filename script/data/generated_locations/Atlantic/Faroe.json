@@ -1,0 +1,16 @@
+{
+  "id": "Atlantic/Faroe",
+  "name": "フェロー諸島",
+  "name_en": "Faroe",
+  "timezone": "Atlantic/Faroe",
+  "country_code": "FO",
+  "country_name": "フェロー諸島",
+  "country_name_en": "Faroe Islands",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 62.01667,
+  "lon": -6.76667,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

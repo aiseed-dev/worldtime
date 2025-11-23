@@ -1,0 +1,16 @@
+{
+  "id": "America/Phoenix",
+  "name": "フェニックス",
+  "name_en": "Phoenix",
+  "timezone": "America/Phoenix",
+  "country_code": "US",
+  "country_name": "アメリカ",
+  "country_name_en": "United States",
+  "state_name": "アリゾナ州",
+  "state_name_en": "Arizona",
+  "lat": 33.43333,
+  "lon": -112.06667,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

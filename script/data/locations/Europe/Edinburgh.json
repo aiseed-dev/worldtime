@@ -1,0 +1,16 @@
+{
+  "id": "Europe/Edinburgh",
+  "name": "エディンバラ",
+  "name_en": "Edinburgh",
+  "timezone": "Europe/London",
+  "country_code": "GB",
+  "country_name": "イギリス",
+  "country_name_en": "United Kingdom",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 55.953056,
+  "lon": -3.188889,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

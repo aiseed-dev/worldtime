@@ -1,0 +1,16 @@
+{
+  "id": "America/Boise",
+  "name": "ボイシ",
+  "name_en": "Boise",
+  "timezone": "America/Boise",
+  "country_code": "US",
+  "country_name": "アメリカ",
+  "country_name_en": "United States",
+  "state_name": "アイダホ州",
+  "state_name_en": "Idaho",
+  "lat": 43.6,
+  "lon": -116.2,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

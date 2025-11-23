@@ -1,0 +1,16 @@
+{
+  "id": "Asia/Pyeongchang",
+  "name": "平昌",
+  "name_en": "Pyeongchang",
+  "timezone": "Asia/Seoul",
+  "country_code": "KR",
+  "country_name": "韓国",
+  "country_name_en": "South Korea",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 37.667222,
+  "lon": 128.706111,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

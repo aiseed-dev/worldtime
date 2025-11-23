@@ -1,0 +1,16 @@
+{
+  "id": "Africa/Cape_Town",
+  "name": "ケープタウン",
+  "name_en": "Cape Town",
+  "timezone": "Africa/Johannesburg",
+  "country_code": "ZA",
+  "country_name": "南アフリカ",
+  "country_name_en": "South Africa",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": -33.916667,
+  "lon": 18.416667,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

@@ -1,0 +1,16 @@
+{
+  "id": "America/Argentina/Ushuaia",
+  "name": "ウシュアイア",
+  "name_en": "Ushuaia",
+  "timezone": "America/Argentina/Ushuaia",
+  "country_code": "AR",
+  "country_name": "アルゼンチン",
+  "country_name_en": "Argentina",
+  "state_name": "ティエラ・デル・フエゴ州",
+  "state_name_en": "Tierra del Fuego Province",
+  "lat": -54.8,
+  "lon": -68.3,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

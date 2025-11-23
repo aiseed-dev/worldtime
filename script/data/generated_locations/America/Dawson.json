@@ -1,0 +1,16 @@
+{
+  "id": "America/Dawson",
+  "name": "ドーソン・シティ",
+  "name_en": "Dawson",
+  "timezone": "America/Dawson",
+  "country_code": "CA",
+  "country_name": "カナダ",
+  "country_name_en": "Canada",
+  "state_name": "ユーコン準州",
+  "state_name_en": "Yukon",
+  "lat": 64.06667,
+  "lon": -139.41667,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

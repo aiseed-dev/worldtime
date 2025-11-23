@@ -1,0 +1,16 @@
+{
+  "id": "Pacific/Gambier",
+  "name": "ガンビエ諸島",
+  "name_en": "Gambier",
+  "timezone": "Pacific/Gambier",
+  "country_code": "PF",
+  "country_name": "フランス領ポリネシア",
+  "country_name_en": "French Polynesia",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": -23.13333,
+  "lon": -134.95,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

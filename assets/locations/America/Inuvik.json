@@ -1,0 +1,16 @@
+{
+  "id": "America/Inuvik",
+  "name": "イヌヴィック",
+  "name_en": "Inuvik",
+  "timezone": "America/Inuvik",
+  "country_code": "CA",
+  "country_name": "カナダ",
+  "country_name_en": "Canada",
+  "state_name": "ノースウエスト準州",
+  "state_name_en": "Northwest Territories",
+  "lat": 68.33333,
+  "lon": -133.71667,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

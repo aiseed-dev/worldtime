@@ -1,0 +1,16 @@
+{
+  "id": "Pacific/Noumea",
+  "name": "ヌメア",
+  "name_en": "Noumea",
+  "timezone": "Pacific/Noumea",
+  "country_code": "NC",
+  "country_name": "ニューカレドニア",
+  "country_name_en": "New Caledonia",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": -22.26667,
+  "lon": 166.45,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

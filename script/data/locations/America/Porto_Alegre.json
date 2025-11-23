@@ -1,0 +1,16 @@
+{
+  "id": "America/Porto_Alegre",
+  "name": "ポルト・アレグレ",
+  "name_en": "Porto Alegre",
+  "timezone": "America/Sao_Paulo",
+  "country_code": "BR",
+  "country_name": "ブラジル",
+  "country_name_en": "Brazil",
+  "state_name": "リオグランデ・ド・スル州",
+  "state_name_en": "Rio Grande do Sul ",
+  "lat": -30.033056,
+  "lon": -51.23,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

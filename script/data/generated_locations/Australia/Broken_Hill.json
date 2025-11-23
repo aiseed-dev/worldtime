@@ -1,0 +1,16 @@
+{
+  "id": "Australia/Broken_Hill",
+  "name": "ブロークンヒル",
+  "name_en": "Broken Hill",
+  "timezone": "Australia/Broken_Hill",
+  "country_code": "AU",
+  "country_name": "オーストラリア",
+  "country_name_en": "Australia",
+  "state_name": "ニューサウスウェールズ州",
+  "state_name_en": "New South Wales",
+  "lat": -31.95,
+  "lon": 141.45,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

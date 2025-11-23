@@ -1,0 +1,16 @@
+{
+  "id": "Pacific/Norfolk",
+  "name": "ノーフォーク島",
+  "name_en": "Norfolk",
+  "timezone": "Pacific/Norfolk",
+  "country_code": "NF",
+  "country_name": "ノーフォーク島",
+  "country_name_en": "Norfolk Island",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": -29.05,
+  "lon": 167.96667,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

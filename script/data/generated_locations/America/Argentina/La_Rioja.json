@@ -1,0 +1,16 @@
+{
+  "id": "America/Argentina/La_Rioja",
+  "name": "ラ・リオハ",
+  "name_en": "La Rioja",
+  "timezone": "America/Argentina/La_Rioja",
+  "country_code": "AR",
+  "country_name": "アルゼンチン",
+  "country_name_en": "Argentina",
+  "state_name": "ラ・リオハ州",
+  "state_name_en": "La_Rioja_Province",
+  "lat": -29.43577,
+  "lon": -66.86169,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

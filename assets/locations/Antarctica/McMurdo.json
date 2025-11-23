@@ -1,0 +1,16 @@
+{
+  "id": "Antarctica/McMurdo",
+  "name": "マクマード基地",
+  "name_en": "McMurdo",
+  "timezone": "Antarctica/McMurdo",
+  "country_code": "AQ",
+  "country_name": "南極",
+  "country_name_en": "Antarctica",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": -77.85,
+  "lon": 166.666667,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

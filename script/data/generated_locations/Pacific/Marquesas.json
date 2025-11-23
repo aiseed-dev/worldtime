@@ -1,0 +1,16 @@
+{
+  "id": "Pacific/Marquesas",
+  "name": "マルキーズ諸島",
+  "name_en": "Marquesas",
+  "timezone": "Pacific/Marquesas",
+  "country_code": "PF",
+  "country_name": "フランス領ポリネシア",
+  "country_name_en": "French Polynesia",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": -9.0,
+  "lon": -139.5,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

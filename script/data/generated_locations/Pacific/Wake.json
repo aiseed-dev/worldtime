@@ -1,0 +1,16 @@
+{
+  "id": "Pacific/Wake",
+  "name": "ウェーク島",
+  "name_en": "Wake",
+  "timezone": "Pacific/Wake",
+  "country_code": "UM",
+  "country_name": "合衆国領有小離島",
+  "country_name_en": "US minor outlying islands",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 19.28333,
+  "lon": 166.61667,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

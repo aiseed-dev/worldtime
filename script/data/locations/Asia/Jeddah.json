@@ -1,0 +1,16 @@
+{
+  "id": "Asia/Jeddah",
+  "name": "ジッダ",
+  "name_en": "Jeddah",
+  "timezone": "Asia/Riyadh",
+  "country_code": "SA",
+  "country_name": "サウジアラビア",
+  "country_name_en": "Saudi Arabia",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 21.543333,
+  "lon": 39.172778,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

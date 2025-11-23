@@ -1,0 +1,16 @@
+{
+  "id": "Pacific/Guadalcanal",
+  "name": "ガダルカナル島",
+  "name_en": "Guadalcanal",
+  "timezone": "Pacific/Guadalcanal",
+  "country_code": "SB",
+  "country_name": "ソロモン諸島",
+  "country_name_en": "Solomon Islands",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": -9.53333,
+  "lon": 160.2,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

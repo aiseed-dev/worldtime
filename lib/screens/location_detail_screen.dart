@@ -12,10 +12,7 @@ import '../widgets/favorite_button_widget.dart';
 class LocationDetailScreen extends StatefulWidget {
   final FavoriteData location;
 
-  const LocationDetailScreen({
-    super.key,
-    required this.location,
-  });
+  const LocationDetailScreen({super.key, required this.location});
 
   @override
   State<LocationDetailScreen> createState() => _LocationDetailScreenState();
@@ -98,14 +95,8 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
           });
         },
         items: const [
-          BottomNavigationBarItem(
-            icon: Icon(Icons.info_outline),
-            label: '情報',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.schedule),
-            label: '時差計算',
-          ),
+          BottomNavigationBarItem(icon: Icon(Icons.info_outline), label: '情報'),
+          BottomNavigationBarItem(icon: Icon(Icons.schedule), label: '時差計算'),
           // 将来追加予定
           // BottomNavigationBarItem(
           //   icon: Icon(Icons.wb_sunny),
@@ -137,19 +128,112 @@ class _InfoTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return SingleChildScrollView(
       child: Column(
         children: [
           // ヘッダー（時計と基本情報）
-          TimezoneHeaderWidget(
-            location: location,
-            baseLocation: baseLocation,
+          TimezoneHeaderWidget(location: location, baseLocation: baseLocation),
+          // 詳細情報カード
+          Card(
+            margin: const EdgeInsets.all(16),
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const SizedBox(height: 8),
+                  _buildInfoRow(
+                    context: context,
+                    icon: '📍',
+                    label: '国/住所',
+                    value: location.address ?? '',
+                    isDark: isDark,
+                  ),
+                  const Divider(height: 1),
+                  _buildInfoRow(
+                    context: context,
+                    icon: '🌐',
+                    label: 'Address (English)',
+                    value: location.addressEn ?? '',
+                    isDark: isDark,
+                  ),
+                  const Divider(height: 1),
+                  _buildInfoRow(
+                    context: context,
+                    icon: '🌍',
+                    label: 'IANA タイムゾーン',
+                    value: location.timezone,
+                    isDark: isDark,
+                  ),
+                  const Divider(height: 1),
+                  _buildInfoRow(
+                    context: context,
+                    icon: '🗺️',
+                    label: '緯度/経度',
+                    value:
+                        '${location.latitude.toStringAsFixed(4)}°${location.latitude >= 0 ? 'N' : 'S'}, ${location.longitude.abs().toStringAsFixed(4)}°${location.longitude >= 0 ? 'E' : 'W'}',
+                    isDark: isDark,
+                  ),
+                  // メモは null または空文字の場合は非表示
+                  if (location.memo != null && location.memo!.isNotEmpty) ...[
+                    const Divider(height: 1),
+                    _buildInfoRow(
+                      context: context,
+                      icon: '📝',
+                      label: 'メモ',
+                      value: location.memo!,
+                      isDark: isDark,
+                    ),
+                  ],
+                ],
+              ),
+            ),
           ),
           // サマータイムスケジュール
           DstScheduleWidget(timezone: location.timezone),
           // 時差早見表
           TimeTableWidget(names: names, timezones: timezones),
           const SizedBox(height: 24),
+        ],
+      ),
+    );
+  }
+
+  /// カード内の情報行を構築
+  Widget _buildInfoRow({
+    required BuildContext context,
+    required String icon,
+    required String label,
+    required String value,
+    required bool isDark,
+  }) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 12.0),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(icon, style: const TextStyle(fontSize: 20)),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  label,
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    fontWeight: FontWeight.w600,
+                    color: isDark
+                        ? const Color(0xFFB8B0CC)
+                        : const Color(0xFF6B5B95),
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(value, style: Theme.of(context).textTheme.bodyMedium),
+              ],
+            ),
+          ),
         ],
       ),
     );

@@ -1,0 +1,16 @@
+{
+  "id": "Pacific/Easter",
+  "name": "イースター島",
+  "name_en": "Easter",
+  "timezone": "Pacific/Easter",
+  "country_code": "CL",
+  "country_name": "チリ",
+  "country_name_en": "Chile",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": -27.15,
+  "lon": -109.43333,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

@@ -1,0 +1,16 @@
+{
+  "id": "America/El_Paso",
+  "name": "エル・パソ",
+  "name_en": "El Paso",
+  "timezone": "America/Denver",
+  "country_code": "US",
+  "country_name": "アメリカ",
+  "country_name_en": "United States",
+  "state_name": "テキサス州",
+  "state_name_en": "Texas",
+  "lat": 31.790278,
+  "lon": -106.423333,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

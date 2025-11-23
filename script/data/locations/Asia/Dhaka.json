@@ -1,0 +1,16 @@
+{
+  "id": "Asia/Dhaka",
+  "name": "ダッカ",
+  "name_en": "Dhaka",
+  "timezone": "Asia/Dhaka",
+  "country_code": "BD",
+  "country_name": "バングラデシュ",
+  "country_name_en": "Bangladesh",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 23.71667,
+  "lon": 90.41667,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

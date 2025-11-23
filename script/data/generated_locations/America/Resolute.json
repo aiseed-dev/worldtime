@@ -1,0 +1,16 @@
+{
+  "id": "America/Resolute",
+  "name": "レゾリュート",
+  "name_en": "Resolute",
+  "timezone": "America/Resolute",
+  "country_code": "CA",
+  "country_name": "カナダ",
+  "country_name_en": "Canada",
+  "state_name": "ヌナブト準州",
+  "state_name_en": "Nunavut",
+  "lat": 74.68333,
+  "lon": -94.81667,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

@@ -1,0 +1,16 @@
+{
+  "id": "America/Adak",
+  "name": "アダック",
+  "name_en": "Adak",
+  "timezone": "America/Adak",
+  "country_code": "US",
+  "country_name": "アメリカ",
+  "country_name_en": "United States",
+  "state_name": "アラスカ州",
+  "state_name_en": "Alaska",
+  "lat": 51.86667,
+  "lon": -176.65,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

@@ -1,0 +1,16 @@
+{
+  "id": "Asia/Bangalore",
+  "name": "バンガロール",
+  "name_en": "Bangalore",
+  "timezone": "Asia/Kolkata",
+  "country_code": "IN",
+  "country_name": "インド",
+  "country_name_en": "India",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 12.966667,
+  "lon": 77.566667,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

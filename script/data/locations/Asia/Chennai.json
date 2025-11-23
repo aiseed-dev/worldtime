@@ -1,0 +1,16 @@
+{
+  "id": "Asia/Chennai",
+  "name": "チェンナイ",
+  "name_en": "Chennai",
+  "timezone": "Asia/Kolkata",
+  "country_code": "IN",
+  "country_name": "インド",
+  "country_name_en": "India",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 13.083889,
+  "lon": 80.27,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

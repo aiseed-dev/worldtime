@@ -1,0 +1,16 @@
+{
+  "id": "America/Argentina/San_Juan",
+  "name": "サンフアン",
+  "name_en": "San Juan",
+  "timezone": "America/Argentina/San_Juan",
+  "country_code": "AR",
+  "country_name": "アルゼンチン",
+  "country_name_en": "Argentina",
+  "state_name": "サンフアン州",
+  "state_name_en": "San Juan Province",
+  "lat": -31.55138,
+  "lon": -68.52612,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}
