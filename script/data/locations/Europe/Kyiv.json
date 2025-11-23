@@ -1,0 +1,16 @@
+{
+  "id": "Europe/Kyiv",
+  "name": "キーウ",
+  "name_en": "Kyiv",
+  "timezone": "Europe/Kyiv",
+  "country_code": "UA",
+  "country_name": "ウクライナ",
+  "country_name_en": "Ukraine",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 50.433333,
+  "lon": 30.516667,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}
