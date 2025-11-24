@@ -4,6 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'country_detail_screen.dart';
 
+/// 表示言語
+enum DisplayLanguage { japanese, english }
+
 /// 国別検索画面
 class CountryListScreen extends StatefulWidget {
   const CountryListScreen({super.key});
@@ -13,10 +16,101 @@ class CountryListScreen extends StatefulWidget {
 }
 
 class _CountryListScreenState extends State<CountryListScreen> {
+  DisplayLanguage _displayLanguage = DisplayLanguage.japanese;
   List<dynamic> _countries = [];
   List<dynamic> _filteredCountries = [];
   String _searchQuery = '';
   bool _isLoading = true;
+  final ScrollController _scrollController = ScrollController();
+
+  // オーバーレイ表示用の状態
+  String? _currentSection;
+  bool _isDragging = false;
+
+  // ListTileの固定高さ
+  static const double _kItemHeight = 72.0;
+
+  // 英語セクション
+  static const List<String> _englishSections = [
+    'A',
+    'B',
+    'C',
+    'D',
+    'E',
+    'F',
+    'G',
+    'H',
+    'I',
+    'J',
+    'K',
+    'L',
+    'M',
+    'N',
+    'O',
+    'P',
+    'Q',
+    'R',
+    'S',
+    'T',
+    'U',
+    'V',
+    'W',
+    'X',
+    'Y',
+    'Z',
+    '#',
+  ];
+
+  // 日本語セクション（50音）
+  static const List<String> _japaneseSections = [
+    'ア',
+    'イ',
+    'ウ',
+    'エ',
+    'オ',
+    'カ',
+    'キ',
+    'ク',
+    'ケ',
+    'コ',
+    'サ',
+    'シ',
+    'ス',
+    'セ',
+    'ソ',
+    'タ',
+    'チ',
+    'ツ',
+    'テ',
+    'ト',
+    'ナ',
+    'ニ',
+    'ヌ',
+    'ネ',
+    'ノ',
+    'ハ',
+    'ヒ',
+    'フ',
+    'ヘ',
+    'ホ',
+    'マ',
+    'ミ',
+    'ム',
+    'メ',
+    'モ',
+    'ヤ',
+    'ユ',
+    'ヨ',
+    'ラ',
+    'リ',
+    'ル',
+    'レ',
+    'ロ',
+    'ワ',
+    'ヲ',
+    'ン',
+    '漢字',
+  ];
 
   @override
   void initState() {
@@ -24,17 +118,31 @@ class _CountryListScreenState extends State<CountryListScreen> {
     _loadCountries();
   }
 
-  Future<void> _loadCountries() async {
-    final String jsonString = await rootBundle.loadString(
-      'assets/country/countries_list.json',
-    );
-    final List<dynamic> countries = json.decode(jsonString);
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
 
-    setState(() {
-      _countries = countries;
-      _filteredCountries = countries;
-      _isLoading = false;
-    });
+  Future<void> _loadCountries() async {
+    try {
+      final String jsonString = await rootBundle.loadString(
+        'assets/country/countries_list.json',
+      );
+      final List<dynamic> countries = json.decode(jsonString);
+      if (!mounted) return;
+      setState(() {
+        _countries = countries;
+        _filteredCountries = countries;
+        _isLoading = false;
+      });
+    } catch (e) {
+      // エラーが発生してもローディング状態を解除
+      if (!mounted) return;
+      setState(() {
+        _isLoading = false;
+      });
+    }
   }
 
   void _filterCountries(String query) {
@@ -51,82 +159,540 @@ class _CountryListScreenState extends State<CountryListScreen> {
     });
   }
 
-  @override
-  Widget build(BuildContext context) {
-    if (_isLoading) {
-      return const Scaffold(
-        body: Center(child: CircularProgressIndicator()),
+  /// ソート済み国リストを取得
+  List<dynamic> get _sortedCountries {
+    final countries = _filteredCountries.toList();
+
+    if (_displayLanguage == DisplayLanguage.english) {
+      // 英語モード: name_enでアルファベット順にソート
+      countries.sort(
+        (a, b) => a['name_en'].toString().compareTo(b['name_en'].toString()),
       );
     }
+    // 日本語モード: JSONの順序を維持（pyucaソート済み）
+
+    return countries;
+  }
+
+  /// 国のセクションキーを取得
+  String _getSectionKey(dynamic country) {
+    if (_displayLanguage == DisplayLanguage.japanese) {
+      return _getJapaneseSectionKey(country['name_ja'].toString());
+    } else {
+      return _getEnglishSectionKey(country['name_en'].toString());
+    }
+  }
+
+  /// 日本語セクションキーを取得
+  String _getJapaneseSectionKey(String name) {
+    if (name.isEmpty) return '他';
+    final firstChar = name[0];
+    final code = firstChar.codeUnitAt(0);
+
+    // 漢字判定
+    if ((code >= 0x4E00 && code <= 0x9FFF) ||
+        (code >= 0x3400 && code <= 0x4DBF)) {
+      return '漢字';
+    }
+
+    // カタカナ判定
+    if (code >= 0x30A0 && code <= 0x30FF) {
+      final kanaMap = {
+        'ガ': 'カ',
+        'ギ': 'キ',
+        'グ': 'ク',
+        'ゲ': 'ケ',
+        'ゴ': 'コ',
+        'ザ': 'サ',
+        'ジ': 'シ',
+        'ズ': 'ス',
+        'ゼ': 'セ',
+        'ゾ': 'ソ',
+        'ダ': 'タ',
+        'ヂ': 'チ',
+        'ヅ': 'ツ',
+        'デ': 'テ',
+        'ド': 'ト',
+        'バ': 'ハ',
+        'ビ': 'ヒ',
+        'ブ': 'フ',
+        'ベ': 'ヘ',
+        'ボ': 'ホ',
+        'パ': 'ハ',
+        'ピ': 'ヒ',
+        'プ': 'フ',
+        'ペ': 'ヘ',
+        'ポ': 'ホ',
+        'ァ': 'ア',
+        'ィ': 'イ',
+        'ゥ': 'ウ',
+        'ェ': 'エ',
+        'ォ': 'オ',
+        'ャ': 'ヤ',
+        'ュ': 'ユ',
+        'ョ': 'ヨ',
+        'ッ': 'ツ',
+        'ヮ': 'ワ',
+      };
+
+      final normalizedChar = kanaMap[firstChar] ?? firstChar;
+      if (_japaneseSections.contains(normalizedChar)) {
+        return normalizedChar;
+      }
+    }
+
+    // ひらがな判定
+    if (code >= 0x3040 && code <= 0x309F) {
+      // ひらがなをカタカナに変換
+      final katakanaCode = code + 0x60;
+      final katakanaChar = String.fromCharCode(katakanaCode);
+
+      final kanaMap = {
+        'ガ': 'カ',
+        'ギ': 'キ',
+        'グ': 'ク',
+        'ゲ': 'ケ',
+        'ゴ': 'コ',
+        'ザ': 'サ',
+        'ジ': 'シ',
+        'ズ': 'ス',
+        'ゼ': 'セ',
+        'ゾ': 'ソ',
+        'ダ': 'タ',
+        'ヂ': 'チ',
+        'ヅ': 'ツ',
+        'デ': 'テ',
+        'ド': 'ト',
+        'バ': 'ハ',
+        'ビ': 'ヒ',
+        'ブ': 'フ',
+        'ベ': 'ヘ',
+        'ボ': 'ホ',
+        'パ': 'ハ',
+        'ピ': 'ヒ',
+        'プ': 'フ',
+        'ペ': 'ヘ',
+        'ポ': 'ホ',
+        'ァ': 'ア',
+        'ィ': 'イ',
+        'ゥ': 'ウ',
+        'ェ': 'エ',
+        'ォ': 'オ',
+        'ャ': 'ヤ',
+        'ュ': 'ユ',
+        'ョ': 'ヨ',
+        'ッ': 'ツ',
+        'ヮ': 'ワ',
+      };
+
+      final normalizedChar = kanaMap[katakanaChar] ?? katakanaChar;
+      if (_japaneseSections.contains(normalizedChar)) {
+        return normalizedChar;
+      }
+    }
+
+    return '他';
+  }
+
+  /// 英語セクションキーを取得
+  String _getEnglishSectionKey(String name) {
+    if (name.isEmpty) return '#';
+    final firstChar = name[0].toUpperCase();
+    if (RegExp(r'[A-Z]').hasMatch(firstChar)) {
+      return firstChar;
+    }
+    return '#';
+  }
+
+  /// セクションまでスクロール
+  void _scrollToSection(String section) {
+    if (!_scrollController.hasClients) return;
+
+    final countries = _sortedCountries;
+    int targetIndex = -1;
+
+    for (int i = 0; i < countries.length; i++) {
+      final countrySection = _getSectionKey(countries[i]);
+      if (countrySection == section) {
+        targetIndex = i;
+        break;
+      }
+    }
+
+    if (targetIndex >= 0) {
+      final double targetOffset = targetIndex * _kItemHeight;
+      final double maxScroll = _scrollController.position.maxScrollExtent;
+      final double scrollTo = targetOffset < maxScroll
+          ? targetOffset
+          : maxScroll;
+
+      _scrollController.animateTo(
+        scrollTo,
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeInOut,
+      );
+    }
+  }
+
+  /// セクションインデックスのドラッグ状態を更新
+  void _updateDragState(String? section, bool isDragging) {
+    setState(() {
+      _currentSection = section;
+      _isDragging = isDragging;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final sections = _displayLanguage == DisplayLanguage.japanese
+        ? _japaneseSections
+        : _englishSections;
+
+    if (_isLoading) {
+      return Scaffold(
+        backgroundColor: isDark ? Colors.black : Colors.grey[100],
+        body: const Center(child: CircularProgressIndicator()),
+      );
+    }
+
     return Scaffold(
+      backgroundColor: isDark ? Colors.black : Colors.grey[100],
       appBar: AppBar(
-        title: const Text('国別タイムゾーン検索'),
+        backgroundColor: isDark ? Colors.black : Colors.white,
+        title: TextField(
+          autofocus: false,
+          decoration: InputDecoration(
+            hintText: '国名またはコードで検索',
+            border: InputBorder.none,
+            hintStyle: TextStyle(
+              color: isDark ? Colors.white70 : Colors.grey[600],
+            ),
+          ),
+          style: TextStyle(
+            color: isDark ? Colors.white : Colors.black,
+            fontSize: 18,
+          ),
+          onChanged: _filterCountries,
+        ),
       ),
       body: Column(
         children: [
-          // 検索バー
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: TextField(
-              decoration: const InputDecoration(
-                hintText: '国名またはコードで検索',
-                prefixIcon: Icon(Icons.search),
-                border: OutlineInputBorder(),
-              ),
-              onChanged: _filterCountries,
+          // 言語切り替えボタン
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            color: isDark ? Colors.black : Colors.white,
+            child: Row(
+              children: [
+                Expanded(
+                  child: _LanguageButton(
+                    label: '🇯🇵 日本語',
+                    isSelected: _displayLanguage == DisplayLanguage.japanese,
+                    onTap: () {
+                      setState(() {
+                        _displayLanguage = DisplayLanguage.japanese;
+                      });
+                    },
+                    isDark: isDark,
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: _LanguageButton(
+                    label: '🇺🇸 English',
+                    isSelected: _displayLanguage == DisplayLanguage.english,
+                    onTap: () {
+                      setState(() {
+                        _displayLanguage = DisplayLanguage.english;
+                      });
+                    },
+                    isDark: isDark,
+                  ),
+                ),
+              ],
             ),
           ),
-          // 国リスト
+          // 国リスト + セクションインデックス
           Expanded(
-            child: ListView.builder(
-              itemCount: _filteredCountries.length,
-              itemBuilder: (context, index) {
-                final country = _filteredCountries[index];
-                return ListTile(
-                  leading: SizedBox(
-                    width: 40,
-                    height: 40,
-                    child: SvgPicture.asset(
-                      'assets/images/flags/${country['country_code']}.svg',
-                      fit: BoxFit.contain,
-                      placeholderBuilder: (context) => const Icon(Icons.flag),
+            child: _sortedCountries.isEmpty
+                ? Center(
+                    child: Text(
+                      '該当する国が見つかりません',
+                      style: TextStyle(
+                        color: isDark ? Colors.white70 : Colors.grey[600],
+                      ),
                     ),
-                  ),
-                  title: Text(country['name_en']),
-                  subtitle: country['name_ja'].toString().isNotEmpty
-                      ? Text(country['name_ja'])
-                      : null,
-                  trailing: const Icon(Icons.arrow_forward_ios, size: 16),
-                  onTap: () {
-                    Navigator.push(
-                      context,
-                      PageRouteBuilder(
-                        pageBuilder: (context, animation, secondaryAnimation) =>
-                            CountryDetailScreen(
-                              countryCode: country['country_code'],
-                            ),
-                        transitionsBuilder: (context, animation, secondaryAnimation, child) {
-                          const begin = Offset(1.0, 0.0);  // 右から
-                          const end = Offset.zero;
-                          const curve = Curves.easeInOut;
+                  )
+                : Stack(
+                    children: [
+                      // メインリスト
+                      ListView.builder(
+                        controller: _scrollController,
+                        itemCount: _sortedCountries.length,
+                        itemExtent: _kItemHeight,
+                        itemBuilder: (context, index) {
+                          final country = _sortedCountries[index];
+                          final displayName =
+                              _displayLanguage == DisplayLanguage.japanese
+                              ? country['name_ja']
+                              : country['name_en'];
+                          final secondaryName =
+                              _displayLanguage == DisplayLanguage.japanese
+                              ? country['name_en']
+                              : country['name_ja'];
 
-                          var tween = Tween(begin: begin, end: end).chain(
-                            CurveTween(curve: curve),
-                          );
-                          return SlideTransition(
-                            position: animation.drive(tween),
-                            child: child,
+                          return ListTile(
+                            leading: SizedBox(
+                              width: 40,
+                              height: 40,
+                              child: SvgPicture.asset(
+                                'assets/images/flags/${country['country_code']}.svg',
+                                fit: BoxFit.contain,
+                                placeholderBuilder: (context) =>
+                                    const Icon(Icons.flag),
+                              ),
+                            ),
+                            title: Text(
+                              displayName,
+                              style: TextStyle(
+                                color: isDark ? Colors.white : Colors.black,
+                              ),
+                            ),
+                            subtitle: secondaryName.toString().isNotEmpty
+                                ? Text(
+                                    secondaryName,
+                                    style: TextStyle(
+                                      color: isDark
+                                          ? Colors.white60
+                                          : Colors.grey[500],
+                                      fontSize: 12,
+                                    ),
+                                  )
+                                : null,
+                            onTap: () {
+                              Navigator.push(
+                                context,
+                                PageRouteBuilder(
+                                  pageBuilder:
+                                      (
+                                        context,
+                                        animation,
+                                        secondaryAnimation,
+                                      ) => CountryDetailScreen(
+                                        countryCode: country['country_code'],
+                                      ),
+                                  transitionsBuilder:
+                                      (
+                                        context,
+                                        animation,
+                                        secondaryAnimation,
+                                        child,
+                                      ) {
+                                        const begin = Offset(1.0, 0.0);
+                                        const end = Offset.zero;
+                                        const curve = Curves.easeInOut;
+                                        var tween = Tween(
+                                          begin: begin,
+                                          end: end,
+                                        ).chain(CurveTween(curve: curve));
+                                        return SlideTransition(
+                                          position: animation.drive(tween),
+                                          child: child,
+                                        );
+                                      },
+                                ),
+                              );
+                            },
                           );
                         },
                       ),
-                    );
-                  },
-                );
-              },
-            ),
+                      // セクションインデックス（右端）
+                      Positioned(
+                        right: 0,
+                        top: 0,
+                        bottom: 0,
+                        child: _SectionIndexBar(
+                          sections: sections,
+                          onSectionTap: _scrollToSection,
+                          onDragUpdate: _updateDragState,
+                          isDark: isDark,
+                        ),
+                      ),
+                      // オーバーレイインジケーター（画面中央）
+                      if (_isDragging && _currentSection != null)
+                        Positioned(
+                          left: 0,
+                          right: 0,
+                          top: 0,
+                          bottom: 0,
+                          child: Center(
+                            child: Container(
+                              width: 80,
+                              height: 80,
+                              decoration: BoxDecoration(
+                                color: isDark
+                                    ? Colors.blue[700]!.withOpacity(0.9)
+                                    : Colors.blue[600]!.withOpacity(0.9),
+                                borderRadius: BorderRadius.circular(12),
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: Colors.black.withOpacity(0.3),
+                                    blurRadius: 10,
+                                    offset: const Offset(0, 4),
+                                  ),
+                                ],
+                              ),
+                              child: Center(
+                                child: Text(
+                                  _currentSection!,
+                                  style: const TextStyle(
+                                    fontSize: 40,
+                                    fontWeight: FontWeight.bold,
+                                    color: Colors.white,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
           ),
         ],
       ),
+    );
+  }
+}
+
+/// 言語切り替えボタン
+class _LanguageButton extends StatelessWidget {
+  final String label;
+  final bool isSelected;
+  final VoidCallback onTap;
+  final bool isDark;
+
+  const _LanguageButton({
+    required this.label,
+    required this.isSelected,
+    required this.onTap,
+    required this.isDark,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        decoration: BoxDecoration(
+          color: isSelected
+              ? Colors.blue
+              : (isDark ? const Color(0xFF1C1C1E) : Colors.grey[300]),
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: Center(
+          child: Text(
+            label,
+            style: TextStyle(
+              color: isSelected
+                  ? Colors.white
+                  : (isDark ? Colors.white70 : Colors.black87),
+              fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// セクションインデックスバー（iOS風・ドラッグ対応）
+class _SectionIndexBar extends StatefulWidget {
+  final List<String> sections;
+  final Function(String) onSectionTap;
+  final Function(String?, bool) onDragUpdate;
+  final bool isDark;
+
+  const _SectionIndexBar({
+    required this.sections,
+    required this.onSectionTap,
+    required this.onDragUpdate,
+    required this.isDark,
+  });
+
+  @override
+  State<_SectionIndexBar> createState() => _SectionIndexBarState();
+}
+
+class _SectionIndexBarState extends State<_SectionIndexBar> {
+  void _handleDragUpdate(
+    DragUpdateDetails details,
+    BoxConstraints constraints,
+  ) {
+    final RenderBox box = context.findRenderObject() as RenderBox;
+    final localPosition = box.globalToLocal(details.globalPosition);
+    final sectionHeight = constraints.maxHeight / widget.sections.length;
+    final index = (localPosition.dy / sectionHeight).floor().clamp(
+      0,
+      widget.sections.length - 1,
+    );
+
+    final section = widget.sections[index];
+    widget.onSectionTap(section);
+    widget.onDragUpdate(section, true);
+  }
+
+  void _handleDragEnd() {
+    widget.onDragUpdate(null, false);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        return GestureDetector(
+          onTapDown: (details) {
+            _handleDragUpdate(
+              DragUpdateDetails(
+                globalPosition: details.globalPosition,
+                localPosition: details.localPosition,
+              ),
+              constraints,
+            );
+          },
+          onVerticalDragUpdate: (details) {
+            _handleDragUpdate(details, constraints);
+          },
+          onVerticalDragEnd: (_) => _handleDragEnd(),
+          onTapUp: (_) => _handleDragEnd(),
+          child: Container(
+            width: 40,
+            padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: widget.sections.map((section) {
+                return Expanded(
+                  child: Container(
+                    color: Colors.transparent,
+                    child: Center(
+                      child: Text(
+                        section,
+                        style: TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w600,
+                          color: widget.isDark
+                              ? Colors.blue[300]
+                              : Colors.blue[700],
+                        ),
+                      ),
+                    ),
+                  ),
+                );
+              }).toList(),
+            ),
+          ),
+        );
+      },
     );
   }
 }
