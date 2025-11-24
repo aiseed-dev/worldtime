@@ -58,21 +58,15 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
     // タブごとのボディ
     final List<Widget> tabBodies = [
       // タブ1: 基本情報
-      _InfoTab(
-        location: widget.location,
-        baseLocation: baseLocation,
-        names: names,
-        timezones: timezones,
-      ),
-      // タブ2: 時差計算（リマインダー機能付き）
+      _InfoTab(location: widget.location, baseLocation: baseLocation),
+      // タブ2: 時差早見表
+      _TimeTableTab(names: names, timezones: timezones),
+      // タブ3: 時差計算（リマインダー機能付き）
       _TimeCalculatorTab(
         names: names,
         timezones: timezones,
         locations: locations,
       ),
-      // 将来追加予定
-      // _SunMoonTab(location: widget.location),
-      // _MapTab(location: widget.location),
     ];
 
     return Scaffold(
@@ -96,35 +90,23 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
         },
         items: const [
           BottomNavigationBarItem(icon: Icon(Icons.info_outline), label: '情報'),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.table_chart),
+            label: '時差早見表',
+          ),
           BottomNavigationBarItem(icon: Icon(Icons.schedule), label: '時差計算'),
-          // 将来追加予定
-          // BottomNavigationBarItem(
-          //   icon: Icon(Icons.wb_sunny),
-          //   label: '日の出',
-          // ),
-          // BottomNavigationBarItem(
-          //   icon: Icon(Icons.map),
-          //   label: '地図',
-          // ),
         ],
       ),
     );
   }
 }
 
-/// 情報タブ（基本情報、サマータイム、時差早見表）
+/// 情報タブ（基本情報、サマータイム）
 class _InfoTab extends StatelessWidget {
   final FavoriteData location;
   final FavoriteData? baseLocation;
-  final List<String> names;
-  final List<String> timezones;
 
-  const _InfoTab({
-    required this.location,
-    required this.baseLocation,
-    required this.names,
-    required this.timezones,
-  });
+  const _InfoTab({required this.location, required this.baseLocation});
 
   @override
   Widget build(BuildContext context) {
@@ -193,8 +175,6 @@ class _InfoTab extends StatelessWidget {
           ),
           // サマータイムスケジュール
           DstScheduleWidget(timezone: location.timezone),
-          // 時差早見表
-          TimeTableWidget(names: names, timezones: timezones),
           const SizedBox(height: 24),
         ],
       ),
@@ -234,6 +214,27 @@ class _InfoTab extends StatelessWidget {
               ],
             ),
           ),
+        ],
+      ),
+    );
+  }
+}
+
+/// 時差早見表タブ
+class _TimeTableTab extends StatelessWidget {
+  final List<String> names;
+  final List<String> timezones;
+
+  const _TimeTableTab({required this.names, required this.timezones});
+
+  @override
+  Widget build(BuildContext context) {
+    return SingleChildScrollView(
+      child: Column(
+        children: [
+          const SizedBox(height: 8),
+          TimeTableWidget(names: names, timezones: timezones),
+          const SizedBox(height: 24),
         ],
       ),
     );
