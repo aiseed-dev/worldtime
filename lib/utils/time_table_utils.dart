@@ -35,6 +35,7 @@ void addTransition(Transitions transitions, tz.Location baseLoc, int len, int ro
   transitions.add(t);
 }
 
+// タイムゾーンの変更日を計算する
 Map<String, dynamic> caliculateTransitions(List<tz.Location> locs) {
   int tableLen = locs.length;
   int tableStart = 0;
@@ -45,6 +46,8 @@ Map<String, dynamic> caliculateTransitions(List<tz.Location> locs) {
   final tzNow = tz.TZDateTime.now(baseLoc);
   final msNow = tzNow.millisecondsSinceEpoch;
   tz.TzInstant baseInstant = baseLoc.lookupTimeZone(msNow);
+
+  // 基準地点の当日にタイムゾーンの変更があるかどうかを計算して、当日のスタート時間を計算
   if ((msNow - baseInstant.start <= 24 * 60 * 60 * 1000) &&
       (tz.TZDateTime.fromMillisecondsSinceEpoch(
         baseLoc,
@@ -99,6 +102,7 @@ Map<String, dynamic> caliculateTransitions(List<tz.Location> locs) {
       0,
     ).millisecondsSinceEpoch;
   }
+  // 基準地点の当日以降のタイムゾーンの変更日を計算
   tableEnd = tableStart + 366 * 24 * 60 * 60 * 1000;
   while (baseInstant.end < tableEnd) {
     final dt = tz.TZDateTime.fromMillisecondsSinceEpoch(
@@ -183,6 +187,7 @@ Map<String, dynamic> caliculateTransitions(List<tz.Location> locs) {
     }
     baseInstant = baseLoc.lookupTimeZone(baseInstant.end);
   }
+  // 基準地点以外のタイムゾーンの変更日を計算
   for (int i = 1; i < tableLen; i++) {
     final loc = locs[i];
     tz.TzInstant instant = loc.lookupTimeZone(tableStart);
@@ -298,6 +303,23 @@ Map<String, dynamic> prepareTableData(timezones) {
     titles.add('${transDate.year}年${transDate.month}月${transDate.day}日');
     cells.add(caliculateCell(trans, locs));
     startMs = trans.end;
+  }
+  // サマータイムがない地点で将来タイムゾーンの変更がある場合に、
+  // 変更日の翌日以降の期間を表示する
+  var flag = true;
+  for (final loc in locs) {
+    final tzInstant = loc.lookupTimeZone(startMs);
+    if (tzInstant.end < startMs + 366 * 24 * 60 * 60 * 1000) {
+      flag = false;
+      break;
+    }
+  }
+  if (flag) {
+    final transDate = tz.TZDateTime.fromMillisecondsSinceEpoch(
+        locs[0], startMs);
+    titles.add('${transDate.year}年${transDate.month}月${transDate.day}日〜');
+    final trans = transition(startMs, startMs + 24 * 60 * 60 * 1000, locs.length);
+    cells.add(caliculateCell(trans, locs));
   }
   return {
     'cells': cells,
