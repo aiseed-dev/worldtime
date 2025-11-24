@@ -3,2136 +3,2848 @@
     "id": "Africa/El_Aaiun",
     "name": "アイウン",
     "country_code": "EH",
-    "country_name": "西サハラ"
+    "country_name": "西サハラ",
+    "name_en": "El Aaiun",
+    "country_name_en": "Western Sahara"
   },
   {
     "id": "Africa/Accra",
     "name": "アクラ",
     "country_code": "GH",
-    "country_name": "ガーナ"
+    "country_name": "ガーナ",
+    "name_en": "Accra",
+    "country_name_en": "Ghana"
   },
   {
     "id": "Asia/Ashgabat",
     "name": "アシガバート",
     "country_code": "TM",
-    "country_name": "トルクメニスタン"
+    "country_name": "トルクメニスタン",
+    "name_en": "Ashgabat",
+    "country_name_en": "Turkmenistan"
   },
   {
     "id": "Asia/Astana",
     "name": "アスタナ",
     "country_code": "KZ",
-    "country_name": "カザフスタン"
+    "country_name": "カザフスタン",
+    "name_en": "Astana",
+    "country_name_en": "Kazakhstan"
   },
   {
     "id": "Africa/Asmara",
     "name": "アスマラ",
     "country_code": "ER",
-    "country_name": "エリトリア"
+    "country_name": "エリトリア",
+    "name_en": "Asmara",
+    "country_name_en": "Eritrea"
   },
   {
     "id": "America/Asuncion",
     "name": "アスンシオン",
     "country_code": "PY",
-    "country_name": "パラグアイ"
+    "country_name": "パラグアイ",
+    "name_en": "Asuncion",
+    "country_name_en": "Paraguay"
   },
   {
     "id": "Africa/Addis_Ababa",
     "name": "アディスアベバ",
     "country_code": "ET",
-    "country_name": "エチオピア"
+    "country_name": "エチオピア",
+    "name_en": "Addis Ababa",
+    "country_name_en": "Ethiopia"
   },
   {
     "id": "Europe/Athens",
     "name": "アテネ",
     "country_code": "GR",
-    "country_name": "ギリシャ"
+    "country_name": "ギリシャ",
+    "name_en": "Athens",
+    "country_name_en": "Greece"
   },
   {
     "id": "Australia/Adelaide",
     "name": "アデレード",
     "country_code": "AU",
-    "country_name": "オーストラリア"
+    "country_name": "オーストラリア",
+    "name_en": "Adelaide",
+    "country_name_en": "Australia"
   },
   {
     "id": "Asia/Aden",
     "name": "アデン",
     "country_code": "YE",
-    "country_name": "イエメン"
+    "country_name": "イエメン",
+    "name_en": "Aden",
+    "country_name_en": "Yemen"
   },
   {
     "id": "America/Atlanta",
     "name": "アトランタ",
     "country_code": "US",
-    "country_name": "アメリカ"
+    "country_name": "アメリカ",
+    "name_en": "Atlanta",
+    "country_name_en": "United States"
   },
   {
     "id": "Pacific/Apia",
     "name": "アピア",
     "country_code": "WS",
-    "country_name": "サモア"
+    "country_name": "サモア",
+    "name_en": "Apia",
+    "country_name_en": "Samoa"
   },
   {
     "id": "Africa/Abidjan",
     "name": "アビジャン",
     "country_code": "CI",
-    "country_name": "コートジボワール"
+    "country_name": "コートジボワール",
+    "name_en": "Abidjan",
+    "country_name_en": "Côte d'Ivoire"
   },
   {
     "id": "Asia/Abu_Dhabi",
     "name": "アブダビ",
     "country_code": "AE",
-    "country_name": "アラブ首長国連邦"
+    "country_name": "アラブ首長国連邦",
+    "name_en": "Abu Dhabi",
+    "country_name_en": "United Arab Emirates"
   },
   {
     "id": "Europe/Amsterdam",
     "name": "アムステルダム",
     "country_code": "NL",
-    "country_name": "オランダ"
+    "country_name": "オランダ",
+    "name_en": "Amsterdam",
+    "country_name_en": "Netherlands"
   },
   {
     "id": "Australia/Alice_Springs",
     "name": "アリススプリングス",
     "country_code": "AU",
-    "country_name": "オーストラリア"
+    "country_name": "オーストラリア",
+    "name_en": "Alice Springs",
+    "country_name_en": "Australia"
   },
   {
     "id": "Africa/Algiers",
     "name": "アルジェ",
     "country_code": "DZ",
-    "country_name": "アルジェリア"
+    "country_name": "アルジェリア",
+    "name_en": "Algiers",
+    "country_name_en": "Algeria"
   },
   {
     "id": "Asia/Almaty",
     "name": "アルマトイ",
     "country_code": "KZ",
-    "country_name": "カザフスタン"
+    "country_name": "カザフスタン",
+    "name_en": "Almaty",
+    "country_name_en": "Kazakhstan"
   },
   {
     "id": "Asia/Ankara",
     "name": "アンカラ",
     "country_code": "TR",
-    "country_name": "トルコ"
+    "country_name": "トルコ",
+    "name_en": "Ankara",
+    "country_name_en": "Turkey"
   },
   {
     "id": "America/Anchorage",
     "name": "アンカレッジ（アラスカ）",
     "country_code": "US",
-    "country_name": "アメリカ"
+    "country_name": "アメリカ",
+    "name_en": "Anchorage",
+    "country_name_en": "United States"
   },
   {
     "id": "Indian/Antananarivo",
     "name": "アンタナナリボ",
     "country_code": "MG",
-    "country_name": "マダガスカル"
+    "country_name": "マダガスカル",
+    "name_en": "Antananarivo",
+    "country_name_en": "Madagascar"
   },
   {
     "id": "Asia/Amman",
     "name": "アンマン",
     "country_code": "JO",
-    "country_name": "ヨルダン"
+    "country_name": "ヨルダン",
+    "name_en": "Amman",
+    "country_name_en": "Jordan"
   },
   {
     "id": "America/Yellowknife",
     "name": "イエローナイフ",
     "country_code": "CA",
-    "country_name": "カナダ"
+    "country_name": "カナダ",
+    "name_en": "Yellowknife",
+    "country_name_en": "Canada"
   },
   {
     "id": "America/Iqaluit",
     "name": "イカルイト",
     "country_code": "CA",
-    "country_name": "カナダ"
+    "country_name": "カナダ",
+    "name_en": "Iqaluit",
+    "country_name_en": "Canada"
   },
   {
     "id": "Europe/Istanbul",
     "name": "イスタンブル",
     "country_code": "TR",
-    "country_name": "トルコ"
+    "country_name": "トルコ",
+    "name_en": "Istanbul",
+    "country_name_en": "Turkey"
   },
   {
     "id": "Asia/Irkutsk",
     "name": "イルクーツク",
     "country_code": "RU",
-    "country_name": "ロシア"
+    "country_name": "ロシア",
+    "name_en": "Irkutsk",
+    "country_name_en": "Russia"
   },
   {
     "id": "America/Indiana/Indianapolis",
     "name": "インディアナポリス",
     "country_code": "US",
-    "country_name": "アメリカ"
+    "country_name": "アメリカ",
+    "name_en": "Indiana",
+    "country_name_en": "United States"
   },
   {
     "id": "Europe/Vienna",
     "name": "ウィーン",
     "country_code": "AT",
-    "country_name": "オーストリア"
+    "country_name": "オーストリア",
+    "name_en": "Vienna",
+    "country_name_en": "Austria"
   },
   {
     "id": "Asia/Vientiane",
     "name": "ヴィエンチャン",
     "country_code": "LA",
-    "country_name": "ラオス"
+    "country_name": "ラオス",
+    "name_en": "Vientiane",
+    "country_name_en": "Laos"
   },
   {
     "id": "America/Winnipeg",
     "name": "ウィニペグ",
     "country_code": "CA",
-    "country_name": "カナダ"
+    "country_name": "カナダ",
+    "name_en": "Winnipeg",
+    "country_name_en": "Canada"
   },
   {
     "id": "Africa/Windhoek",
     "name": "ウィントフック",
     "country_code": "NA",
-    "country_name": "ナミビア"
+    "country_name": "ナミビア",
+    "name_en": "Windhoek",
+    "country_name_en": "Namibia"
   },
   {
     "id": "Europe/Volgograd",
     "name": "ヴォルゴグラード",
     "country_code": "RU",
-    "country_name": "ロシア"
+    "country_name": "ロシア",
+    "name_en": "Volgograd",
+    "country_name_en": "Russia"
   },
   {
     "id": "Asia/Vladivostok",
     "name": "ウラジオストク",
     "country_code": "RU",
-    "country_name": "ロシア"
+    "country_name": "ロシア",
+    "name_en": "Vladivostok",
+    "country_name_en": "Russia"
   },
   {
     "id": "Asia/Ulaanbaatar",
     "name": "ウランバートル",
     "country_code": "MN",
-    "country_name": "モンゴル"
+    "country_name": "モンゴル",
+    "name_en": "Ulaanbaatar",
+    "country_name_en": "Mongolia"
   },
   {
     "id": "Asia/Urumqi",
     "name": "ウルムチ",
     "country_code": "CN",
-    "country_name": "中国"
+    "country_name": "中国",
+    "name_en": "Urumqi",
+    "country_name_en": "People's Republic of China"
   },
   {
     "id": "Asia/Yekaterinburg",
     "name": "エカテリンブルグ",
     "country_code": "RU",
-    "country_name": "ロシア"
+    "country_name": "ロシア",
+    "name_en": "Yekaterinburg",
+    "country_name_en": "Russia"
   },
   {
     "id": "Europe/Edinburgh",
     "name": "エディンバラ",
     "country_code": "GB",
-    "country_name": "イギリス"
+    "country_name": "イギリス",
+    "name_en": "Edinburgh",
+    "country_name_en": "United Kingdom"
   },
   {
     "id": "America/Edmonton",
     "name": "エドモントン",
     "country_code": "CA",
-    "country_name": "カナダ"
+    "country_name": "カナダ",
+    "name_en": "Edmonton",
+    "country_name_en": "Canada"
   },
   {
     "id": "America/El_Paso",
     "name": "エル・パソ",
     "country_code": "US",
-    "country_name": "アメリカ"
+    "country_name": "アメリカ",
+    "name_en": "El Paso",
+    "country_name_en": "United States"
   },
   {
     "id": "Asia/Jerusalem",
     "name": "エルサレム",
     "country_code": "IL",
-    "country_name": "イスラエル"
+    "country_name": "イスラエル",
+    "name_en": "Jerusalem",
+    "country_name_en": "Israel"
   },
   {
     "id": "Asia/Yerevan",
     "name": "エレバン",
     "country_code": "AM",
-    "country_name": "アルメニア"
+    "country_name": "アルメニア",
+    "name_en": "Yerevan",
+    "country_name_en": "Armenia"
   },
   {
     "id": "Pacific/Auckland",
     "name": "オークランド",
     "country_code": "NZ",
-    "country_name": "ニュージーランド"
+    "country_name": "ニュージーランド",
+    "name_en": "Auckland",
+    "country_name_en": "New Zealand"
   },
   {
     "id": "America/Oklahoma_City",
     "name": "オクラホマシティ",
     "country_code": "US",
-    "country_name": "アメリカ"
+    "country_name": "アメリカ",
+    "name_en": "Oklahoma City",
+    "country_name_en": "United States"
   },
   {
     "id": "Europe/Oslo",
     "name": "オスロ",
     "country_code": "NO",
-    "country_name": "ノルウェー"
+    "country_name": "ノルウェー",
+    "name_en": "Oslo",
+    "country_name_en": "Norway"
   },
   {
     "id": "America/Ottawa",
     "name": "オタワ",
     "country_code": "CA",
-    "country_name": "カナダ"
+    "country_name": "カナダ",
+    "name_en": "Ottawa",
+    "country_name_en": "Canada"
   },
   {
     "id": "Asia/Omsk",
     "name": "オムスク",
     "country_code": "RU",
-    "country_name": "ロシア"
+    "country_name": "ロシア",
+    "name_en": "Omsk",
+    "country_name_en": "Russia"
   },
   {
     "id": "Europe/Cardiff",
     "name": "カーディフ",
     "country_code": "GB",
-    "country_name": "イギリス"
+    "country_name": "イギリス",
+    "name_en": "Cardiff",
+    "country_name_en": "United Kingdom"
   },
   {
     "id": "Africa/Cairo",
     "name": "カイロ",
     "country_code": "EG",
-    "country_name": "エジプト"
+    "country_name": "エジプト",
+    "name_en": "Cairo",
+    "country_name_en": "Egypt"
   },
   {
     "id": "Asia/Gaza",
     "name": "ガザ",
     "country_code": "PS",
-    "country_name": "パレスチナ"
+    "country_name": "パレスチナ",
+    "name_en": "Gaza",
+    "country_name_en": "Palestinian National Authority"
   },
   {
     "id": "Africa/Casablanca",
     "name": "カサブランカ",
     "country_code": "MA",
-    "country_name": "モロッコ"
+    "country_name": "モロッコ",
+    "name_en": "Casablanca",
+    "country_name_en": "Morocco"
   },
   {
     "id": "Europe/Kazan",
     "name": "カザン",
     "country_code": "RU",
-    "country_name": "ロシア"
+    "country_name": "ロシア",
+    "name_en": "Kazan",
+    "country_name_en": "Russia"
   },
   {
     "id": "Asia/Kashgar",
     "name": "カシュガル",
     "country_code": "CN",
-    "country_name": "中国"
+    "country_name": "中国",
+    "name_en": "Kashgar",
+    "country_name_en": "People's Republic of China"
   },
   {
     "id": "Pacific/Guadalcanal",
     "name": "ガダルカナル島",
     "country_code": "SB",
-    "country_name": "ソロモン諸島"
+    "country_name": "ソロモン諸島",
+    "name_en": "Guadalcanal",
+    "country_name_en": "Solomon Islands"
   },
   {
     "id": "Asia/Kathmandu",
     "name": "カトマンズ",
     "country_code": "NP",
-    "country_name": "ネパール"
+    "country_name": "ネパール",
+    "name_en": "Kathmandu",
+    "country_name_en": "Nepal"
   },
   {
     "id": "Asia/Kabul",
     "name": "カブール",
     "country_code": "AF",
-    "country_name": "アフガニスタン"
+    "country_name": "アフガニスタン",
+    "name_en": "Kabul",
+    "country_name_en": "Afghanistan"
   },
   {
     "id": "Asia/Kamchatka",
     "name": "カムチャッカ",
     "country_code": "RU",
-    "country_name": "ロシア"
+    "country_name": "ロシア",
+    "name_en": "Kamchatka",
+    "country_name_en": "Russia"
   },
   {
     "id": "America/Caracas",
     "name": "カラカス",
     "country_code": "VE",
-    "country_name": "ベネズエラ"
+    "country_name": "ベネズエラ",
+    "name_en": "Caracas",
+    "country_name_en": "Venezuela"
   },
   {
     "id": "Asia/Karachi",
     "name": "カラチ",
     "country_code": "PK",
-    "country_name": "パキスタン"
+    "country_name": "パキスタン",
+    "name_en": "Karachi",
+    "country_name_en": "Pakistan"
   },
   {
     "id": "Europe/Kaliningrad",
     "name": "カリーニングラード",
     "country_code": "RU",
-    "country_name": "ロシア"
+    "country_name": "ロシア",
+    "name_en": "Kaliningrad",
+    "country_name_en": "Russia"
   },
   {
     "id": "America/Calgary",
     "name": "カルガリー",
     "country_code": "CA",
-    "country_name": "カナダ"
+    "country_name": "カナダ",
+    "name_en": "Calgary",
+    "country_name_en": "Canada"
   },
   {
     "id": "America/Cancun",
     "name": "カンクン",
     "country_code": "MX",
-    "country_name": "メキシコ"
+    "country_name": "メキシコ",
+    "name_en": "Cancun",
+    "country_name_en": "Mexico"
   },
   {
     "id": "America/Kansas_City",
     "name": "カンザスシティ",
     "country_code": "US",
-    "country_name": "アメリカ"
+    "country_name": "アメリカ",
+    "name_en": "Kansas City",
+    "country_name_en": "United States"
   },
   {
     "id": "Africa/Kampala",
     "name": "カンパラ",
     "country_code": "UG",
-    "country_name": "ウガンダ"
+    "country_name": "ウガンダ",
+    "name_en": "Kampala",
+    "country_name_en": "Uganda"
   },
   {
-    "id": "Europe/Kiev",
+    "id": "Europe/Kyiv",
     "name": "キーウ",
     "country_code": "UA",
-    "country_name": "ウクライナ"
+    "country_name": "ウクライナ",
+    "name_en": "Kiev",
+    "country_name_en": "Ukraine"
   },
   {
     "id": "Africa/Kigali",
     "name": "キガリ",
     "country_code": "RW",
-    "country_name": "ルワンダ"
+    "country_name": "ルワンダ",
+    "name_en": "Kigali",
+    "country_name_en": "Rwanda"
   },
   {
     "id": "Europe/Chisinau",
     "name": "キシナウ",
     "country_code": "MD",
-    "country_name": "モルドバ"
+    "country_name": "モルドバ",
+    "name_en": "Chisinau",
+    "country_name_en": "Moldova"
   },
   {
     "id": "America/Quito",
     "name": "キト",
     "country_code": "EC",
-    "country_name": "エクアドル"
+    "country_name": "エクアドル",
+    "name_en": "Quito",
+    "country_name_en": "Ecuador"
   },
   {
     "id": "Australia/Canberra",
     "name": "キャンベラ",
     "country_code": "AU",
-    "country_name": "オーストラリア"
+    "country_name": "オーストラリア",
+    "name_en": "Canberra",
+    "country_name_en": "Australia"
   },
   {
     "id": "America/Jamaica",
     "name": "キングストン",
     "country_code": "JM",
-    "country_name": "ジャマイカ"
+    "country_name": "ジャマイカ",
+    "name_en": "Jamaica",
+    "country_name_en": "Jamaica"
   },
   {
     "id": "Africa/Kinshasa",
     "name": "キンシャサ",
     "country_code": "CD",
-    "country_name": "コンゴ民主共和国"
+    "country_name": "コンゴ民主共和国",
+    "name_en": "Kinshasa",
+    "country_name_en": "Democratic Republic of the Congo"
   },
   {
     "id": "America/Guadalajara",
     "name": "グアダラハラ",
     "country_code": "MX",
-    "country_name": "メキシコ"
+    "country_name": "メキシコ",
+    "name_en": "Guadalajara",
+    "country_name_en": "Mexico"
   },
   {
     "id": "America/Guatemala",
     "name": "グアテマラシティ",
     "country_code": "GT",
-    "country_name": "グアテマラ"
+    "country_name": "グアテマラ",
+    "name_en": "Guatemala",
+    "country_name_en": "Guatemala"
   },
   {
     "id": "Pacific/Guam",
     "name": "グアム",
     "country_code": "GU",
-    "country_name": "グアム"
+    "country_name": "グアム",
+    "name_en": "Guam",
+    "country_name_en": "Guam"
   },
   {
     "id": "America/Guayaquil",
     "name": "グアヤキル",
     "country_code": "EC",
-    "country_name": "エクアドル"
+    "country_name": "エクアドル",
+    "name_en": "Guayaquil",
+    "country_name_en": "Ecuador"
   },
   {
     "id": "Asia/Kuala_Lumpur",
     "name": "クアラルンプール",
     "country_code": "MY",
-    "country_name": "マレーシア"
+    "country_name": "マレーシア",
+    "name_en": "Kuala Lumpur",
+    "country_name_en": "Malaysia"
   },
   {
     "id": "America/Cuiaba",
     "name": "クイアバ",
     "country_code": "BR",
-    "country_name": "ブラジル"
+    "country_name": "ブラジル",
+    "name_en": "Cuiaba",
+    "country_name_en": "Brazil"
   },
   {
     "id": "Asia/Kuwait",
     "name": "クウェート",
     "country_code": "KW",
-    "country_name": "クウェート"
+    "country_name": "クウェート",
+    "name_en": "Kuwait",
+    "country_name_en": "Kuwait"
   },
   {
     "id": "Asia/Kuching",
     "name": "クチン",
     "country_code": "MY",
-    "country_name": "マレーシア"
+    "country_name": "マレーシア",
+    "name_en": "Kuching",
+    "country_name_en": "Malaysia"
   },
   {
     "id": "Pacific/Christchurch",
     "name": "クライストチャーチ",
     "country_code": "NZ",
-    "country_name": "ニュージーランド"
+    "country_name": "ニュージーランド",
+    "name_en": "Christchurch",
+    "country_name_en": "New Zealand"
   },
   {
     "id": "Europe/Glasgow",
     "name": "グラスゴー",
     "country_code": "GB",
-    "country_name": "イギリス"
+    "country_name": "イギリス",
+    "name_en": "Glasgow",
+    "country_name_en": "United Kingdom"
   },
   {
     "id": "America/Curitiba",
     "name": "クリチバ",
     "country_code": "BR",
-    "country_name": "ブラジル"
+    "country_name": "ブラジル",
+    "name_en": "Curitiba",
+    "country_name_en": "Brazil"
   },
   {
     "id": "America/Grenada",
     "name": "グレナダ",
     "country_code": "GD",
-    "country_name": "グレナダ"
+    "country_name": "グレナダ",
+    "name_en": "Grenada",
+    "country_name_en": "Grenada"
   },
   {
     "id": "Africa/Cape_Town",
     "name": "ケープタウン",
     "country_code": "ZA",
-    "country_name": "南アフリカ"
+    "country_name": "南アフリカ",
+    "name_en": "Cape Town",
+    "country_name_en": "South Africa"
   },
   {
     "id": "Australia/Cairns",
     "name": "ケアンズ",
     "country_code": "AU",
-    "country_name": "オーストラリア"
+    "country_name": "オーストラリア",
+    "name_en": "Cairns",
+    "country_name_en": "Australia"
   },
   {
     "id": "Europe/Cologne",
     "name": "ケルン",
     "country_code": "DE",
-    "country_name": "ドイツ"
+    "country_name": "ドイツ",
+    "name_en": "Cologne",
+    "country_name_en": "Germany"
   },
   {
     "id": "Africa/Conakry",
     "name": "コナクリ",
     "country_code": "GN",
-    "country_name": "ギニア"
+    "country_name": "ギニア",
+    "name_en": "Conakry",
+    "country_name_en": "Guinea"
   },
   {
     "id": "Europe/Copenhagen",
     "name": "コペンハーゲン",
     "country_code": "DK",
-    "country_name": "デンマーク"
+    "country_name": "デンマーク",
+    "name_en": "Copenhagen",
+    "country_name_en": "Denmark"
   },
   {
     "id": "Asia/Kolkata",
     "name": "コルカタ",
     "country_code": "IN",
-    "country_name": "インド"
+    "country_name": "インド",
+    "name_en": "Kolkata",
+    "country_name_en": "India"
   },
   {
     "id": "America/Argentina/Cordoba",
     "name": "コルドバ",
     "country_code": "AR",
-    "country_name": "アルゼンチン"
+    "country_name": "アルゼンチン",
+    "name_en": "Argentina",
+    "country_name_en": "Argentina"
   },
   {
     "id": "Asia/Colombo",
     "name": "コロンボ",
     "country_code": "LK",
-    "country_name": "スリランカ"
+    "country_name": "スリランカ",
+    "name_en": "Colombo",
+    "country_name_en": "Sri Lanka"
   },
   {
     "id": "Pacific/Saipan",
     "name": "サイパン島",
     "country_code": "MP",
-    "country_name": "北マリアナ諸島"
+    "country_name": "北マリアナ諸島",
+    "name_en": "Saipan",
+    "country_name_en": "Northern Mariana Islands"
   },
   {
     "id": "Europe/Zagreb",
     "name": "ザグレブ",
     "country_code": "HR",
-    "country_name": "クロアチア"
+    "country_name": "クロアチア",
+    "name_en": "Zagreb",
+    "country_name_en": "Croatia"
   },
   {
     "id": "Asia/Sakhalin",
     "name": "サハリン",
     "country_code": "RU",
-    "country_name": "ロシア"
+    "country_name": "ロシア",
+    "name_en": "Sakhalin",
+    "country_name_en": "Russia"
   },
   {
     "id": "Europe/Samara",
     "name": "サマーラ",
     "country_code": "RU",
-    "country_name": "ロシア"
+    "country_name": "ロシア",
+    "name_en": "Samara",
+    "country_name_en": "Russia"
   },
   {
     "id": "Asia/Samarkand",
     "name": "サマルカンド",
     "country_code": "UZ",
-    "country_name": "ウズベキスタン"
+    "country_name": "ウズベキスタン",
+    "name_en": "Samarkand",
+    "country_name_en": "Uzbekistan"
   },
   {
     "id": "Europe/Sarajevo",
     "name": "サラエヴォ",
     "country_code": "BA",
-    "country_name": "ボスニア・ヘルツェゴビナ"
+    "country_name": "ボスニア・ヘルツェゴビナ",
+    "name_en": "Sarajevo",
+    "country_name_en": "Bosnia and Herzegovina"
   },
   {
     "id": "Europe/Saransk",
     "name": "サランスク",
     "country_code": "RU",
-    "country_name": "ロシア"
+    "country_name": "ロシア",
+    "name_en": "Saransk",
+    "country_name_en": "Russia"
   },
   {
     "id": "America/Argentina/Salta",
     "name": "サルタ",
     "country_code": "AR",
-    "country_name": "アルゼンチン"
+    "country_name": "アルゼンチン",
+    "name_en": "Argentina",
+    "country_name_en": "Argentina"
   },
   {
     "id": "Europe/Saint_Petersburg",
     "name": "サンクトペテルブルク",
     "country_code": "RU",
-    "country_name": "ロシア"
+    "country_name": "ロシア",
+    "name_en": "Saint Petersburg",
+    "country_name_en": "Russia"
   },
   {
     "id": "America/El_Salvador",
     "name": "サンサルバドル",
     "country_code": "SV",
-    "country_name": "エルサルバドル"
+    "country_name": "エルサルバドル",
+    "name_en": "El Salvador",
+    "country_name_en": "El Salvador"
   },
   {
     "id": "America/Santiago",
     "name": "サンティアゴ",
     "country_code": "CL",
-    "country_name": "チリ"
+    "country_name": "チリ",
+    "name_en": "Santiago",
+    "country_name_en": "Chile"
   },
   {
     "id": "America/Santo_Domingo",
     "name": "サントドミンゴ",
     "country_code": "DO",
-    "country_name": "ドミニカ共和国"
+    "country_name": "ドミニカ共和国",
+    "name_en": "Santo Domingo",
+    "country_name_en": "Dominican Republic"
   },
   {
     "id": "Africa/Sao_Tome",
     "name": "サントメ",
     "country_code": "ST",
-    "country_name": "サントメ・プリンシペ"
+    "country_name": "サントメ・プリンシペ",
+    "name_en": "Sao Tome",
+    "country_name_en": "São Tomé and Príncipe"
   },
   {
     "id": "America/Sao_Paulo",
     "name": "サンパウロ",
     "country_code": "BR",
-    "country_name": "ブラジル"
+    "country_name": "ブラジル",
+    "name_en": "Sao Paulo",
+    "country_name_en": "Brazil"
   },
   {
     "id": "America/Puerto_Rico",
     "name": "サンフアン",
     "country_code": "PR",
-    "country_name": "プエルトリコ"
+    "country_name": "プエルトリコ",
+    "name_en": "Puerto Rico",
+    "country_name_en": "Puerto Rico"
   },
   {
     "id": "America/San_Francisco",
     "name": "サンフランシスコ",
     "country_code": "US",
-    "country_name": "アメリカ"
+    "country_name": "アメリカ",
+    "name_en": "San Francisco",
+    "country_name_en": "United States"
   },
   {
     "id": "America/Costa_Rica",
     "name": "サンホセ",
     "country_code": "CR",
-    "country_name": "コスタリカ"
+    "country_name": "コスタリカ",
+    "name_en": "Costa Rica",
+    "country_name_en": "Costa Rica"
   },
   {
     "id": "Europe/San_Marino",
     "name": "サンマリノ",
     "country_code": "SM",
-    "country_name": "サンマリノ"
+    "country_name": "サンマリノ",
+    "name_en": "San Marino",
+    "country_name_en": "San Marino"
   },
   {
     "id": "America/Seattle",
     "name": "シアトル",
     "country_code": "US",
-    "country_name": "アメリカ"
+    "country_name": "アメリカ",
+    "name_en": "Seattle",
+    "country_name_en": "United States"
   },
   {
     "id": "America/Chicago",
     "name": "シカゴ",
     "country_code": "US",
-    "country_name": "アメリカ"
+    "country_name": "アメリカ",
+    "name_en": "Chicago",
+    "country_name_en": "United States"
   },
   {
     "id": "Asia/Jeddah",
     "name": "ジッダ",
     "country_code": "SA",
-    "country_name": "サウジアラビア"
+    "country_name": "サウジアラビア",
+    "name_en": "Jeddah",
+    "country_name_en": "Saudi Arabia"
   },
   {
     "id": "Australia/Sydney",
     "name": "シドニー",
     "country_code": "AU",
-    "country_name": "オーストラリア"
+    "country_name": "オーストラリア",
+    "name_en": "Sydney",
+    "country_name_en": "Australia"
   },
   {
     "id": "Africa/Djibouti",
     "name": "ジブチ",
     "country_code": "DJ",
-    "country_name": "ジブチ"
+    "country_name": "ジブチ",
+    "name_en": "Djibouti",
+    "country_name_en": "Djibouti"
   },
   {
     "id": "Europe/Gibraltar",
     "name": "ジブラルタル",
     "country_code": "GI",
-    "country_name": "ジブラルタル"
+    "country_name": "ジブラルタル",
+    "name_en": "Gibraltar",
+    "country_name_en": "Gibraltar"
   },
   {
     "id": "Asia/Jakarta",
     "name": "ジャカルタ",
     "country_code": "ID",
-    "country_name": "インドネシア"
+    "country_name": "インドネシア",
+    "name_en": "Jakarta",
+    "country_name_en": "Indonesia"
   },
   {
     "id": "Europe/Stuttgart",
     "name": "シュトゥットガルト",
     "country_code": "DE",
-    "country_name": "ドイツ"
+    "country_name": "ドイツ",
+    "name_en": "Stuttgart",
+    "country_name_en": "Germany"
   },
   {
     "id": "Europe/Geneva",
     "name": "ジュネーヴ",
     "country_code": "CH",
-    "country_name": "スイス"
+    "country_name": "スイス",
+    "name_en": "Geneva",
+    "country_name_en": "Switzerland"
   },
   {
     "id": "Africa/Juba",
     "name": "ジュバ",
     "country_code": "SS",
-    "country_name": "南スーダン"
+    "country_name": "南スーダン",
+    "name_en": "Juba",
+    "country_name_en": "South Sudan"
   },
   {
     "id": "America/Guyana",
     "name": "ジョージタウン",
     "country_code": "GY",
-    "country_name": "ガイアナ"
+    "country_name": "ガイアナ",
+    "name_en": "Guyana",
+    "country_name_en": "Guyana"
   },
   {
     "id": "Asia/Singapore",
     "name": "シンガポール",
     "country_code": "SG",
-    "country_name": "シンガポール"
+    "country_name": "シンガポール",
+    "name_en": "Singapore",
+    "country_name_en": "Singapore"
   },
   {
     "id": "Europe/Skopje",
     "name": "スコピエ",
     "country_code": "MK",
-    "country_name": "マケドニア共和国"
+    "country_name": "マケドニア共和国",
+    "name_en": "Skopje",
+    "country_name_en": "Republic of Macedonia"
   },
   {
     "id": "Europe/Stockholm",
     "name": "ストックホルム",
     "country_code": "SE",
-    "country_name": "スウェーデン"
+    "country_name": "スウェーデン",
+    "name_en": "Stockholm",
+    "country_name_en": "Sweden"
   },
   {
     "id": "Pacific/Fiji",
     "name": "スバ",
     "country_code": "FJ",
-    "country_name": "フィジー"
+    "country_name": "フィジー",
+    "name_en": "Fiji",
+    "country_name_en": "Fiji"
   },
   {
     "id": "Asia/Cebu",
     "name": "セブ島",
     "country_code": "PH",
-    "country_name": "フィリピン"
+    "country_name": "フィリピン",
+    "name_en": "Cebu",
+    "country_name_en": "Philippines"
   },
   {
     "id": "America/St_Johns",
     "name": "セント・ジョンズ",
     "country_code": "CA",
-    "country_name": "カナダ"
+    "country_name": "カナダ",
+    "name_en": "St Johns",
+    "country_name_en": "Canada"
   },
   {
     "id": "America/St_Kitts",
     "name": "セントクリストファー島",
     "country_code": "KN",
-    "country_name": "セントクリストファー・ネービス"
+    "country_name": "セントクリストファー・ネービス",
+    "name_en": "St Kitts",
+    "country_name_en": "Saint Kitts and Nevis"
   },
   {
     "id": "America/St_Vincent",
     "name": "セントビンセント",
     "country_code": "VC",
-    "country_name": "セントビンセントおよびグレナディーン諸島"
+    "country_name": "セントビンセントおよびグレナディーン諸島",
+    "name_en": "St Vincent",
+    "country_name_en": "Saint Vincent and the Grenadines"
   },
   {
     "id": "America/St_Lucia",
     "name": "セントルシア",
     "country_code": "LC",
-    "country_name": "セントルシア"
+    "country_name": "セントルシア",
+    "name_en": "St Lucia",
+    "country_name_en": "Saint Lucia"
   },
   {
     "id": "Asia/Seoul",
     "name": "ソウル",
     "country_code": "KR",
-    "country_name": "韓国"
+    "country_name": "韓国",
+    "name_en": "Seoul",
+    "country_name_en": "South Korea"
   },
   {
     "id": "Europe/Sochi",
     "name": "ソチ",
     "country_code": "RU",
-    "country_name": "ロシア"
+    "country_name": "ロシア",
+    "name_en": "Sochi",
+    "country_name_en": "Russia"
   },
   {
     "id": "Europe/Sofia",
     "name": "ソフィア",
     "country_code": "BG",
-    "country_name": "ブルガリア"
+    "country_name": "ブルガリア",
+    "name_en": "Sofia",
+    "country_name_en": "Bulgaria"
   },
   {
     "id": "America/Salt_Lake_City",
     "name": "ソルトレイクシティ",
     "country_code": "US",
-    "country_name": "アメリカ"
+    "country_name": "アメリカ",
+    "name_en": "Salt Lake City",
+    "country_name_en": "United States"
   },
   {
     "id": "Australia/Darwin",
     "name": "ダーウィン",
     "country_code": "AU",
-    "country_name": "オーストラリア"
+    "country_name": "オーストラリア",
+    "name_en": "Darwin",
+    "country_name_en": "Australia"
   },
   {
     "id": "Africa/Dakar",
     "name": "ダカール",
     "country_code": "SN",
-    "country_name": "セネガル"
+    "country_name": "セネガル",
+    "name_en": "Dakar",
+    "country_name_en": "Senegal"
   },
   {
     "id": "Asia/Tashkent",
     "name": "タシュケント",
     "country_code": "UZ",
-    "country_name": "ウズベキスタン"
+    "country_name": "ウズベキスタン",
+    "name_en": "Tashkent",
+    "country_name_en": "Uzbekistan"
   },
   {
     "id": "Asia/Dhaka",
     "name": "ダッカ",
     "country_code": "BD",
-    "country_name": "バングラデシュ"
+    "country_name": "バングラデシュ",
+    "name_en": "Dhaka",
+    "country_name_en": "Bangladesh"
   },
   {
     "id": "Pacific/Tahiti",
     "name": "タヒチ島",
     "country_code": "PF",
-    "country_name": "フランス領ポリネシア"
+    "country_name": "フランス領ポリネシア",
+    "name_en": "Tahiti",
+    "country_name_en": "French Polynesia"
   },
   {
     "id": "Europe/Dublin",
     "name": "ダブリン",
     "country_code": "IE",
-    "country_name": "アイルランド"
+    "country_name": "アイルランド",
+    "name_en": "Dublin",
+    "country_name_en": "Ireland"
   },
   {
     "id": "Asia/Damascus",
     "name": "ダマスカス",
     "country_code": "SY",
-    "country_name": "シリア"
+    "country_name": "シリア",
+    "name_en": "Damascus",
+    "country_name_en": "Syria"
   },
   {
     "id": "America/Dallas",
     "name": "ダラス",
     "country_code": "US",
-    "country_name": "アメリカ"
+    "country_name": "アメリカ",
+    "name_en": "Dallas",
+    "country_name_en": "United States"
   },
   {
     "id": "Pacific/Tarawa",
     "name": "タラワ環礁",
     "country_code": "KI",
-    "country_name": "キリバス "
+    "country_name": "キリバス ",
+    "name_en": "Tarawa",
+    "country_name_en": "Kiribati"
   },
   {
     "id": "Europe/Tallinn",
     "name": "タリン",
     "country_code": "EE",
-    "country_name": "エストニア"
+    "country_name": "エストニア",
+    "name_en": "Tallinn",
+    "country_name_en": "Estonia"
   },
   {
     "id": "Africa/Dar_es_Salaam",
     "name": "ダルエスサラーム",
     "country_code": "TZ",
-    "country_name": "タンザニア"
+    "country_name": "タンザニア",
+    "name_en": "Dar es Salaam",
+    "country_name_en": "Tanzania"
   },
   {
     "id": "Asia/Chennai",
     "name": "チェンナイ",
     "country_code": "IN",
-    "country_name": "インド"
+    "country_name": "インド",
+    "name_en": "Chennai",
+    "country_name_en": "India"
   },
   {
     "id": "Asia/Chita",
     "name": "チタ",
     "country_code": "RU",
-    "country_name": "ロシア"
+    "country_name": "ロシア",
+    "name_en": "Chita",
+    "country_name_en": "Russia"
   },
   {
     "id": "Pacific/Chuuk",
     "name": "チューク州",
     "country_code": "FM",
-    "country_name": "ミクロネシア連邦"
+    "country_name": "ミクロネシア連邦",
+    "name_en": "Chuuk",
+    "country_name_en": "Federated States of Micronesia"
   },
   {
     "id": "Europe/Zurich",
     "name": "チューリッヒ",
     "country_code": "CH",
-    "country_name": "スイス"
+    "country_name": "スイス",
+    "name_en": "Zurich",
+    "country_name_en": "Switzerland"
   },
   {
     "id": "Africa/Tunis",
     "name": "チュニス",
     "country_code": "TN",
-    "country_name": "チュニジア"
+    "country_name": "チュニジア",
+    "name_en": "Tunis",
+    "country_name_en": "Tunisia"
   },
   {
     "id": "America/Chihuahua",
     "name": "チワワ",
     "country_code": "MX",
-    "country_name": "メキシコ"
+    "country_name": "メキシコ",
+    "name_en": "Chihuahua",
+    "country_name_en": "Mexico"
   },
   {
     "id": "America/Tijuana",
     "name": "ティファナ",
     "country_code": "MX",
-    "country_name": "メキシコ"
+    "country_name": "メキシコ",
+    "name_en": "Tijuana",
+    "country_name_en": "Mexico"
   },
   {
     "id": "Europe/Tirane",
     "name": "ティラナ",
     "country_code": "AL",
-    "country_name": "アルバニア"
+    "country_name": "アルバニア",
+    "name_en": "Tirane",
+    "country_name_en": "Albania"
   },
   {
     "id": "Asia/Dili",
     "name": "ディリ",
     "country_code": "TL",
-    "country_name": "東ティモール"
+    "country_name": "東ティモール",
+    "name_en": "Dili",
+    "country_name_en": "Timor-Leste"
   },
   {
     "id": "Asia/Thimphu",
     "name": "ティンプー",
     "country_code": "BT",
-    "country_name": "ブータン"
+    "country_name": "ブータン",
+    "name_en": "Thimphu",
+    "country_name_en": "Bhutan"
   },
   {
     "id": "America/Tegucigalpa",
     "name": "テグシガルパ",
     "country_code": "HN",
-    "country_name": "ホンジュラス"
+    "country_name": "ホンジュラス",
+    "name_en": "Tegucigalpa",
+    "country_name_en": "Honduras"
   },
   {
     "id": "America/Detroit",
     "name": "デトロイト",
     "country_code": "US",
-    "country_name": "アメリカ"
+    "country_name": "アメリカ",
+    "name_en": "Detroit",
+    "country_name_en": "United States"
   },
   {
     "id": "Asia/Tehran",
     "name": "テヘラン",
     "country_code": "IR",
-    "country_name": "イラン"
+    "country_name": "イラン",
+    "name_en": "Tehran",
+    "country_name_en": "Iran"
   },
   {
     "id": "Asia/Tel_Aviv",
     "name": "テルアビブ",
     "country_code": "IL",
-    "country_name": "イスラエル"
+    "country_name": "イスラエル",
+    "name_en": "Tel Aviv",
+    "country_name_en": "Israel"
   },
   {
     "id": "America/Denver",
     "name": "デンバー",
     "country_code": "US",
-    "country_name": "アメリカ"
+    "country_name": "アメリカ",
+    "name_en": "Denver",
+    "country_name_en": "United States"
   },
   {
     "id": "Asia/Qatar",
     "name": "ドーハ",
     "country_code": "QA",
-    "country_name": "カタール"
+    "country_name": "カタール",
+    "name_en": "Qatar",
+    "country_name_en": "Qatar"
   },
   {
     "id": "Europe/Toulouse",
     "name": "トゥールーズ",
     "country_code": "FR",
-    "country_name": "フランス"
+    "country_name": "フランス",
+    "name_en": "Toulouse",
+    "country_name_en": "France"
   },
   {
     "id": "Africa/Douala",
     "name": "ドゥアラ",
     "country_code": "CM",
-    "country_name": "カメルーン"
+    "country_name": "カメルーン",
+    "name_en": "Douala",
+    "country_name_en": "Cameroon"
   },
   {
     "id": "Asia/Dushanbe",
     "name": "ドゥシャンベ",
     "country_code": "TJ",
-    "country_name": "タジキスタン"
+    "country_name": "タジキスタン",
+    "name_en": "Dushanbe",
+    "country_name_en": "Tajikistan"
   },
   {
     "id": "Asia/Dubai",
     "name": "ドバイ",
     "country_code": "AE",
-    "country_name": "アラブ首長国連邦"
+    "country_name": "アラブ首長国連邦",
+    "name_en": "Dubai",
+    "country_name_en": "United Arab Emirates"
   },
   {
     "id": "Asia/Tbilisi",
     "name": "トビリシ",
     "country_code": "GE",
-    "country_name": "ジョージア"
+    "country_name": "ジョージア",
+    "name_en": "Tbilisi",
+    "country_name_en": "Georgia"
   },
   {
     "id": "America/Dominica",
     "name": "ドミニカ島",
     "country_code": "DM",
-    "country_name": "ドミニカ国"
+    "country_name": "ドミニカ国",
+    "name_en": "Dominica",
+    "country_name_en": "Dominica"
   },
   {
     "id": "Africa/Tripoli",
     "name": "トリポリ",
     "country_code": "LY",
-    "country_name": "リビア"
+    "country_name": "リビア",
+    "name_en": "Tripoli",
+    "country_name_en": "Libya"
   },
   {
     "id": "Europe/Dresden",
     "name": "ドレスデン",
     "country_code": "DE",
-    "country_name": "ドイツ"
+    "country_name": "ドイツ",
+    "name_en": "Dresden",
+    "country_name_en": "Germany"
   },
   {
     "id": "America/Toronto",
     "name": "トロント",
     "country_code": "CA",
-    "country_name": "カナダ"
+    "country_name": "カナダ",
+    "name_en": "Toronto",
+    "country_name_en": "Canada"
   },
   {
     "id": "Pacific/Tongatapu",
     "name": "トンガタプ島",
     "country_code": "TO",
-    "country_name": "トンガ"
+    "country_name": "トンガ",
+    "name_en": "Tongatapu",
+    "country_name_en": "Tonga"
   },
   {
     "id": "Africa/Nairobi",
     "name": "ナイロビ",
     "country_code": "KE",
-    "country_name": "ケニア"
+    "country_name": "ケニア",
+    "name_en": "Nairobi",
+    "country_name_en": "Kenya"
   },
   {
     "id": "Pacific/Nauru",
     "name": "ナウル",
     "country_code": "NR",
-    "country_name": "ナウル"
+    "country_name": "ナウル",
+    "name_en": "Nauru",
+    "country_name_en": "Nauru"
   },
   {
     "id": "America/Natal",
     "name": "ナタール",
     "country_code": "BR",
-    "country_name": "ブラジル"
+    "country_name": "ブラジル",
+    "name_en": "Natal",
+    "country_name_en": "Brazil"
   },
   {
     "id": "America/Nassau",
     "name": "ナッソー",
     "country_code": "BS",
-    "country_name": "バハマ"
+    "country_name": "バハマ",
+    "name_en": "Nassau",
+    "country_name_en": "Bahamas"
   },
   {
     "id": "Europe/Nantes",
     "name": "ナント",
     "country_code": "FR",
-    "country_name": "フランス"
+    "country_name": "フランス",
+    "name_en": "Nantes",
+    "country_name_en": "France"
   },
   {
     "id": "Europe/Nice",
     "name": "ニース",
     "country_code": "FR",
-    "country_name": "フランス"
+    "country_name": "フランス",
+    "name_en": "Nice",
+    "country_name_en": "France"
   },
   {
     "id": "Africa/Niamey",
     "name": "ニアメ",
     "country_code": "NE",
-    "country_name": "ニジェール"
+    "country_name": "ニジェール",
+    "name_en": "Niamey",
+    "country_name_en": "Niger"
   },
   {
     "id": "Asia/Nicosia",
     "name": "ニコシア",
     "country_code": "CY",
-    "country_name": "キプロス"
+    "country_name": "キプロス",
+    "name_en": "Nicosia",
+    "country_name_en": "Cyprus"
   },
   {
     "id": "Europe/Nizhny_Novgorod",
     "name": "ニジニ・ノヴゴロド",
     "country_code": "RU",
-    "country_name": "ロシア"
+    "country_name": "ロシア",
+    "name_en": "Nizhny Novgorod",
+    "country_name_en": "Russia"
   },
   {
     "id": "Asia/Delhi",
     "name": "ニューデリー",
     "country_code": "IN",
-    "country_name": "インド"
+    "country_name": "インド",
+    "name_en": "Delhi",
+    "country_name_en": "India"
   },
   {
     "id": "America/New_York",
     "name": "ニューヨーク",
     "country_code": "US",
-    "country_name": "アメリカ"
+    "country_name": "アメリカ",
+    "name_en": "New York",
+    "country_name_en": "United States"
   },
   {
-    "id": "America/Godthab",
+    "id": "America/Nuuk",
     "name": "ヌーク",
     "country_code": "GL",
-    "country_name": "グリーンランド"
+    "country_name": "グリーンランド",
+    "name_en": "Godthab",
+    "country_name_en": "Greenland"
   },
   {
     "id": "Africa/Nouakchott",
     "name": "ヌアクショット",
     "country_code": "MR",
-    "country_name": "モーリタニア"
+    "country_name": "モーリタニア",
+    "name_en": "Nouakchott",
+    "country_name_en": "Mauritania"
   },
   {
     "id": "Asia/Novosibirsk",
     "name": "ノヴォシビルスク",
     "country_code": "RU",
-    "country_name": "ロシア"
+    "country_name": "ロシア",
+    "name_en": "Novosibirsk",
+    "country_name_en": "Russia"
   },
   {
     "id": "Australia/Perth",
     "name": "パース",
     "country_code": "AU",
-    "country_name": "オーストラリア"
+    "country_name": "オーストラリア",
+    "name_en": "Perth",
+    "country_name_en": "Australia"
   },
   {
     "id": "Europe/Birmingham",
     "name": "バーミンガム",
     "country_code": "GB",
-    "country_name": "イギリス"
+    "country_name": "イギリス",
+    "name_en": "Birmingham",
+    "country_name_en": "United Kingdom"
   },
   {
     "id": "America/Bahia",
     "name": "バイーア（サルバドール）",
     "country_code": "BR",
-    "country_name": "ブラジル"
+    "country_name": "ブラジル",
+    "name_en": "Bahia",
+    "country_name_en": "Brazil"
   },
   {
     "id": "Asia/Baku",
     "name": "バクー",
     "country_code": "AZ",
-    "country_name": "アゼルバイジャン"
+    "country_name": "アゼルバイジャン",
+    "name_en": "Baku",
+    "country_name_en": "Azerbaijan"
   },
   {
     "id": "Asia/Baghdad",
     "name": "バグダッド",
     "country_code": "IQ",
-    "country_name": "イラク"
+    "country_name": "イラク",
+    "name_en": "Baghdad",
+    "country_name_en": "Iraq"
   },
   {
     "id": "Pacific/Pago_Pago",
     "name": "パゴパゴ",
     "country_code": "AS",
-    "country_name": "アメリカ領サモア"
+    "country_name": "アメリカ領サモア",
+    "name_en": "Pago Pago",
+    "country_name_en": "American Samoa"
   },
   {
     "id": "Europe/Vatican",
     "name": "バチカン",
     "country_code": "VA",
-    "country_name": "バチカン "
+    "country_name": "バチカン ",
+    "name_en": "Vatican",
+    "country_name_en": "Vatican City"
   },
   {
     "id": "America/Panama",
     "name": "パナマ市",
     "country_code": "PA",
-    "country_name": "パナマ"
+    "country_name": "パナマ",
+    "name_en": "Panama",
+    "country_name_en": "Panama"
   },
   {
     "id": "Europe/Hanover",
     "name": "ハノーファー",
     "country_code": "DE",
-    "country_name": "ドイツ"
+    "country_name": "ドイツ",
+    "name_en": "Hanover",
+    "country_name_en": "Germany"
   },
   {
     "id": "Asia/Hanoi",
     "name": "ハノイ",
     "country_code": "VN",
-    "country_name": "ベトナム "
+    "country_name": "ベトナム ",
+    "name_en": "Hanoi",
+    "country_name_en": "Vietnam"
   },
   {
     "id": "America/Havana",
     "name": "ハバナ",
     "country_code": "CU",
-    "country_name": "キューバ"
+    "country_name": "キューバ",
+    "name_en": "Havana",
+    "country_name_en": "Cuba"
   },
   {
     "id": "Africa/Gaborone",
     "name": "ハボローネ",
     "country_code": "BW",
-    "country_name": "ボツワナ"
+    "country_name": "ボツワナ",
+    "name_en": "Gaborone",
+    "country_name_en": "Botswana"
   },
   {
     "id": "Africa/Bamako",
     "name": "バマコ",
     "country_code": "ML",
-    "country_name": "マリ"
+    "country_name": "マリ",
+    "name_en": "Bamako",
+    "country_name_en": "Mali"
   },
   {
     "id": "Pacific/Palau",
     "name": "パラオ",
     "country_code": "PW",
-    "country_name": "パラオ"
+    "country_name": "パラオ",
+    "name_en": "Palau",
+    "country_name_en": "Palau"
   },
   {
     "id": "America/Paramaribo",
     "name": "パラマリボ",
     "country_code": "SR",
-    "country_name": "スリナム "
+    "country_name": "スリナム ",
+    "name_en": "Paramaribo",
+    "country_name_en": "Suriname"
   },
   {
     "id": "Africa/Harare",
     "name": "ハラレ",
     "country_code": "ZW",
-    "country_name": "ジンバブエ"
+    "country_name": "ジンバブエ",
+    "name_en": "Harare",
+    "country_name_en": "Zimbabwe"
   },
   {
     "id": "Europe/Paris",
     "name": "パリ",
     "country_code": "FR",
-    "country_name": "フランス"
+    "country_name": "フランス",
+    "name_en": "Paris",
+    "country_name_en": "France"
   },
   {
     "id": "America/Halifax",
     "name": "ハリファックス",
     "country_code": "CA",
-    "country_name": "カナダ"
+    "country_name": "カナダ",
+    "name_en": "Halifax",
+    "country_name_en": "Canada"
   },
   {
     "id": "Asia/Bali",
     "name": "バリ島",
     "country_code": "ID",
-    "country_name": "インドネシア"
+    "country_name": "インドネシア",
+    "name_en": "Bali",
+    "country_name_en": "Indonesia"
   },
   {
     "id": "Europe/Barcelona",
     "name": "バルセロナ",
     "country_code": "ES",
-    "country_name": "スペイン"
+    "country_name": "スペイン",
+    "name_en": "Barcelona",
+    "country_name_en": "Spain"
   },
   {
     "id": "Africa/Khartoum",
     "name": "ハルツーム",
     "country_code": "SD",
-    "country_name": "スーダン"
+    "country_name": "スーダン",
+    "name_en": "Khartoum",
+    "country_name_en": "Sudan"
   },
   {
     "id": "America/Barbados",
     "name": "バルバドス",
     "country_code": "BB",
-    "country_name": "バルバドス"
+    "country_name": "バルバドス",
+    "name_en": "Barbados",
+    "country_name_en": "Barbados"
   },
   {
     "id": "Asia/Harbin",
     "name": "ハルビン",
     "country_code": "CN",
-    "country_name": "中国"
+    "country_name": "中国",
+    "name_en": "Harbin",
+    "country_name_en": "People's Republic of China"
   },
   {
     "id": "Asia/Bangalore",
     "name": "バンガロール",
     "country_code": "IN",
-    "country_name": "インド"
+    "country_name": "インド",
+    "name_en": "Bangalore",
+    "country_name_en": "India"
   },
   {
     "id": "Africa/Bangui",
     "name": "バンギ",
     "country_code": "CF",
-    "country_name": "中央アフリカ"
+    "country_name": "中央アフリカ",
+    "name_en": "Bangui",
+    "country_name_en": "Central African Republic"
   },
   {
     "id": "America/Vancouver",
     "name": "バンクーバー",
     "country_code": "CA",
-    "country_name": "カナダ"
+    "country_name": "カナダ",
+    "name_en": "Vancouver",
+    "country_name_en": "Canada"
   },
   {
     "id": "Asia/Bangkok",
     "name": "バンコク",
     "country_code": "TH",
-    "country_name": "タイ"
+    "country_name": "タイ",
+    "name_en": "Bangkok",
+    "country_name_en": "Thailand"
   },
   {
     "id": "Africa/Banjul",
     "name": "バンジュール",
     "country_code": "GM",
-    "country_name": "ガンビア"
+    "country_name": "ガンビア",
+    "name_en": "Banjul",
+    "country_name_en": "Gambia"
   },
   {
     "id": "Europe/Hamburg",
     "name": "ハンブルク",
     "country_code": "DE",
-    "country_name": "ドイツ"
+    "country_name": "ドイツ",
+    "name_en": "Hamburg",
+    "country_name_en": "Germany"
   },
   {
     "id": "Africa/Bissau",
     "name": "ビサウ",
     "country_code": "GW",
-    "country_name": "ギニアビサウ"
+    "country_name": "ギニアビサウ",
+    "name_en": "Bissau",
+    "country_name_en": "Guinea-Bissau"
   },
   {
     "id": "Asia/Bishkek",
     "name": "ビシュケク",
     "country_code": "KG",
-    "country_name": "キルギス"
+    "country_name": "キルギス",
+    "name_en": "Bishkek",
+    "country_name_en": "Kyrgyzstan"
   },
   {
     "id": "America/Houston",
     "name": "ヒューストン",
     "country_code": "US",
-    "country_name": "アメリカ"
+    "country_name": "アメリカ",
+    "name_en": "Houston",
+    "country_name_en": "United States"
   },
   {
     "id": "Europe/Vilnius",
     "name": "ビリニュス",
     "country_code": "LT",
-    "country_name": "リトアニア"
+    "country_name": "リトアニア",
+    "name_en": "Vilnius",
+    "country_name_en": "Lithuania"
   },
   {
     "id": "Asia/Phuket",
     "name": "プーケット島",
     "country_code": "TH",
-    "country_name": "タイ"
+    "country_name": "タイ",
+    "name_en": "Phuket",
+    "country_name_en": "Thailand"
   },
   {
     "id": "Europe/Vaduz",
     "name": "ファドゥーツ",
     "country_code": "LI",
-    "country_name": "リヒテンシュタイン"
+    "country_name": "リヒテンシュタイン",
+    "name_en": "Vaduz",
+    "country_name_en": "Liechtenstein"
   },
   {
     "id": "America/Philadelphia",
     "name": "フィラデルフィア",
     "country_code": "US",
-    "country_name": "アメリカ"
+    "country_name": "アメリカ",
+    "name_en": "Philadelphia",
+    "country_name_en": "United States"
   },
   {
     "id": "Europe/Florence",
     "name": "フィレンツェ",
     "country_code": "IT",
-    "country_name": "イタリア "
+    "country_name": "イタリア ",
+    "name_en": "Florence",
+    "country_name_en": "Italy"
   },
   {
     "id": "America/Phoenix",
     "name": "フェニックス",
     "country_code": "US",
-    "country_name": "アメリカ"
+    "country_name": "アメリカ",
+    "name_en": "Phoenix",
+    "country_name_en": "United States"
   },
   {
     "id": "America/Argentina/Buenos_Aires",
     "name": "ブエノスアイレス",
     "country_code": "AR",
-    "country_name": "アルゼンチン"
+    "country_name": "アルゼンチン",
+    "name_en": "Argentina",
+    "country_name_en": "Argentina"
   },
   {
     "id": "America/Fortaleza",
     "name": "フォルタレザ",
     "country_code": "BR",
-    "country_name": "ブラジル"
+    "country_name": "ブラジル",
+    "name_en": "Fortaleza",
+    "country_name_en": "Brazil"
   },
   {
     "id": "Europe/Bucharest",
     "name": "ブカレスト",
     "country_code": "RO",
-    "country_name": "ルーマニア"
+    "country_name": "ルーマニア",
+    "name_en": "Bucharest",
+    "country_name_en": "Romania"
   },
   {
     "id": "Africa/Bujumbura",
     "name": "ブジュンブラ",
     "country_code": "BI",
-    "country_name": "ブルンジ"
+    "country_name": "ブルンジ",
+    "name_en": "Bujumbura",
+    "country_name_en": "Burundi"
   },
   {
     "id": "Europe/Budapest",
     "name": "ブダペスト",
     "country_code": "HU",
-    "country_name": "ハンガリー"
+    "country_name": "ハンガリー",
+    "name_en": "Budapest",
+    "country_name_en": "Hungary"
   },
   {
     "id": "Pacific/Funafuti",
     "name": "フナフティ島",
     "country_code": "TV",
-    "country_name": "ツバル"
+    "country_name": "ツバル",
+    "name_en": "Funafuti",
+    "country_name_en": "Tuvalu"
   },
   {
     "id": "Asia/Phnom_Penh",
     "name": "プノンペン",
     "country_code": "KH",
-    "country_name": "カンボジア"
+    "country_name": "カンボジア",
+    "name_en": "Phnom Penh",
+    "country_name_en": "Cambodia"
   },
   {
     "id": "Atlantic/Cape_Verde",
     "name": "プライア",
     "country_code": "CV",
-    "country_name": "カーボベルデ"
+    "country_name": "カーボベルデ",
+    "name_en": "Cape Verde",
+    "country_name_en": "Cape Verde"
   },
   {
     "id": "Africa/Brazzaville",
     "name": "ブラザビル",
     "country_code": "CG",
-    "country_name": "コンゴ共和国"
+    "country_name": "コンゴ共和国",
+    "name_en": "Brazzaville",
+    "country_name_en": "Republic of the Congo"
   },
   {
     "id": "America/Brasilia",
     "name": "ブラジリア",
     "country_code": "BR",
-    "country_name": "ブラジル"
+    "country_name": "ブラジル",
+    "name_en": "Brasilia",
+    "country_name_en": "Brazil"
   },
   {
     "id": "Europe/Bratislava",
     "name": "ブラチスラヴァ",
     "country_code": "SK",
-    "country_name": "スロバキア"
+    "country_name": "スロバキア",
+    "name_en": "Bratislava",
+    "country_name_en": "Slovakia"
   },
   {
     "id": "Europe/Prague",
     "name": "プラハ",
     "country_code": "CZ",
-    "country_name": "チェコ"
+    "country_name": "チェコ",
+    "name_en": "Prague",
+    "country_name_en": "Czech Republic"
   },
   {
     "id": "Europe/Frankfurt",
     "name": "フランクフルト",
     "country_code": "DE",
-    "country_name": "ドイツ"
+    "country_name": "ドイツ",
+    "name_en": "Frankfurt",
+    "country_name_en": "Germany"
   },
   {
     "id": "Africa/Blantyre",
     "name": "ブランタイヤ",
     "country_code": "MW",
-    "country_name": "マラウイ"
+    "country_name": "マラウイ",
+    "name_en": "Blantyre",
+    "country_name_en": "Malawi"
   },
   {
     "id": "Africa/Freetown",
     "name": "フリータウン",
     "country_code": "SL",
-    "country_name": "シエラレオネ"
+    "country_name": "シエラレオネ",
+    "name_en": "Freetown",
+    "country_name_en": "Sierra Leone"
   },
   {
     "id": "Australia/Brisbane",
     "name": "ブリスベン",
     "country_code": "AU",
-    "country_name": "オーストラリア"
+    "country_name": "オーストラリア",
+    "name_en": "Brisbane",
+    "country_name_en": "Australia"
   },
   {
     "id": "Europe/Brussels",
     "name": "ブリュッセル",
     "country_code": "BE",
-    "country_name": "ベルギー"
+    "country_name": "ベルギー",
+    "name_en": "Brussels",
+    "country_name_en": "Belgium"
   },
   {
     "id": "Asia/Brunei",
     "name": "ブルネイ",
     "country_code": "BN",
-    "country_name": "ブルネイ"
+    "country_name": "ブルネイ",
+    "name_en": "Brunei",
+    "country_name_en": "Brunei Darussalam"
   },
   {
     "id": "Asia/Beirut",
     "name": "ベイルート",
     "country_code": "LB",
-    "country_name": "レバノン"
+    "country_name": "レバノン",
+    "name_en": "Beirut",
+    "country_name_en": "Lebanon"
   },
   {
     "id": "Europe/Belgrade",
     "name": "ベオグラード",
     "country_code": "RS",
-    "country_name": "セルビア"
+    "country_name": "セルビア",
+    "name_en": "Belgrade",
+    "country_name_en": "Serbia"
   },
   {
     "id": "America/Belize",
     "name": "ベリーズシティ",
     "country_code": "BZ",
-    "country_name": "ベリーズ"
+    "country_name": "ベリーズ",
+    "name_en": "Belize",
+    "country_name_en": "Belize"
   },
   {
     "id": "Europe/Helsinki",
     "name": "ヘルシンキ",
     "country_code": "FI",
-    "country_name": "フィンランド"
+    "country_name": "フィンランド",
+    "name_en": "Helsinki",
+    "country_name_en": "Finland"
   },
   {
     "id": "Europe/Belfast",
     "name": "ベルファスト",
     "country_code": "GB",
-    "country_name": "イギリス"
+    "country_name": "イギリス",
+    "name_en": "Belfast",
+    "country_name_en": "United Kingdom"
   },
   {
     "id": "Europe/Berlin",
     "name": "ベルリン",
     "country_code": "DE",
-    "country_name": "ドイツ"
+    "country_name": "ドイツ",
+    "name_en": "Berlin",
+    "country_name_en": "Germany"
   },
   {
     "id": "America/Belo_Horizonte",
     "name": "ベロオリゾンテ",
     "country_code": "BR",
-    "country_name": "ブラジル"
+    "country_name": "ブラジル",
+    "name_en": "Belo Horizonte",
+    "country_name_en": "Brazil"
   },
   {
     "id": "Asia/Ho_Chi_Minh",
     "name": "ホーチミン",
     "country_code": "VN",
-    "country_name": "ベトナム "
+    "country_name": "ベトナム ",
+    "name_en": "Ho Chi Minh",
+    "country_name_en": "Vietnam"
   },
   {
     "id": "America/Port_of_Spain",
     "name": "ポートオブスペイン",
     "country_code": "TT",
-    "country_name": "トリニダード・トバゴ"
+    "country_name": "トリニダード・トバゴ",
+    "name_en": "Port of Spain",
+    "country_name_en": "Trinidad and Tobago"
   },
   {
     "id": "Pacific/Efate",
     "name": "ポートビラ",
     "country_code": "VU",
-    "country_name": "バヌアツ"
+    "country_name": "バヌアツ",
+    "name_en": "Efate",
+    "country_name_en": "Vanuatu"
   },
   {
     "id": "Pacific/Port_Moresby",
     "name": "ポートモレスビー",
     "country_code": "PG",
-    "country_name": "パプアニューギニア"
+    "country_name": "パプアニューギニア",
+    "name_en": "Port Moresby",
+    "country_name_en": "Papua New Guinea"
   },
   {
     "id": "America/Portland",
     "name": "ポートランド",
     "country_code": "US",
-    "country_name": "アメリカ"
+    "country_name": "アメリカ",
+    "name_en": "Portland",
+    "country_name_en": "United States"
   },
   {
     "id": "Indian/Mauritius",
     "name": "ポートルイス",
     "country_code": "MU",
-    "country_name": "モーリシャス"
+    "country_name": "モーリシャス",
+    "name_en": "Mauritius",
+    "country_name_en": "Mauritius"
   },
   {
     "id": "America/Boa_Vista",
     "name": "ボア・ヴィスタ",
     "country_code": "BR",
-    "country_name": "ブラジル"
+    "country_name": "ブラジル",
+    "name_en": "Boa Vista",
+    "country_name_en": "Brazil"
   },
   {
     "id": "America/Bogota",
     "name": "ボゴタ",
     "country_code": "CO",
-    "country_name": "コロンビア"
+    "country_name": "コロンビア",
+    "name_en": "Bogota",
+    "country_name_en": "Colombia"
   },
   {
     "id": "America/Boston",
     "name": "ボストン",
     "country_code": "US",
-    "country_name": "アメリカ"
+    "country_name": "アメリカ",
+    "name_en": "Boston",
+    "country_name_en": "United States"
   },
   {
     "id": "Europe/Podgorica",
     "name": "ポドゴリツァ",
     "country_code": "ME",
-    "country_name": "モンテネグロ"
+    "country_name": "モンテネグロ",
+    "name_en": "Podgorica",
+    "country_name_en": "Montenegro"
   },
   {
     "id": "Pacific/Honolulu",
     "name": "ホノルル（ハワイ）",
     "country_code": "US",
-    "country_name": "アメリカ"
+    "country_name": "アメリカ",
+    "name_en": "Honolulu",
+    "country_name_en": "United States"
   },
   {
     "id": "Australia/Hobart",
     "name": "ホバート",
     "country_code": "AU",
-    "country_name": "オーストラリア"
+    "country_name": "オーストラリア",
+    "name_en": "Hobart",
+    "country_name_en": "Australia"
   },
   {
     "id": "America/Porto_Alegre",
     "name": "ポルト・アレグレ",
     "country_code": "BR",
-    "country_name": "ブラジル"
+    "country_name": "ブラジル",
+    "name_en": "Porto Alegre",
+    "country_name_en": "Brazil"
   },
   {
     "id": "Europe/Bordeaux",
     "name": "ボルドー",
     "country_code": "FR",
-    "country_name": "フランス"
+    "country_name": "フランス",
+    "name_en": "Bordeaux",
+    "country_name_en": "France"
   },
   {
     "id": "America/Port-au-Prince",
     "name": "ポルトープランス",
     "country_code": "HT",
-    "country_name": "ハイチ"
+    "country_name": "ハイチ",
+    "name_en": "Port-au-Prince",
+    "country_name_en": "Haiti"
   },
   {
     "id": "Africa/Porto-Novo",
     "name": "ポルトノボ",
     "country_code": "BJ",
-    "country_name": "ベナン"
+    "country_name": "ベナン",
+    "name_en": "Porto-Novo",
+    "country_name_en": "Benin"
   },
   {
     "id": "America/Whitehorse",
     "name": "ホワイトホース",
     "country_code": "CA",
-    "country_name": "カナダ"
+    "country_name": "カナダ",
+    "name_en": "Whitehorse",
+    "country_name_en": "Canada"
   },
   {
     "id": "America/Miami",
     "name": "マイアミ",
     "country_code": "US",
-    "country_name": "アメリカ"
+    "country_name": "アメリカ",
+    "name_en": "Miami",
+    "country_name_en": "United States"
   },
   {
     "id": "Pacific/Maui",
     "name": "マウイ島",
     "country_code": "US",
-    "country_name": "アメリカ"
+    "country_name": "アメリカ",
+    "name_en": "Maui",
+    "country_name_en": "United States"
   },
   {
     "id": "Asia/Macau",
     "name": "マカオ",
     "country_code": "MO",
-    "country_name": "マカオ"
+    "country_name": "マカオ",
+    "name_en": "Macau",
+    "country_name_en": "Macau"
   },
   {
     "id": "Asia/Magadan",
     "name": "マガダン",
     "country_code": "RU",
-    "country_name": "ロシア"
+    "country_name": "ロシア",
+    "name_en": "Magadan",
+    "country_name_en": "Russia"
   },
   {
     "id": "Asia/Muscat",
     "name": "マスカット",
     "country_code": "OM",
-    "country_name": "オマーン"
+    "country_name": "オマーン",
+    "name_en": "Muscat",
+    "country_name_en": "Oman"
   },
   {
     "id": "America/Maceio",
     "name": "マセイオ",
     "country_code": "BR",
-    "country_name": "ブラジル"
+    "country_name": "ブラジル",
+    "name_en": "Maceio",
+    "country_name_en": "Brazil"
   },
   {
     "id": "Africa/Maseru",
     "name": "マセル",
     "country_code": "LS",
-    "country_name": "レソト"
+    "country_name": "レソト",
+    "name_en": "Maseru",
+    "country_name_en": "Lesotho"
   },
   {
     "id": "Europe/Madrid",
     "name": "マドリード",
     "country_code": "ES",
-    "country_name": "スペイン"
+    "country_name": "スペイン",
+    "name_en": "Madrid",
+    "country_name_en": "Spain"
   },
   {
     "id": "Asia/Bahrain",
     "name": "マナーマ",
     "country_code": "BH",
-    "country_name": "バーレーン"
+    "country_name": "バーレーン",
+    "name_en": "Bahrain",
+    "country_name_en": "Bahrain"
   },
   {
     "id": "America/Manaus",
     "name": "マナウス",
     "country_code": "BR",
-    "country_name": "ブラジル"
+    "country_name": "ブラジル",
+    "name_en": "Manaus",
+    "country_name_en": "Brazil"
   },
   {
     "id": "America/Managua",
     "name": "マナグア",
     "country_code": "NI",
-    "country_name": "ニカラグア"
+    "country_name": "ニカラグア",
+    "name_en": "Managua",
+    "country_name_en": "Nicaragua"
   },
   {
     "id": "Asia/Manila",
     "name": "マニラ",
     "country_code": "PH",
-    "country_name": "フィリピン"
+    "country_name": "フィリピン",
+    "name_en": "Manila",
+    "country_name_en": "Philippines"
   },
   {
     "id": "Africa/Maputo",
     "name": "マプト",
     "country_code": "MZ",
-    "country_name": "モザンビーク"
+    "country_name": "モザンビーク",
+    "name_en": "Maputo",
+    "country_name_en": "Mozambique"
   },
   {
     "id": "Indian/Mahe",
     "name": "マヘ島",
     "country_code": "SC",
-    "country_name": "セーシェル"
+    "country_name": "セーシェル",
+    "name_en": "Mahe",
+    "country_name_en": "Seychelles"
   },
   {
     "id": "Africa/Malabo",
     "name": "マラボ",
     "country_code": "GQ",
-    "country_name": "赤道ギニア"
+    "country_name": "赤道ギニア",
+    "name_en": "Malabo",
+    "country_name_en": "Equatorial Guinea"
   },
   {
     "id": "Europe/Marseille",
     "name": "マルセイユ",
     "country_code": "FR",
-    "country_name": "フランス"
+    "country_name": "フランス",
+    "name_en": "Marseille",
+    "country_name_en": "France"
   },
   {
     "id": "Europe/Malta",
     "name": "マルタ",
     "country_code": "MT",
-    "country_name": "マルタ"
+    "country_name": "マルタ",
+    "name_en": "Malta",
+    "country_name_en": "Malta"
   },
   {
     "id": "Indian/Maldives",
     "name": "マレ島",
     "country_code": "MV",
-    "country_name": "モルディブ"
+    "country_name": "モルディブ",
+    "name_en": "Maldives",
+    "country_name_en": "Maldives"
   },
   {
     "id": "Europe/Manchester",
     "name": "マンチェスター",
     "country_code": "GB",
-    "country_name": "イギリス"
+    "country_name": "イギリス",
+    "name_en": "Manchester",
+    "country_name_en": "United Kingdom"
   },
   {
     "id": "America/Minneapolis",
     "name": "ミネアポリス",
     "country_code": "US",
-    "country_name": "アメリカ"
+    "country_name": "アメリカ",
+    "name_en": "Minneapolis",
+    "country_name_en": "United States"
   },
   {
     "id": "Europe/Munich",
     "name": "ミュンヘン",
     "country_code": "DE",
-    "country_name": "ドイツ"
+    "country_name": "ドイツ",
+    "name_en": "Munich",
+    "country_name_en": "Germany"
   },
   {
     "id": "Europe/Milano",
     "name": "ミラノ",
     "country_code": "IT",
-    "country_name": "イタリア "
+    "country_name": "イタリア ",
+    "name_en": "Milano",
+    "country_name_en": "Italy"
   },
   {
     "id": "Europe/Minsk",
     "name": "ミンスク",
     "country_code": "BY",
-    "country_name": "ベラルーシ"
+    "country_name": "ベラルーシ",
+    "name_en": "Minsk",
+    "country_name_en": "Belarus"
   },
   {
     "id": "Africa/Mbabane",
     "name": "ムババーネ",
     "country_code": "SZ",
-    "country_name": "スワジランド"
+    "country_name": "スワジランド",
+    "name_en": "Mbabane",
+    "country_name_en": "Swaziland"
   },
   {
     "id": "Asia/Mumbai",
     "name": "ムンバイ",
     "country_code": "IN",
-    "country_name": "インド"
+    "country_name": "インド",
+    "name_en": "Mumbai",
+    "country_name_en": "India"
   },
   {
     "id": "America/Mexico_City",
     "name": "メキシコシティ",
     "country_code": "MX",
-    "country_name": "メキシコ"
+    "country_name": "メキシコ",
+    "name_en": "Mexico City",
+    "country_name_en": "Mexico"
   },
   {
     "id": "Asia/Mecca",
     "name": "メッカ",
     "country_code": "SA",
-    "country_name": "サウジアラビア"
+    "country_name": "サウジアラビア",
+    "name_en": "Mecca",
+    "country_name_en": "Saudi Arabia"
   },
   {
     "id": "America/Merida",
     "name": "メリダ",
     "country_code": "MX",
-    "country_name": "メキシコ"
+    "country_name": "メキシコ",
+    "name_en": "Merida",
+    "country_name_en": "Mexico"
   },
   {
     "id": "Australia/Melbourne",
     "name": "メルボルン",
     "country_code": "AU",
-    "country_name": "オーストラリア"
+    "country_name": "オーストラリア",
+    "name_en": "Melbourne",
+    "country_name_en": "Australia"
   },
   {
     "id": "America/Argentina/Mendoza",
     "name": "メンドーサ",
     "country_code": "AR",
-    "country_name": "アルゼンチン"
+    "country_name": "アルゼンチン",
+    "name_en": "Argentina",
+    "country_name_en": "Argentina"
   },
   {
     "id": "America/Memphis",
     "name": "メンフィス",
     "country_code": "US",
-    "country_name": "アメリカ"
+    "country_name": "アメリカ",
+    "name_en": "Memphis",
+    "country_name_en": "United States"
   },
   {
     "id": "Africa/Mogadishu",
     "name": "モガディシュ",
     "country_code": "SO",
-    "country_name": "ソマリア"
+    "country_name": "ソマリア",
+    "name_en": "Mogadishu",
+    "country_name_en": "Somalia"
   },
   {
     "id": "Europe/Moscow",
     "name": "モスクワ",
     "country_code": "RU",
-    "country_name": "ロシア"
+    "country_name": "ロシア",
+    "name_en": "Moscow",
+    "country_name_en": "Russia"
   },
   {
     "id": "Europe/Monaco",
     "name": "モナコ",
     "country_code": "MC",
-    "country_name": "モナコ"
+    "country_name": "モナコ",
+    "name_en": "Monaco",
+    "country_name_en": "Monaco"
   },
   {
     "id": "Indian/Comoro",
     "name": "モロニ",
     "country_code": "KM",
-    "country_name": "コモロ"
+    "country_name": "コモロ",
+    "name_en": "Comoro",
+    "country_name_en": "Comoros"
   },
   {
     "id": "America/Montevideo",
     "name": "モンテビデオ",
     "country_code": "UY",
-    "country_name": "ウルグアイ"
+    "country_name": "ウルグアイ",
+    "name_en": "Montevideo",
+    "country_name_en": "Uruguay"
   },
   {
     "id": "America/Monterrey",
     "name": "モンテレー",
     "country_code": "MX",
-    "country_name": "メキシコ"
+    "country_name": "メキシコ",
+    "name_en": "Monterrey",
+    "country_name_en": "Mexico"
   },
   {
     "id": "America/Montreal",
     "name": "モントリオール",
     "country_code": "CA",
-    "country_name": "カナダ"
+    "country_name": "カナダ",
+    "name_en": "Montreal",
+    "country_name_en": "Canada"
   },
   {
     "id": "Africa/Monrovia",
     "name": "モンロビア",
     "country_code": "LR",
-    "country_name": "リベリア"
+    "country_name": "リベリア",
+    "name_en": "Monrovia",
+    "country_name_en": "Liberia"
   },
   {
     "id": "Asia/Yakutsk",
     "name": "ヤクーツク",
     "country_code": "RU",
-    "country_name": "ロシア"
+    "country_name": "ロシア",
+    "name_en": "Yakutsk",
+    "country_name_en": "Russia"
   },
   {
     "id": "Asia/Yangon",
     "name": "ヤンゴン",
     "country_code": "MM",
-    "country_name": "ミャンマー"
+    "country_name": "ミャンマー",
+    "name_en": "Yangon",
+    "country_name_en": "Myanmar"
   },
   {
     "id": "Africa/Johannesburg",
     "name": "ヨハネスブルグ",
     "country_code": "ZA",
-    "country_name": "南アフリカ"
+    "country_name": "南アフリカ",
+    "name_en": "Johannesburg",
+    "country_name_en": "South Africa"
   },
   {
     "id": "Africa/Lagos",
     "name": "ラゴス",
     "country_code": "NG",
-    "country_name": "ナイジェリア"
+    "country_name": "ナイジェリア",
+    "name_en": "Lagos",
+    "country_name_en": "Nigeria"
   },
   {
     "id": "America/Las_Vegas",
     "name": "ラスベガス",
     "country_code": "US",
-    "country_name": "アメリカ"
+    "country_name": "アメリカ",
+    "name_en": "Las Vegas",
+    "country_name_en": "United States"
   },
   {
     "id": "America/La_Paz",
     "name": "ラパス",
     "country_code": "BO",
-    "country_name": "ボリビア"
+    "country_name": "ボリビア",
+    "name_en": "La Paz",
+    "country_name_en": "Bolivia"
   },
   {
     "id": "Asia/Lahore",
     "name": "ラホール",
     "country_code": "PK",
-    "country_name": "パキスタン"
+    "country_name": "パキスタン",
+    "name_en": "Lahore",
+    "country_name_en": "Pakistan"
   },
   {
     "id": "Africa/Libreville",
     "name": "リーブルヴィル",
     "country_code": "GA",
-    "country_name": "ガボン"
+    "country_name": "ガボン",
+    "name_en": "Libreville",
+    "country_name_en": "Gabon"
   },
   {
     "id": "Europe/Lille",
     "name": "リール",
     "country_code": "FR",
-    "country_name": "フランス"
+    "country_name": "フランス",
+    "name_en": "Lille",
+    "country_name_en": "France"
   },
   {
     "id": "Europe/Liverpool",
     "name": "リヴァプール",
     "country_code": "GB",
-    "country_name": "イギリス"
+    "country_name": "イギリス",
+    "name_en": "Liverpool",
+    "country_name_en": "United Kingdom"
   },
   {
     "id": "America/Rio_de_Janeiro",
     "name": "リオデジャネイロ",
     "country_code": "BR",
-    "country_name": "ブラジル"
+    "country_name": "ブラジル",
+    "name_en": "Rio de Janeiro",
+    "country_name_en": "Brazil"
   },
   {
     "id": "America/Rio_Branco",
     "name": "リオブランコ",
     "country_code": "BR",
-    "country_name": "ブラジル"
+    "country_name": "ブラジル",
+    "name_en": "Rio Branco",
+    "country_name_en": "Brazil"
   },
   {
     "id": "Europe/Riga",
     "name": "リガ",
     "country_code": "LV",
-    "country_name": "ラトビア"
+    "country_name": "ラトビア",
+    "name_en": "Riga",
+    "country_name_en": "Latvia"
   },
   {
     "id": "Europe/Lisbon",
     "name": "リスボン",
     "country_code": "PT",
-    "country_name": "ポルトガル"
+    "country_name": "ポルトガル",
+    "name_en": "Lisbon",
+    "country_name_en": "Portugal"
   },
   {
     "id": "America/Lima",
     "name": "リマ",
     "country_code": "PE",
-    "country_name": "ペルー"
+    "country_name": "ペルー",
+    "name_en": "Lima",
+    "country_name_en": "Peru"
   },
   {
     "id": "Asia/Riyadh",
     "name": "リヤド",
     "country_code": "SA",
-    "country_name": "サウジアラビア"
+    "country_name": "サウジアラビア",
+    "name_en": "Riyadh",
+    "country_name_en": "Saudi Arabia"
   },
   {
     "id": "Europe/Ljubljana",
     "name": "リュブリャナ",
     "country_code": "SI",
-    "country_name": "スロベニア"
+    "country_name": "スロベニア",
+    "name_en": "Ljubljana",
+    "country_name_en": "Slovenia"
   },
   {
     "id": "Europe/Lyon",
     "name": "リヨン",
     "country_code": "FR",
-    "country_name": "フランス"
+    "country_name": "フランス",
+    "name_en": "Lyon",
+    "country_name_en": "France"
   },
   {
     "id": "Africa/Luanda",
     "name": "ルアンダ",
     "country_code": "AO",
-    "country_name": "アンゴラ"
+    "country_name": "アンゴラ",
+    "name_en": "Luanda",
+    "country_name_en": "Angola"
   },
   {
     "id": "America/Kentucky/Louisville",
     "name": "ルイビル",
     "country_code": "US",
-    "country_name": "アメリカ"
+    "country_name": "アメリカ",
+    "name_en": "Kentucky",
+    "country_name_en": "United States"
   },
   {
     "id": "Europe/Luxembourg",
     "name": "ルクセンブルク",
     "country_code": "LU",
-    "country_name": "ルクセンブルク"
+    "country_name": "ルクセンブルク",
+    "name_en": "Luxembourg",
+    "country_name_en": "Luxembourg"
   },
   {
     "id": "Africa/Luxor",
     "name": "ルクソール",
     "country_code": "EG",
-    "country_name": "エジプト"
+    "country_name": "エジプト",
+    "name_en": "Luxor",
+    "country_name_en": "Egypt"
   },
   {
     "id": "Africa/Lusaka",
     "name": "ルサカ",
     "country_code": "ZM",
-    "country_name": "ザンビア"
+    "country_name": "ザンビア",
+    "name_en": "Lusaka",
+    "country_name_en": "Zambia"
   },
   {
     "id": "Africa/Lubumbashi",
     "name": "ルブンバシ",
     "country_code": "CD",
-    "country_name": "コンゴ民主共和国"
+    "country_name": "コンゴ民主共和国",
+    "name_en": "Lubumbashi",
+    "country_name_en": "Democratic Republic of the Congo"
   },
   {
     "id": "Atlantic/Reykjavik",
     "name": "レイキャビク",
     "country_code": "IS",
-    "country_name": "アイスランド"
+    "country_name": "アイスランド",
+    "name_en": "Reykjavik",
+    "country_name_en": "Iceland"
   },
   {
     "id": "America/Recife",
     "name": "レシフェ",
     "country_code": "BR",
-    "country_name": "ブラジル"
+    "country_name": "ブラジル",
+    "name_en": "Recife",
+    "country_name_en": "Brazil"
   },
   {
     "id": "America/Regina",
     "name": "レジャイナ",
     "country_code": "CA",
-    "country_name": "カナダ"
+    "country_name": "カナダ",
+    "name_en": "Regina",
+    "country_name_en": "Canada"
   },
   {
     "id": "Europe/Rome",
     "name": "ローマ",
     "country_code": "IT",
-    "country_name": "イタリア "
+    "country_name": "イタリア ",
+    "name_en": "Rome",
+    "country_name_en": "Italy"
   },
   {
     "id": "America/Los_Angeles",
     "name": "ロサンゼルス",
     "country_code": "US",
-    "country_name": "アメリカ"
+    "country_name": "アメリカ",
+    "name_en": "Los Angeles",
+    "country_name_en": "United States"
   },
   {
     "id": "Europe/Rostov-on-Don",
     "name": "ロストフ・ナ・ドヌ",
     "country_code": "RU",
-    "country_name": "ロシア"
+    "country_name": "ロシア",
+    "name_en": "Rostov-on-Don",
+    "country_name_en": "Russia"
   },
   {
     "id": "Africa/Lome",
     "name": "ロメ",
     "country_code": "TG",
-    "country_name": "トーゴ"
+    "country_name": "トーゴ",
+    "name_en": "Lome",
+    "country_name_en": "Togo"
   },
   {
     "id": "Europe/London",
     "name": "ロンドン",
     "country_code": "GB",
-    "country_name": "イギリス"
+    "country_name": "イギリス",
+    "name_en": "London",
+    "country_name_en": "United Kingdom"
   },
   {
     "id": "Africa/Ouagadougou",
     "name": "ワガドゥグー",
     "country_code": "BF",
-    "country_name": "ブルキナファソ"
+    "country_name": "ブルキナファソ",
+    "name_en": "Ouagadougou",
+    "country_name_en": "Burkina Faso"
   },
   {
     "id": "America/Washington_DC",
     "name": "ワシントンD.C.",
     "country_code": "US",
-    "country_name": "アメリカ"
+    "country_name": "アメリカ",
+    "name_en": "Washington DC",
+    "country_name_en": "United States"
   },
   {
     "id": "Europe/Warsaw",
     "name": "ワルシャワ",
     "country_code": "PL",
-    "country_name": "ポーランド"
+    "country_name": "ポーランド",
+    "name_en": "Warsaw",
+    "country_name_en": "Poland"
   },
   {
     "id": "Africa/Ndjamena",
     "name": "ンジャメナ",
     "country_code": "TD",
-    "country_name": "チャド"
+    "country_name": "チャド",
+    "name_en": "Ndjamena",
+    "country_name_en": "Chad"
   },
   {
     "id": "Asia/Sanya",
     "name": "三亜（ハイナン島）",
     "country_code": "CN",
-    "country_name": "中国"
+    "country_name": "中国",
+    "name_en": "Sanya",
+    "country_name_en": "People's Republic of China"
   },
   {
     "id": "Asia/Shanghai",
     "name": "上海",
     "country_code": "CN",
-    "country_name": "中国"
+    "country_name": "中国",
+    "name_en": "Shanghai",
+    "country_name_en": "People's Republic of China"
   },
   {
     "id": "Asia/Beijing",
     "name": "北京",
     "country_code": "CN",
-    "country_name": "中国"
+    "country_name": "中国",
+    "name_en": "Beijing",
+    "country_name_en": "People's Republic of China"
   },
   {
     "id": "Asia/Taipei",
     "name": "台北",
     "country_code": "TW",
-    "country_name": "台湾"
+    "country_name": "台湾",
+    "name_en": "Taipei",
+    "country_name_en": "Republic of China"
   },
   {
     "id": "Asia/Dalian",
     "name": "大連",
     "country_code": "CN",
-    "country_name": "中国"
+    "country_name": "中国",
+    "name_en": "Dalian",
+    "country_name_en": "People's Republic of China"
   },
   {
     "id": "Asia/Tianjin",
     "name": "天津",
     "country_code": "CN",
-    "country_name": "中国"
+    "country_name": "中国",
+    "name_en": "Tianjin",
+    "country_name_en": "People's Republic of China"
   },
   {
     "id": "Asia/Pyongyang",
     "name": "平壌",
     "country_code": "KP",
-    "country_name": "北朝鮮"
+    "country_name": "北朝鮮",
+    "name_en": "Pyongyang",
+    "country_name_en": "North Korea"
   },
   {
     "id": "Asia/Pyeongchang",
     "name": "平昌",
     "country_code": "KR",
-    "country_name": "韓国"
+    "country_name": "韓国",
+    "name_en": "Pyeongchang",
+    "country_name_en": "South Korea"
   },
   {
     "id": "Asia/Guangzhou",
     "name": "広州",
     "country_code": "CN",
-    "country_name": "中国"
+    "country_name": "中国",
+    "name_en": "Guangzhou",
+    "country_name_en": "People's Republic of China"
   },
   {
     "id": "Asia/Chengdu",
     "name": "成都",
     "country_code": "CN",
-    "country_name": "中国"
+    "country_name": "中国",
+    "name_en": "Chengdu",
+    "country_name_en": "People's Republic of China"
   },
   {
     "id": "Asia/Tokyo",
     "name": "東京",
     "country_code": "JP",
-    "country_name": "日本"
+    "country_name": "日本",
+    "name_en": "Tokyo",
+    "country_name_en": "Japan"
   },
   {
     "id": "Asia/Wuhan",
     "name": "武漢",
     "country_code": "CN",
-    "country_name": "中国"
+    "country_name": "中国",
+    "name_en": "Wuhan",
+    "country_name_en": "People's Republic of China"
   },
   {
     "id": "Asia/Jeju",
     "name": "済州島",
     "country_code": "KR",
-    "country_name": "韓国"
+    "country_name": "韓国",
+    "name_en": "Jeju",
+    "country_name_en": "South Korea"
   },
   {
     "id": "Asia/Xian",
     "name": "西安",
     "country_code": "CN",
-    "country_name": "中国"
+    "country_name": "中国",
+    "name_en": "Xian",
+    "country_name_en": "People's Republic of China"
   },
   {
     "id": "Asia/Chongqing",
     "name": "重慶",
     "country_code": "CN",
-    "country_name": "中国"
+    "country_name": "中国",
+    "name_en": "Chongqing",
+    "country_name_en": "People's Republic of China"
   },
   {
     "id": "Asia/Busan",
     "name": "釜山",
     "country_code": "KR",
-    "country_name": "韓国"
+    "country_name": "韓国",
+    "name_en": "Busan",
+    "country_name_en": "South Korea"
   },
   {
     "id": "Asia/Qingdao",
     "name": "青島",
     "country_code": "CN",
-    "country_name": "中国"
+    "country_name": "中国",
+    "name_en": "Qingdao",
+    "country_name_en": "People's Republic of China"
   },
   {
     "id": "Asia/Hong_Kong",
     "name": "香港",
     "country_code": "HK",
-    "country_name": "香港"
+    "country_name": "香港",
+    "name_en": "Hong Kong",
+    "country_name_en": "Hong Kong"
   }
 ]

@@ -41,14 +41,13 @@ def main():
     search_data = load_search_data()
     for search_info in search_data:
         id = search_info['id']
-        data = load_location_file(id)
-        name_en = data['name_en']
-        if '_' in name_en:
-            name_en = name_en.replace('_', ' ')
-            data['name_en'] = name_en
-            save_location_data(data)
-        search_info['name_en'] = name_en
-        search_info['country_name_en'] = data['country_name_en']
+        id_parts = id.split('/')
+        if len(id_parts) > 2:
+            search_info['name_en'] = id_parts[-1]
+            location_data = load_location_file(id)
+            location_data['name_en'] = id_parts[-1]
+            save_location_data(location_data)
+            print(id)
 
     save_search_data(search_data, new_search_file)
 
