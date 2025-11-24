@@ -275,7 +275,22 @@ class _LocationSearchScreenState extends State<LocationSearchScreen> {
   /// 英語セクションキーを取得
   String _getEnglishSectionKey(String name) {
     if (name.isEmpty) return '#';
-    final firstChar = name[0].toUpperCase();
+
+    // Unicode正規化: アクセント記号付き文字を基本文字に変換
+    // Å -> A, É -> E など
+    final normalized = name
+        .replaceAll(RegExp(r'[ÀÁÂÃÄÅĀĂĄ]'), 'A')
+        .replaceAll(RegExp(r'[ÈÉÊËĒĔĖĘĚ]'), 'E')
+        .replaceAll(RegExp(r'[ÌÍÎÏĨĪĬĮ]'), 'I')
+        .replaceAll(RegExp(r'[ÒÓÔÕÖØŌŎŐ]'), 'O')
+        .replaceAll(RegExp(r'[ÙÚÛÜŨŪŬŮŰŲ]'), 'U')
+        .replaceAll(RegExp(r'[ÇĆĈĊČ]'), 'C')
+        .replaceAll(RegExp(r'[ÑŃŅŇŉ]'), 'N')
+        .replaceAll(RegExp(r'[ŚŜŞŠ]'), 'S')
+        .replaceAll(RegExp(r'[ŸÝ]'), 'Y')
+        .replaceAll(RegExp(r'[ŹŻŽ]'), 'Z');
+
+    final firstChar = normalized[0].toUpperCase();
     if (RegExp(r'[A-Z]').hasMatch(firstChar)) {
       return firstChar;
     }
