@@ -30,7 +30,6 @@ class _ReminderFormWidgetState extends State<ReminderFormWidget> {
   late bool _notifyOnEvent;
   late int? _notifyBeforeMillis;
 
-
   // 通知オプション（ミリ秒）
   static const Map<String, int> _notificationOptions = {
     '10分前': 10 * 60 * 1000,
@@ -47,7 +46,9 @@ class _ReminderFormWidgetState extends State<ReminderFormWidget> {
 
     if (widget.reminder != null) {
       _nameController = TextEditingController(text: widget.reminder!.name);
-      _memoController = TextEditingController(text: widget.reminder!.memo ?? '');
+      _memoController = TextEditingController(
+        text: widget.reminder!.memo ?? '',
+      );
       _selectedMillisFromEpoch = widget.reminder!.eventTimeMillis;
       _notifyOnEvent = widget.reminder!.notifyOnEvent;
       _notifyBeforeMillis = widget.reminder!.notifyBeforeMillis;
@@ -104,15 +105,17 @@ class _ReminderFormWidgetState extends State<ReminderFormWidget> {
     final name = _nameController.text.trim();
 
     if (name.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('リマインダー名を入力してください')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('リマインダー名を入力してください')));
       return;
     }
 
     // 通知を有効にする場合、権限を確認
     if (_notifyOnEvent || _notifyBeforeMillis != null) {
-      final hasPermission = await _reminderService.ensureNotificationPermission(context);
+      final hasPermission = await _reminderService.ensureNotificationPermission(
+        context,
+      );
       if (!hasPermission) {
         // 権限がない場合、通知なしで保存するか確認
         final saveWithoutNotification = await showDialog<bool>(
@@ -121,7 +124,7 @@ class _ReminderFormWidgetState extends State<ReminderFormWidget> {
             title: const Text('通知権限がありません'),
             content: const Text(
               '通知権限が許可されていないため、リマインダーの通知を受け取れません。\n\n'
-                  '通知なしでリマインダーを保存しますか？',
+              '通知なしでリマインダーを保存しますか？',
             ),
             actions: [
               TextButton(
@@ -151,13 +154,15 @@ class _ReminderFormWidgetState extends State<ReminderFormWidget> {
     try {
       if (widget.reminder != null) {
         // 編集モード
-        final updatedReminder = _reminderService.createReminderFromCurrentFavorites(
-          name: name,
-          eventTimeMillis: _selectedMillisFromEpoch,
-          memo: memo.isEmpty ? null : memo,
-          notifyOnEvent: _notifyOnEvent,
-          notifyBeforeMillis: _notifyBeforeMillis,
-        ).copyWith(id: widget.reminder!.id);
+        final updatedReminder = _reminderService
+            .createReminderFromCurrentFavorites(
+              name: name,
+              eventTimeMillis: _selectedMillisFromEpoch,
+              memo: memo.isEmpty ? null : memo,
+              notifyOnEvent: _notifyOnEvent,
+              notifyBeforeMillis: _notifyBeforeMillis,
+            )
+            .copyWith(id: widget.reminder!.id);
 
         await _reminderService.updateReminder(updatedReminder);
       } else {
@@ -177,9 +182,9 @@ class _ReminderFormWidgetState extends State<ReminderFormWidget> {
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('保存に失敗しました: $e')),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('保存に失敗しました: $e')));
       }
     }
   }
@@ -231,9 +236,7 @@ class _ReminderFormWidgetState extends State<ReminderFormWidget> {
             children: [
               _buildHeader(context, isDesktop: true),
               Expanded(
-                child: SingleChildScrollView(
-                  child: _buildContent(context),
-                ),
+                child: SingleChildScrollView(child: _buildContent(context)),
               ),
               _buildFooter(context, isDesktop: true),
             ],
@@ -253,9 +256,7 @@ class _ReminderFormWidgetState extends State<ReminderFormWidget> {
             ),
           ],
         ),
-        body: SingleChildScrollView(
-          child: _buildContent(context),
-        ),
+        body: SingleChildScrollView(child: _buildContent(context)),
       );
     }
   }
@@ -267,9 +268,7 @@ class _ReminderFormWidgetState extends State<ReminderFormWidget> {
       decoration: BoxDecoration(
         color: Theme.of(context).primaryColor.withOpacity(0.1),
         border: Border(
-          bottom: BorderSide(
-            color: Theme.of(context).dividerColor,
-          ),
+          bottom: BorderSide(color: Theme.of(context).dividerColor),
         ),
       ),
       child: Row(
@@ -282,9 +281,9 @@ class _ReminderFormWidgetState extends State<ReminderFormWidget> {
           Expanded(
             child: Text(
               widget.reminder != null ? 'リマインダーを編集' : 'リマインダーを作成',
-              style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                fontWeight: FontWeight.bold,
-              ),
+              style: Theme.of(
+                context,
+              ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
             ),
           ),
           IconButton(
@@ -343,7 +342,7 @@ class _ReminderFormWidgetState extends State<ReminderFormWidget> {
           timezones: _favoriteTimezones,
           initialMillis: _selectedMillisFromEpoch,
           onTimeChanged: _onTimeChanged,
-          title: null,  // タイトルなし
+          title: null, // タイトルなし
         ),
 
         // 通知設定
@@ -370,9 +369,9 @@ class _ReminderFormWidgetState extends State<ReminderFormWidget> {
             const SizedBox(width: 8),
             Text(
               '通知設定',
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.bold,
-              ),
+              style: Theme.of(
+                context,
+              ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
             ),
           ],
         ),
@@ -401,11 +400,11 @@ class _ReminderFormWidgetState extends State<ReminderFormWidget> {
             _notifyBeforeMillis == null
                 ? 'なし'
                 : _notificationOptions.entries
-                .firstWhere(
-                  (e) => e.value == _notifyBeforeMillis,
-              orElse: () => const MapEntry('カスタム', 0),
-            )
-                .key,
+                      .firstWhere(
+                        (e) => e.value == _notifyBeforeMillis,
+                        orElse: () => const MapEntry('カスタム', 0),
+                      )
+                      .key,
           ),
           trailing: const Icon(Icons.chevron_right),
           onTap: () => _showPreNotificationDialog(),
@@ -416,9 +415,40 @@ class _ReminderFormWidgetState extends State<ReminderFormWidget> {
             padding: const EdgeInsets.only(top: 8),
             child: Text(
               '通知なし',
-              style: TextStyle(
-                fontSize: 12,
-                color: Colors.orange.shade700,
+              style: TextStyle(fontSize: 12, color: Colors.orange.shade700),
+            ),
+          ),
+
+        // Android通知遅延の注意書き
+        if (Theme.of(context).platform == TargetPlatform.android)
+          Padding(
+            padding: const EdgeInsets.only(top: 16),
+            child: Container(
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: Colors.orange.shade50,
+                border: Border.all(color: Colors.orange.shade200),
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(
+                    Icons.info_outline,
+                    size: 20,
+                    color: Colors.orange.shade700,
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      'Android端末では、バッテリー最適化により通知が数分以上遅れる場合があります。',
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: Colors.orange.shade900,
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
           ),
@@ -464,11 +494,7 @@ class _ReminderFormWidgetState extends State<ReminderFormWidget> {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: Theme.of(context).cardColor,
-        border: Border(
-          top: BorderSide(
-            color: Theme.of(context).dividerColor,
-          ),
-        ),
+        border: Border(top: BorderSide(color: Theme.of(context).dividerColor)),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.end,

@@ -47,7 +47,7 @@ class ReminderService {
         title: const Text('通知の許可'),
         content: const Text(
           'リマインダーの通知を受け取るには、通知権限が必要です。\n'
-              '通知を許可しますか？',
+          '通知を許可しますか？',
         ),
         actions: [
           TextButton(
@@ -144,12 +144,17 @@ class ReminderService {
   Future<List<Reminder>> getThisWeekReminders() async {
     final now = DateTime.now();
     final startOfWeek = now.subtract(Duration(days: now.weekday - 1));
-    final startOfWeekMidnight =
-    DateTime(startOfWeek.year, startOfWeek.month, startOfWeek.day);
+    final startOfWeekMidnight = DateTime(
+      startOfWeek.year,
+      startOfWeek.month,
+      startOfWeek.day,
+    );
     final endOfWeek = startOfWeekMidnight.add(const Duration(days: 7));
 
     return await getRemindersByRange(
-        start: startOfWeekMidnight, end: endOfWeek);
+      start: startOfWeekMidnight,
+      end: endOfWeek,
+    );
   }
 
   /// 地点名で検索（日本語）
@@ -258,7 +263,7 @@ class ReminderService {
 
         await _notificationService.scheduleReminderNotification(
           id: reminder.id!,
-          title: reminder.name,
+          title: '世界時計リマインダー',
           body: _buildEventNotificationBody(reminder),
           scheduledTime: tzEventTime,
           payload: reminder.id.toString(),
@@ -277,7 +282,7 @@ class ReminderService {
 
           await _notificationService.scheduleReminderNotification(
             id: preNotificationId,
-            title: reminder.name,
+            title: '世界時計リマインダー',
             body: _buildPreNotificationBody(reminder),
             scheduledTime: tzPreTime,
             payload: reminder.id.toString(),
@@ -285,46 +290,112 @@ class ReminderService {
         }
       }
     } catch (e) {
-      debugPrint('Error scheduling notifications for reminder ${reminder.id}: $e');
+      debugPrint(
+        'Error scheduling notifications for reminder ${reminder.id}: $e',
+      );
     }
   }
 
   /// 通知をキャンセル（内部用）
   Future<void> _cancelNotifications(int reminderId) async {
     await _notificationService.cancelReminderNotifications(reminderId);
-    await _notificationService.cancelReminderNotifications(reminderId + 1000000);
+    await _notificationService.cancelReminderNotifications(
+      reminderId + 1000000,
+    );
   }
 
   /// イベント時刻通知の本文を作成
   String _buildEventNotificationBody(Reminder reminder) {
-    if (reminder.locationNamesJa.isNotEmpty) {
-      return reminder.locationNamesJa.first;
+    final buffer = StringBuffer();
+
+    // リマインダー名
+    buffer.write(reminder.name);
+
+    // 全ての地点と時間を表示
+    if (reminder.locationNamesJa.isNotEmpty && reminder.timezones.isNotEmpty) {
+      buffer.write('\n');
+      final eventTime = DateTime.fromMillisecondsSinceEpoch(
+        reminder.eventTimeMillis,
+      );
+
+      for (int i = 0; i < reminder.locationNamesJa.length; i++) {
+        if (i < reminder.timezones.length) {
+          try {
+            final location = tz.getLocation(reminder.timezones[i]);
+            final localTime = tz.TZDateTime.from(eventTime, location);
+            final timeStr =
+                '${localTime.hour.toString().padLeft(2, '0')}:${localTime.minute.toString().padLeft(2, '0')}';
+            buffer.write('${reminder.locationNamesJa[i]} $timeStr');
+            if (i < reminder.locationNamesJa.length - 1) {
+              buffer.write(' • ');
+            }
+          } catch (e) {
+            buffer.write(reminder.locationNamesJa[i]);
+            if (i < reminder.locationNamesJa.length - 1) {
+              buffer.write(' • ');
+            }
+          }
+        }
+      }
     }
-    return 'リマインダー';
+
+    return buffer.toString();
   }
 
   /// 事前通知の本文を作成
   String _buildPreNotificationBody(Reminder reminder) {
-    if (reminder.notifyBeforeMillis == null) return '';
+    final buffer = StringBuffer();
 
-    final minutes = reminder.notifyBeforeMillis! ~/ (60 * 1000);
-    final hours = minutes ~/ 60;
-    final days = hours ~/ 24;
+    // リマインダー名
+    buffer.write(reminder.name);
 
-    String timeText;
-    if (days > 0) {
-      timeText = '$days日前';
-    } else if (hours > 0) {
-      timeText = '$hours時間前';
-    } else {
-      timeText = '$minutes分前';
+    // 事前通知時間
+    if (reminder.notifyBeforeMillis != null) {
+      final minutes = reminder.notifyBeforeMillis! ~/ (60 * 1000);
+      final hours = minutes ~/ 60;
+      final days = hours ~/ 24;
+
+      String timeText;
+      if (days > 0) {
+        timeText = '$days日前';
+      } else if (hours > 0) {
+        timeText = '$hours時間前';
+      } else {
+        timeText = '$minutes分前';
+      }
+
+      buffer.write(' ($timeText)');
     }
 
-    if (reminder.locationNamesJa.isNotEmpty) {
-      return '$timeText • ${reminder.locationNamesJa.first}';
+    // 全ての地点と時間を表示
+    if (reminder.locationNamesJa.isNotEmpty && reminder.timezones.isNotEmpty) {
+      buffer.write('\n');
+      final eventTime = DateTime.fromMillisecondsSinceEpoch(
+        reminder.eventTimeMillis,
+      );
+
+      for (int i = 0; i < reminder.locationNamesJa.length; i++) {
+        if (i < reminder.timezones.length) {
+          try {
+            final location = tz.getLocation(reminder.timezones[i]);
+            final localTime = tz.TZDateTime.from(eventTime, location);
+            final timeStr =
+                '${localTime.hour.toString().padLeft(2, '0')}:${localTime.minute.toString().padLeft(2, '0')}';
+            buffer.write('${reminder.locationNamesJa[i]} $timeStr');
+            if (i < reminder.locationNamesJa.length - 1) {
+              buffer.write(' • ');
+            }
+          } catch (e) {
+            buffer.write(reminder.locationNamesJa[i]);
+            if (i < reminder.locationNamesJa.length - 1) {
+              buffer.write(' • ');
+            }
+          }
+        }
+      }
     }
 
-    return timeText;
+    return buffer.toString();
   }
 
   /// すべての通知を再スケジュール（iOS 64件制限対応）
@@ -349,7 +420,9 @@ class ReminderService {
 
         // 制限チェック
         if (scheduledCount + requiredSlots > maxNotifications) {
-          debugPrint('Notification limit reached: $scheduledCount/$maxNotifications');
+          debugPrint(
+            'Notification limit reached: $scheduledCount/$maxNotifications',
+          );
           break;
         }
 
