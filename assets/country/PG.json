@@ -2,10 +2,10 @@
   "country_code": "PG",
   "name_en": "Papua New Guinea",
   "name_ja": "パプアニューギニア",
-  "country_comment": "",
+  "country_comment": "主要部ではUTC+10を採用しているが、独立運動が行われているブーゲンビル自治州ではUTC+11が採用されている。",
   "timezones": [
     {
-      "comment": "",
+      "comment": "主要地域",
       "offset": [
         36000000
       ],
@@ -21,7 +21,7 @@
       ]
     },
     {
-      "comment": "",
+      "comment": "ブーゲンビル自治州",
       "offset": [
         39600000
       ],

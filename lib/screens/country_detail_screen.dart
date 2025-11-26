@@ -246,7 +246,7 @@ class _CountryDetailScreenState extends State<CountryDetailScreen> {
     final timezones = _countryData!['timezones'] as List;
 
     // タイムゾーングループが1つしかない場合は表示しない
-    if (timezones.length <= 1) {
+    if (timezones.length <= 1 && timezones[0]['timezones'].length <= 1){
       return const SizedBox.shrink();
     }
 

@@ -2,10 +2,10 @@
   "country_code": "MX",
   "name_en": "Mexico",
   "name_ja": "メキシコ",
-  "country_comment": "",
+  "country_comment": "メキシコには4つのタイムゾーンがあり、首都のメキシコシティを含め主要部分は中部時間（UTC-6）を採用しています。東部のカンクンがあるキンタナ・ロー州では東部時間（UTC-5）を、西部にあるチワワ州などでは山岳部時間（UTC-7）を、バハ・カリフォルニア州では太平洋時間（UTC-8）を採用しています。\nサマータイムについては、多くの場所で実施していませんが、アメリカとの国境沿いとバハ・カリフォルニア州で実施していて、サマータイムの期間はアメリカと同じです。",
   "timezones": [
     {
-      "comment": "",
+      "comment": "中部時間",
       "offset": [
         -21600000
       ],
@@ -41,23 +41,7 @@
       ]
     },
     {
-      "comment": "",
-      "offset": [
-        -18000000
-      ],
-      "hasDst": false,
-      "end": null,
-      "next_end": null,
-      "timezones": [
-        {
-          "name": "America/Cancun",
-          "coordinates": "+2105-08646",
-          "comment": "Quintana Roo"
-        }
-      ]
-    },
-    {
-      "comment": "",
+      "comment": "中部時間（夏時間あり）",
       "offset": [
         -21600000,
         -18000000
@@ -79,24 +63,23 @@
       ]
     },
     {
-      "comment": "",
+      "comment": "東部時間",
       "offset": [
-        -25200000,
-        -21600000
+        -18000000
       ],
-      "hasDst": true,
-      "end": 1762110000000,
-      "next_end": 1772992800000,
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
       "timezones": [
         {
-          "name": "America/Ciudad_Juarez",
-          "coordinates": "+3144-10629",
-          "comment": "Chihuahua (US border - west)"
+          "name": "America/Cancun",
+          "coordinates": "+2105-08646",
+          "comment": "Quintana Roo"
         }
       ]
     },
     {
-      "comment": "",
+      "comment": "山岳部時間",
       "offset": [
         -25200000
       ],
@@ -117,7 +100,24 @@
       ]
     },
     {
-      "comment": "",
+      "comment": "山岳部時間（夏時間あり）",
+      "offset": [
+        -25200000,
+        -21600000
+      ],
+      "hasDst": true,
+      "end": 1762110000000,
+      "next_end": 1772992800000,
+      "timezones": [
+        {
+          "name": "America/Ciudad_Juarez",
+          "coordinates": "+3144-10629",
+          "comment": "Chihuahua (US border - west)"
+        }
+      ]
+    },
+    {
+      "comment": "太平洋時間",
       "offset": [
         -28800000,
         -25200000

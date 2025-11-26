@@ -2,10 +2,10 @@
   "country_code": "CL",
   "name_en": "Chile",
   "name_ja": "チリ",
-  "country_comment": "",
+  "country_comment": "南北に細長い国土を持つチリでは、首都サンティアゴのある主要部で、標準時（UTC-4）とサマータイムを採用しています。\n一方で、南部のパタゴニア地域では「冬の夕方を明るくする」ために、通年サマータイム（UTC-3）のまま時間を固定しています。また、本土から西へ約3,700km離れたイースター島では、本土より常に2時間遅れの時間帯を採用しています。",
   "timezones": [
     {
-      "comment": "",
+      "comment": "主要部",
       "offset": [
         -14400000,
         -10800000
@@ -22,7 +22,7 @@
       ]
     },
     {
-      "comment": "",
+      "comment": "マガジャネス、アイセン地方",
       "offset": [
         -10800000
       ],
@@ -31,19 +31,19 @@
       "next_end": null,
       "timezones": [
         {
-          "name": "America/Coyhaique",
-          "coordinates": "-4534-07204",
-          "comment": "Aysen Region"
-        },
-        {
           "name": "America/Punta_Arenas",
           "coordinates": "-5309-07055",
           "comment": "Magallanes Region"
+        },
+        {
+          "name": "America/Coyhaique",
+          "coordinates": "-4534-07204",
+          "comment": "Aysen Region"
         }
       ]
     },
     {
-      "comment": "",
+      "comment": "イースター島",
       "offset": [
         -21600000,
         -18000000

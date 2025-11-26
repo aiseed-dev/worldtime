@@ -2,10 +2,10 @@
   "country_code": "PF",
   "name_en": "French Polynesia",
   "name_ja": "フランス領ポリネシア",
-  "country_comment": "",
+  "country_comment": "タヒチ島を中心とする人口の大部分が住む地域ではUTC-10を、タヒチから北東へ約1,500km離れているマルケサス諸島ではUTC-9:30を、タヒチから南東へ約1,600Km離れているガンビエ諸島ではUTC-9を採用しています。",
   "timezones": [
     {
-      "comment": "",
+      "comment": "ソシエテ諸島",
       "offset": [
         -36000000
       ],
@@ -21,7 +21,7 @@
       ]
     },
     {
-      "comment": "",
+      "comment": "マルキーズ諸島",
       "offset": [
         -34200000
       ],
@@ -37,7 +37,7 @@
       ]
     },
     {
-      "comment": "",
+      "comment": "ガンビエ諸島",
       "offset": [
         -32400000
       ],

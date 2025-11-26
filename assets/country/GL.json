@@ -2,10 +2,10 @@
   "country_code": "GL",
   "name_en": "Greenland",
   "name_ja": "グリーンランド",
-  "country_comment": "",
+  "country_comment": "グリーンランドは、2023年の秋に主要部の標準時を1時間進め（UTC-3からUTC-2へ）、本国デンマークとの時差を縮めて結びつきを強めました。\n続いて2024年の春には、イトコルトルミットもこれに合わせる形でタイムゾーンを変更しました。これにより、東西にある一部の基地や観測所を除き、島内のタイムゾーンは実質的に統一されました。\n現在の標準時はUTC-2を採用しており、サマータイム（夏時間）の実施期間はヨーロッパと同じルールで3月最終日曜〜10月最終日曜です。",
   "timezones": [
     {
-      "comment": "",
+      "comment": "主要部",
       "offset": [
         -7200000,
         -3600000
@@ -27,24 +27,7 @@
       ]
     },
     {
-      "comment": "",
-      "offset": [
-        -7200000,
-        -3600000
-      ],
-      "hasDst": true,
-      "end": 1761487200000,
-      "next_end": 1774789200000,
-      "timezones": [
-        {
-          "name": "America/Scoresbysund",
-          "coordinates": "+7029-02158",
-          "comment": "Scoresbysund/Ittoqqortoormiit"
-        }
-      ]
-    },
-    {
-      "comment": "",
+      "comment": "デンマークシャウン観測所",
       "offset": [
         0
       ],
@@ -60,7 +43,7 @@
       ]
     },
     {
-      "comment": "",
+      "comment": "ピツフィク宇宙軍基地",
       "offset": [
         -14400000,
         -10800000

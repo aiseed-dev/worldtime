@@ -2,10 +2,10 @@
   "country_code": "ID",
   "name_en": "Indonesia",
   "name_ja": "インドネシア",
-  "country_comment": "",
+  "country_comment": "インドネシアは東西に非常に長い（約5,100km）島国です。そのためインドネシアには、3つのタイムゾーンがあります。",
   "timezones": [
     {
-      "comment": "",
+      "comment": "西部インドネシア時間 - 主要部",
       "offset": [
         25200000
       ],
@@ -26,7 +26,7 @@
       ]
     },
     {
-      "comment": "",
+      "comment": "中央インドネシア時間 ",
       "offset": [
         28800000
       ],
@@ -42,7 +42,7 @@
       ]
     },
     {
-      "comment": "",
+      "comment": "東部インドネシア時間",
       "offset": [
         32400000
       ],
