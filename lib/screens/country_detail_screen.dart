@@ -236,49 +236,19 @@ class _CountryDetailScreenState extends State<CountryDetailScreen> {
             ),
             const SizedBox(height: 16),
           ],
-
-          // 各タイムゾーングループのコメント
-          ...timezones.asMap().entries.map((entry) {
-            final index = entry.key;
-            final group = entry.value;
-            final comment = group['comment'].toString();
-
-            if (comment.isEmpty) return const SizedBox.shrink();
-
-            final tzList = group['timezones'] as List;
-            final mainTz = tzList[0];
-
-            return Padding(
-              padding: const EdgeInsets.only(bottom: 16),
-              child: Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        mainTz['name'],
-                        style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      Text(comment),
-                    ],
-                  ),
-                ),
-              ),
-            );
-          }),
         ],
       ),
     );
   }
 
-  /// セクション3: 複数タイムゾーンと歴史的タイムゾーン
+  /// セクション3: 歴史的タイムゾーン
   Widget _buildDetailedTimezonesSection() {
     final timezones = _countryData!['timezones'] as List;
+
+    // タイムゾーングループが1つしかない場合は表示しない
+    if (timezones.length <= 1) {
+      return const SizedBox.shrink();
+    }
 
     return Padding(
       padding: const EdgeInsets.all(16),
@@ -286,15 +256,15 @@ class _CountryDetailScreenState extends State<CountryDetailScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text(
-            'タイムゾーン詳細',
+            '歴史的タイムゾーン',
             style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 16),
 
           ...timezones.asMap().entries.map((entry) {
-            final index = entry.key;
             final group = entry.value;
             final tzList = group['timezones'] as List;
+            final groupComment = group['comment']?.toString() ?? '';
 
             return Card(
               margin: const EdgeInsets.only(bottom: 16),
@@ -303,14 +273,17 @@ class _CountryDetailScreenState extends State<CountryDetailScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      'グループ ${index + 1}',
-                      style: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
+                    // グループコメントがあれば表示
+                    if (groupComment.isNotEmpty) ...[
+                      Text(
+                        groupComment,
+                        style: const TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: 8),
+                      const SizedBox(height: 8),
+                    ],
 
                     // オフセット情報
                     _buildOffsetInfo(group),
@@ -323,34 +296,46 @@ class _CountryDetailScreenState extends State<CountryDetailScreen> {
                       style: TextStyle(fontWeight: FontWeight.bold),
                     ),
                     ...tzList.map((tz) {
-                      return Padding(
-                        padding: const EdgeInsets.only(left: 16, top: 4),
-                        child: Row(
-                          children: [
-                            const Icon(Icons.access_time, size: 16),
-                            const SizedBox(width: 8),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    tz['name'],
-                                    style: const TextStyle(
-                                      fontWeight: FontWeight.w500,
-                                    ),
-                                  ),
-                                  if (tz['comment'].toString().isNotEmpty)
+                      final timezoneName = tz['name'] as String;
+                      final tzComment = tz['comment']?.toString() ?? '';
+
+                      return InkWell(
+                        onTap: () => _navigateToLocationDetail(timezoneName),
+                        child: Padding(
+                          padding: const EdgeInsets.only(left: 16, top: 4),
+                          child: Row(
+                            children: [
+                              const Icon(Icons.access_time, size: 16),
+                              const SizedBox(width: 8),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
                                     Text(
-                                      tz['comment'],
-                                      style: TextStyle(
-                                        fontSize: 12,
-                                        color: Colors.grey[600],
+                                      timezoneName,
+                                      style: const TextStyle(
+                                        fontWeight: FontWeight.w500,
+                                        color: Colors.blue,
                                       ),
                                     ),
-                                ],
+                                    if (tzComment.isNotEmpty)
+                                      Text(
+                                        tzComment,
+                                        style: TextStyle(
+                                          fontSize: 12,
+                                          color: Colors.grey[600],
+                                        ),
+                                      ),
+                                  ],
+                                ),
                               ),
-                            ),
-                          ],
+                              const Icon(
+                                Icons.chevron_right,
+                                size: 20,
+                                color: Colors.grey,
+                              ),
+                            ],
+                          ),
                         ),
                       );
                     }),
