@@ -1,0 +1,40 @@
+{
+  "country_code": "PG",
+  "name_en": "Papua New Guinea",
+  "name_ja": "パプアニューギニア",
+  "country_comment": "主要部ではUTC+10を採用しているが、独立運動が行われているブーゲンビル自治州ではUTC+11が採用されている。",
+  "timezones": [
+    {
+      "comment": "主要地域",
+      "offset": [
+        36000000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Pacific/Port_Moresby",
+          "coordinates": "-0930+14710",
+          "comment": "most of Papua New Guinea"
+        }
+      ]
+    },
+    {
+      "comment": "ブーゲンビル自治州",
+      "offset": [
+        39600000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Pacific/Bougainville",
+          "coordinates": "-0613+15534",
+          "comment": "Bougainville"
+        }
+      ]
+    }
+  ]
+}

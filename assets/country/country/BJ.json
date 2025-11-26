@@ -1,0 +1,24 @@
+{
+  "country_code": "BJ",
+  "name_en": "Benin",
+  "name_ja": "ベナン",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        3600000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Africa/Porto-Novo",
+          "coordinates": "+0629+00237",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

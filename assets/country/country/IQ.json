@@ -1,0 +1,24 @@
+{
+  "country_code": "IQ",
+  "name_en": "Iraq",
+  "name_ja": "イラク",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        10800000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Asia/Baghdad",
+          "coordinates": "+3321+04425",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

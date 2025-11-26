@@ -1,0 +1,24 @@
+{
+  "country_code": "KM",
+  "name_en": "Comoros",
+  "name_ja": "コモロ",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        10800000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Indian/Comoro",
+          "coordinates": "-1141+04316",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "country_code": "NA",
+  "name_en": "Namibia",
+  "name_ja": "ナミビア",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        7200000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Africa/Windhoek",
+          "coordinates": "-2234+01706",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

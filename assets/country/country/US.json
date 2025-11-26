@@ -1,0 +1,247 @@
+{
+  "country_code": "US",
+  "name_en": "United States",
+  "name_ja": "アメリカ",
+  "country_comment": "アメリカ本土には4つ（東部、中部、山岳部、太平洋）のタイムゾーンがあります。それに加えて、アラスカ時間及びハワイ・アリューシャン時間があります。ほとんどの地域でサマータイムが採用されており、3月の第2日曜日に時計を1時間進め、11月の第1日曜日に1時間戻します。例外はハワイ州とアリゾナ州の大部分で、サマータイムを採用していません。",
+  "timezones": [
+    {
+      "comment": "東部時間",
+      "offset": [
+        -18000000,
+        -14400000
+      ],
+      "hasDst": true,
+      "end": 1762102800000,
+      "next_end": 1772985600000,
+      "timezones": [
+        {
+          "name": "America/New_York",
+          "coordinates": "+404251-0740023",
+          "comment": "Eastern (most areas)"
+        },
+        {
+          "name": "America/Detroit",
+          "coordinates": "+421953-0830245",
+          "comment": "Eastern - MI (most areas)"
+        },
+        {
+          "name": "America/Kentucky/Louisville",
+          "coordinates": "+381515-0854534",
+          "comment": "Eastern - KY (Louisville area)"
+        },
+        {
+          "name": "America/Kentucky/Monticello",
+          "coordinates": "+364947-0845057",
+          "comment": "Eastern - KY (Wayne)"
+        },
+        {
+          "name": "America/Indiana/Indianapolis",
+          "coordinates": "+394606-0860929",
+          "comment": "Eastern - IN (most areas)"
+        },
+        {
+          "name": "America/Indiana/Vincennes",
+          "coordinates": "+384038-0873143",
+          "comment": "Eastern - IN (Da, Du, K, Mn)"
+        },
+        {
+          "name": "America/Indiana/Winamac",
+          "coordinates": "+410305-0863611",
+          "comment": "Eastern - IN (Pulaski)"
+        },
+        {
+          "name": "America/Indiana/Marengo",
+          "coordinates": "+382232-0862041",
+          "comment": "Eastern - IN (Crawford)"
+        },
+        {
+          "name": "America/Indiana/Petersburg",
+          "coordinates": "+382931-0871643",
+          "comment": "Eastern - IN (Pike)"
+        },
+        {
+          "name": "America/Indiana/Vevay",
+          "coordinates": "+384452-0850402",
+          "comment": "Eastern - IN (Switzerland)"
+        }
+      ]
+    },
+    {
+      "comment": "中部時間",
+      "offset": [
+        -21600000,
+        -18000000
+      ],
+      "hasDst": true,
+      "end": 1762106400000,
+      "next_end": 1772989200000,
+      "timezones": [
+        {
+          "name": "America/Chicago",
+          "coordinates": "+415100-0873900",
+          "comment": "Central (most areas)"
+        },
+        {
+          "name": "America/Indiana/Tell_City",
+          "coordinates": "+375711-0864541",
+          "comment": "Central - IN (Perry)"
+        },
+        {
+          "name": "America/Indiana/Knox",
+          "coordinates": "+411745-0863730",
+          "comment": "Central - IN (Starke)"
+        },
+        {
+          "name": "America/Menominee",
+          "coordinates": "+450628-0873651",
+          "comment": "Central - MI (Wisconsin border)"
+        },
+        {
+          "name": "America/North_Dakota/Center",
+          "coordinates": "+470659-1011757",
+          "comment": "Central - ND (Oliver)"
+        },
+        {
+          "name": "America/North_Dakota/New_Salem",
+          "coordinates": "+465042-1012439",
+          "comment": "Central - ND (Morton rural)"
+        },
+        {
+          "name": "America/North_Dakota/Beulah",
+          "coordinates": "+471551-1014640",
+          "comment": "Central - ND (Mercer)"
+        }
+      ]
+    },
+    {
+      "comment": "山岳部時間",
+      "offset": [
+        -25200000,
+        -21600000
+      ],
+      "hasDst": true,
+      "end": 1762110000000,
+      "next_end": 1772992800000,
+      "timezones": [
+        {
+          "name": "America/Denver",
+          "coordinates": "+394421-1045903",
+          "comment": "Mountain (most areas)"
+        },
+        {
+          "name": "America/Boise",
+          "coordinates": "+433649-1161209",
+          "comment": "Mountain - ID (south), OR (east)"
+        }
+      ]
+    },
+    {
+      "comment": "山岳部時間（夏時間なし）",
+      "offset": [
+        -25200000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "America/Phoenix",
+          "coordinates": "+332654-1120424",
+          "comment": "MST - AZ (except Navajo)"
+        }
+      ]
+    },
+    {
+      "comment": "太平洋時間",
+      "offset": [
+        -28800000,
+        -25200000
+      ],
+      "hasDst": true,
+      "end": 1762113600000,
+      "next_end": 1772996400000,
+      "timezones": [
+        {
+          "name": "America/Los_Angeles",
+          "coordinates": "+340308-1181434",
+          "comment": "Pacific"
+        }
+      ]
+    },
+    {
+      "comment": "アラスカ時間",
+      "offset": [
+        -32400000,
+        -28800000
+      ],
+      "hasDst": true,
+      "end": 1762117200000,
+      "next_end": 1773000000000,
+      "timezones": [
+        {
+          "name": "America/Anchorage",
+          "coordinates": "+611305-1495401",
+          "comment": "Alaska (most areas)"
+        },
+        {
+          "name": "America/Juneau",
+          "coordinates": "+581807-1342511",
+          "comment": "Alaska - Juneau area"
+        },
+        {
+          "name": "America/Sitka",
+          "coordinates": "+571035-1351807",
+          "comment": "Alaska - Sitka area"
+        },
+        {
+          "name": "America/Metlakatla",
+          "coordinates": "+550737-1313435",
+          "comment": "Alaska - Annette Island"
+        },
+        {
+          "name": "America/Yakutat",
+          "coordinates": "+593249-1394338",
+          "comment": "Alaska - Yakutat"
+        },
+        {
+          "name": "America/Nome",
+          "coordinates": "+643004-1652423",
+          "comment": "Alaska (west)"
+        }
+      ]
+    },
+    {
+      "comment": "アリューシャン時間",
+      "offset": [
+        -36000000,
+        -32400000
+      ],
+      "hasDst": true,
+      "end": 1762120800000,
+      "next_end": 1773003600000,
+      "timezones": [
+        {
+          "name": "America/Adak",
+          "coordinates": "+515248-1763929",
+          "comment": "Alaska - western Aleutians"
+        }
+      ]
+    },
+    {
+      "comment": "ハワイ時間",
+      "offset": [
+        -36000000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Pacific/Honolulu",
+          "coordinates": "+211825-1575130",
+          "comment": "Hawaii"
+        }
+      ]
+    }
+  ]
+}

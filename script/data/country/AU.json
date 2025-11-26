@@ -2,27 +2,10 @@
   "country_code": "AU",
   "name_en": "Australia",
   "name_ja": "オーストラリア",
-  "country_comment": "オーストラリアの大陸のタイムゾーンは、東部・中部・西部の三つの時間帯に分かれています。サマータイムは、ニューサウスウェールズ州、ビクトリア州、南オーストラリア州、タスマニア州、首都特別地域（ACT）では採用されていますが、クイーンズランド州、西オーストラリア州、ノーザンテリトリーでは採用されていません。サマータイムの実施期間は、毎年10月の第1日曜日から翌年4月の第1日曜日までです。",
+  "country_comment": "オーストラリアの大陸のタイムゾーンは、東部・中部・西部の三つの時間帯に分かれています。サマータイムは、ニューサウスウェールズ州、ビクトリア州、南オーストラリア州、タスマニア州、首都特別地域（ACT）では採用されているが、クイーンズランド州、西オーストラリア州、ノーザンテリトリーでは採用されていない。サマータイムの実施期間は、毎年10月の第1日曜日から翌年4月の第1日曜日まで。太平洋に浮かぶロード・ハウ島では、東部時間より30分早いUTC+10:30を採用じているが、サマータイムの時は30分だけ時間を進めるので東部時間と同じ時間帯になる。",
   "timezones": [
     {
-      "comment": "",
-      "offset": [
-        37800000,
-        39600000
-      ],
-      "hasDst": true,
-      "end": 1775352600000,
-      "next_end": 1791075600000,
-      "timezones": [
-        {
-          "name": "Australia/Lord_Howe",
-          "coordinates": "-3133+15905",
-          "comment": "Lord Howe Island"
-        }
-      ]
-    },
-    {
-      "comment": "",
+      "comment": "オーストラリア東部時間",
       "offset": [
         36000000,
         39600000
@@ -31,6 +14,11 @@
       "end": 1775354400000,
       "next_end": 1791075600000,
       "timezones": [
+        {
+          "name": "Australia/Sydney",
+          "coordinates": "-3352+15113",
+          "comment": "New South Wales (most areas)"
+        },
         {
           "name": "Antarctica/Macquarie",
           "coordinates": "-5430+15857",
@@ -45,38 +33,11 @@
           "name": "Australia/Melbourne",
           "coordinates": "-3749+14458",
           "comment": "Victoria"
-        },
-        {
-          "name": "Australia/Sydney",
-          "coordinates": "-3352+15113",
-          "comment": "New South Wales (most areas)"
         }
       ]
     },
     {
-      "comment": "",
-      "offset": [
-        34200000,
-        37800000
-      ],
-      "hasDst": true,
-      "end": 1775356200000,
-      "next_end": 1791077400000,
-      "timezones": [
-        {
-          "name": "Australia/Broken_Hill",
-          "coordinates": "-3157+14127",
-          "comment": "New South Wales (Yancowinna)"
-        },
-        {
-          "name": "Australia/Adelaide",
-          "coordinates": "-3455+13835",
-          "comment": "South Australia"
-        }
-      ]
-    },
-    {
-      "comment": "",
+      "comment": "オーストラリア東部時間（夏時間なし）",
       "offset": [
         36000000
       ],
@@ -97,7 +58,29 @@
       ]
     },
     {
-      "comment": "",
+      "comment": "オーストラリア中部時間",
+      "offset": [
+        34200000,
+        37800000
+      ],
+      "hasDst": true,
+      "end": 1775356200000,
+      "next_end": 1791077400000,
+      "timezones": [
+        {
+          "name": "Australia/Adelaide",
+          "coordinates": "-3455+13835",
+          "comment": "South Australia"
+        },
+        {
+          "name": "Australia/Broken_Hill",
+          "coordinates": "-3157+14127",
+          "comment": "New South Wales (Yancowinna)"
+        }
+      ]
+    },
+    {
+      "comment": "オーストラリア中部時間（夏時間なし）",
       "offset": [
         34200000
       ],
@@ -113,7 +96,7 @@
       ]
     },
     {
-      "comment": "",
+      "comment": "オーストラリア西部時間",
       "offset": [
         28800000
       ],
@@ -129,7 +112,24 @@
       ]
     },
     {
-      "comment": "",
+      "comment": "ロード・ハウ島",
+      "offset": [
+        37800000,
+        39600000
+      ],
+      "hasDst": true,
+      "end": 1775352600000,
+      "next_end": 1791075600000,
+      "timezones": [
+        {
+          "name": "Australia/Lord_Howe",
+          "coordinates": "-3133+15905",
+          "comment": "Lord Howe Island"
+        }
+      ]
+    },
+    {
+      "comment": "ユークラ（非公式）",
       "offset": [
         31500000
       ],

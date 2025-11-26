@@ -1,0 +1,24 @@
+{
+  "country_code": "GM",
+  "name_en": "Gambia",
+  "name_ja": "ガンビア",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        0
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Africa/Banjul",
+          "coordinates": "+1328-01639",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

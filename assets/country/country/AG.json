@@ -1,0 +1,24 @@
+{
+  "country_code": "AG",
+  "name_en": "Antigua & Barbuda",
+  "name_ja": "アンティグア・バーブーダ",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        -14400000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "America/Antigua",
+          "coordinates": "+1703-06148",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

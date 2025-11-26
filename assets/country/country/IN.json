@@ -1,0 +1,24 @@
+{
+  "country_code": "IN",
+  "name_en": "India",
+  "name_ja": "インド",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        19800000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Asia/Kolkata",
+          "coordinates": "+2232+08822",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

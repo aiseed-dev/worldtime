@@ -1,0 +1,24 @@
+{
+  "country_code": "VI",
+  "name_en": "Virgin Islands (US)",
+  "name_ja": "アメリカ領ヴァージン諸島",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        -14400000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "America/St_Thomas",
+          "coordinates": "+1821-06456",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

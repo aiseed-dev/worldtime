@@ -1,0 +1,24 @@
+{
+  "country_code": "PA",
+  "name_en": "Panama",
+  "name_ja": "パナマ",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        -18000000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "America/Panama",
+          "coordinates": "+0858-07932",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "country_code": "CO",
+  "name_en": "Colombia",
+  "name_ja": "コロンビア",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        -18000000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "America/Bogota",
+          "coordinates": "+0436-07405",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

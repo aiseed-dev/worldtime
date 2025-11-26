@@ -1,0 +1,137 @@
+{
+  "country_code": "MX",
+  "name_en": "Mexico",
+  "name_ja": "メキシコ",
+  "country_comment": "メキシコには4つのタイムゾーンがあり、首都のメキシコシティを含め主要部分は中部時間（UTC-6）を採用しています。東部のカンクンがあるキンタナ・ロー州では東部時間（UTC-5）を、西部にあるチワワ州などでは山岳部時間（UTC-7）を、バハ・カリフォルニア州では太平洋時間（UTC-8）を採用しています。\nサマータイムについては、多くの場所で実施していませんが、アメリカとの国境沿いとバハ・カリフォルニア州で実施していて、サマータイムの期間はアメリカと同じです。",
+  "timezones": [
+    {
+      "comment": "中部時間",
+      "offset": [
+        -21600000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "America/Mexico_City",
+          "coordinates": "+1924-09909",
+          "comment": "Central Mexico"
+        },
+        {
+          "name": "America/Merida",
+          "coordinates": "+2058-08937",
+          "comment": "Campeche, Yucatan"
+        },
+        {
+          "name": "America/Monterrey",
+          "coordinates": "+2540-10019",
+          "comment": "Durango; Coahuila, Nuevo Leon, Tamaulipas (most areas)"
+        },
+        {
+          "name": "America/Chihuahua",
+          "coordinates": "+2838-10605",
+          "comment": "Chihuahua (most areas)"
+        },
+        {
+          "name": "America/Bahia_Banderas",
+          "coordinates": "+2048-10515",
+          "comment": "Bahia de Banderas"
+        }
+      ]
+    },
+    {
+      "comment": "中部時間（夏時間あり）",
+      "offset": [
+        -21600000,
+        -18000000
+      ],
+      "hasDst": true,
+      "end": 1762106400000,
+      "next_end": 1772989200000,
+      "timezones": [
+        {
+          "name": "America/Matamoros",
+          "coordinates": "+2550-09730",
+          "comment": "Coahuila, Nuevo Leon, Tamaulipas (US border)"
+        },
+        {
+          "name": "America/Ojinaga",
+          "coordinates": "+2934-10425",
+          "comment": "Chihuahua (US border - east)"
+        }
+      ]
+    },
+    {
+      "comment": "東部時間",
+      "offset": [
+        -18000000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "America/Cancun",
+          "coordinates": "+2105-08646",
+          "comment": "Quintana Roo"
+        }
+      ]
+    },
+    {
+      "comment": "山岳部時間",
+      "offset": [
+        -25200000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "America/Mazatlan",
+          "coordinates": "+2313-10625",
+          "comment": "Baja California Sur, Nayarit (most areas), Sinaloa"
+        },
+        {
+          "name": "America/Hermosillo",
+          "coordinates": "+2904-11058",
+          "comment": "Sonora"
+        }
+      ]
+    },
+    {
+      "comment": "山岳部時間（夏時間あり）",
+      "offset": [
+        -25200000,
+        -21600000
+      ],
+      "hasDst": true,
+      "end": 1762110000000,
+      "next_end": 1772992800000,
+      "timezones": [
+        {
+          "name": "America/Ciudad_Juarez",
+          "coordinates": "+3144-10629",
+          "comment": "Chihuahua (US border - west)"
+        }
+      ]
+    },
+    {
+      "comment": "太平洋時間",
+      "offset": [
+        -28800000,
+        -25200000
+      ],
+      "hasDst": true,
+      "end": 1762113600000,
+      "next_end": 1772996400000,
+      "timezones": [
+        {
+          "name": "America/Tijuana",
+          "coordinates": "+3232-11701",
+          "comment": "Baja California"
+        }
+      ]
+    }
+  ]
+}

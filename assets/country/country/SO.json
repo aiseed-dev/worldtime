@@ -1,0 +1,24 @@
+{
+  "country_code": "SO",
+  "name_en": "Somalia",
+  "name_ja": "ソマリア",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        10800000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Africa/Mogadishu",
+          "coordinates": "+0204+04522",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

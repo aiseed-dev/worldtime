@@ -1,0 +1,40 @@
+{
+  "country_code": "EC",
+  "name_en": "Ecuador",
+  "name_ja": "エクアドル",
+  "country_comment": "ガラパゴス諸島は、本土から西へ約1,000km離れた太平洋上に位置するため、本土より1時間遅れたUTC-6のタイムゾーンを採用している。",
+  "timezones": [
+    {
+      "comment": "本土",
+      "offset": [
+        -18000000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "America/Guayaquil",
+          "coordinates": "-0210-07950",
+          "comment": "Ecuador (mainland)"
+        }
+      ]
+    },
+    {
+      "comment": "ガラパゴス諸島",
+      "offset": [
+        -21600000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Pacific/Galapagos",
+          "coordinates": "-0054-08936",
+          "comment": "Galapagos Islands"
+        }
+      ]
+    }
+  ]
+}

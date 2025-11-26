@@ -1,0 +1,24 @@
+{
+  "country_code": "AS",
+  "name_en": "Samoa (American)",
+  "name_ja": "アメリカ領サモア",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        -39600000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Pacific/Pago_Pago",
+          "coordinates": "-1416-17042",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

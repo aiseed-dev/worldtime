@@ -2,10 +2,10 @@
   "country_code": "MN",
   "name_en": "Mongolia",
   "name_ja": "モンゴル",
-  "country_comment": "",
+  "country_comment": "殆どの地域でUTC+8のタイムゾーンを採用しているが、西モンゴルのバヤン・ウルギー、ホブド、ウブスではUTC+7のタイムゾーンを採用している。",
   "timezones": [
     {
-      "comment": "",
+      "comment": "主要部",
       "offset": [
         28800000
       ],
@@ -21,7 +21,7 @@
       ]
     },
     {
-      "comment": "",
+      "comment": "西モンゴル",
       "offset": [
         25200000
       ],

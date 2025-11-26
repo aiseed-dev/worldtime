@@ -5,23 +5,7 @@
   "country_comment": "サマータイムは、EU（欧州連合）にあわせて、実施されています。\n開始日: 3月の最終日曜日 （この日の早朝に時計を1時間進めます）\n終了日: 10月の最終日曜日 （この日の早朝に時計を1時間戻します）",
   "timezones": [
     {
-      "comment": "",
-      "offset": [
-        10800000
-      ],
-      "hasDst": false,
-      "end": null,
-      "next_end": null,
-      "timezones": [
-        {
-          "name": "Europe/Simferopol",
-          "coordinates": "+4457+03406",
-          "comment": "Crimea"
-        }
-      ]
-    },
-    {
-      "comment": "",
+      "comment": "主要部",
       "offset": [
         7200000,
         10800000
@@ -34,6 +18,22 @@
           "name": "Europe/Kyiv",
           "coordinates": "+5026+03031",
           "comment": "most of Ukraine"
+        }
+      ]
+    },
+    {
+      "comment": "ロシアの占領地域",
+      "offset": [
+        10800000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Europe/Simferopol",
+          "coordinates": "+4457+03406",
+          "comment": "Crimea"
         }
       ]
     }

@@ -1,0 +1,24 @@
+{
+  "country_code": "GW",
+  "name_en": "Guinea-Bissau",
+  "name_ja": "ギニアビサウ",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        0
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Africa/Bissau",
+          "coordinates": "+1151-01535",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

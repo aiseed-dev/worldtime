@@ -1,0 +1,24 @@
+{
+  "country_code": "VE",
+  "name_en": "Venezuela",
+  "name_ja": "ベネズエラ",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        -14400000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "America/Caracas",
+          "coordinates": "+1030-06656",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

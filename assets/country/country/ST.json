@@ -1,0 +1,24 @@
+{
+  "country_code": "ST",
+  "name_en": "Sao Tome & Principe",
+  "name_ja": "サントメ・プリンシペ",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        0
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Africa/Sao_Tome",
+          "coordinates": "+0020+00644",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "country_code": "KY",
+  "name_en": "Cayman Islands",
+  "name_ja": "ケイマン諸島",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        -18000000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "America/Cayman",
+          "coordinates": "+1918-08123",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

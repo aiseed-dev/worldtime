@@ -1,0 +1,24 @@
+{
+  "country_code": "KR",
+  "name_en": "Korea (South)",
+  "name_ja": "韓国",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        32400000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Asia/Seoul",
+          "coordinates": "+3733+12658",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

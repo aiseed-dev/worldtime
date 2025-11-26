@@ -1,0 +1,24 @@
+{
+  "country_code": "PW",
+  "name_en": "Palau",
+  "name_ja": "パラオ",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        32400000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Pacific/Palau",
+          "coordinates": "+0720+13429",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

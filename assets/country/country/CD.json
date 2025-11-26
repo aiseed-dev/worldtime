@@ -1,0 +1,40 @@
+{
+  "country_code": "CD",
+  "name_en": "Congo (Dem. Rep.)",
+  "name_ja": "コンゴ民主共和国",
+  "country_comment": "アフリカ大陸で2番目の広さを持ち、赤道直下を東西に長くまたがるコンゴ民主共和国は、2つのタイムゾーンを使用しています。首都キンシャサがある西部はUTC+1のタイムゾーンを採用し、ルブンバシやゴマがある東部ではUTC+2のタイムゾーンを採用しています。",
+  "timezones": [
+    {
+      "comment": "西部",
+      "offset": [
+        3600000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Africa/Kinshasa",
+          "coordinates": "-0418+01518",
+          "comment": "Dem. Rep. of Congo (west)"
+        }
+      ]
+    },
+    {
+      "comment": "東部",
+      "offset": [
+        7200000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Africa/Lubumbashi",
+          "coordinates": "-1140+02728",
+          "comment": "Dem. Rep. of Congo (east)"
+        }
+      ]
+    }
+  ]
+}

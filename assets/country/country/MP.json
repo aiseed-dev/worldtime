@@ -1,0 +1,24 @@
+{
+  "country_code": "MP",
+  "name_en": "Northern Mariana Islands",
+  "name_ja": "北マリアナ諸島",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        36000000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Pacific/Saipan",
+          "coordinates": "+1512+14545",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

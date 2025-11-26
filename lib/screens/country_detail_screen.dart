@@ -20,7 +20,7 @@ class CountryDetailScreen extends StatefulWidget {
 
 class _CountryDetailScreenState extends State<CountryDetailScreen> {
   Map<String, dynamic>? _countryData;
-  Map<String, Map<String, dynamic>> _locationDataCache = {};
+  final Map<String, Map<String, dynamic>> _locationDataCache = {};
   bool _isLoading = true;
 
   @override

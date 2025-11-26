@@ -1,0 +1,24 @@
+{
+  "country_code": "NE",
+  "name_en": "Niger",
+  "name_ja": "ニジェール",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        3600000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Africa/Niamey",
+          "coordinates": "+1331+00207",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

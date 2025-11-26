@@ -1,0 +1,24 @@
+{
+  "country_code": "TG",
+  "name_en": "Togo",
+  "name_ja": "トーゴ",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        0
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Africa/Lome",
+          "coordinates": "+0608+00113",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "country_code": "NZ",
+  "name_en": "New Zealand",
+  "name_ja": "ニュージーランド",
+  "country_comment": "ニュージーランドは、標準時でUTC+12を採用し「世界で最も早く1日が始まる主要国」です。サマータイムも採用しており、サマータイムの期間は、9月の最終日曜日から4月の第1日曜日までです。本土から東へ約800km離れたチャタム諸島では、UTC+12:45という珍しい標準時を採用しています。",
+  "timezones": [
+    {
+      "comment": "本土",
+      "offset": [
+        43200000,
+        46800000
+      ],
+      "hasDst": true,
+      "end": 1775347200000,
+      "next_end": 1790463600000,
+      "timezones": [
+        {
+          "name": "Pacific/Auckland",
+          "coordinates": "-3652+17446",
+          "comment": "most of New Zealand"
+        }
+      ]
+    },
+    {
+      "comment": "チャタム諸島",
+      "offset": [
+        45900000,
+        49500000
+      ],
+      "hasDst": true,
+      "end": 1775344500000,
+      "next_end": 1790460900000,
+      "timezones": [
+        {
+          "name": "Pacific/Chatham",
+          "coordinates": "-4357-17633",
+          "comment": "Chatham Islands"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "country_code": "CI",
+  "name_en": "Côte d’Ivoire",
+  "name_ja": "コートジボワール",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        0
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Africa/Abidjan",
+          "coordinates": "+0519-00402",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

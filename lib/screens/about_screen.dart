@@ -121,7 +121,7 @@ class _AboutScreenState extends State<AboutScreen> {
 
                 // アプリ名
                 Text(
-                  'World Clock',
+                  '世界時計 - 世界の時間と時差',
                   style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                     fontWeight: FontWeight.bold,
                   ),
@@ -213,7 +213,7 @@ class _AboutScreenState extends State<AboutScreen> {
             child: Column(
               children: [
                 Text(
-                  '© 2025 World Clock',
+                  '© 2025 timej.net',
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     color: Colors.grey,
                     fontWeight: FontWeight.w600,

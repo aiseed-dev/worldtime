@@ -1,0 +1,24 @@
+{
+  "country_code": "PH",
+  "name_en": "Philippines",
+  "name_ja": "フィリピン",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        28800000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Asia/Manila",
+          "coordinates": "+143512+1205804",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

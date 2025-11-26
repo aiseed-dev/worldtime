@@ -1,0 +1,25 @@
+{
+  "country_code": "GI",
+  "name_en": "Gibraltar",
+  "name_ja": "ジブラルタル",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        3600000,
+        7200000
+      ],
+      "hasDst": true,
+      "end": 1761476400000,
+      "next_end": 1774778400000,
+      "timezones": [
+        {
+          "name": "Europe/Gibraltar",
+          "coordinates": "+3608-00521",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

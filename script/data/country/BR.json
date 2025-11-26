@@ -2,26 +2,10 @@
   "country_code": "BR",
   "name_en": "Brazil",
   "name_ja": "ブラジル",
-  "country_comment": "",
+  "country_comment": "南米最大の国土を持つブラジルの本土には3つのタイムゾーンがあります。サンパウロ、リオデジャネイロ等の大都市や東部・南部の主要州はUTC-3、西部のアマゾナス州等ではUTC-4、最西端のアクレ州ではUTC-5のタイムゾーンを採用しています。また、大西洋にある島々では、UTC-2のタイムゾーンを採用しています。\nサマータイムは2019年に廃止されました。その後、何度も復活の議論がありましたが、再開されていません。",
   "timezones": [
     {
-      "comment": "",
-      "offset": [
-        -7200000
-      ],
-      "hasDst": false,
-      "end": null,
-      "next_end": null,
-      "timezones": [
-        {
-          "name": "America/Noronha",
-          "coordinates": "-0351-03225",
-          "comment": "Atlantic islands"
-        }
-      ]
-    },
-    {
-      "comment": "",
+      "comment": "ブラジル時間",
       "offset": [
         -10800000
       ],
@@ -29,6 +13,11 @@
       "end": null,
       "next_end": null,
       "timezones": [
+        {
+          "name": "America/Sao_Paulo",
+          "coordinates": "-2332-04637",
+          "comment": "Brazil (southeast: GO, DF, MG, ES, RJ, SP, PR, SC, RS)"
+        },
         {
           "name": "America/Belem",
           "coordinates": "-0127-04829",
@@ -60,11 +49,6 @@
           "comment": "Bahia"
         },
         {
-          "name": "America/Sao_Paulo",
-          "coordinates": "-2332-04637",
-          "comment": "Brazil (southeast: GO, DF, MG, ES, RJ, SP, PR, SC, RS)"
-        },
-        {
           "name": "America/Santarem",
           "coordinates": "-0226-05452",
           "comment": "Para (west)"
@@ -72,7 +56,7 @@
       ]
     },
     {
-      "comment": "",
+      "comment": "アマゾン時間",
       "offset": [
         -14400000
       ],
@@ -80,6 +64,11 @@
       "end": null,
       "next_end": null,
       "timezones": [
+        {
+          "name": "America/Manaus",
+          "coordinates": "-0308-06001",
+          "comment": "Amazonas (east)"
+        },
         {
           "name": "America/Campo_Grande",
           "coordinates": "-2027-05437",
@@ -99,16 +88,11 @@
           "name": "America/Boa_Vista",
           "coordinates": "+0249-06040",
           "comment": "Roraima"
-        },
-        {
-          "name": "America/Manaus",
-          "coordinates": "-0308-06001",
-          "comment": "Amazonas (east)"
         }
       ]
     },
     {
-      "comment": "",
+      "comment": "アクレ時間",
       "offset": [
         -18000000
       ],
@@ -117,14 +101,30 @@
       "next_end": null,
       "timezones": [
         {
-          "name": "America/Eirunepe",
-          "coordinates": "-0640-06952",
-          "comment": "Amazonas (west)"
-        },
-        {
           "name": "America/Rio_Branco",
           "coordinates": "-0958-06748",
           "comment": "Acre"
+        },
+        {
+          "name": "America/Eirunepe",
+          "coordinates": "-0640-06952",
+          "comment": "Amazonas (west)"
+        }
+      ]
+    },
+    {
+      "comment": "大西洋諸島",
+      "offset": [
+        -7200000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "America/Noronha",
+          "coordinates": "-0351-03225",
+          "comment": "Atlantic islands"
         }
       ]
     }

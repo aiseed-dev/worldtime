@@ -1,0 +1,24 @@
+{
+  "country_code": "WF",
+  "name_en": "Wallis & Futuna",
+  "name_ja": "ウォリス・フツナ",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        43200000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Pacific/Wallis",
+          "coordinates": "-1318-17610",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

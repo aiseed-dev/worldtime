@@ -1,0 +1,25 @@
+{
+  "country_code": "MK",
+  "name_en": "North Macedonia",
+  "name_ja": "マケドニア共和国",
+  "country_comment": "サマータイムは、EU（欧州連合）にあわせて、実施されています。\n開始日: 3月の最終日曜日 （この日の早朝に時計を1時間進めます）\n終了日: 10月の最終日曜日 （この日の早朝に時計を1時間戻します）",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        3600000,
+        7200000
+      ],
+      "hasDst": true,
+      "end": 1761476400000,
+      "next_end": 1774778400000,
+      "timezones": [
+        {
+          "name": "Europe/Skopje",
+          "coordinates": "+4159+02126",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

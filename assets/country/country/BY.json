@@ -1,0 +1,24 @@
+{
+  "country_code": "BY",
+  "name_en": "Belarus",
+  "name_ja": "ベラルーシ",
+  "country_comment": "2011年に隣国ロシアと同時にサマータイムを廃止し、通年「夏時間（UTC+3）」を採用しました",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        10800000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Europe/Minsk",
+          "coordinates": "+5354+02734",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

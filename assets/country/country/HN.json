@@ -1,0 +1,24 @@
+{
+  "country_code": "HN",
+  "name_en": "Honduras",
+  "name_ja": "ホンジュラス",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        -21600000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "America/Tegucigalpa",
+          "coordinates": "+1406-08713",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

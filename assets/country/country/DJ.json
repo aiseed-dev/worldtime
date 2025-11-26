@@ -1,0 +1,24 @@
+{
+  "country_code": "DJ",
+  "name_en": "Djibouti",
+  "name_ja": "ジブチ",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        10800000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Africa/Djibouti",
+          "coordinates": "+1136+04309",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

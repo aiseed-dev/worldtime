@@ -29,6 +29,23 @@
     {
       "comment": "",
       "offset": [
+        -7200000,
+        -3600000
+      ],
+      "hasDst": true,
+      "end": 1761487200000,
+      "next_end": 1774789200000,
+      "timezones": [
+        {
+          "name": "America/Scoresbysund",
+          "coordinates": "+7029-02158",
+          "comment": "Scoresbysund/Ittoqqortoormiit"
+        }
+      ]
+    },
+    {
+      "comment": "",
+      "offset": [
         0
       ],
       "hasDst": false,

@@ -1,0 +1,24 @@
+{
+  "country_code": "ET",
+  "name_en": "Ethiopia",
+  "name_ja": "エチオピア",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        10800000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Africa/Addis_Ababa",
+          "coordinates": "+0902+03842",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

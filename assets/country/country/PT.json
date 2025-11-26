@@ -1,0 +1,47 @@
+{
+  "country_code": "PT",
+  "name_en": "Portugal",
+  "name_ja": "ポルトガル",
+  "country_comment": "ヨーロッパ最西端に位置するポルトガルは、ヨーロッパの大陸にある国では唯一、標準時としてUTC+0を採用しています。かつて経済的な理由で時間を1時間進めた時期がありましたが、冬の朝の暗さが社会問題となり、元の時間に戻した歴史があります。\n本土から西へ約1,500km離れた大西洋上のアゾレス諸島では、本土より1時間遅いタイムゾーン（UTC-1）を使用しています。\nEU（欧州連合）のサマータイムは、以下の統一ルールで実施されています。\n開始日: 3月の最終日曜日 （この日の早朝に時計を1時間進めます）\n終了日: 10月の最終日曜日 （この日の早朝に時計を1時間戻します）",
+  "timezones": [
+    {
+      "comment": "本土",
+      "offset": [
+        0,
+        3600000
+      ],
+      "hasDst": true,
+      "end": 1761480000000,
+      "next_end": 1774782000000,
+      "timezones": [
+        {
+          "name": "Europe/Lisbon",
+          "coordinates": "+3843-00908",
+          "comment": "Portugal (mainland)"
+        },
+        {
+          "name": "Atlantic/Madeira",
+          "coordinates": "+3238-01654",
+          "comment": "Madeira Islands"
+        }
+      ]
+    },
+    {
+      "comment": "アゾレス諸島",
+      "offset": [
+        -3600000,
+        0
+      ],
+      "hasDst": true,
+      "end": 1761483600000,
+      "next_end": 1774785600000,
+      "timezones": [
+        {
+          "name": "Atlantic/Azores",
+          "coordinates": "+3744-02540",
+          "comment": "Azores"
+        }
+      ]
+    }
+  ]
+}

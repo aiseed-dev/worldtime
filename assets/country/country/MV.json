@@ -1,0 +1,24 @@
+{
+  "country_code": "MV",
+  "name_en": "Maldives",
+  "name_ja": "モルディブ",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        18000000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Indian/Maldives",
+          "coordinates": "+0410+07330",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

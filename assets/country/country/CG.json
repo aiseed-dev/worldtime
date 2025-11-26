@@ -1,0 +1,24 @@
+{
+  "country_code": "CG",
+  "name_en": "Congo (Rep.)",
+  "name_ja": "コンゴ共和国",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        3600000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Africa/Brazzaville",
+          "coordinates": "-0416+01517",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

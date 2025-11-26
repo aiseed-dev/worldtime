@@ -1,0 +1,24 @@
+{
+  "country_code": "GH",
+  "name_en": "Ghana",
+  "name_ja": "ガーナ",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        0
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Africa/Accra",
+          "coordinates": "+0533-00013",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}

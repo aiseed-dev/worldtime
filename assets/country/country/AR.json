@@ -1,0 +1,79 @@
+{
+  "country_code": "AR",
+  "name_en": "Argentina",
+  "name_ja": "アルゼンチン",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        -10800000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "America/Argentina/Buenos_Aires",
+          "coordinates": "-3436-05827",
+          "comment": "Buenos Aires (BA, CF)"
+        },
+        {
+          "name": "America/Argentina/Cordoba",
+          "coordinates": "-3124-06411",
+          "comment": "Argentina (most areas: CB, CC, CN, ER, FM, MN, SE, SF)"
+        },
+        {
+          "name": "America/Argentina/Salta",
+          "coordinates": "-2447-06525",
+          "comment": "Salta (SA, LP, NQ, RN)"
+        },
+        {
+          "name": "America/Argentina/Jujuy",
+          "coordinates": "-2411-06518",
+          "comment": "Jujuy (JY)"
+        },
+        {
+          "name": "America/Argentina/Tucuman",
+          "coordinates": "-2649-06513",
+          "comment": "Tucuman (TM)"
+        },
+        {
+          "name": "America/Argentina/Catamarca",
+          "coordinates": "-2828-06547",
+          "comment": "Catamarca (CT), Chubut (CH)"
+        },
+        {
+          "name": "America/Argentina/La_Rioja",
+          "coordinates": "-2926-06651",
+          "comment": "La Rioja (LR)"
+        },
+        {
+          "name": "America/Argentina/San_Juan",
+          "coordinates": "-3132-06831",
+          "comment": "San Juan (SJ)"
+        },
+        {
+          "name": "America/Argentina/Mendoza",
+          "coordinates": "-3253-06849",
+          "comment": "Mendoza (MZ)"
+        },
+        {
+          "name": "America/Argentina/San_Luis",
+          "coordinates": "-3319-06621",
+          "comment": "San Luis (SL)"
+        },
+        {
+          "name": "America/Argentina/Rio_Gallegos",
+          "coordinates": "-5138-06913",
+          "comment": "Santa Cruz (SC)"
+        },
+        {
+          "name": "America/Argentina/Ushuaia",
+          "coordinates": "-5448-06818",
+          "comment": "Tierra del Fuego (TF)"
+        }
+      ]
+    }
+  ]
+}

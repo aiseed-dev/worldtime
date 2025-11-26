@@ -1,0 +1,24 @@
+{
+  "country_code": "IR",
+  "name_en": "Iran",
+  "name_ja": "イラン",
+  "country_comment": "",
+  "timezones": [
+    {
+      "comment": "",
+      "offset": [
+        12600000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Asia/Tehran",
+          "coordinates": "+3540+05126",
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}
