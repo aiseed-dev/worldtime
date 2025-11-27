@@ -6,9 +6,9 @@ import '../utils/timezone_utils.dart';
 import 'infinite_slider_widget.dart';
 
 class TimeConverterWidget extends StatefulWidget {
-  final List<String> names;      // 地点名リスト
-  final List<String> timezones;  // タイムゾーンリスト
-  final int? initialMillis;      // 初期時刻（オプション）
+  final List<String> names; // 地点名リスト
+  final List<String> timezones; // タイムゾーンリスト
+  final int? initialMillis; // 初期時刻（オプション）
   final Function(int)? onTimeChanged; // 時刻変更のコールバック（アラーム用）
   final String? title;
 
@@ -19,7 +19,10 @@ class TimeConverterWidget extends StatefulWidget {
     this.initialMillis,
     this.onTimeChanged,
     this.title,
-  }) : assert(names.length == timezones.length, 'names and timezones must have the same length');
+  }) : assert(
+         names.length == timezones.length,
+         'names and timezones must have the same length',
+       );
 
   @override
   State<TimeConverterWidget> createState() => _TimeConverterWidgetState();
@@ -32,8 +35,10 @@ class _TimeConverterWidgetState extends State<TimeConverterWidget> {
 
   @override
   void initState() {
+    super.initState();
     // initialMillisが指定されていればそれを使用、なければ現在時刻
-    _millisecondFromEpoch = widget.initialMillis ?? DateTime.now().millisecondsSinceEpoch;
+    _millisecondFromEpoch =
+        widget.initialMillis ?? DateTime.now().millisecondsSinceEpoch;
     _initializeTimezones();
   }
 
@@ -58,9 +63,9 @@ class _TimeConverterWidgetState extends State<TimeConverterWidget> {
 
   /// カレンダーで時刻を選択
   Future<void> _selectTimeForLocation(
-      int millisecondFromEpoch,
-      tz.Location tzLocation,
-      ) async {
+    int millisecondFromEpoch,
+    tz.Location tzLocation,
+  ) async {
     // 指定されたタイムゾーンでの時刻を取得
     final tzTime = tz.TZDateTime.fromMillisecondsSinceEpoch(
       tzLocation,
@@ -100,9 +105,9 @@ class _TimeConverterWidgetState extends State<TimeConverterWidget> {
 
   /// テキストフィールドから時刻を編集
   Future<void> _editTimeForLocation(
-      int millisecondFromEpoch,
-      tz.Location tzLocation,
-      ) async {
+    int millisecondFromEpoch,
+    tz.Location tzLocation,
+  ) async {
     // 指定されたタイムゾーンでの時刻を取得してフォーマット
     final tzTime = tz.TZDateTime.fromMillisecondsSinceEpoch(
       tzLocation,
@@ -154,20 +159,22 @@ class _TimeConverterWidgetState extends State<TimeConverterWidget> {
       );
 
       _updateTime(selectedTime.millisecondsSinceEpoch);
-
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('時刻の形式が正しくありません')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('時刻の形式が正しくありません')));
     }
   }
 
   /// スライダーからのオフセット更新
   void _onOffsetChanged(double offsetPixels) {
     const pixelsPerMinute = 1.0;
-    final millisecondFromEpoch = _millisecondFromEpoch + (offsetPixels / pixelsPerMinute).toInt() * 60 * 1000;
-    final roundedMillisecondsFromEpoch = millisecondFromEpoch ~/ (5 * 60 * 1000) * (5 * 60 * 1000);
+    final millisecondFromEpoch =
+        _millisecondFromEpoch +
+        (offsetPixels / pixelsPerMinute).toInt() * 60 * 1000;
+    final roundedMillisecondsFromEpoch =
+        millisecondFromEpoch ~/ (5 * 60 * 1000) * (5 * 60 * 1000);
     _updateTime(roundedMillisecondsFromEpoch);
   }
 
@@ -179,11 +186,7 @@ class _TimeConverterWidgetState extends State<TimeConverterWidget> {
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: Center(
-            child: Text(
-                _hasError
-                    ? 'タイムゾーンの読み込みに失敗しました'
-                    : '地点がありません'
-            ),
+            child: Text(_hasError ? 'タイムゾーンの読み込みに失敗しました' : '地点がありません'),
           ),
         ),
       );
@@ -212,7 +215,8 @@ class _TimeConverterWidgetState extends State<TimeConverterWidget> {
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
                   itemCount: widget.names.length,
-                  separatorBuilder: (context, index) => const Divider(height: 1),
+                  separatorBuilder: (context, index) =>
+                      const Divider(height: 1),
                   itemBuilder: (context, index) {
                     final name = widget.names[index];
                     final tzLocation = _tzLocations[index];
@@ -221,20 +225,27 @@ class _TimeConverterWidgetState extends State<TimeConverterWidget> {
                       title: Text(
                         name,
                         style: TextStyle(
-                          fontWeight: index==0 ? FontWeight.bold : FontWeight.w500,
+                          fontWeight: index == 0
+                              ? FontWeight.bold
+                              : FontWeight.w500,
                         ),
                         overflow: TextOverflow.ellipsis, // 追加
                         maxLines: 1, // 追加
                       ),
                       subtitle: Text(
-                        timezoneText(tzLocation.timeZone(_millisecondFromEpoch)),
+                        timezoneText(
+                          tzLocation.timeZone(_millisecondFromEpoch),
+                        ),
                         style: Theme.of(context).textTheme.bodySmall,
                       ),
                       trailing: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           InkWell(
-                            onTap: () => _editTimeForLocation(_millisecondFromEpoch, tzLocation),
+                            onTap: () => _editTimeForLocation(
+                              _millisecondFromEpoch,
+                              tzLocation,
+                            ),
                             child: Container(
                               width: 180,
                               padding: const EdgeInsets.symmetric(
@@ -248,10 +259,14 @@ class _TimeConverterWidgetState extends State<TimeConverterWidget> {
                                 borderRadius: BorderRadius.circular(4),
                               ),
                               child: Text(
-                                DateFormat('yyyy-MM-dd HH:mm').format(tz.TZDateTime.fromMillisecondsSinceEpoch(tzLocation, _millisecondFromEpoch)),
-                                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                  fontWeight: FontWeight.bold,
+                                DateFormat('yyyy-MM-dd HH:mm').format(
+                                  tz.TZDateTime.fromMillisecondsSinceEpoch(
+                                    tzLocation,
+                                    _millisecondFromEpoch,
+                                  ),
                                 ),
+                                style: Theme.of(context).textTheme.bodyMedium
+                                    ?.copyWith(fontWeight: FontWeight.bold),
                                 textAlign: TextAlign.center,
                               ),
                             ),
@@ -259,7 +274,10 @@ class _TimeConverterWidgetState extends State<TimeConverterWidget> {
                           // カレンダーアイコン
                           IconButton(
                             icon: const Icon(Icons.calendar_today, size: 20),
-                            onPressed: () => _selectTimeForLocation(_millisecondFromEpoch, tzLocation),
+                            onPressed: () => _selectTimeForLocation(
+                              _millisecondFromEpoch,
+                              tzLocation,
+                            ),
                             tooltip: 'カレンダーで選択',
                             padding: EdgeInsets.zero,
                             constraints: const BoxConstraints(
@@ -277,13 +295,9 @@ class _TimeConverterWidgetState extends State<TimeConverterWidget> {
           ),
 
           // 無限スライダー（名前変更）
-          InfiniteSliderWidget(
-            onOffsetChanged: _onOffsetChanged,
-            height: 60,
-          ),
+          InfiniteSliderWidget(onOffsetChanged: _onOffsetChanged, height: 60),
         ],
       ),
     );
   }
 }
-

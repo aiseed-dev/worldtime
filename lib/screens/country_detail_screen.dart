@@ -200,7 +200,6 @@ class _CountryDetailScreenState extends State<CountryDetailScreen> {
   /// セクション2: コメント表示
   Widget _buildCommentsSection() {
     final countryComment = _countryData!['country_comment'].toString();
-    final timezones = _countryData!['timezones'] as List;
 
     return Padding(
       padding: const EdgeInsets.all(16),
@@ -246,7 +245,7 @@ class _CountryDetailScreenState extends State<CountryDetailScreen> {
     final timezones = _countryData!['timezones'] as List;
 
     // タイムゾーングループが1つしかない場合は表示しない
-    if (timezones.length <= 1 && timezones[0]['timezones'].length <= 1){
+    if (timezones.length <= 1 && timezones[0]['timezones'].length <= 1) {
       return const SizedBox.shrink();
     }
 

@@ -188,19 +188,6 @@ class _LocationSearchScreenState extends State<LocationSearchScreen> {
     return locations;
   }
 
-  /// セクション別にグループ化
-  Map<String, List<SearchedLocation>> _groupBySection() {
-    final Map<String, List<SearchedLocation>> grouped = {};
-    final locations = _sortedLocations;
-
-    for (final location in locations) {
-      final section = _getSectionKey(location);
-      grouped.putIfAbsent(section, () => []).add(location);
-    }
-
-    return grouped;
-  }
-
   /// ロケーションのセクションキーを取得
   String _getSectionKey(SearchedLocation location) {
     if (_displayLanguage == DisplayLanguage.japanese) {
@@ -521,7 +508,8 @@ class _LocationSearchScreenState extends State<LocationSearchScreen> {
                                         ),
                                       ),
                                     ],
-                                  ), trailing: Container(
+                                  ),
+                                  trailing: Container(
                                     margin: const EdgeInsets.only(right: 24),
                                     child: FavoriteButtonWidget(
                                       locationId: location.id,

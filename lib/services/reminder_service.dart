@@ -296,14 +296,6 @@ class ReminderService {
     }
   }
 
-  /// 通知をキャンセル（内部用）
-  Future<void> _cancelNotifications(int reminderId) async {
-    await _notificationService.cancelReminderNotifications(reminderId);
-    await _notificationService.cancelReminderNotifications(
-      reminderId + 1000000,
-    );
-  }
-
   /// イベント時刻通知の本文を作成
   String _buildEventNotificationBody(Reminder reminder) {
     final buffer = StringBuffer();

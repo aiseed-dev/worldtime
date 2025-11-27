@@ -95,7 +95,10 @@ class _AnalogClockWidgetState extends State<AnalogClockWidget>
           _currentTime = tz.TZDateTime.now(location);
         });
       }
-    } catch (e) {}
+    } catch (e) {
+      // タイムゾーンエラーを無視（UIは更新しない）
+      debugPrint('Error updating time for ${widget.timezone}: $e');
+    }
   }
 
   @override

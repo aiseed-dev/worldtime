@@ -1,9 +1,9 @@
 // lib/services/favorite_service.dart
+import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:convert';
 import '../models/favorite_data.dart';
 import '../services/location_service.dart';
-
 
 /// お気に入り管理サービス（メモリベース、同期処理）
 class FavoriteService {
@@ -47,7 +47,7 @@ class FavoriteService {
         });
         hasData = _favorites.isNotEmpty;
       } catch (e) {
-        print('Error loading favorites: $e');
+        debugPrint('Error loading favorites: $e');
       }
     }
 
@@ -70,15 +70,13 @@ class FavoriteService {
 
     for (final locationId in _defaultFavoriteIds) {
       try {
-        final locationData =
-        await locationService.getLocationData(locationId);
-        final favoriteData =
-        FavoriteData.fromLocationDataObject(locationData);
+        final locationData = await locationService.getLocationData(locationId);
+        final favoriteData = FavoriteData.fromLocationDataObject(locationData);
 
         _favorites[favoriteData.id] = favoriteData;
         _favoriteIds.add(favoriteData.id);
       } catch (e) {
-        print('Error loading default favorite $locationId: $e');
+        debugPrint('Error loading default favorite $locationId: $e');
       }
     }
     _save();
@@ -111,7 +109,6 @@ class FavoriteService {
   }
 
   List<String> get favoriteIds => _favoriteIds;
-
 
   /// お気に入り一覧（ユーザーが設定した順序）
   List<FavoriteData> get favorites {

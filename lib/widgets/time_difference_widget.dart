@@ -24,14 +24,14 @@ class TimeDifferenceWidget extends StatefulWidget {
   State<TimeDifferenceWidget> createState() => _TimeDifferenceWidgetState();
 }
 
-class _TimeDifferenceWidgetState extends State<TimeDifferenceWidget> with LifecycleObserverMixin {
+class _TimeDifferenceWidgetState extends State<TimeDifferenceWidget>
+    with LifecycleObserverMixin {
   Timer? _timer;
   String _dayDiffText = '';
   String _localTimezone = '';
   String _baseTimezone = '';
   String _locationID = '';
   String _baseLocationID = '';
-
 
   @override
   void initState() {
@@ -54,7 +54,8 @@ class _TimeDifferenceWidgetState extends State<TimeDifferenceWidget> with Lifecy
     _stopTimer();
 
     final now = DateTime.now();
-    final secondsUntilNext15Minute = 901 - (60 * (now.minute % 15) + now.second);
+    final secondsUntilNext15Minute =
+        901 - (60 * (now.minute % 15) + now.second);
     _timer = Timer(Duration(seconds: secondsUntilNext15Minute), () {
       if (mounted) {
         _updateTime();
@@ -74,13 +75,15 @@ class _TimeDifferenceWidgetState extends State<TimeDifferenceWidget> with Lifecy
     if (!mounted) return;
 
     try {
-      final newDayDiffText  = _getDiffText();
+      final newDayDiffText = _getDiffText();
       if (_dayDiffText != newDayDiffText) {
         setState(() {
           _dayDiffText = newDayDiffText;
         });
       }
     } catch (e) {
+      // タイムゾーンエラーを無視（UIは更新しない）
+      debugPrint('Error updating time difference: $e');
     }
   }
 
@@ -96,17 +99,15 @@ class _TimeDifferenceWidgetState extends State<TimeDifferenceWidget> with Lifecy
   }
 
   @override
-  void onAppInactive() {
-  }
+  void onAppInactive() {}
 
   @override
   void didUpdateWidget(TimeDifferenceWidget oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.localTimezone != oldWidget.localTimezone ||
-      widget.baseTimezone != oldWidget.baseTimezone ||
-      widget.locationID != oldWidget.locationID ||
-      widget.baseLocationID != oldWidget.baseLocationID
-    ) {
+        widget.baseTimezone != oldWidget.baseTimezone ||
+        widget.locationID != oldWidget.locationID ||
+        widget.baseLocationID != oldWidget.baseLocationID) {
       _localTimezone = widget.localTimezone;
       _baseTimezone = widget.baseTimezone;
       _locationID = widget.locationID;
@@ -118,7 +119,7 @@ class _TimeDifferenceWidgetState extends State<TimeDifferenceWidget> with Lifecy
   String _getDiffText() {
     final localLoc = tz.getLocation(_localTimezone);
     final localTime = tz.TZDateTime.now(localLoc);
-    if (_locationID == _baseLocationID){
+    if (_locationID == _baseLocationID) {
       return DateFormat('MM月dd日(E)', 'ja').format(localTime);
     }
     final baseLoc = tz.getLocation(_baseTimezone);
@@ -133,9 +134,7 @@ class _TimeDifferenceWidgetState extends State<TimeDifferenceWidget> with Lifecy
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     // ダークモードに応じた色設定
-    final textColor = isDark
-        ? Colors.white70
-        : Colors.black87;
+    final textColor = isDark ? Colors.white70 : Colors.black87;
 
     return Text(
       _dayDiffText,

@@ -104,7 +104,8 @@ class _DigitalClockWidgetState extends State<DigitalClockWidget>
         _currentTime = now;
       });
     } catch (e) {
-      print('error');
+      // タイムゾーンエラーを無視（UIは更新しない）
+      debugPrint('Error updating time for ${widget.timezone}: $e');
     }
   }
 

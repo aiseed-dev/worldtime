@@ -21,7 +21,6 @@ class _ReminderFormWidgetState extends State<ReminderFormWidget> {
   late TextEditingController _nameController;
   late TextEditingController _memoController;
   late int _selectedMillisFromEpoch;
-  late Set<int> _selectedNotifications;
 
   List<String> _favoriteNames = [];
   List<String> _favoriteTimezones = [];
