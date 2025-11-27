@@ -25,4 +25,16 @@ class SearchedLocation {
       countryNameEn: json['country_name_en'] ?? '',
     );
   }
+
+  /// SQLiteのMapから作成
+  factory SearchedLocation.fromMap(Map<String, dynamic> map) {
+    return SearchedLocation(
+      id: map['id'] as String,
+      name: map['name'] as String? ?? '',
+      countryCode: map['country_code'] as String? ?? '',
+      countryName: map['country_name'] as String? ?? '',
+      nameEn: map['name_en'] as String? ?? '',
+      countryNameEn: map['country_name_en'] as String? ?? '',
+    );
+  }
 }

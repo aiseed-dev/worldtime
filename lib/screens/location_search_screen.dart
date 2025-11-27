@@ -118,6 +118,7 @@ class _LocationSearchScreenState extends State<LocationSearchScreen> {
   @override
   void initState() {
     super.initState();
+    debugPrint('LocationSearchScreen initState 開始');
     _loadLocations();
     _searchController.addListener(_onSearchChanged);
   }
@@ -132,7 +133,9 @@ class _LocationSearchScreenState extends State<LocationSearchScreen> {
   /// 検索可能な地点を読み込む
   Future<void> _loadLocations() async {
     try {
+      debugPrint('_loadLocations 開始 (isLoading: $_isLoading)');
       final locations = await LocationService.instance.getSearchableLocations();
+      debugPrint('_loadLocations 取得完了: ${locations.length}件');
       if (!mounted) return;
       setState(() {
         _searchableLocations = locations;
@@ -469,6 +472,10 @@ class _LocationSearchScreenState extends State<LocationSearchScreen> {
                                     : location.name;
 
                                 return ListTile(
+                                  isThreeLine: true,
+                                  contentPadding: const EdgeInsets.symmetric(
+                                    horizontal: 16,
+                                  ),
                                   leading: GestureDetector(
                                     onTap: () => _navigateToCountryDetail(
                                       location.countryCode,
@@ -515,8 +522,11 @@ class _LocationSearchScreenState extends State<LocationSearchScreen> {
                                       ),
                                     ],
                                   ),
-                                  trailing: FavoriteButtonWidget(
-                                    locationId: location.id,
+                                  trailing: Container(
+                                    margin: const EdgeInsets.only(right: 24),
+                                    child: FavoriteButtonWidget(
+                                      locationId: location.id,
+                                    ),
                                   ),
                                   onTap: () async {
                                     final locationData = await LocationService

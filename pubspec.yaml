@@ -123,6 +123,7 @@ flutter:
   assets:
     - assets/icon/
     - assets/country/
+    - assets/databases/
     - assets/images/flags/
     - assets/locations/
     - assets/locations/Africa/

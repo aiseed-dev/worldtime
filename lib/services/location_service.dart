@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:flutter/services.dart';
 import '../models/location_data.dart';
 import '../models/searched_location.dart';
+import 'search_database_helper.dart';
 
 /// 地点データを管理するサービス（シングルトン）
 class LocationService {
@@ -46,14 +47,10 @@ class LocationService {
     }
   }
 
+  /// 検索可能な地点リストを取得（SQLiteから）
   Future<List<SearchedLocation>> getSearchableLocations() async {
     try {
-      final jsonString = await rootBundle.loadString('assets/locations/search.json');
-      final List<dynamic> jsonList = json.decode(jsonString);
-
-      return jsonList
-          .map((json) => SearchedLocation.fromJson(json as Map<String, dynamic>))
-          .toList();
+      return await SearchDatabaseHelper.instance.getAllLocations();
     } catch (e) {
       throw Exception('検索用地点リストの読み込みに失敗しました: $e');
     }
