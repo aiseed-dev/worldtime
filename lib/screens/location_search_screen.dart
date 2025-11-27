@@ -504,14 +504,6 @@ class _LocationSearchScreenState extends State<LocationSearchScreen> {
                                         CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        displayCountry,
-                                        style: TextStyle(
-                                          color: isDark
-                                              ? Colors.white70
-                                              : Colors.grey[600],
-                                        ),
-                                      ),
-                                      Text(
                                         secondaryName,
                                         style: TextStyle(
                                           color: isDark
@@ -520,9 +512,16 @@ class _LocationSearchScreenState extends State<LocationSearchScreen> {
                                           fontSize: 12,
                                         ),
                                       ),
+                                      Text(
+                                        displayCountry,
+                                        style: TextStyle(
+                                          color: isDark
+                                              ? Colors.white70
+                                              : Colors.grey[600],
+                                        ),
+                                      ),
                                     ],
-                                  ),
-                                  trailing: Container(
+                                  ), trailing: Container(
                                     margin: const EdgeInsets.only(right: 24),
                                     child: FavoriteButtonWidget(
                                       locationId: location.id,

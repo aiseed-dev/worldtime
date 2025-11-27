@@ -9,27 +9,8 @@ class LocationService {
   LocationService._();
   static final LocationService instance = LocationService._();
 
-  /// キャッシュ: id -> LocationData
-  final Map<String, LocationData> _cache = {};
-
-  /// 地点データを取得（キャッシュ優先）
+  /// 地点データを取得
   Future<LocationData> getLocationData(String id) async {
-    // キャッシュにあればそれを返す
-    if (_cache.containsKey(id)) {
-      return _cache[id]!;
-    }
-
-    // キャッシュになければファイルから読み込み
-    final location = await _loadLocationFromFile(id);
-
-    // キャッシュに保存
-    _cache[id] = location;
-
-    return location;
-  }
-
-  /// ファイルから地点データを読み込む
-  Future<LocationData> _loadLocationFromFile(String id) async {
     try {
       // assets/locations/Asia/Tokyo.json のようなパスを生成
       final path = 'assets/locations/$id.json';
@@ -55,17 +36,4 @@ class LocationService {
       throw Exception('検索用地点リストの読み込みに失敗しました: $e');
     }
   }
-
-  /// キャッシュをクリア
-  void clearCache() {
-    _cache.clear();
-  }
-
-  /// 特定の地点をキャッシュから削除
-  void removeCacheById(String id) {
-    _cache.remove(id);
-  }
-
-  /// キャッシュされている地点数を取得
-  int get cacheSize => _cache.length;
 }

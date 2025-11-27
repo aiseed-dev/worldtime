@@ -6,7 +6,7 @@ import 'package:intl/intl.dart';
 tz.TZDateTime? getCurrentTimeInTimezone(String timezone) {
   try {
     final tzLocation = tz.getLocation(timezone);
-      return tz.TZDateTime.now(tzLocation);
+    return tz.TZDateTime.now(tzLocation);
   } catch (e) {
     return null;
   }
@@ -21,7 +21,10 @@ String getDateString(DateTime dateTime) {
 String? getTimezoneName(String timezone, int millisecondsSinceEpoch) {
   try {
     final tzLocation = tz.getLocation(timezone);
-    return tzLocation.lookupTimeZone(millisecondsSinceEpoch).timeZone.abbreviation;
+    return tzLocation
+        .lookupTimeZone(millisecondsSinceEpoch)
+        .timeZone
+        .abbreviation;
   } catch (e) {
     return null;
   }
@@ -31,7 +34,10 @@ String? getTimezoneName(String timezone, int millisecondsSinceEpoch) {
 String getUtcOffsetString(String timezone, int millisecondsSinceEpoch) {
   try {
     final tzLocation = tz.getLocation(timezone);
-    final offset = tzLocation.lookupTimeZone(millisecondsSinceEpoch).timeZone.offset;
+    final offset = tzLocation
+        .lookupTimeZone(millisecondsSinceEpoch)
+        .timeZone
+        .offset;
     final utcHours = offset / (1000 * 3600);
     return 'UTC ${utcHours >= 0 ? '+' : ''}${utcHours.toStringAsFixed(0)}';
   } catch (e) {
@@ -47,7 +53,7 @@ String formatOffset(int offset) {
   final sign = offset.isNegative ? '-' : '+';
   final absoluteOffset = offset.abs() ~/ (60 * 1000);
   final hours = absoluteOffset ~/ 60;
-  final minutes = absoluteOffset % 60 ;
+  final minutes = absoluteOffset % 60;
 
   return (minutes == 0)
       ? '$sign${hours.toString().padLeft(2, '0')}'
@@ -59,7 +65,7 @@ String timezoneText(tz.TimeZone timezone) {
 }
 
 String utcOffsetText(String abbr, int offset) {
-  if(abbr.startsWith('+') || abbr.startsWith('-')) {
+  if (abbr.startsWith('+') || abbr.startsWith('-')) {
     return 'UTC$abbr';
   }
   return '$abbr UTC${formatOffset(offset)}';
@@ -71,7 +77,7 @@ bool hasTimeChange(String timezone) {
     final tzLocation = tz.getLocation(timezone);
     final tzInstant = tzLocation.lookupTimeZone(millisecondsSinceEpoch);
     return tzInstant.end < millisecondsSinceEpoch + 365 * 24 * 60 * 60 * 1000;
-  }catch (e) {
+  } catch (e) {
     return false;
   }
 }
@@ -80,7 +86,9 @@ bool hasTimeChange(String timezone) {
 TimezoneDisplayInfo getTimezoneDisplayInfo(String timezone) {
   try {
     final tzLocation = tz.getLocation(timezone);
-    final tzInstant = tzLocation.lookupTimeZone(DateTime.now().millisecondsSinceEpoch);
+    final tzInstant = tzLocation.lookupTimeZone(
+      DateTime.now().millisecondsSinceEpoch,
+    );
     final timeZone = tzInstant.timeZone;
     final offset = timeZone.offset;
     final abbr = timeZone.abbreviation;
@@ -92,7 +100,8 @@ TimezoneDisplayInfo getTimezoneDisplayInfo(String timezone) {
     if (isDst) {
       hasDst = true;
     } else {
-      if (end < DateTime.now().millisecondsSinceEpoch + 365 * 24 * 60 * 60 * 1000) {
+      if (end <
+          DateTime.now().millisecondsSinceEpoch + 365 * 24 * 60 * 60 * 1000) {
         final nextTzInstant = tzLocation.lookupTimeZone(end);
         hasDst = nextTzInstant.timeZone.isDst;
       }
@@ -115,12 +124,12 @@ TimezoneDisplayInfo getTimezoneDisplayInfo(String timezone) {
 }
 
 String? getTimeDifferenceString(
-    String timezoneName,
-    String locationName,
-    String? baseTimezoneName,
-    String? baseLocationName,
-    int millisecondsSinceEpoch,
-    ) {
+  String timezoneName,
+  String locationName,
+  String? baseTimezoneName,
+  String? baseLocationName,
+  int millisecondsSinceEpoch,
+) {
   if (baseTimezoneName == null || baseLocationName == null) {
     return null;
   }
@@ -129,10 +138,12 @@ String? getTimeDifferenceString(
     final tzLocation = tz.getLocation(timezoneName);
     final timeZone = tzLocation.lookupTimeZone(millisecondsSinceEpoch).timeZone;
     final tzBaseLocation = tz.getLocation(baseTimezoneName);
-    final baseTimeZone = tzBaseLocation.lookupTimeZone(millisecondsSinceEpoch).timeZone;
+    final baseTimeZone = tzBaseLocation
+        .lookupTimeZone(millisecondsSinceEpoch)
+        .timeZone;
 
     final differ = timeZone.offset - baseTimeZone.offset;
-    final isAhead = differ > 0 ;
+    final isAhead = differ > 0;
     final absDiffer = differ.abs();
     final diffHours = absDiffer ~/ (1000 * 3600);
     final diffMinutes = (absDiffer % (1000 * 3600)) ~/ (1000 * 60);
@@ -152,10 +163,12 @@ String? getTimeDifferenceString(
     }
 
     return '現在の$baseLocationNameと$locationNameとの時差は、$timeDiffです。'
-        '$baseLocationNameの方が、$timeDiff${isAhead ? '遅れて' : '進んで'}います。';  } catch (e) {
-    return null;  // またはエラーメッセージ
+        '$baseLocationNameの方が、$timeDiff${isAhead ? '遅れて' : '進んで'}います。';
+  } catch (e) {
+    return null; // またはエラーメッセージ
   }
 }
+
 /// タイムゾーン表示情報
 class TimezoneDisplayInfo {
   final String utcOffsetText;
@@ -190,9 +203,7 @@ String formatOffsetJA(Duration offsetDifference) {
   // % 60 を使って、時間に含まれない残りの分だけを取り出す
   final minutes = absoluteDifference.inMinutes % 60;
 
-  return (minutes == 0)
-      ? '$sign$hours時間'
-      : '$sign$hours時間$minutes分';
+  return (minutes == 0) ? '$sign$hours時間' : '$sign$hours時間$minutes分';
 }
 
 String getDayDiffText(int dayDiff) {
@@ -207,8 +218,7 @@ String getDayDiffText(int dayDiff) {
   }
 }
 
-
-/// タイムゾーンの全遷移データをTSV形式で取得（2050年まで）
+/// タイムゾーンの全遷移データをTSV形式で取得（2037年まで）
 String getAllTimezoneTransitionsAsTsv(String timezone) {
   try {
     final location = tz.getLocation(timezone);
@@ -217,11 +227,14 @@ String getAllTimezoneTransitionsAsTsv(String timezone) {
     // TSVヘッダー
     buffer.writeln('開始日時\t終了日時\t略称\tUTCオフセット\tサマータイム');
 
-    // 2050年12月31日 23:59:59のミリ秒
-    final endOf2050 = DateTime(2050, 12, 31, 23, 59, 59).millisecondsSinceEpoch;
+    // 2037年12月31日 23:59:59のミリ秒
+    // Note: timezoneパッケージのデータは2037年頃まで
+    final endOf2037 = DateTime(2037, 12, 31, 23, 59, 59).millisecondsSinceEpoch;
 
-    // 最初の遷移を取得（Unix epoch: 1970-01-01から）
-    var currentInstant = location.lookupTimeZone(tz.TZDateTime.minMillisecondsSinceEpoch + 24*3600*1000);
+    // 最初の遷移を取得
+    var currentInstant = location.lookupTimeZone(
+      tz.TZDateTime.minMillisecondsSinceEpoch + 24 * 3600 * 1000,
+    );
     var processedStarts = <int>{};
 
     while (true) {
@@ -233,8 +246,8 @@ String getAllTimezoneTransitionsAsTsv(String timezone) {
         break;
       }
 
-      // 2050年を超えたら終了
-      if (start > endOf2050) {
+      // 2037年を超えたら、そのデータは出力せずに終了
+      if (start > endOf2037) {
         break;
       }
 
@@ -242,12 +255,14 @@ String getAllTimezoneTransitionsAsTsv(String timezone) {
       late String startStr;
       if (start == tz.TZDateTime.minMillisecondsSinceEpoch) {
         startStr = '';
-      }else {
+      } else {
         final startTime = tz.TZDateTime.fromMillisecondsSinceEpoch(
-            location, start);
+          location,
+          start,
+        );
         startStr = _formatDateTimeForTsv(startTime);
       }
-      final endTime = end < endOf2050 + 365*24*60*60*1000
+      final endTime = end < endOf2037 + 365 * 24 * 60 * 60 * 1000
           ? tz.TZDateTime.fromMillisecondsSinceEpoch(location, end - 1000)
           : null;
 
@@ -255,12 +270,12 @@ String getAllTimezoneTransitionsAsTsv(String timezone) {
 
       final abbr = currentInstant.timeZone.abbreviation;
       final offset = formatOffset(currentInstant.timeZone.offset);
-      final isDst = currentInstant.timeZone.isDst ? 'はい' : 'いいえ';
+      final isDst = currentInstant.timeZone.isDst ? 'true' : 'false';
 
       buffer.writeln('$startStr\t$endStr\t$abbr\tUTC$offset\t$isDst');
 
       // 次の遷移へ
-      if (end > endOf2050) {
+      if (end > endOf2037) {
         break;
       }
 
@@ -280,13 +295,9 @@ String getAllTimezoneTransitionsAsTsv(String timezone) {
   }
 }
 
-/// 日時をTSV用にフォーマット（yyyy-MM-dd E HH:mm:ss）
+/// 日時をTSV用にフォーマット（ISO 8601形式: yyyy-MM-ddTHH:mm:ss）
 String _formatDateTimeForTsv(tz.TZDateTime dateTime) {
-  final datePart = DateFormat('yyyy-MM-dd').format(dateTime);
-  final weekday = DateFormat('E', 'ja').format(dateTime);
-  final timePart = DateFormat('HH:mm:ss').format(dateTime);
-
-  return '$datePart $weekday $timePart';
+  return DateFormat('yyyy-MM-ddTHH:mm:ss').format(dateTime);
 }
 
 /// タイムゾーンの遷移データを取得（1年前から3年後まで）

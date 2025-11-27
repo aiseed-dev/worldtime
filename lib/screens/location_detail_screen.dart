@@ -229,11 +229,15 @@ class _TimeTableTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // UTCを追加したリストを作成
+    final namesPlusUTC = [...names, 'UTC'];
+    final timezonesPlusUTC = [...timezones, 'UTC'];
+
     return SingleChildScrollView(
       child: Column(
         children: [
           const SizedBox(height: 8),
-          TimeTableWidget(names: names, timezones: timezones),
+          TimeTableWidget(names: namesPlusUTC, timezones: timezonesPlusUTC),
           const SizedBox(height: 24),
         ],
       ),

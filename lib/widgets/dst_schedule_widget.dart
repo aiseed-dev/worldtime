@@ -3,16 +3,13 @@ import 'package:intl/intl.dart';
 import 'package:timezone/timezone.dart' as tz;
 import 'package:flutter/services.dart';
 import '../theme/app_theme.dart';
-import '../utils/timezone_utils.dart';  // ← 追加
+import '../utils/timezone_utils.dart'; // ← 追加
 
 /// サマータイム&タイムゾーン情報表示
 class DstScheduleWidget extends StatelessWidget {
   final String timezone;
 
-  const DstScheduleWidget({
-    super.key,
-    required this.timezone,
-  });
+  const DstScheduleWidget({super.key, required this.timezone});
 
   @override
   Widget build(BuildContext context) {
@@ -46,7 +43,8 @@ class DstScheduleWidget extends StatelessWidget {
                     ),
                     IconButton(
                       icon: const Icon(Icons.copy),
-                      tooltip: '全データをTSV形式でコピー（2050年まで）',
+                      tooltip:
+                          'IANAが管理するtz databaseの2037年までのタイムゾーン遷移をTSV形式でコピー',
                       onPressed: () => _copyAllDataToClipboard(context),
                     ),
                   ],
@@ -89,7 +87,7 @@ class DstScheduleWidget extends StatelessWidget {
                   ),
                   IconButton(
                     icon: const Icon(Icons.copy),
-                    tooltip: '全データをTSV形式でコピー（2050年まで）',
+                    tooltip: 'IANAが管理するtz databaseの2037年までのタイムゾーン遷移をTSV形式でコピー',
                     onPressed: () => _copyAllDataToClipboard(context),
                   ),
                 ],
@@ -108,7 +106,13 @@ class DstScheduleWidget extends StatelessWidget {
                   // 現在時刻がこのタイムゾーンに含まれるかチェック
                   final isCurrent = start <= now && now < end;
 
-                  return _buildTimezoneItem(tzData, location, context, isDark, isCurrent);
+                  return _buildTimezoneItem(
+                    tzData,
+                    location,
+                    context,
+                    isDark,
+                    isCurrent,
+                  );
                 },
               ),
             ],
@@ -134,7 +138,7 @@ class DstScheduleWidget extends StatelessWidget {
         );
       }
 
-      // 全データを取得（2050年まで）
+      // 全データを取得（2037年まで）
       final tsvData = getAllTimezoneTransitionsAsTsv(timezone);
 
       // クリップボードにコピー
@@ -147,7 +151,7 @@ class DstScheduleWidget extends StatelessWidget {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('$lineCount件のデータをコピーしました（2050年まで）'),
+            content: Text('$lineCount件のデータをコピーしました（2037年まで）'),
             duration: const Duration(seconds: 2),
             behavior: SnackBarBehavior.floating,
           ),
@@ -169,12 +173,12 @@ class DstScheduleWidget extends StatelessWidget {
 
   /// タイムゾーン項目を構築（3列表示）
   Widget _buildTimezoneItem(
-      Map<String, dynamic> tzData,
-      tz.Location location,
-      BuildContext context,
-      bool isDark,
-      bool isCurrent,
-      ) {
+    Map<String, dynamic> tzData,
+    tz.Location location,
+    BuildContext context,
+    bool isDark,
+    bool isCurrent,
+  ) {
     final instant = tzData['instant'] as tz.TzInstant;
     final start = tzData['start'] as int?;
     final end = tzData['end'] as int?;
@@ -198,7 +202,9 @@ class DstScheduleWidget extends StatelessWidget {
 
     return Container(
       color: isCurrent
-          ? (isDark ? AppTheme.detailScreenDarkBg : AppTheme.detailScreenLightBg)
+          ? (isDark
+                ? AppTheme.detailScreenDarkBg
+                : AppTheme.detailScreenLightBg)
           : null,
       child: ListTile(
         contentPadding: EdgeInsets.zero,
@@ -235,10 +241,7 @@ class DstScheduleWidget extends StatelessWidget {
             SizedBox(
               width: 24,
               child: isDst
-                  ? Text(
-                '☀️',
-                style: TextStyle(fontSize: 16, color: sunColor),
-              )
+                  ? Text('☀️', style: TextStyle(fontSize: 16, color: sunColor))
                   : null,
             ),
           ],
@@ -247,13 +250,13 @@ class DstScheduleWidget extends StatelessWidget {
     );
   }
 
-  /// 日時をフォーマット（yyyy-MM-dd 月 HH:mm:ss）
+  /// 日時をフォーマット（yyyy-MM-dd (E) HH:mm:ss）
   String _formatDateTime(tz.TZDateTime dateTime) {
     final datePart = DateFormat('yyyy-MM-dd').format(dateTime);
     final weekday = DateFormat('E', 'ja').format(dateTime);
     final timePart = DateFormat('HH:mm:ss').format(dateTime);
 
-    return '$datePart $weekday $timePart';
+    return '$datePart ($weekday) $timePart';
   }
 
   /// オフセットをフォーマット（+09:00形式）
