@@ -111,14 +111,12 @@ TimezoneDisplayInfo getTimezoneDisplayInfo(String timezone) {
       utcOffsetText: utcOffsetText(abbr, offset),
       hasDst: hasDst,
       isDst: isDst,
-      emoji: hasDst ? (isDst ? '☀️' : '❄️') : null,
     );
   } catch (e) {
     return TimezoneDisplayInfo(
       utcOffsetText: 'Error',
       hasDst: false,
       isDst: false,
-      emoji: null,
     );
   }
 }
@@ -174,13 +172,11 @@ class TimezoneDisplayInfo {
   final String utcOffsetText;
   final bool hasDst;
   final bool isDst;
-  final String? emoji;
 
   TimezoneDisplayInfo({
     required this.utcOffsetText,
     required this.hasDst,
     required this.isDst,
-    required this.emoji,
   });
 }
 

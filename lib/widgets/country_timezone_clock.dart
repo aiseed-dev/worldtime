@@ -112,9 +112,14 @@ class _CountryTimezoneClockState extends State<CountryTimezoneClock> {
                         // サマータイムアイコン
                         if (widget.hasDst) ...[
                           const SizedBox(width: 6),
-                          Text(
-                            widget.isDst ? '☀️' : '❄️',
-                            style: const TextStyle(fontSize: 14),
+                          Icon(
+                            Icons.wb_sunny,
+                            size: 16,
+                            color: widget.isDst
+                                ? (isDark
+                                      ? Colors.amber[300]
+                                      : Colors.orange[700])
+                                : Colors.grey,
                           ),
                         ],
                       ],

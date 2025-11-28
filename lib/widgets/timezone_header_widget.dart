@@ -135,9 +135,6 @@ class _TimezoneHeaderWidgetState extends State<TimezoneHeaderWidget>
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final textColor = isDark ? Colors.white70 : Colors.black87;
-    final emojiColor = _timezoneInfo?.isDst == true
-        ? (isDark ? Colors.orangeAccent : Colors.orange)
-        : (isDark ? Colors.lightBlueAccent : Colors.blue);
 
     return Container(
       color: isDark
@@ -192,22 +189,23 @@ class _TimezoneHeaderWidgetState extends State<TimezoneHeaderWidget>
                           ),
                           const SizedBox(width: 6),
                           // サマータイム表示
-                          if (_timezoneInfo!.hasDst &&
-                              _timezoneInfo!.emoji != null)
-                            Text(
-                              _timezoneInfo!.emoji!,
-                              style: TextStyle(
-                                fontSize: 16,
-                                color: emojiColor,
-                                shadows: [
-                                  Shadow(
-                                    color: isDark
-                                        ? Colors.black.withOpacity(0.5)
-                                        : Colors.white.withOpacity(0.5),
-                                    blurRadius: 2,
-                                  ),
-                                ],
-                              ),
+                          if (_timezoneInfo!.hasDst)
+                            Icon(
+                              Icons.wb_sunny,
+                              size: 18,
+                              color: _timezoneInfo!.isDst
+                                  ? (isDark
+                                        ? Colors.amber[300]
+                                        : Colors.orange[700])
+                                  : Colors.grey,
+                              shadows: [
+                                Shadow(
+                                  color: isDark
+                                      ? Colors.black.withOpacity(0.5)
+                                      : Colors.white.withOpacity(0.5),
+                                  blurRadius: 2,
+                                ),
+                              ],
                             ),
                         ],
                       ),

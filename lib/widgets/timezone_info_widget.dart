@@ -7,16 +7,14 @@ import '../utils/timezone_utils.dart';
 class TimezoneInfoWidget extends StatefulWidget {
   final String timezone;
 
-  const TimezoneInfoWidget({
-    super.key,
-    required this.timezone,
-  });
+  const TimezoneInfoWidget({super.key, required this.timezone});
 
   @override
   State<TimezoneInfoWidget> createState() => _TimezoneInfoWidgetState();
 }
 
-class _TimezoneInfoWidgetState extends State<TimezoneInfoWidget> with LifecycleObserverMixin {
+class _TimezoneInfoWidgetState extends State<TimezoneInfoWidget>
+    with LifecycleObserverMixin {
   Timer? _timer;
   String _utcOffsetText = '';
   bool _hasTimeChange = false;
@@ -24,8 +22,6 @@ class _TimezoneInfoWidgetState extends State<TimezoneInfoWidget> with LifecycleO
   bool _hasDst = false;
   String? _emoji;
   String _timezone = "";
-
-
 
   @override
   void initState() {
@@ -40,7 +36,7 @@ class _TimezoneInfoWidgetState extends State<TimezoneInfoWidget> with LifecycleO
 
   @override
   void dispose() {
-    if (_hasTimeChange){
+    if (_hasTimeChange) {
       _stopTimer();
     }
     super.dispose();
@@ -50,7 +46,8 @@ class _TimezoneInfoWidgetState extends State<TimezoneInfoWidget> with LifecycleO
     _timer?.cancel();
 
     final now = DateTime.now();
-    final secondsUntilNext15Minute = 901 - (60 * (now.minute % 15) + now.second);
+    final secondsUntilNext15Minute =
+        901 - (60 * (now.minute % 15) + now.second);
     _timer = Timer(Duration(seconds: secondsUntilNext15Minute), () {
       if (mounted) {
         _updateTime();
@@ -71,14 +68,11 @@ class _TimezoneInfoWidgetState extends State<TimezoneInfoWidget> with LifecycleO
 
     final newTimezoneInfo = getTimezoneDisplayInfo(_timezone);
     // 文字列が変わった場合のみsetState
-    if (
-      _utcOffsetText != newTimezoneInfo.utcOffsetText ||
-      _emoji != newTimezoneInfo.emoji ||
-      _hasDst != newTimezoneInfo.hasDst ||
-      _isDst != newTimezoneInfo.isDst) {
+    if (_utcOffsetText != newTimezoneInfo.utcOffsetText ||
+        _hasDst != newTimezoneInfo.hasDst ||
+        _isDst != newTimezoneInfo.isDst) {
       setState(() {
         _utcOffsetText = newTimezoneInfo.utcOffsetText;
-        _emoji = newTimezoneInfo.emoji;
         _hasDst = newTimezoneInfo.hasDst;
         _isDst = newTimezoneInfo.isDst;
       });
@@ -101,8 +95,7 @@ class _TimezoneInfoWidgetState extends State<TimezoneInfoWidget> with LifecycleO
   }
 
   @override
-  void onAppInactive() {
-  }
+  void onAppInactive() {}
 
   @override
   void didUpdateWidget(TimezoneInfoWidget oldWidget) {
@@ -119,13 +112,7 @@ class _TimezoneInfoWidgetState extends State<TimezoneInfoWidget> with LifecycleO
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     // ダークモードに応じた色設定
-    final textColor = isDark
-        ? Colors.white70
-        : Colors.black87;
-
-    final emojiColor = _isDst
-        ? (isDark ? Colors.orangeAccent : Colors.orange)
-        : (isDark ? Colors.lightBlueAccent : Colors.blue);
+    final textColor = isDark ? Colors.white70 : Colors.black87;
 
     return Row(
       children: [
@@ -141,20 +128,20 @@ class _TimezoneInfoWidgetState extends State<TimezoneInfoWidget> with LifecycleO
         const SizedBox(width: 6),
         // サマータイム表示
         if (_hasDst)
-          Text(
-            _emoji??'',
-            style: TextStyle(
-              fontSize: 16,
-              color: emojiColor,
-              shadows: [
-                Shadow(
-                  color: isDark
-                      ? Colors.black.withOpacity(0.5)
-                      : Colors.white.withOpacity(0.5),
-                  blurRadius: 2,
-                )
-              ],
-            ),
+          Icon(
+            Icons.wb_sunny,
+            size: 18,
+            color: _isDst
+                ? (isDark ? Colors.amber[300] : Colors.orange[700])
+                : Colors.grey,
+            shadows: [
+              Shadow(
+                color: isDark
+                    ? Colors.black.withOpacity(0.5)
+                    : Colors.white.withOpacity(0.5),
+                blurRadius: 2,
+              ),
+            ],
           ),
       ],
     );
