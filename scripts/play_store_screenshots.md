@@ -150,7 +150,7 @@ python scripts/add_screenshot_frame.py screenshots/05_country_timezones.png outp
   --title "国別タイムゾーン" \
   --description "複数のタイムゾーンを持つ国も一覧表示"
 
-# 6. 国別詳細画面
+# 6. 国別詳細画面 - アメリカ
 python scripts/add_screenshot_frame.py screenshots/06_country_detail.png output/06_country_detail_framed.png \
   --preset google-play \
   --title "国の詳細情報" \
