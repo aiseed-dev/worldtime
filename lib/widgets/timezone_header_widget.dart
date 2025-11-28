@@ -5,7 +5,6 @@ import 'package:intl/intl.dart';
 import 'package:flutter/material.dart';
 import '../models/favorite_data.dart';
 import '../mixins/lifecycle_observer_mixin.dart';
-import '../theme/app_theme.dart';
 import '../utils/timezone_utils.dart';
 import 'digital_clock_widget.dart';
 import 'analog_clock_widget.dart';
@@ -136,151 +135,153 @@ class _TimezoneHeaderWidgetState extends State<TimezoneHeaderWidget>
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final textColor = isDark ? Colors.white70 : Colors.black87;
 
-    return Container(
-      color: isDark
-          ? AppTheme.detailScreenDarkBg
-          : AppTheme.detailScreenLightBg,
-      padding: const EdgeInsets.all(24),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // 上側：時刻情報と時計
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // 左側
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // 日付
-                    Text(
-                      _dateString,
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                        color: isDark ? Color(0xFFE8E3F5) : Color(0xFF1A202C),
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    // 時刻（DigitalClockWidget）
-                    DigitalClockWidget(
-                      timezone: widget.location.timezone,
-                      textStyle: TextStyle(
-                        fontSize: 32,
-                        fontWeight: FontWeight.bold,
-                        color: isDark ? Color(0xFFE8E3F5) : Color(0xFF1A202C),
-                      ),
-                      dateFormat: DateFormat('HH:mm:ss'),
-                    ),
-                    const SizedBox(height: 8),
-                    // DSTインジケーター
-                    if (_timezoneInfo != null)
-                      Row(
-                        children: [
-                          // UTCオフセット
-                          Text(
-                            _timezoneInfo!.utcOffsetText,
-                            style: TextStyle(
-                              color: textColor,
-                              fontSize: 14,
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                          const SizedBox(width: 6),
-                          // サマータイム表示
-                          if (_timezoneInfo!.hasDst)
-                            Icon(
-                              Icons.wb_sunny,
-                              size: 18,
-                              color: _timezoneInfo!.isDst
-                                  ? (isDark
-                                        ? Colors.amber[300]
-                                        : Colors.orange[700])
-                                  : Colors.grey,
-                              shadows: [
-                                Shadow(
-                                  color: isDark
-                                      ? Colors.black.withOpacity(0.5)
-                                      : Colors.white.withOpacity(0.5),
-                                  blurRadius: 2,
-                                ),
-                              ],
-                            ),
-                        ],
-                      ),
-                    // nameEn
-                    if (widget.location.nameEn != null) ...[
-                      const SizedBox(height: 8),
+    return Card(
+      margin: const EdgeInsets.all(16),
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // 上側：時刻情報と時計
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // 左側
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // 日付
                       Text(
-                        widget.location.nameEn!,
+                        _dateString,
                         style: TextStyle(
-                          fontSize: 20,
+                          fontSize: 16,
                           fontWeight: FontWeight.bold,
-                          color: isDark ? Color(0xFFD1CDE0) : Color(0xFF4A5568),
+                          color: isDark ? Color(0xFFE8E3F5) : Color(0xFF1A202C),
                         ),
                       ),
+                      const SizedBox(height: 4),
+                      // 時刻（DigitalClockWidget）
+                      DigitalClockWidget(
+                        timezone: widget.location.timezone,
+                        textStyle: TextStyle(
+                          fontSize: 32,
+                          fontWeight: FontWeight.bold,
+                          color: isDark ? Color(0xFFE8E3F5) : Color(0xFF1A202C),
+                        ),
+                        dateFormat: DateFormat('HH:mm:ss'),
+                      ),
+                      const SizedBox(height: 8),
+                      // DSTインジケーター
+                      if (_timezoneInfo != null)
+                        Row(
+                          children: [
+                            // UTCオフセット
+                            Text(
+                              _timezoneInfo!.utcOffsetText,
+                              style: TextStyle(
+                                color: textColor,
+                                fontSize: 14,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                            const SizedBox(width: 6),
+                            // サマータイム表示
+                            if (_timezoneInfo!.hasDst)
+                              Icon(
+                                Icons.wb_sunny,
+                                size: 18,
+                                color: _timezoneInfo!.isDst
+                                    ? (isDark
+                                          ? Colors.amber[300]
+                                          : Colors.orange[700])
+                                    : Colors.grey,
+                                shadows: [
+                                  Shadow(
+                                    color: isDark
+                                        ? Colors.black.withOpacity(0.5)
+                                        : Colors.white.withOpacity(0.5),
+                                    blurRadius: 2,
+                                  ),
+                                ],
+                              ),
+                          ],
+                        ),
+                      // nameEn
+                      if (widget.location.nameEn != null) ...[
+                        const SizedBox(height: 8),
+                        Text(
+                          widget.location.nameEn!,
+                          style: TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
+                            color: isDark
+                                ? Color(0xFFD1CDE0)
+                                : Color(0xFF4A5568),
+                          ),
+                        ),
+                      ],
                     ],
-                  ],
+                  ),
                 ),
-              ),
-              const SizedBox(width: 16),
-              // 右側：アナログ時計（詳細画面では秒針を常に表示）
-              AnalogClockWidget(
-                timezone: widget.location.timezone,
-                size: 150,
-                forceShowSeconds: true,
-              ),
-            ],
-          ),
-          const SizedBox(height: 24),
-          // 下側：詳細情報
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // UTC差
-              Text(
-                '協定世界時との時差: $_utcOffsetString',
-                style: TextStyle(
-                  fontSize: 14,
-                  color: isDark ? Color(0xFFE8E3F5) : Color(0xFF1A202C),
+                const SizedBox(width: 16),
+                // 右側：アナログ時計（詳細画面では秒針を常に表示）
+                AnalogClockWidget(
+                  timezone: widget.location.timezone,
+                  size: 150,
+                  forceShowSeconds: true,
                 ),
-              ),
-              // 基準地点との時差
-              if (_timeDifferenceString != null) ...[
-                const SizedBox(height: 8),
+              ],
+            ),
+            const SizedBox(height: 24),
+            // 下側：詳細情報
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // UTC差
                 Text(
-                  _timeDifferenceString!,
+                  '協定世界時との時差: $_utcOffsetString',
                   style: TextStyle(
                     fontSize: 14,
                     color: isDark ? Color(0xFFE8E3F5) : Color(0xFF1A202C),
                   ),
                 ),
-              ],
-              if (widget.location.timezone == widget.baseLocation?.timezone &&
-                  (Platform.isWindows ||
-                      Platform.isMacOS ||
-                      Platform.isLinux)) ...[
-                // 基準地点の場合：NTPチェックボタン
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 16.0),
-                  child: OutlinedButton.icon(
-                    onPressed: () =>
-                        showNtpCheckDialog(context, widget.location.timezone),
-                    icon: const Icon(Icons.access_time, size: 20),
-                    label: const Text('時計の精度を確認'),
-                    style: OutlinedButton.styleFrom(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 16,
-                        vertical: 8,
+                // 基準地点との時差
+                if (_timeDifferenceString != null) ...[
+                  const SizedBox(height: 8),
+                  Text(
+                    _timeDifferenceString!,
+                    style: TextStyle(
+                      fontSize: 14,
+                      color: isDark ? Color(0xFFE8E3F5) : Color(0xFF1A202C),
+                    ),
+                  ),
+                ],
+                if (widget.location.timezone == widget.baseLocation?.timezone &&
+                    (Platform.isWindows ||
+                        Platform.isMacOS ||
+                        Platform.isLinux)) ...[
+                  // 基準地点の場合：NTPチェックボタン
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 16.0),
+                    child: OutlinedButton.icon(
+                      onPressed: () =>
+                          showNtpCheckDialog(context, widget.location.timezone),
+                      icon: const Icon(Icons.access_time, size: 20),
+                      label: const Text('時計の精度を確認'),
+                      style: OutlinedButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 16,
+                          vertical: 8,
+                        ),
                       ),
                     ),
                   ),
-                ),
+                ],
               ],
-            ],
-          ),
-        ],
+            ),
+          ],
+        ),
       ),
     );
   }
