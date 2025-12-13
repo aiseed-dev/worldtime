@@ -24,6 +24,10 @@ class AppTheme {
   static const Color timeTableDaytimeBgLight = Color(0xFFE6FFFA);  // 薄い青緑
   static const Color timeTableDaytimeBgDark = Color(0xFF234E52);   // 暗い青緑
 
+  // 深夜時間（isNighttime）の背景色
+  static const Color timeTableNighttimeBgLight = Color(0xFFE9D8FD);  // 薄い紫
+  static const Color timeTableNighttimeBgDark = Color(0xFF44337A);   // 暗い紫
+
   // 罫線の色
   static const Color timeTableBorderLight = Color(0xFFE2E8F0);
   static const Color timeTableBorderDark = Color(0xFF4A5568);

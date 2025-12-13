@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import '../models/favorite_data.dart';
 import '../services/favorite_service.dart';
+import '../utils/text_scale_utils.dart';
 
 /// お気に入り編集画面
 class EditFavoritesScreen extends StatefulWidget {
@@ -112,8 +113,9 @@ class _EditFavoritesScreenState extends State<EditFavoritesScreen> {
 
           return Card(
             key: ValueKey(favorite.id),
-            margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+            margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
             child: ListTile(
+              contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
               leading: ReorderableDragStartListener(
                 index: index,
                 child: const Icon(
@@ -121,31 +123,37 @@ class _EditFavoritesScreenState extends State<EditFavoritesScreen> {
                   size: 32.0,
                 ),
               ),
-              title: Text(
-                favorite.name,
-                style: const TextStyle(
-                  fontWeight: FontWeight.bold,
+              title: TextScaleUtils.clampedScaling(
+                maxScaleFactor: 1.1,
+                child: Text(
+                  favorite.name,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ),
-              subtitle: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  if (favorite.address != null)
+              subtitle: TextScaleUtils.clampedScaling(
+                maxScaleFactor: 1.1,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (favorite.address != null)
+                      Text(
+                        favorite.address!,
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: isDark ? Colors.grey[400] : Colors.grey[600],
+                        ),
+                      ),
                     Text(
-                      favorite.address!,
+                      favorite.timezone,
                       style: TextStyle(
                         fontSize: 12,
                         color: isDark ? Colors.grey[400] : Colors.grey[600],
                       ),
                     ),
-                  Text(
-                    favorite.timezone,
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: isDark ? Colors.grey[400] : Colors.grey[600],
-                    ),
-                  ),
-                ],
+                  ],
+                ),
               ),
               trailing:
                 // ピン留めアイコン// 削除ボタン

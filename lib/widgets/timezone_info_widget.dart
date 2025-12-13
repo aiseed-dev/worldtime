@@ -116,15 +116,19 @@ class _TimezoneInfoWidgetState extends State<TimezoneInfoWidget>
     final textColor = isDark ? Colors.white70 : Colors.black87;
 
     return Row(
+      mainAxisSize: MainAxisSize.min,
       children: [
-        // UTCオフセット（固定サイズ）
-        TextScaleUtils.noScaling(
-          child: Text(
-            _utcOffsetText,
-            style: TextStyle(
-              color: textColor,
-              fontSize: 14,
-              fontWeight: FontWeight.w500,
+        // UTCオフセット（固定サイズ、縮小可能）
+        Flexible(
+          child: TextScaleUtils.noScaling(
+            child: Text(
+              _utcOffsetText,
+              style: TextStyle(
+                color: textColor,
+                fontSize: 14,
+                fontWeight: FontWeight.w500,
+              ),
+              overflow: TextOverflow.ellipsis,
             ),
           ),
         ),

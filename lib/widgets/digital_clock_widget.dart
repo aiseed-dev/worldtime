@@ -131,6 +131,9 @@ class _DigitalClockWidgetState extends State<DigitalClockWidget>
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final textColor = isDark ? Colors.white : Colors.black;
+    
     if (_currentTime == null) {
       // Androidのテキストサイズ設定を無視してオーバーフローを防ぐ
       return TextScaleUtils.noScaling(
@@ -138,13 +141,13 @@ class _DigitalClockWidgetState extends State<DigitalClockWidget>
           '--:--',
           style:
               widget.textStyle ??
-              const TextStyle(
-                color: Colors.white,
-                fontSize: 48,
+              TextStyle(
+                color: textColor,
+                fontSize: 40,
                 fontFamily: 'Roboto',
                 fontWeight: FontWeight.w300, // Light
                 // 等幅フォントにするためにtabularFiguresを指定
-                fontFeatures: [FontFeature.tabularFigures()],
+                fontFeatures: const [FontFeature.tabularFigures()],
               ),
         ),
       );
@@ -165,13 +168,13 @@ class _DigitalClockWidgetState extends State<DigitalClockWidget>
         format.format(_currentTime!),
         style:
             widget.textStyle ??
-            const TextStyle(
-              color: Colors.white,
-              fontSize: 48,
+            TextStyle(
+              color: textColor,
+              fontSize: 40,
               fontFamily: 'Roboto',
               fontWeight: FontWeight.w300, // Light
               // 等幅フォントにするためにtabularFiguresを指定
-              fontFeatures: [FontFeature.tabularFigures()],
+              fontFeatures: const [FontFeature.tabularFigures()],
             ),
       ),
     );

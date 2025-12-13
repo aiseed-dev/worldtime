@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:timezone/timezone.dart' as tz;
 import '../utils/timezone_utils.dart';
+import '../utils/text_scale_utils.dart';
 import 'infinite_slider_widget.dart';
 
 class TimeConverterWidget extends StatefulWidget {
@@ -197,100 +198,123 @@ class _TimeConverterWidgetState extends State<TimeConverterWidget> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                if (widget.title != null) ...[
-                  Text(
-                    widget.title!,
-                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                      fontWeight: FontWeight.bold,
+          TextScaleUtils.noScaling(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (widget.title != null) ...[
+                    Text(
+                      widget.title!,
+                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 16),
-                ],
-                ListView.separated(
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  itemCount: widget.names.length,
-                  separatorBuilder: (context, index) =>
-                      const Divider(height: 1),
-                  itemBuilder: (context, index) {
-                    final name = widget.names[index];
-                    final tzLocation = _tzLocations[index];
-                    return ListTile(
-                      contentPadding: EdgeInsets.zero,
-                      title: Text(
-                        name,
-                        style: TextStyle(
-                          fontWeight: index == 0
-                              ? FontWeight.bold
-                              : FontWeight.w500,
+                    const SizedBox(height: 16),
+                  ],
+                  ListView.separated(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    itemCount: widget.names.length,
+                    separatorBuilder: (context, index) =>
+                        const Divider(height: 1),
+                    itemBuilder: (context, index) {
+                      final name = widget.names[index];
+                      final tzLocation = _tzLocations[index];
+                      return ListTile(
+                        contentPadding: EdgeInsets.zero,
+                        title: Text(
+                          name,
+                          style: TextStyle(
+                            fontWeight: index == 0
+                                ? FontWeight.bold
+                                : FontWeight.w500,
+                          ),
+                          overflow: TextOverflow.ellipsis,
+                          maxLines: 1,
                         ),
-                        overflow: TextOverflow.ellipsis, // 追加
-                        maxLines: 1, // 追加
-                      ),
-                      subtitle: Text(
-                        timezoneText(
-                          tzLocation.timeZone(_millisecondFromEpoch),
+                        subtitle: Text(
+                          timezoneText(
+                            tzLocation.timeZone(_millisecondFromEpoch),
+                          ),
+                          style: Theme.of(context).textTheme.bodySmall,
                         ),
-                        style: Theme.of(context).textTheme.bodySmall,
-                      ),
-                      trailing: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          InkWell(
-                            onTap: () => _editTimeForLocation(
-                              _millisecondFromEpoch,
-                              tzLocation,
-                            ),
-                            child: Container(
-                              width: 180,
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 8,
-                                vertical: 4,
+                        trailing: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            InkWell(
+                              onTap: () => _editTimeForLocation(
+                                _millisecondFromEpoch,
+                                tzLocation,
                               ),
-                              decoration: BoxDecoration(
-                                border: Border.all(
-                                  color: Theme.of(context).dividerColor,
+                              child: Container(
+                                width: 180,
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 8,
+                                  vertical: 6,
                                 ),
-                                borderRadius: BorderRadius.circular(4),
-                              ),
-                              child: Text(
-                                DateFormat('yyyy-MM-dd HH:mm').format(
-                                  tz.TZDateTime.fromMillisecondsSinceEpoch(
-                                    tzLocation,
-                                    _millisecondFromEpoch,
+                                decoration: BoxDecoration(
+                                  border: Border.all(
+                                    color: Theme.of(context).dividerColor,
                                   ),
+                                  borderRadius: BorderRadius.circular(4),
                                 ),
-                                style: Theme.of(context).textTheme.bodyMedium
-                                    ?.copyWith(fontWeight: FontWeight.bold),
-                                textAlign: TextAlign.center,
+                                child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    // 日付と曜日
+                                    Text(
+                                      DateFormat('yyyy/MM/dd (E)', 'ja').format(
+                                        tz.TZDateTime.fromMillisecondsSinceEpoch(
+                                          tzLocation,
+                                          _millisecondFromEpoch,
+                                        ),
+                                      ),
+                                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                                        fontWeight: FontWeight.w500,
+                                      ),
+                                      textAlign: TextAlign.center,
+                                    ),
+                                    const SizedBox(height: 2),
+                                    // 時刻
+                                    Text(
+                                      DateFormat('HH:mm').format(
+                                        tz.TZDateTime.fromMillisecondsSinceEpoch(
+                                          tzLocation,
+                                          _millisecondFromEpoch,
+                                        ),
+                                      ),
+                                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                      textAlign: TextAlign.center,
+                                    ),
+                                  ],
+                                ),
                               ),
                             ),
-                          ),
-                          // カレンダーアイコン
-                          IconButton(
-                            icon: const Icon(Icons.calendar_today, size: 20),
-                            onPressed: () => _selectTimeForLocation(
-                              _millisecondFromEpoch,
-                              tzLocation,
+                            // カレンダーアイコン
+                            IconButton(
+                              icon: const Icon(Icons.calendar_today, size: 20),
+                              onPressed: () => _selectTimeForLocation(
+                                _millisecondFromEpoch,
+                                tzLocation,
+                              ),
+                              tooltip: 'カレンダーで選択',
+                              padding: EdgeInsets.zero,
+                              constraints: const BoxConstraints(
+                                minWidth: 24,
+                                minHeight: 32,
+                              ),
                             ),
-                            tooltip: 'カレンダーで選択',
-                            padding: EdgeInsets.zero,
-                            constraints: const BoxConstraints(
-                              minWidth: 24,
-                              minHeight: 32,
-                            ),
-                          ),
-                        ],
-                      ),
-                    );
-                  },
-                ),
-              ],
+                          ],
+                        ),
+                      );
+                    },
+                  ),
+                ],
+              ),
             ),
           ),
 

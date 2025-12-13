@@ -1,6 +1,7 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import '../utils/time_table_utils.dart';
+import '../utils/text_scale_utils.dart';
 import '../theme/app_theme.dart';
 
 /// 時差早見表の表示専用Widget（汎用的な表示Widget）
@@ -49,48 +50,51 @@ class TimeTableDailyWidget extends StatelessWidget {
               ),
             ),
           ),
-        ScrollConfiguration(
-          behavior: ScrollConfiguration.of(context).copyWith(
-            dragDevices: {
-              PointerDeviceKind.touch,
-              PointerDeviceKind.mouse,
-            },
-          ),
-          child: SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: Table(
-              defaultColumnWidth: FixedColumnWidth(cellWidth),
-              columnWidths: {
-                0: FixedColumnWidth(firstColumnMaxWidth),
+        TextScaleUtils.noScaling(
+          child: ScrollConfiguration(
+            behavior: ScrollConfiguration.of(context).copyWith(
+              dragDevices: {
+                PointerDeviceKind.touch,
+                PointerDeviceKind.mouse,
               },
-              border: TableBorder.all(
-                color: isDark
-                    ? AppTheme.timeTableBorderDark
-                    : AppTheme.timeTableBorderLight,
-                width: 1,
-              ),
-              children: [
-                ...List.generate(rowLabels.length, (rowIndex) {
-                  return TableRow(
-                    children: [
-                      _buildLabelCell(
-                        context,
-                        rowLabels[rowIndex],
-                        isDark: isDark,
-                      ),
-                      ...cells[rowIndex].map((cellData) {
-                        return _buildCell(
+            ),
+            child: SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Table(
+                defaultColumnWidth: FixedColumnWidth(cellWidth),
+                columnWidths: {
+                  0: FixedColumnWidth(firstColumnMaxWidth),
+                },
+                border: TableBorder.all(
+                  color: isDark
+                      ? AppTheme.timeTableBorderDark
+                      : AppTheme.timeTableBorderLight,
+                  width: 1,
+                ),
+                children: [
+                  ...List.generate(rowLabels.length, (rowIndex) {
+                    return TableRow(
+                      children: [
+                        _buildLabelCell(
                           context,
-                          cellData.text,
-                          isTransition: cellData.isTransition,
-                          isDaytime: cellData.isDaytime,
+                          rowLabels[rowIndex],
                           isDark: isDark,
-                        );
-                      }),
-                    ],
-                  );
-                }),
-              ],
+                        ),
+                        ...cells[rowIndex].map((cellData) {
+                          return _buildCell(
+                            context,
+                            cellData.text,
+                            isTransition: cellData.isTransition,
+                            isDaytime: cellData.isDaytime,
+                            isNighttime: cellData.isNighttime,
+                            isDark: isDark,
+                          );
+                        }),
+                      ],
+                    );
+                  }),
+                ],
+              ),
             ),
           ),
         ),
@@ -130,11 +134,16 @@ class TimeTableDailyWidget extends StatelessWidget {
       String text, {
         required bool isTransition,
         required bool isDaytime,
+        required bool isNighttime,
         required bool isDark,
       }) {
-    // 背景色の決定
+    // 背景色の決定（優先順位: 深夜 > 営業時間）
     Color? backgroundColor;
-    if (isDaytime) {
+    if (isNighttime) {
+      backgroundColor = isDark
+          ? AppTheme.timeTableNighttimeBgDark
+          : AppTheme.timeTableNighttimeBgLight;
+    } else if (isDaytime) {
       backgroundColor = isDark
           ? AppTheme.timeTableDaytimeBgDark
           : AppTheme.timeTableDaytimeBgLight;

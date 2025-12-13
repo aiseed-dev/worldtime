@@ -42,15 +42,13 @@ class _ClockFaceWidgetState extends State<ClockFaceWidget> {
 
     // 設定から時計タイプを取得
     if (_settingsService.clockType == ClockType.analog) {
-      return AnalogClockWidget(timezone: widget.timezone);
+      return AnalogClockWidget(
+        timezone: widget.timezone,
+        size: 110, // デフォルト120から縮小してオーバーフロー防止
+      );
     } else {
       return DigitalClockWidget(
         timezone: widget.timezone,
-        textStyle: TextStyle(
-          color: isDark ? Colors.white : Colors.black,
-          fontSize: 48,
-          fontWeight: FontWeight.w300,
-        ),
       );
     }
   }

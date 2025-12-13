@@ -4,6 +4,7 @@ import '../models/searched_location.dart';
 import '../services/location_service.dart';
 import '../models/favorite_data.dart';
 import '../widgets/favorite_button_widget.dart';
+import '../utils/text_scale_utils.dart';
 import 'country_detail_screen.dart';
 import 'location_detail_screen.dart';
 
@@ -478,36 +479,44 @@ class _LocationSearchScreenState extends State<LocationSearchScreen> {
                                       ),
                                     ),
                                   ),
-                                  title: Text(
-                                    displayName,
-                                    style: TextStyle(
-                                      color: isDark
-                                          ? Colors.white
-                                          : Colors.black,
+                                  title: TextScaleUtils.clampedScaling(
+                                    maxScaleFactor: 1.2,
+                                    child: Text(
+                                      displayName,
+                                      style: TextStyle(
+                                        color: isDark
+                                            ? Colors.white
+                                            : Colors.black,
+                                      ),
                                     ),
                                   ),
-                                  subtitle: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        secondaryName,
-                                        style: TextStyle(
-                                          color: isDark
-                                              ? Colors.white60
-                                              : Colors.grey[500],
-                                          fontSize: 12,
+                                  subtitle: TextScaleUtils.clampedScaling(
+                                    maxScaleFactor: 1.0,
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          secondaryName,
+                                          style: TextStyle(
+                                            color: isDark
+                                                ? Colors.white60
+                                                : Colors.grey[500],
+                                            fontSize: 12,
+                                          ),
+                                          overflow: TextOverflow.ellipsis,
                                         ),
-                                      ),
-                                      Text(
-                                        displayCountry,
-                                        style: TextStyle(
-                                          color: isDark
-                                              ? Colors.white70
-                                              : Colors.grey[600],
+                                        Text(
+                                          displayCountry,
+                                          style: TextStyle(
+                                            color: isDark
+                                                ? Colors.white70
+                                                : Colors.grey[600],
+                                          ),
+                                          overflow: TextOverflow.ellipsis,
                                         ),
-                                      ),
-                                    ],
+                                      ],
+                                    ),
                                   ),
                                   trailing: Container(
                                     margin: const EdgeInsets.only(right: 24),
@@ -737,14 +746,16 @@ class _SectionIndexBarState extends State<_SectionIndexBar> {
                   child: Container(
                     color: Colors.transparent,
                     child: Center(
-                      child: Text(
-                        section,
-                        style: TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w600,
-                          color: widget.isDark
-                              ? Colors.blue[300]
-                              : Colors.blue[700],
+                      child: TextScaleUtils.noScaling(
+                        child: Text(
+                          section,
+                          style: TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w600,
+                            color: widget.isDark
+                                ? Colors.blue[300]
+                                : Colors.blue[700],
+                          ),
                         ),
                       ),
                     ),

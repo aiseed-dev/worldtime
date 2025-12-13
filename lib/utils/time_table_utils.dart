@@ -3,7 +3,7 @@ import 'package:timezone/timezone.dart' as tz;
 typedef TableItem = List<int>;
 typedef Transition = ({int start, int end, TableItem tableItem});
 typedef Transitions = List<Transition>;
-typedef Cell = ({String text, bool isTransition, bool isDaytime});
+typedef Cell = ({String text, bool isTransition, bool isDaytime, bool isNighttime});
 
 Transition transition(int start, int end, n){
   final tableItem = List<int>.filled(n, 0);
@@ -250,7 +250,8 @@ List<List<Cell>> caliculateCell(Transition transition, List<tz.Location> locs){
         isTransition = true;
       }
       final isDaytime = 8 <= hour && hour < 18;
-      row.add((text: '$hour$minute', isTransition: isTransition, isDaytime: isDaytime));
+      final isNighttime = hour >= 23  || hour < 6;
+      row.add((text: '$hour$minute', isTransition: isTransition, isDaytime: isDaytime, isNighttime: isNighttime));
       hour += 1;
       hour %= 24;
     }

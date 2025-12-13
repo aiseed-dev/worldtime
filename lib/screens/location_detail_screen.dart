@@ -88,6 +88,17 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
             _currentTabIndex = index;
           });
         },
+        type: BottomNavigationBarType.fixed,
+        selectedItemColor: Colors.blue,
+        unselectedItemColor: Colors.grey,
+        selectedIconTheme: const IconThemeData(
+          color: Colors.blue,
+          size: 24,
+        ),
+        unselectedIconTheme: const IconThemeData(
+          color: Colors.grey,
+          size: 24,
+        ),
         items: const [
           BottomNavigationBarItem(icon: Icon(Icons.info_outline), label: '情報'),
           BottomNavigationBarItem(

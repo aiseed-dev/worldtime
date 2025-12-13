@@ -135,9 +135,8 @@ class _ClockListItem extends StatelessWidget {
                         baseLocationID: baseLocation.id,
                       ),
                       const SizedBox(height: 4),
-                      // 都市名（スケーリング制限）
-                      TextScaleUtils.clampedScaling(
-                        maxScaleFactor: 1.3,
+                      // 都市名（固定サイズ）
+                      TextScaleUtils.noScaling(
                         child: Text(
                           location.name,
                           style: TextStyle(
@@ -154,8 +153,10 @@ class _ClockListItem extends StatelessWidget {
                     ],
                   ),
                 ),
-                // 右側: 時計表示
-                ClockFaceWidget(timezone: location.timezone),
+                // 右側: 時計表示（スケーリング無効）
+                TextScaleUtils.noScaling(
+                  child: ClockFaceWidget(timezone: location.timezone),
+                ),
               ],
             ),
           ],

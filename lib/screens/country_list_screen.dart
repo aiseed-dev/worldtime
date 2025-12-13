@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import '../utils/text_scale_utils.dart';
 import 'country_detail_screen.dart';
 
 /// 表示言語
@@ -467,20 +468,26 @@ class _CountryListScreenState extends State<CountryListScreen> {
                                     const Icon(Icons.flag),
                               ),
                             ),
-                            title: Text(
-                              displayName,
-                              style: TextStyle(
-                                color: isDark ? Colors.white : Colors.black,
+                            title: TextScaleUtils.clampedScaling(
+                              maxScaleFactor: 1.2,
+                              child: Text(
+                                displayName,
+                                style: TextStyle(
+                                  color: isDark ? Colors.white : Colors.black,
+                                ),
                               ),
                             ),
                             subtitle: secondaryName.toString().isNotEmpty
-                                ? Text(
-                                    secondaryName,
-                                    style: TextStyle(
-                                      color: isDark
-                                          ? Colors.white60
-                                          : Colors.grey[500],
-                                      fontSize: 12,
+                                ? TextScaleUtils.clampedScaling(
+                                    maxScaleFactor: 1.2,
+                                    child: Text(
+                                      secondaryName,
+                                      style: TextStyle(
+                                        color: isDark
+                                            ? Colors.white60
+                                            : Colors.grey[500],
+                                        fontSize: 12,
+                                      ),
                                     ),
                                   )
                                 : null,
@@ -690,14 +697,16 @@ class _SectionIndexBarState extends State<_SectionIndexBar> {
                   child: Container(
                     color: Colors.transparent,
                     child: Center(
-                      child: Text(
-                        section,
-                        style: TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w600,
-                          color: widget.isDark
-                              ? Colors.blue[300]
-                              : Colors.blue[700],
+                      child: TextScaleUtils.noScaling(
+                        child: Text(
+                          section,
+                          style: TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w600,
+                            color: widget.isDark
+                                ? Colors.blue[300]
+                                : Colors.blue[700],
+                          ),
                         ),
                       ),
                     ),

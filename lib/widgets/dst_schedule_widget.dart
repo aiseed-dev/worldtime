@@ -3,7 +3,8 @@ import 'package:intl/intl.dart';
 import 'package:timezone/timezone.dart' as tz;
 import 'package:flutter/services.dart';
 import '../theme/app_theme.dart';
-import '../utils/timezone_utils.dart'; // ← 追加
+import '../utils/timezone_utils.dart';
+import '../utils/text_scale_utils.dart';
 
 /// サマータイム&タイムゾーン情報表示
 class DstScheduleWidget extends StatelessWidget {
@@ -35,16 +36,21 @@ class DstScheduleWidget extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
-                      'サマータイム&タイムゾーン',
-                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                        fontWeight: FontWeight.bold,
+                    Flexible(
+                      child: TextScaleUtils.clampedScaling(
+                        maxScaleFactor: 1.1,
+                        child: Text(
+                          'サマータイム&タイムゾーン',
+                          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
                       ),
                     ),
                     IconButton(
                       icon: const Icon(Icons.copy),
                       tooltip:
-                          'IANAが管理するtz databaseの2037年までのタイムゾーン遷移をTSV形式でコピー',
+                          'IANAが管理するtz databaseの過去から2037年までのタイムゾーン遷移をTSV形式でコピー',
                       onPressed: () => _copyAllDataToClipboard(context),
                     ),
                   ],
@@ -79,15 +85,20 @@ class DstScheduleWidget extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(
-                    'サマータイム&タイムゾーン',
-                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                      fontWeight: FontWeight.bold,
+                  Flexible(
+                    child: TextScaleUtils.clampedScaling(
+                      maxScaleFactor: 1.0,
+                      child: Text(
+                        'サマータイム&タイムゾーン',
+                        style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
                     ),
                   ),
                   IconButton(
                     icon: const Icon(Icons.copy),
-                    tooltip: 'IANAが管理するtz databaseの2037年までのタイムゾーン遷移をTSV形式でコピー',
+                    tooltip: 'IANAが管理するtz databaseの過去から2037年までのタイムゾーン遷移をTSV形式でコピー',
                     onPressed: () => _copyAllDataToClipboard(context),
                   ),
                 ],
@@ -208,43 +219,64 @@ class DstScheduleWidget extends StatelessWidget {
           : null,
       child: ListTile(
         contentPadding: EdgeInsets.zero,
-        title: Row(
-          children: [
-            // 第1列：期間
-            Expanded(
-              flex: 4,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    startStr,
-                    style: Theme.of(context).textTheme.bodySmall,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  Text(
-                    endStr,
-                    style: Theme.of(context).textTheme.bodySmall,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ],
+        title: TextScaleUtils.clampedScaling(
+          maxScaleFactor: 1.0,
+          child: Row(
+            children: [
+              // 第1列：期間
+              Expanded(
+                flex: 4,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      startStr,
+                      style: Theme.of(context).textTheme.bodySmall,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    Text(
+                      endStr,
+                      style: Theme.of(context).textTheme.bodySmall,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ],
+                ),
               ),
-            ),
-            // 第2列：タイムゾーン情報
-            Expanded(
-              flex: 2,
-              child: Text(
-                '$abbr\nUTC$offset',
-                style: Theme.of(context).textTheme.bodySmall,
+              // 第2列：タイムゾーン情報 + サマータイムアイコン
+              Expanded(
+                flex: 2,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // 1行目: 略称 + サマータイムアイコン
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Flexible(
+                          child: Text(
+                            abbr,
+                            style: Theme.of(context).textTheme.bodySmall,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        if (isDst)
+                          Padding(
+                            padding: const EdgeInsets.only(left: 2),
+                            child: Text('☀️', style: TextStyle(fontSize: 14, color: sunColor)),
+                          ),
+                      ],
+                    ),
+                    // 2行目: UTCオフセット
+                    Text(
+                      'UTC$offset',
+                      style: Theme.of(context).textTheme.bodySmall,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ],
+                ),
               ),
-            ),
-            // 第3列：サマータイムアイコン
-            SizedBox(
-              width: 24,
-              child: isDst
-                  ? Text('☀️', style: TextStyle(fontSize: 16, color: sunColor))
-                  : null,
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

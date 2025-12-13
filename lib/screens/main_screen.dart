@@ -1,5 +1,6 @@
 // lib/screens/main_screen.dart
 import 'package:flutter/material.dart';
+import '../utils/text_scale_utils.dart';
 import 'world_clock_screen.dart';
 import 'location_search_screen.dart';
 import 'country_list_screen.dart';
@@ -48,11 +49,31 @@ class _MainScreenState extends State<MainScreen> with SingleTickerProviderStateM
       ),
       bottomNavigationBar: TabBar(
         controller: _tabController,
-        tabs: const [
-          Tab(icon: Icon(Icons.schedule), text: '世界時計'),
-          Tab(icon: Icon(Icons.location_city), text: '主要都市'),
-          Tab(icon: Icon(Icons.public), text: '国別情報'),
-          Tab(icon: Icon(Icons.notifications), text: 'リマインダー'),
+        tabs: [
+          Tab(
+            icon: const Icon(Icons.schedule),
+            child: TextScaleUtils.noScaling(
+              child: const Text('世界時計'),
+            ),
+          ),
+          Tab(
+            icon: const Icon(Icons.location_city),
+            child: TextScaleUtils.noScaling(
+              child: const Text('主要都市'),
+            ),
+          ),
+          Tab(
+            icon: const Icon(Icons.public),
+            child: TextScaleUtils.noScaling(
+              child: const Text('国別情報'),
+            ),
+          ),
+          Tab(
+            icon: const Icon(Icons.notifications),
+            child: TextScaleUtils.noScaling(
+              child: const Text('リマインダー'),
+            ),
+          ),
         ],
       ),
     );
