@@ -4,6 +4,7 @@ import 'package:timezone/timezone.dart' as tz;
 import 'package:intl/intl.dart';
 import '../mixins/lifecycle_observer_mixin.dart';
 import '../utils/timezone_utils.dart';
+import '../utils/text_scale_utils.dart';
 
 /// 基準地点との時差を表示するWidget
 class TimeDifferenceWidget extends StatefulWidget {
@@ -136,12 +137,14 @@ class _TimeDifferenceWidgetState extends State<TimeDifferenceWidget>
     // ダークモードに応じた色設定
     final textColor = isDark ? Colors.white70 : Colors.black87;
 
-    return Text(
-      _dayDiffText,
-      style: TextStyle(
-        color: textColor,
-        fontSize: 15,
-        fontWeight: FontWeight.w500,
+    return TextScaleUtils.noScaling(
+      child: Text(
+        _dayDiffText,
+        style: TextStyle(
+          color: textColor,
+          fontSize: 15,
+          fontWeight: FontWeight.w500,
+        ),
       ),
     );
   }

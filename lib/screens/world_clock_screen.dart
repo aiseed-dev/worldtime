@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../widgets/favorite_clock_list_widget.dart';
 import '../screens/edit_favorites_screen.dart';
 import '../screens/about_screen.dart';
+import '../utils/text_scale_utils.dart';
 
 class WorldClockScreen extends StatelessWidget {
   const WorldClockScreen({super.key});
@@ -10,9 +11,12 @@ class WorldClockScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          '世界時計',
-          style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold),
+        title: TextScaleUtils.clampedScaling(
+          maxScaleFactor: 1.2,
+          child: const Text(
+            '世界時計',
+            style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold),
+          ),
         ),
         // 左上：編集ボタン
         leading: IconButton(
@@ -37,9 +41,7 @@ class WorldClockScreen extends StatelessWidget {
 
               await Navigator.push(
                 context,
-                MaterialPageRoute(
-                  builder: (context) => const AboutScreen(),
-                ),
+                MaterialPageRoute(builder: (context) => const AboutScreen()),
               );
             },
           ),

@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import '../mixins/lifecycle_observer_mixin.dart';
 import '../utils/timezone_utils.dart';
+import '../utils/text_scale_utils.dart';
 
 /// UTCオフセットと昼夜・DSTアイコンを表示するWidget
 class TimezoneInfoWidget extends StatefulWidget {
@@ -116,13 +117,15 @@ class _TimezoneInfoWidgetState extends State<TimezoneInfoWidget>
 
     return Row(
       children: [
-        // UTCオフセット
-        Text(
-          _utcOffsetText,
-          style: TextStyle(
-            color: textColor,
-            fontSize: 14,
-            fontWeight: FontWeight.w500,
+        // UTCオフセット（固定サイズ）
+        TextScaleUtils.noScaling(
+          child: Text(
+            _utcOffsetText,
+            style: TextStyle(
+              color: textColor,
+              fontSize: 14,
+              fontWeight: FontWeight.w500,
+            ),
           ),
         ),
         const SizedBox(width: 6),

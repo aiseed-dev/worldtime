@@ -6,12 +6,14 @@ import '../main.dart';
 import 'clock_face_widget.dart';
 import 'time_difference_widget.dart';
 import 'timezone_info_widget.dart';
+import '../utils/text_scale_utils.dart';
 
 class FavoriteClockListWidget extends StatefulWidget {
   const FavoriteClockListWidget({super.key});
 
   @override
-  State<FavoriteClockListWidget> createState() => FavoriteClockListWidgetState();
+  State<FavoriteClockListWidget> createState() =>
+      FavoriteClockListWidgetState();
 }
 
 class FavoriteClockListWidgetState extends State<FavoriteClockListWidget>
@@ -48,9 +50,7 @@ class FavoriteClockListWidgetState extends State<FavoriteClockListWidget>
       return Center(
         child: Text(
           'お気に入りがありません',
-          style: TextStyle(
-            color: isDark ? Colors.white70 : Colors.grey[600],
-          ),
+          style: TextStyle(color: isDark ? Colors.white70 : Colors.grey[600]),
         ),
       );
     }
@@ -89,14 +89,16 @@ class _ClockListItem extends StatelessWidget {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return InkWell(
-      onTap: () async {  // ← async 追加
-        await Navigator.push(  // ← await 追加
+      onTap: () async {
+        // ← async 追加
+        await Navigator.push(
+          // ← await 追加
           context,
           MaterialPageRoute(
             builder: (context) => LocationDetailScreen(location: location),
           ),
         );
-        onReturn?.call();  // ← 追加
+        onReturn?.call(); // ← 追加
       },
       child: Container(
         decoration: BoxDecoration(
@@ -105,13 +107,13 @@ class _ClockListItem extends StatelessWidget {
           boxShadow: isDark
               ? null
               : [
-            BoxShadow(
-              color: Colors.grey.withOpacity(0.1),
-              spreadRadius: 1,
-              blurRadius: 3,
-              offset: const Offset(0, 1),
-            ),
-          ],
+                  BoxShadow(
+                    color: Colors.grey.withOpacity(0.1),
+                    spreadRadius: 1,
+                    blurRadius: 3,
+                    offset: const Offset(0, 1),
+                  ),
+                ],
         ),
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 25),
         margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -133,15 +135,18 @@ class _ClockListItem extends StatelessWidget {
                         baseLocationID: baseLocation.id,
                       ),
                       const SizedBox(height: 4),
-                      // 都市名
-                      Text(
-                        location.name,
-                        style: TextStyle(
-                          color: isDark ? Colors.white : Colors.black,
-                          fontSize: 28,
-                          fontWeight: FontWeight.w500,
+                      // 都市名（スケーリング制限）
+                      TextScaleUtils.clampedScaling(
+                        maxScaleFactor: 1.3,
+                        child: Text(
+                          location.name,
+                          style: TextStyle(
+                            color: isDark ? Colors.white : Colors.black,
+                            fontSize: 28,
+                            fontWeight: FontWeight.w500,
+                          ),
+                          overflow: TextOverflow.ellipsis,
                         ),
-                        overflow: TextOverflow.ellipsis,
                       ),
                       const SizedBox(height: 6),
                       // タイムゾーン情報（UTCオフセット、昼夜、DST）
@@ -150,9 +155,7 @@ class _ClockListItem extends StatelessWidget {
                   ),
                 ),
                 // 右側: 時計表示
-                ClockFaceWidget(
-                  timezone: location.timezone,
-                ),
+                ClockFaceWidget(timezone: location.timezone),
               ],
             ),
           ],

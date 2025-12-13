@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import '../models/favorite_data.dart';
 import '../mixins/lifecycle_observer_mixin.dart';
 import '../utils/timezone_utils.dart';
+import '../utils/text_scale_utils.dart';
 import 'digital_clock_widget.dart';
 import 'analog_clock_widget.dart';
 import 'ntp_check_dialog.dart';
@@ -151,13 +152,17 @@ class _TimezoneHeaderWidgetState extends State<TimezoneHeaderWidget>
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      // 日付
-                      Text(
-                        _dateString,
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                          color: isDark ? Color(0xFFE8E3F5) : Color(0xFF1A202C),
+                      // 日付（固定サイズ）
+                      TextScaleUtils.noScaling(
+                        child: Text(
+                          _dateString,
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                            color: isDark
+                                ? Color(0xFFE8E3F5)
+                                : Color(0xFF1A202C),
+                          ),
                         ),
                       ),
                       const SizedBox(height: 4),
@@ -176,13 +181,15 @@ class _TimezoneHeaderWidgetState extends State<TimezoneHeaderWidget>
                       if (_timezoneInfo != null)
                         Row(
                           children: [
-                            // UTCオフセット
-                            Text(
-                              _timezoneInfo!.utcOffsetText,
-                              style: TextStyle(
-                                color: textColor,
-                                fontSize: 14,
-                                fontWeight: FontWeight.w500,
+                            // UTCオフセット（固定サイズ）
+                            TextScaleUtils.noScaling(
+                              child: Text(
+                                _timezoneInfo!.utcOffsetText,
+                                style: TextStyle(
+                                  color: textColor,
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w500,
+                                ),
                               ),
                             ),
                             const SizedBox(width: 6),
@@ -207,17 +214,19 @@ class _TimezoneHeaderWidgetState extends State<TimezoneHeaderWidget>
                               ),
                           ],
                         ),
-                      // nameEn
+                      // nameEn（固定サイズ）
                       if (widget.location.nameEn != null) ...[
                         const SizedBox(height: 8),
-                        Text(
-                          widget.location.nameEn!,
-                          style: TextStyle(
-                            fontSize: 20,
-                            fontWeight: FontWeight.bold,
-                            color: isDark
-                                ? Color(0xFFD1CDE0)
-                                : Color(0xFF4A5568),
+                        TextScaleUtils.noScaling(
+                          child: Text(
+                            widget.location.nameEn!,
+                            style: TextStyle(
+                              fontSize: 20,
+                              fontWeight: FontWeight.bold,
+                              color: isDark
+                                  ? Color(0xFFD1CDE0)
+                                  : Color(0xFF4A5568),
+                            ),
                           ),
                         ),
                       ],

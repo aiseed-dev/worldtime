@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:timezone/timezone.dart' as tz;
 import '../mixins/lifecycle_observer_mixin.dart';
 import '../services/settings_service.dart';
+import '../utils/text_scale_utils.dart';
 
 /// デジタル時計Widget（タイマー内蔵）
 class DigitalClockWidget extends StatefulWidget {
@@ -132,7 +133,7 @@ class _DigitalClockWidgetState extends State<DigitalClockWidget>
   Widget build(BuildContext context) {
     if (_currentTime == null) {
       // Androidのテキストサイズ設定を無視してオーバーフローを防ぐ
-      return MediaQuery.withNoTextScaling(
+      return TextScaleUtils.noScaling(
         child: Text(
           '--:--',
           style:
@@ -159,7 +160,7 @@ class _DigitalClockWidgetState extends State<DigitalClockWidget>
         (shouldShowSeconds ? DateFormat('HH:mm:ss') : DateFormat('HH:mm'));
 
     // Androidのテキストサイズ設定を無視してオーバーフローを防ぐ
-    return MediaQuery.withNoTextScaling(
+    return TextScaleUtils.noScaling(
       child: Text(
         format.format(_currentTime!),
         style:
