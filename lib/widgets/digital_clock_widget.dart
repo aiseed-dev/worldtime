@@ -131,15 +131,21 @@ class _DigitalClockWidgetState extends State<DigitalClockWidget>
   @override
   Widget build(BuildContext context) {
     if (_currentTime == null) {
-      return Text(
-        '--:--',
-        style:
-            widget.textStyle ??
-            const TextStyle(
-              color: Colors.white,
-              fontSize: 48,
-              fontWeight: FontWeight.w200,
-            ),
+      // Androidのテキストサイズ設定を無視してオーバーフローを防ぐ
+      return MediaQuery.withNoTextScaling(
+        child: Text(
+          '--:--',
+          style:
+              widget.textStyle ??
+              const TextStyle(
+                color: Colors.white,
+                fontSize: 48,
+                fontFamily: 'Roboto',
+                fontWeight: FontWeight.w300, // Light
+                // 等幅フォントにするためにtabularFiguresを指定
+                fontFeatures: [FontFeature.tabularFigures()],
+              ),
+        ),
       );
     }
 
@@ -152,15 +158,21 @@ class _DigitalClockWidgetState extends State<DigitalClockWidget>
         widget.dateFormat ??
         (shouldShowSeconds ? DateFormat('HH:mm:ss') : DateFormat('HH:mm'));
 
-    return Text(
-      format.format(_currentTime!),
-      style:
-          widget.textStyle ??
-          const TextStyle(
-            color: Colors.white,
-            fontSize: 48,
-            fontWeight: FontWeight.w200,
-          ),
+    // Androidのテキストサイズ設定を無視してオーバーフローを防ぐ
+    return MediaQuery.withNoTextScaling(
+      child: Text(
+        format.format(_currentTime!),
+        style:
+            widget.textStyle ??
+            const TextStyle(
+              color: Colors.white,
+              fontSize: 48,
+              fontFamily: 'Roboto',
+              fontWeight: FontWeight.w300, // Light
+              // 等幅フォントにするためにtabularFiguresを指定
+              fontFeatures: [FontFeature.tabularFigures()],
+            ),
+      ),
     );
   }
 }
