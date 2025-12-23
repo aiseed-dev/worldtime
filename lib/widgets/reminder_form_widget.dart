@@ -409,15 +409,6 @@ class _ReminderFormWidgetState extends State<ReminderFormWidget> {
           onTap: () => _showPreNotificationDialog(),
         ),
 
-        if (!_notifyOnEvent && _notifyBeforeMillis == null)
-          Padding(
-            padding: const EdgeInsets.only(top: 8),
-            child: Text(
-              '通知なし',
-              style: TextStyle(fontSize: 12, color: Colors.orange.shade700),
-            ),
-          ),
-
         // Android通知遅延の注意書き
         if (Theme.of(context).platform == TargetPlatform.android)
           Padding(

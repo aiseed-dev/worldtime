@@ -71,7 +71,7 @@ class _MainScreenState extends State<MainScreen> with SingleTickerProviderStateM
           Tab(
             icon: const Icon(Icons.notifications),
             child: TextScaleUtils.noScaling(
-              child: const Text('リマインダー'),
+              child: const Text('リマインダ'),
             ),
           ),
         ],

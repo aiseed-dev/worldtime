@@ -280,9 +280,11 @@ class _TimeConverterWidgetState extends State<TimeConverterWidget> {
                                   ),
                                   borderRadius: BorderRadius.circular(4),
                                 ),
-                                child: Column(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
+                                child: FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
                                     // 日付と曜日
                                     Text(
                                       DateFormat('yyyy/MM/dd (E)', 'ja').format(
@@ -311,7 +313,8 @@ class _TimeConverterWidgetState extends State<TimeConverterWidget> {
                                       ),
                                       textAlign: TextAlign.center,
                                     ),
-                                  ],
+                                    ],
+                                  ),
                                 ),
                               ),
                             ),
