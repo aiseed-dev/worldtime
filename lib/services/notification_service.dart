@@ -27,9 +27,9 @@ class NotificationService {
       AndroidInitializationSettings('@mipmap/ic_launcher');
 
       const iosSettings = DarwinInitializationSettings(
-        requestAlertPermission: false,
-        requestBadgePermission: false,
-        requestSoundPermission: false,
+        requestAlertPermission: true,
+        requestBadgePermission: true,
+        requestSoundPermission: true,
       );
 
       const macOSSettings = DarwinInitializationSettings(
@@ -202,6 +202,8 @@ class NotificationService {
         scheduledTime,
         notificationDetails,
         androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+        uiLocalNotificationDateInterpretation:
+            UILocalNotificationDateInterpretation.absoluteTime,
         payload: payload,
       );
 
@@ -231,6 +233,14 @@ class NotificationService {
           .resolvePlatformSpecificImplementation<
           AndroidFlutterLocalNotificationsPlugin>()
           ?.areNotificationsEnabled();
+      return areEnabled ?? false;
+    } else if (Platform.isIOS) {
+      final bool? areEnabled = await _notifications
+          .resolvePlatformSpecificImplementation<
+          IOSFlutterLocalNotificationsPlugin>()
+          ?.checkPermissions()
+          .then((permissions) =>
+              permissions?.isEnabled ?? false);
       return areEnabled ?? false;
     }
     return true;
