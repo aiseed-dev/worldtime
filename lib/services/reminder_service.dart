@@ -257,7 +257,7 @@ class ReminderService {
       // イベント時刻の通知
       if (reminder.notifyOnEvent && reminder.eventTimeMillis > nowMillis) {
         final tzEventTime = tz.TZDateTime.fromMillisecondsSinceEpoch(
-          tz.local,
+          tz.UTC,
           reminder.eventTimeMillis,
         );
 
@@ -276,7 +276,7 @@ class ReminderService {
         if (preNotificationMillis > nowMillis) {
           final preNotificationId = reminder.id! + 1000000;
           final tzPreTime = tz.TZDateTime.fromMillisecondsSinceEpoch(
-            tz.local,
+            tz.UTC,
             preNotificationMillis,
           );
 

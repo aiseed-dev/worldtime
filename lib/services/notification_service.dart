@@ -27,9 +27,9 @@ class NotificationService {
       AndroidInitializationSettings('@mipmap/ic_launcher');
 
       const iosSettings = DarwinInitializationSettings(
-        requestAlertPermission: true,
-        requestBadgePermission: true,
-        requestSoundPermission: true,
+        requestAlertPermission: false,
+        requestBadgePermission: false,
+        requestSoundPermission: false,
       );
 
       const macOSSettings = DarwinInitializationSettings(
@@ -153,7 +153,7 @@ class NotificationService {
     }
 
     // 過去の時刻はスキップ
-    if (scheduledTime.isBefore(tz.TZDateTime.now(tz.local))) {
+    if (scheduledTime.isBefore(tz.TZDateTime.now(scheduledTime.location))) {
       debugPrint('Skipping past notification time: $scheduledTime');
       return;
     }
@@ -234,14 +234,15 @@ class NotificationService {
           AndroidFlutterLocalNotificationsPlugin>()
           ?.areNotificationsEnabled();
       return areEnabled ?? false;
-    } else if (Platform.isIOS) {
-      final bool? areEnabled = await _notifications
+    } else if (Platform.isIOS || Platform.isMacOS) {
+      final plugin = _notifications
           .resolvePlatformSpecificImplementation<
-          IOSFlutterLocalNotificationsPlugin>()
-          ?.checkPermissions()
-          .then((permissions) =>
-              permissions?.isEnabled ?? false);
-      return areEnabled ?? false;
+          IOSFlutterLocalNotificationsPlugin>();
+
+      if (plugin == null) return false;
+
+      final permissions = await plugin.checkPermissions();
+      return permissions?.isEnabled ?? false;
     }
     return true;
   }
