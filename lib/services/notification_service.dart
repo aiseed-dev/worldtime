@@ -202,8 +202,6 @@ class NotificationService {
         scheduledTime,
         notificationDetails,
         androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
-        uiLocalNotificationDateInterpretation:
-            UILocalNotificationDateInterpretation.absoluteTime,
         payload: payload,
       );
 
@@ -234,10 +232,19 @@ class NotificationService {
           AndroidFlutterLocalNotificationsPlugin>()
           ?.areNotificationsEnabled();
       return areEnabled ?? false;
-    } else if (Platform.isIOS || Platform.isMacOS) {
+    } else if (Platform.isIOS) {
       final plugin = _notifications
           .resolvePlatformSpecificImplementation<
           IOSFlutterLocalNotificationsPlugin>();
+
+      if (plugin == null) return false;
+
+      final permissions = await plugin.checkPermissions();
+      return permissions?.isEnabled ?? false;
+    } else if (Platform.isMacOS) {
+      final plugin = _notifications
+          .resolvePlatformSpecificImplementation<
+          MacOSFlutterLocalNotificationsPlugin>();
 
       if (plugin == null) return false;
 
