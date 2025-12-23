@@ -275,6 +275,24 @@ class _TimeCalculatorTab extends StatefulWidget {
 class _TimeCalculatorTabState extends State<_TimeCalculatorTab> {
   // TimeConverterWidgetから受け取る現在の時刻
   int _currentTimeMillis = DateTime.now().millisecondsSinceEpoch;
+  
+  // 編集可能な地点リスト
+  late List<FavoriteData> _editableLocations;
+
+  @override
+  void initState() {
+    super.initState();
+    _editableLocations = List.from(widget.locations);
+  }
+
+  @override
+  void didUpdateWidget(covariant _TimeCalculatorTab oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // 親から渡されるlocationsが変わった場合、地点リストをリセット
+    if (oldWidget.locations != widget.locations) {
+      _editableLocations = List.from(widget.locations);
+    }
+  }
 
   /// TimeConverterWidgetの時刻が変更されたときに呼ばれる
   void _onTimeChanged(int millis) {
@@ -283,95 +301,23 @@ class _TimeCalculatorTabState extends State<_TimeCalculatorTab> {
     });
   }
 
-  /// リマインダー作成ダイアログを表示
+  /// 本格的なリマインダー作成画面を表示
   Future<void> _showCreateReminderDialog() async {
-    final nameController = TextEditingController();
-
-    final result = await showDialog<String>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('リマインダーを作成'),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            TextField(
-              controller: nameController,
-              decoration: const InputDecoration(
-                labelText: 'イベント名',
-                hintText: '例: オンライン会議',
-                border: OutlineInputBorder(),
-              ),
-              autofocus: true,
-            ),
-            const SizedBox(height: 12),
-            Text(
-              '選択中の時刻にリマインダーを作成します',
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
-          ],
+    final result = await Navigator.push<bool>(
+      context,
+      MaterialPageRoute(
+        builder: (context) => _ReminderCreateScreen(
+          locations: _editableLocations,
+          eventTimeMillis: _currentTimeMillis,
         ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('キャンセル'),
-          ),
-          TextButton(
-            onPressed: () {
-              final name = nameController.text.trim();
-              if (name.isNotEmpty) {
-                Navigator.pop(context, name);
-              }
-            },
-            child: const Text('作成'),
-          ),
-        ],
       ),
     );
 
-    if (result == null || !mounted) return;
-
-    try {
-      // widget.locationsからデータを抽出
-      final locationIds = <String>[];
-      final locationNamesJa = <String>[];
-      final locationNamesEn = <String>[];
-      final timezones = <String>[];
-
-      for (final loc in widget.locations) {
-        locationIds.add(loc.id);
-        locationNamesJa.add(loc.name);
-        locationNamesEn.add(loc.nameEn ?? loc.name);
-        timezones.add(loc.timezone);
-      }
-
-      final reminder = Reminder(
-        eventTimeMillis: _currentTimeMillis,
-        name: result,
-        memo: null,
-        notifyOnEvent: false,
-        notifyBeforeMillis: null,
-        locationIds: locationIds,
-        locationNamesJa: locationNamesJa,
-        locationNamesEn: locationNamesEn,
-        timezones: timezones,
-      );
-
-      final reminderService = ReminderService.instance;
-      await reminderService.addReminder(reminder);
-
-      if (!mounted) return;
+    if (result == true && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('リマインダー「$result」を作成しました'),
-          duration: const Duration(seconds: 2),
-        ),
-      );
-    } catch (e) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('リマインダーの作成に失敗しました: $e'),
-          backgroundColor: Colors.red,
+        const SnackBar(
+          content: Text('リマインダーを作成しました'),
+          duration: Duration(seconds: 2),
         ),
       );
     }
@@ -379,13 +325,18 @@ class _TimeCalculatorTabState extends State<_TimeCalculatorTab> {
 
   @override
   Widget build(BuildContext context) {
+    // 編集可能な地点リストからnames/timezonesを生成
+    final names = _editableLocations.map((loc) => loc.name).toList();
+    final timezones = _editableLocations.map((loc) => loc.timezone).toList();
+
     return SingleChildScrollView(
       child: Column(
         children: [
           const SizedBox(height: 8),
           TimeConverterWidget(
-            names: widget.names,
-            timezones: widget.timezones,
+            key: ValueKey(_editableLocations.map((l) => l.id).join(',')),
+            names: names,
+            timezones: timezones,
             title: "時差計算",
             onTimeChanged: _onTimeChanged,
           ),
@@ -413,5 +364,428 @@ class _TimeCalculatorTabState extends State<_TimeCalculatorTab> {
   @override
   void dispose() {
     super.dispose();
+  }
+}
+
+/// リマインダー作成画面
+class _ReminderCreateScreen extends StatefulWidget {
+  final List<FavoriteData> locations;
+  final int eventTimeMillis;
+
+  const _ReminderCreateScreen({
+    required this.locations,
+    required this.eventTimeMillis,
+  });
+
+  @override
+  State<_ReminderCreateScreen> createState() => _ReminderCreateScreenState();
+}
+
+class _ReminderCreateScreenState extends State<_ReminderCreateScreen> {
+  final _nameController = TextEditingController();
+  final _memoController = TextEditingController();
+  
+  late List<FavoriteData> _selectedLocations;
+  
+  bool _notifyOnEvent = false;
+  int? _notifyBeforeMillis;
+
+  // 通知オプション（ミリ秒）
+  static const Map<String, int> _notificationOptions = {
+    '10分前': 10 * 60 * 1000,
+    '30分前': 30 * 60 * 1000,
+    '1時間前': 60 * 60 * 1000,
+    '3時間前': 3 * 60 * 60 * 1000,
+    '1日前': 24 * 60 * 60 * 1000,
+    '1週間前': 7 * 24 * 60 * 60 * 1000,
+  };
+
+  @override
+  void initState() {
+    super.initState();
+    _selectedLocations = List.from(widget.locations);
+  }
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    _memoController.dispose();
+    super.dispose();
+  }
+
+  /// 地点を削除
+  void _removeLocation(int index) {
+    if (_selectedLocations.length <= 1) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('最低1つの地点が必要です')),
+      );
+      return;
+    }
+    setState(() {
+      _selectedLocations.removeAt(index);
+    });
+  }
+
+  /// 地点の並べ替え
+  void _reorderLocations(int oldIndex, int newIndex) {
+    setState(() {
+      if (newIndex > oldIndex) newIndex--;
+      final item = _selectedLocations.removeAt(oldIndex);
+      _selectedLocations.insert(newIndex, item);
+    });
+  }
+
+  /// 事前通知選択ダイアログを表示
+  Future<void> _showPreNotificationDialog() async {
+    final result = await showDialog<int?>(
+      context: context,
+      builder: (context) => SimpleDialog(
+        title: const Text('事前通知'),
+        children: [
+          RadioListTile<int?>(
+            title: const Text('なし'),
+            value: null,
+            groupValue: _notifyBeforeMillis,
+            onChanged: (value) => Navigator.pop(context, value),
+          ),
+          ..._notificationOptions.entries.map((entry) {
+            return RadioListTile<int?>(
+              title: Text(entry.key),
+              value: entry.value,
+              groupValue: _notifyBeforeMillis,
+              onChanged: (value) => Navigator.pop(context, value),
+            );
+          }),
+        ],
+      ),
+    );
+
+    if (result != _notifyBeforeMillis) {
+      setState(() {
+        _notifyBeforeMillis = result;
+      });
+    }
+  }
+
+  /// リマインダーを保存
+  Future<void> _saveReminder() async {
+    final name = _nameController.text.trim();
+
+    if (name.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('リマインダー名を入力してください')),
+      );
+      return;
+    }
+
+    // 通知を有効にする場合、権限を確認
+    if (_notifyOnEvent || _notifyBeforeMillis != null) {
+      final reminderService = ReminderService.instance;
+      final hasPermission = await reminderService.ensureNotificationPermission(
+        context,
+      );
+      if (!hasPermission) {
+        // 権限がない場合、通知なしで保存するか確認
+        final saveWithoutNotification = await showDialog<bool>(
+          context: context,
+          builder: (context) => AlertDialog(
+            title: const Text('通知権限がありません'),
+            content: const Text(
+              '通知権限が許可されていないため、リマインダーの通知を受け取れません。\n\n'
+              '通知なしでリマインダーを保存しますか？',
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(context, false),
+                child: const Text('キャンセル'),
+              ),
+              TextButton(
+                onPressed: () => Navigator.pop(context, true),
+                child: const Text('通知なしで保存'),
+              ),
+            ],
+          ),
+        );
+
+        if (saveWithoutNotification != true) {
+          return; // 保存をキャンセル
+        }
+
+        // 通知設定をオフにして保存
+        _notifyOnEvent = false;
+        _notifyBeforeMillis = null;
+      }
+    }
+
+    final memo = _memoController.text.trim();
+
+    try {
+      // 選択された地点からデータを抽出
+      final locationIds = <String>[];
+      final locationNamesJa = <String>[];
+      final locationNamesEn = <String>[];
+      final timezones = <String>[];
+
+      for (final loc in _selectedLocations) {
+        locationIds.add(loc.id);
+        locationNamesJa.add(loc.name);
+        locationNamesEn.add(loc.nameEn ?? loc.name);
+        timezones.add(loc.timezone);
+      }
+
+      final reminder = Reminder(
+        eventTimeMillis: widget.eventTimeMillis,
+        name: name,
+        memo: memo.isEmpty ? null : memo,
+        notifyOnEvent: _notifyOnEvent,
+        notifyBeforeMillis: _notifyBeforeMillis,
+        locationIds: locationIds,
+        locationNamesJa: locationNamesJa,
+        locationNamesEn: locationNamesEn,
+        timezones: timezones,
+      );
+
+      final reminderService = ReminderService.instance;
+      await reminderService.addReminder(reminder);
+
+      if (mounted) {
+        Navigator.pop(context, true);
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('リマインダーの作成に失敗しました: $e'),
+            backgroundColor: Colors.red,
+          ),
+        );
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('リマインダーを作成'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.check),
+            onPressed: _saveReminder,
+            tooltip: '保存',
+          ),
+        ],
+      ),
+      body: GestureDetector(
+        onTap: () => FocusScope.of(context).unfocus(),
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+            // リマインダー名・メモ入力エリア
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  // リマインダー名
+                  TextField(
+                    controller: _nameController,
+                    decoration: const InputDecoration(
+                      labelText: 'リマインダー名',
+                      hintText: '例: パリオフィスとの会議',
+                      border: OutlineInputBorder(),
+                      prefixIcon: Icon(Icons.label_outline),
+                    ),
+                    autofocus: true,
+                  ),
+                  const SizedBox(height: 16),
+
+                  // メモ
+                  TextField(
+                    controller: _memoController,
+                    decoration: const InputDecoration(
+                      labelText: 'メモ（任意）',
+                      hintText: '例: 資料を準備',
+                      border: OutlineInputBorder(),
+                      prefixIcon: Icon(Icons.notes),
+                    ),
+                    maxLines: 2,
+                  ),
+                ],
+              ),
+            ),
+
+            // 地点リスト
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Row(
+                children: [
+                  Icon(
+                    Icons.place,
+                    size: 20,
+                    color: isDark ? Colors.blue.shade300 : Colors.blue.shade700,
+                  ),
+                  const SizedBox(width: 8),
+                  Text(
+                    '地点（${_selectedLocations.length}件）',
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 8),
+            
+            // ReorderableListView
+            Container(
+              margin: const EdgeInsets.symmetric(horizontal: 16),
+              decoration: BoxDecoration(
+                border: Border.all(color: Theme.of(context).dividerColor),
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: ReorderableListView.builder(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                buildDefaultDragHandles: false,
+                itemCount: _selectedLocations.length,
+                onReorder: _reorderLocations,
+                itemBuilder: (context, index) {
+                  final location = _selectedLocations[index];
+                  return ListTile(
+                    key: ValueKey(location.id),
+                    leading: ReorderableDragStartListener(
+                      index: index,
+                      child: const Icon(Icons.drag_handle),
+                    ),
+                    title: Text(
+                      location.name,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    subtitle: Text(
+                      location.timezone,
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                    trailing: IconButton(
+                      icon: Icon(
+                        Icons.close,
+                        color: _selectedLocations.length > 1
+                            ? Colors.red.shade400
+                            : Colors.grey,
+                      ),
+                      onPressed: _selectedLocations.length > 1
+                          ? () => _removeLocation(index)
+                          : null,
+                      tooltip: '削除',
+                    ),
+                  );
+                },
+              ),
+            ),
+
+            const SizedBox(height: 24),
+
+            // 通知設定
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
+                    children: [
+                      Icon(
+                        Icons.notifications_outlined,
+                        size: 20,
+                        color: isDark ? Colors.blue.shade300 : Colors.blue.shade700,
+                      ),
+                      const SizedBox(width: 8),
+                      Text(
+                        '通知設定',
+                        style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+
+                  // イベント時刻に通知
+                  SwitchListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: const Text('イベント時刻に通知'),
+                    subtitle: const Text('設定した時刻に通知を表示'),
+                    value: _notifyOnEvent,
+                    onChanged: (value) {
+                      setState(() {
+                        _notifyOnEvent = value;
+                      });
+                    },
+                  ),
+
+                  const Divider(),
+
+                  // 事前通知
+                  ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: const Text('事前通知'),
+                    subtitle: Text(
+                      _notifyBeforeMillis == null
+                          ? 'なし'
+                          : _notificationOptions.entries
+                                .firstWhere(
+                                  (e) => e.value == _notifyBeforeMillis,
+                                  orElse: () => const MapEntry('カスタム', 0),
+                                )
+                                .key,
+                    ),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: _showPreNotificationDialog,
+                  ),
+                  // Android通知遅延の注意書き
+                  if (Theme.of(context).platform == TargetPlatform.android)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 16),
+                      child: Container(
+                        padding: const EdgeInsets.all(12),
+                        decoration: BoxDecoration(
+                          color: isDark ? Colors.orange.shade900.withOpacity(0.3) : Colors.orange.shade50,
+                          border: Border.all(color: Colors.orange.shade200),
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Icon(
+                              Icons.info_outline,
+                              size: 20,
+                              color: isDark ? Colors.orange.shade300 : Colors.orange.shade700,
+                            ),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: Text(
+                                'Android端末では、バッテリー最適化により通知が数分以上遅れる場合があります。',
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: isDark ? Colors.orange.shade200 : Colors.orange.shade900,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+
+            const SizedBox(height: 32),
+          ],
+        ),
+        ),
+      ),
+    );
   }
 }

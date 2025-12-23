@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:timezone/timezone.dart' as tz;
 import 'package:intl/intl.dart';
 import 'dart:async';
+import '../utils/text_scale_utils.dart';
 
 /// 国別タイムゾーン時計（自己完結型Widget）
 class CountryTimezoneClock extends StatefulWidget {
@@ -63,25 +64,27 @@ class _CountryTimezoneClockState extends State<CountryTimezoneClock> {
     final now = tz.TZDateTime.now(_location);
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
-    return Card(
-      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Row(
-          children: [
-            // 左側：タイムゾーン名とコメント
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // タイムゾーン名（日本語名を表示）
-                  Text(
-                    widget.displayName,
-                    style: const TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
+    return TextScaleUtils.clampedScaling(
+      maxScaleFactor: 1.3,
+      child: Card(
+        margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Row(
+            children: [
+              // 左側：タイムゾーン名とコメント
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // タイムゾーン名（日本語名を表示）
+                    Text(
+                      widget.displayName,
+                      style: const TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
-                  ),
 
                   // コメント
                   if (widget.comment.isNotEmpty)
@@ -101,11 +104,14 @@ class _CountryTimezoneClockState extends State<CountryTimezoneClock> {
                     padding: const EdgeInsets.only(top: 4),
                     child: Row(
                       children: [
-                        Text(
-                          _formatOffset(now),
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: isDark ? Colors.grey[400] : Colors.grey[600],
+                        Flexible(
+                          child: Text(
+                            _formatOffset(now),
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: isDark ? Colors.grey[400] : Colors.grey[600],
+                            ),
+                            overflow: TextOverflow.ellipsis,
                           ),
                         ),
 
@@ -129,40 +135,43 @@ class _CountryTimezoneClockState extends State<CountryTimezoneClock> {
               ),
             ),
 
-            // 右側：時刻表示
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                // 時刻
-                Text(
-                  DateFormat('HH:mm:ss').format(now),
-                  style: const TextStyle(
-                    fontSize: 28,
-                    fontWeight: FontWeight.bold,
-                    fontFeatures: [FontFeature.tabularFigures()],
+            // 右側：時刻表示（テキストスケーリングを無効化）
+            TextScaleUtils.noScaling(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  // 時刻
+                  Text(
+                    DateFormat('HH:mm:ss').format(now),
+                    style: const TextStyle(
+                      fontSize: 28,
+                      fontWeight: FontWeight.bold,
+                      fontFeatures: [FontFeature.tabularFigures()],
+                    ),
                   ),
-                ),
 
-                // 日付
-                Text(
-                  DateFormat('yyyy-MM-dd').format(now),
-                  style: TextStyle(
-                    fontSize: 13,
-                    color: isDark ? Colors.grey[400] : Colors.grey[600],
+                  // 日付
+                  Text(
+                    DateFormat('yyyy-MM-dd').format(now),
+                    style: TextStyle(
+                      fontSize: 13,
+                      color: isDark ? Colors.grey[400] : Colors.grey[600],
+                    ),
                   ),
-                ),
 
-                // 曜日
-                Text(
-                  DateFormat('EEEE', 'ja').format(now),
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: isDark ? Colors.grey[400] : Colors.grey[600],
+                  // 曜日
+                  Text(
+                    DateFormat('EEEE', 'ja').format(now),
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: isDark ? Colors.grey[400] : Colors.grey[600],
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ],
+        ),
         ),
       ),
     );

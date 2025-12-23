@@ -73,20 +73,40 @@ class _TimeConverterWidgetState extends State<TimeConverterWidget> {
       millisecondFromEpoch,
     );
 
-    // 日付を選択
+    // 日付を選択（テキストスケーリングを制限）
     final date = await showDatePicker(
       context: context,
       initialDate: tzTime,
       firstDate: tz.TZDateTime(tzLocation, 2000),
       lastDate: tz.TZDateTime(tzLocation, 2100),
+      builder: (context, child) {
+        return MediaQuery(
+          data: MediaQuery.of(context).copyWith(
+            textScaler: TextScaler.linear(
+              MediaQuery.of(context).textScaler.scale(1.0).clamp(1.0, 1.3),
+            ),
+          ),
+          child: child!,
+        );
+      },
     );
 
     if (date == null || !mounted) return;
 
-    // 時刻を選択
+    // 時刻を選択（テキストスケーリングを制限）
     final time = await showTimePicker(
       context: context,
       initialTime: TimeOfDay.fromDateTime(tzTime),
+      builder: (context, child) {
+        return MediaQuery(
+          data: MediaQuery.of(context).copyWith(
+            textScaler: TextScaler.linear(
+              MediaQuery.of(context).textScaler.scale(1.0).clamp(1.0, 1.3),
+            ),
+          ),
+          child: child!,
+        );
+      },
     );
 
     if (time == null || !mounted) return;
@@ -249,10 +269,10 @@ class _TimeConverterWidgetState extends State<TimeConverterWidget> {
                                 tzLocation,
                               ),
                               child: Container(
-                                width: 180,
+                                width: 130,
                                 padding: const EdgeInsets.symmetric(
-                                  horizontal: 8,
-                                  vertical: 6,
+                                  horizontal: 6,
+                                  vertical: 4,
                                 ),
                                 decoration: BoxDecoration(
                                   border: Border.all(
@@ -271,12 +291,12 @@ class _TimeConverterWidgetState extends State<TimeConverterWidget> {
                                           _millisecondFromEpoch,
                                         ),
                                       ),
-                                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                                      style: const TextStyle(
+                                        fontSize: 12,
                                         fontWeight: FontWeight.w500,
                                       ),
                                       textAlign: TextAlign.center,
                                     ),
-                                    const SizedBox(height: 2),
                                     // 時刻
                                     Text(
                                       DateFormat('HH:mm').format(
@@ -285,7 +305,8 @@ class _TimeConverterWidgetState extends State<TimeConverterWidget> {
                                           _millisecondFromEpoch,
                                         ),
                                       ),
-                                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                                      style: const TextStyle(
+                                        fontSize: 17,
                                         fontWeight: FontWeight.bold,
                                       ),
                                       textAlign: TextAlign.center,
@@ -296,7 +317,7 @@ class _TimeConverterWidgetState extends State<TimeConverterWidget> {
                             ),
                             // カレンダーアイコン
                             IconButton(
-                              icon: const Icon(Icons.calendar_today, size: 20),
+                              icon: const Icon(Icons.calendar_today, size: 19),
                               onPressed: () => _selectTimeForLocation(
                                 _millisecondFromEpoch,
                                 tzLocation,
@@ -304,7 +325,7 @@ class _TimeConverterWidgetState extends State<TimeConverterWidget> {
                               tooltip: 'カレンダーで選択',
                               padding: EdgeInsets.zero,
                               constraints: const BoxConstraints(
-                                minWidth: 24,
+                                minWidth: 0,
                                 minHeight: 32,
                               ),
                             ),

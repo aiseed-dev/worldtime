@@ -173,6 +173,7 @@ class _TimezoneHeaderWidgetState extends State<TimezoneHeaderWidget>
                             fontWeight: FontWeight.bold,
                           ),
                           dateFormat: DateFormat('HH:mm:ss'),
+                          forceShowSeconds: true,
                         ),
                         const SizedBox(height: 8),
                         // DSTインジケーター

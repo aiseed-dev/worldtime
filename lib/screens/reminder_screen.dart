@@ -8,6 +8,7 @@ import '../models/reminder.dart';
 import '../services/reminder_service.dart';
 import '../widgets/reminder_form_widget.dart';
 import '../widgets/reminder_detail_widget.dart';
+import '../utils/text_scale_utils.dart';
 import '../screens/about_screen.dart';
 
 class ReminderScreen extends StatefulWidget {
@@ -289,167 +290,161 @@ class _ReminderScreenState extends State<ReminderScreen> {
     final dateFormat = DateFormat('MM/dd (E) HH:mm', 'ja');
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
-    return Card(
-      margin: const EdgeInsets.only(bottom: 12),
-      child: InkWell(
-        onTap: () => _showReminderDetail(reminder),
-        borderRadius: BorderRadius.circular(8),
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // アイコン
-              Container(
-                padding: const EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                  color: reminder.isPast
-                      ? (isDark
-                            ? Colors.grey.shade800
-                            : Colors.grey.withOpacity(0.1))
-                      : (isDark ? Colors.blue.shade900 : Colors.blue.shade50),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Icon(
-                  reminder.isPast ? Icons.event_busy : Icons.event_available,
-                  color: reminder.isPast
-                      ? (isDark ? Colors.grey.shade500 : Colors.grey.shade600)
-                      : (isDark ? Colors.blue.shade300 : Colors.blue.shade700),
-                  size: 24,
-                ),
-              ),
-              const SizedBox(width: 16),
-
-              // コンテンツ
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+    return TextScaleUtils.clampedScaling(
+      maxScaleFactor: 1.3,
+      child: Card(
+        margin: const EdgeInsets.only(bottom: 12),
+        child: InkWell(
+          onTap: () => _showReminderDetail(reminder),
+          borderRadius: BorderRadius.circular(8),
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // 上段：アイコン + リマインダー名 + メニュー
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    // リマインダー名
-                    Text(
-                      reminder.name,
-                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.bold,
+                    // アイコン
+                    Container(
+                      padding: const EdgeInsets.all(8),
+                      decoration: BoxDecoration(
                         color: reminder.isPast
                             ? (isDark
-                                  ? Colors.grey.shade500
-                                  : Colors.grey.shade600)
-                            : null,
+                                  ? Colors.grey.shade800
+                                  : Colors.grey.withOpacity(0.1))
+                            : (isDark ? Colors.blue.shade900 : Colors.blue.shade50),
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Icon(
+                        reminder.isPast ? Icons.event_busy : Icons.event_available,
+                        color: reminder.isPast
+                            ? (isDark ? Colors.grey.shade500 : Colors.grey.shade600)
+                            : (isDark ? Colors.blue.shade300 : Colors.blue.shade700),
+                        size: 24,
                       ),
                     ),
-                    const SizedBox(height: 8),
-
-                    // 各都市の時刻
-                    ...List.generate(reminder.timezones.length, (i) {
-                      try {
-                        final tzLocation = tz.getLocation(
-                          reminder.timezones[i],
-                        );
-                        final tzTime = tz.TZDateTime.fromMillisecondsSinceEpoch(
-                          tzLocation,
-                          reminder.eventTimeMillis,
-                        );
-                        final nameJa = reminder.locationNamesJa[i];
-                        final isFirst = i == 0;
-
-                        return Padding(
-                          padding: const EdgeInsets.only(bottom: 4),
+                    const SizedBox(width: 12),
+                    // リマインダー名
+                    Expanded(
+                      child: Text(
+                        reminder.name,
+                        style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.bold,
+                          color: reminder.isPast
+                              ? (isDark
+                                    ? Colors.grey.shade500
+                                    : Colors.grey.shade600)
+                              : null,
+                        ),
+                      ),
+                    ),
+                    // メニューボタン
+                    PopupMenuButton<String>(
+                      onSelected: (value) {
+                        switch (value) {
+                          case 'copy':
+                            _copyToClipboard(reminder);
+                            break;
+                          case 'edit':
+                            _showEditReminderDialog(reminder);
+                            break;
+                          case 'delete':
+                            _confirmDelete(reminder);
+                            break;
+                        }
+                      },
+                      itemBuilder: (context) => [
+                        const PopupMenuItem(
+                          value: 'copy',
                           child: Row(
                             children: [
-                              Expanded(
-                                child: Text(
-                                  nameJa,
-                                  style: TextStyle(
-                                    fontSize: 13,
-                                    fontWeight: isFirst
-                                        ? FontWeight.w600
-                                        : FontWeight.normal,
-                                    color: isFirst
-                                        ? (isDark
-                                              ? Colors.blue.shade300
-                                              : Colors.blue.shade700)
-                                        : Theme.of(
-                                            context,
-                                          ).textTheme.bodyMedium?.color,
-                                  ),
-                                ),
-                              ),
-                              Text(
-                                dateFormat.format(tzTime),
-                                style: TextStyle(
-                                  fontSize: 13,
-                                  fontWeight: isFirst
-                                      ? FontWeight.w600
-                                      : FontWeight.normal,
-                                  color: isFirst
-                                      ? (isDark
-                                            ? Colors.blue.shade300
-                                            : Colors.blue.shade700)
-                                      : Theme.of(
-                                          context,
-                                        ).textTheme.bodyMedium?.color,
-                                ),
-                              ),
+                              Icon(Icons.copy, size: 20),
+                              SizedBox(width: 8),
+                              Text('コピー'),
                             ],
                           ),
-                        );
-                      } catch (e) {
-                        return const SizedBox.shrink();
-                      }
-                    }),
+                        ),
+                        const PopupMenuItem(
+                          value: 'edit',
+                          child: Row(
+                            children: [
+                              Icon(Icons.edit, size: 20),
+                              SizedBox(width: 8),
+                              Text('編集'),
+                            ],
+                          ),
+                        ),
+                        const PopupMenuItem(
+                          value: 'delete',
+                          child: Row(
+                            children: [
+                              Icon(Icons.delete, size: 20, color: Colors.red),
+                              SizedBox(width: 8),
+                              Text('削除', style: TextStyle(color: Colors.red)),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
                   ],
                 ),
-              ),
+                const SizedBox(height: 12),
+                // 下段：各都市の時刻（全幅）
+                ...List.generate(reminder.timezones.length, (i) {
+                  try {
+                    final tzLocation = tz.getLocation(reminder.timezones[i]);
+                    final tzTime = tz.TZDateTime.fromMillisecondsSinceEpoch(
+                      tzLocation,
+                      reminder.eventTimeMillis,
+                    );
+                    final nameJa = reminder.locationNamesJa[i];
+                    final isFirst = i == 0;
 
-              // メニューボタン
-              PopupMenuButton<String>(
-                onSelected: (value) {
-                  switch (value) {
-                    case 'copy':
-                      _copyToClipboard(reminder);
-                      break;
-                    case 'edit':
-                      _showEditReminderDialog(reminder);
-                      break;
-                    case 'delete':
-                      _confirmDelete(reminder);
-                      break;
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: 4),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              nameJa,
+                              style: TextStyle(
+                                fontSize: 14,
+                                fontWeight: isFirst
+                                    ? FontWeight.w600
+                                    : FontWeight.normal,
+                                color: isFirst
+                                    ? (isDark
+                                          ? Colors.blue.shade300
+                                          : Colors.blue.shade700)
+                                    : Theme.of(context).textTheme.bodyMedium?.color,
+                              ),
+                            ),
+                          ),
+                          Text(
+                            dateFormat.format(tzTime),
+                            style: TextStyle(
+                              fontSize: 14,
+                              fontWeight: isFirst
+                                  ? FontWeight.w600
+                                  : FontWeight.normal,
+                              color: isFirst
+                                  ? (isDark
+                                        ? Colors.blue.shade300
+                                        : Colors.blue.shade700)
+                                  : Theme.of(context).textTheme.bodyMedium?.color,
+                            ),
+                          ),
+                        ],
+                      ),
+                    );
+                  } catch (e) {
+                    return const SizedBox.shrink();
                   }
-                },
-                itemBuilder: (context) => [
-                  const PopupMenuItem(
-                    value: 'copy',
-                    child: Row(
-                      children: [
-                        Icon(Icons.copy, size: 20),
-                        SizedBox(width: 8),
-                        Text('コピー'),
-                      ],
-                    ),
-                  ),
-                  const PopupMenuItem(
-                    value: 'edit',
-                    child: Row(
-                      children: [
-                        Icon(Icons.edit, size: 20),
-                        SizedBox(width: 8),
-                        Text('編集'),
-                      ],
-                    ),
-                  ),
-                  const PopupMenuItem(
-                    value: 'delete',
-                    child: Row(
-                      children: [
-                        Icon(Icons.delete, size: 20, color: Colors.red),
-                        SizedBox(width: 8),
-                        Text('削除', style: TextStyle(color: Colors.red)),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ],
+                }),
+              ],
+            ),
           ),
         ),
       ),

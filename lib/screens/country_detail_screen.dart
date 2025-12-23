@@ -74,12 +74,8 @@ class _CountryDetailScreenState extends State<CountryDetailScreen> {
           // セクション1: タイムゾーン一覧（時計表示）
           _buildTimezonesSection(),
 
-          const Divider(height: 32),
-
-          // セクション2: コメント表示
+          // セクション2: コメント表示（コメントがある場合のみDividerも表示）
           _buildCommentsSection(),
-
-          const Divider(height: 32),
 
           // セクション3: 複数タイムゾーンと歴史的タイムゾーン
           _buildDetailedTimezonesSection(),
@@ -201,42 +197,50 @@ class _CountryDetailScreenState extends State<CountryDetailScreen> {
   Widget _buildCommentsSection() {
     final countryComment = _countryData!['country_comment'].toString();
 
-    return Padding(
-      padding: const EdgeInsets.all(16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Text(
-            'タイムゾーン情報',
-            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-          ),
-          const SizedBox(height: 16),
+    // コメントがない場合は何も表示しない
+    if (countryComment.isEmpty) {
+      return const SizedBox.shrink();
+    }
 
-          // 国全体のコメント
-          if (countryComment.isNotEmpty) ...[
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text(
-                      '概要',
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Divider(height: 32),
+        Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text(
+                'タイムゾーン情報',
+                style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: 16),
+
+              // 国全体のコメント
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text(
+                        '概要',
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(countryComment),
-                  ],
+                      const SizedBox(height: 8),
+                      Text(countryComment),
+                    ],
+                  ),
                 ),
               ),
-            ),
-            const SizedBox(height: 16),
-          ],
-        ],
-      ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 
@@ -360,17 +364,26 @@ class _CountryDetailScreenState extends State<CountryDetailScreen> {
           color: hasDst ? Colors.orange : Colors.blue,
         ),
         const SizedBox(width: 8),
-        Text(
-          offsets
-              .map((o) {
-                final hours = (o as int) / 3600000;
-                return 'UTC${hours >= 0 ? '+' : ''}${hours.toStringAsFixed(1).replaceAll('.0', '')}';
-              })
-              .join(' / '),
+        Flexible(
+          child: Text(
+            offsets
+                .map((o) {
+                  final hours = (o as int) / 3600000;
+                  return 'UTC${hours >= 0 ? '+' : ''}${hours.toStringAsFixed(1).replaceAll('.0', '')}';
+                })
+                .join(' / '),
+            overflow: TextOverflow.ellipsis,
+          ),
         ),
         if (hasDst) ...[
           const SizedBox(width: 8),
-          const Text('(サマータイムあり)', style: TextStyle(fontSize: 12)),
+          const Flexible(
+            child: Text(
+              '(サマータイムあり)',
+              style: TextStyle(fontSize: 12),
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
         ],
       ],
     );
