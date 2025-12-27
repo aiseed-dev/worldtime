@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:speech_to_text/speech_to_text.dart' as stt;
 import '../models/searched_location.dart';
 import '../services/location_service.dart';
 import '../models/favorite_data.dart';
@@ -23,6 +24,11 @@ class _LocationSearchScreenState extends State<LocationSearchScreen> {
   String _searchQuery = '';
   final TextEditingController _searchController = TextEditingController();
   final ScrollController _scrollController = ScrollController();
+
+  // 音声入力関連
+  final stt.SpeechToText _speech = stt.SpeechToText();
+  bool _speechEnabled = false;
+  bool _isListening = false;
 
   List<SearchedLocation> _searchableLocations = [];
   bool _isLoading = true;
@@ -122,6 +128,77 @@ class _LocationSearchScreenState extends State<LocationSearchScreen> {
     debugPrint('LocationSearchScreen initState 開始');
     _loadLocations();
     _searchController.addListener(_onSearchChanged);
+    _initSpeech();
+  }
+
+  /// 音声認識の初期化
+  Future<void> _initSpeech() async {
+    _speechEnabled = await _speech.initialize(
+      onStatus: (status) {
+        debugPrint('Speech status: $status');
+        if (status == 'done' || status == 'notListening') {
+          if (mounted) {
+            setState(() {
+              _isListening = false;
+            });
+          }
+        }
+      },
+      onError: (error) {
+        debugPrint('Speech error: $error');
+        if (mounted) {
+          setState(() {
+            _isListening = false;
+          });
+        }
+      },
+    );
+    if (mounted) {
+      setState(() {});
+    }
+  }
+
+  /// 音声入力を開始/停止
+  void _toggleListening() async {
+    if (_isListening) {
+      await _speech.stop();
+      setState(() {
+        _isListening = false;
+      });
+    } else {
+      if (_speechEnabled) {
+        setState(() {
+          _isListening = true;
+        });
+        // 選択中の表示言語に応じてロケールを設定
+        final localeId = _displayLanguage == DisplayLanguage.japanese
+            ? 'ja_JP'
+            : 'en_US';
+        await _speech.listen(
+          onResult: (result) {
+            setState(() {
+              _searchController.text = result.recognizedWords;
+              _searchController.selection = TextSelection.fromPosition(
+                TextPosition(offset: _searchController.text.length),
+              );
+            });
+          },
+          localeId: localeId,
+          listenFor: const Duration(seconds: 30),
+          pauseFor: const Duration(seconds: 3),
+        );
+      } else {
+        // 音声認識が利用できない場合
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('音声認識が利用できません'),
+              duration: Duration(seconds: 2),
+            ),
+          );
+        }
+      }
+    }
   }
 
   @override
@@ -382,6 +459,32 @@ class _LocationSearchScreenState extends State<LocationSearchScreen> {
             fontSize: 18,
           ),
         ),
+        actions: [
+          // 音声入力ボタン
+          GestureDetector(
+            onTap: _toggleListening,
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 200),
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: _isListening
+                      ? Colors.red.withValues(alpha: 0.2)
+                      : Colors.transparent,
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(
+                  _isListening ? Icons.mic : Icons.mic_none,
+                  color: _isListening
+                      ? Colors.red
+                      : (isDark ? Colors.white70 : Colors.grey[600]),
+                  size: 26,
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
       body: _isLoading
           ? const Center(child: CircularProgressIndicator())
