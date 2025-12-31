@@ -53,5 +53,17 @@
 		<string>都市名を音声で検索するために音声認識を使用します</string>
 		<key>NSMicrophoneUsageDescription</key>
 		<string>都市名を音声で検索するためにマイクを使用します</string>
+		<!-- Custom URL Scheme for Deep Linking -->
+		<key>CFBundleURLTypes</key>
+		<array>
+			<dict>
+				<key>CFBundleURLSchemes</key>
+				<array>
+					<string>worldtime</string>
+				</array>
+				<key>CFBundleURLName</key>
+				<string>net.timej.worldtime</string>
+			</dict>
+		</array>
 	</dict>
 </plist>

@@ -1,6 +1,5 @@
 // lib/screens/main_screen.dart
 import 'package:flutter/material.dart';
-import '../utils/text_scale_utils.dart';
 import 'world_clock_screen.dart';
 import 'location_search_screen.dart';
 import 'country_list_screen.dart';
@@ -13,66 +12,54 @@ class MainScreen extends StatefulWidget {
   State<MainScreen> createState() => _MainScreenState();
 }
 
-class _MainScreenState extends State<MainScreen> with SingleTickerProviderStateMixin {
-  late TabController _tabController;
+class _MainScreenState extends State<MainScreen> {
+  int _selectedIndex = 0;
 
-  @override
-  void initState() {
-    super.initState();
-    _tabController = TabController(length: 4, vsync: this);
-  }
-
-  @override
-  void dispose() {
-    _tabController.dispose();
-    super.dispose();
-  }
+  static const List<Widget> _screens = [
+    // 世界時計タブ
+    WorldClockScreen(),
+    // 主要都市タブ
+    LocationSearchScreen(),
+    // 国別情報タブ
+    CountryListScreen(),
+    // リマインダタブ
+    ReminderScreen(),
+  ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: TabBarView(
-        controller: _tabController,
-        children: [
-          // 世界時計タブ
-          WorldClockScreen(),
-
-          // 主要都市タブ
-          const LocationSearchScreen(),
-
-          // 国別情報タブ
-          const CountryListScreen(),
-
-          // アラームタブ
-          const ReminderScreen(),
-        ],
+      body: IndexedStack(
+        index: _selectedIndex,
+        children: _screens,
       ),
-      bottomNavigationBar: TabBar(
-        controller: _tabController,
-        tabs: [
-          Tab(
-            icon: const Icon(Icons.schedule),
-            child: TextScaleUtils.noScaling(
-              child: const Text('世界時計'),
-            ),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: _selectedIndex,
+        onDestinationSelected: (index) {
+          setState(() {
+            _selectedIndex = index;
+          });
+        },
+        destinations: [
+          NavigationDestination(
+            icon: const Icon(Icons.schedule_outlined),
+            selectedIcon: const Icon(Icons.schedule),
+            label: '世界時計',
           ),
-          Tab(
-            icon: const Icon(Icons.location_city),
-            child: TextScaleUtils.noScaling(
-              child: const Text('主要都市'),
-            ),
+          NavigationDestination(
+            icon: const Icon(Icons.location_city_outlined),
+            selectedIcon: const Icon(Icons.location_city),
+            label: '主要都市',
           ),
-          Tab(
-            icon: const Icon(Icons.public),
-            child: TextScaleUtils.noScaling(
-              child: const Text('国別情報'),
-            ),
+          NavigationDestination(
+            icon: const Icon(Icons.public_outlined),
+            selectedIcon: const Icon(Icons.public),
+            label: '国別情報',
           ),
-          Tab(
-            icon: const Icon(Icons.notifications),
-            child: TextScaleUtils.noScaling(
-              child: const Text('リマインダ'),
-            ),
+          NavigationDestination(
+            icon: const Icon(Icons.notifications_outlined),
+            selectedIcon: const Icon(Icons.notifications),
+            label: 'リマインダ',
           ),
         ],
       ),

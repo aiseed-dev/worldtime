@@ -4,6 +4,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../models/clock_type.dart';
 import '../services/notification_service.dart';
 import '../services/settings_service.dart';
+import '../services/tts_service.dart';
 
 class AboutScreen extends StatefulWidget {
   const AboutScreen({super.key});
@@ -16,6 +17,7 @@ class _AboutScreenState extends State<AboutScreen> {
   bool _notificationPermissionGranted = false;
   bool _checkingPermission = true;
   final SettingsService _settingsService = SettingsService.instance;
+  final TtsService _ttsService = TtsService.instance;
 
   @override
   void initState() {
@@ -148,6 +150,11 @@ class _AboutScreenState extends State<AboutScreen> {
 
           // 通知設定
           _buildNotificationSection(context, isDark),
+
+          const SizedBox(height: 16),
+
+          // 音声読み上げ設定
+          _buildTtsSection(context, isDark),
 
           const SizedBox(height: 16),
 
@@ -389,6 +396,58 @@ class _AboutScreenState extends State<AboutScreen> {
                   ),
                 ],
               ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// 音声読み上げ設定セクション
+  Widget _buildTtsSection(BuildContext context, bool isDark) {
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(
+                  Icons.volume_up,
+                  size: 24,
+                  color: isDark ? Colors.blue.shade300 : Colors.blue.shade700,
+                ),
+                const SizedBox(width: 12),
+                Text(
+                  '音声読み上げ',
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            Text(
+              'タイトルをタップすると、お気に入りの都市名と現在時刻を読み上げます。',
+              style: Theme.of(context).textTheme.bodyMedium,
+            ),
+            const SizedBox(height: 16),
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              secondary: Icon(
+                _ttsService.isEnabled ? Icons.record_voice_over : Icons.voice_over_off,
+                size: 20,
+              ),
+              title: const Text('音声読み上げを有効にする'),
+              subtitle: Text(
+                _ttsService.isEnabled ? '世界時計のタイトルをタップで読み上げ' : '無効',
+              ),
+              value: _ttsService.isEnabled,
+              onChanged: (value) async {
+                await _ttsService.setEnabled(value);
+                setState(() {});
+              },
+            ),
           ],
         ),
       ),

@@ -51,6 +51,8 @@ dependencies:
   path: any
   url_launcher: ^6.3.2
   speech_to_text: ^7.3.0
+  flutter_tts: ^4.2.0
+  app_links: ^6.3.3
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -124,6 +126,7 @@ flutter:
   assets:
     - assets/icon/
     - assets/country/
+    - assets/country/maps/
     - assets/databases/
     - assets/images/flags/
     - assets/locations/

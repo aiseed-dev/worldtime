@@ -8,8 +8,11 @@ import 'theme/app_theme.dart';
 import 'services/database_helper.dart';
 import 'services/settings_service.dart';
 import 'services/reminder_service.dart';
+import 'services/tts_service.dart';
+import 'services/deep_link_service.dart';
 
 final RouteObserver<PageRoute> routeObserver = RouteObserver<PageRoute>();
+final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
 void main() async {
   // Flutter の初期化を確実に行う
@@ -29,6 +32,12 @@ void main() async {
   await FavoriteService.instance.initialize();
   DatabaseHelper.initializeFfi();
   ReminderService.instance.initialize();
+  // TTS サービスの初期化
+  await TtsService.instance.initialize();
+  
+  // ディープリンクサービスの初期化
+  DeepLinkService.instance.navigatorKey = navigatorKey;
+  await DeepLinkService.instance.initialize();
 
   runApp(const MyApp());
 }
@@ -57,6 +66,7 @@ class _MyAppState extends State<MyApp> {
   @override
   void dispose() {
     _settingsService.onThemeChanged = null;
+    DeepLinkService.instance.dispose();
     super.dispose();
   }
 
@@ -66,6 +76,8 @@ class _MyAppState extends State<MyApp> {
     return MaterialApp(
       title: '世界時計',
       debugShowCheckedModeBanner: false,
+      navigatorKey: navigatorKey,
+      navigatorObservers: [routeObserver],
 
       // テーマ設定
       themeMode: _settingsService.themeMode,
@@ -75,4 +87,5 @@ class _MyAppState extends State<MyApp> {
       // ホーム画面
       home: const MainScreen(),
     );
-  }}
+  }
+}
