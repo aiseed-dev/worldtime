@@ -127,6 +127,7 @@ flutter:
     - assets/icon/
     - assets/country/
     - assets/country/maps/
+    - assets/country/timezone_maps/
     - assets/databases/
     - assets/images/flags/
     - assets/locations/

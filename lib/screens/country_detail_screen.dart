@@ -174,9 +174,121 @@ class _CountryDetailScreenState extends State<CountryDetailScreen> {
           // セクション3: 複数タイムゾーンと歴史的タイムゾーン
           _buildDetailedTimezonesSection(),
 
+          // タイムゾーンマップセクション（複数タイムゾーンがある国のみ）
+          _buildTimezoneMapSection(),
+
           // 地図セクション（最後に表示）
           _buildMapSection(),
         ],
+      ),
+    );
+  }
+
+  /// タイムゾーンマップセクション（複数タイムゾーンがある国のみ）
+  Widget _buildTimezoneMapSection() {
+    // タイムゾーンマップがある国リスト
+    const timezoneMapCountries = ['AU', 'BR', 'CA', 'ID', 'MX', 'RU', 'US'];
+    
+    if (!timezoneMapCountries.contains(widget.countryCode)) {
+      return const SizedBox.shrink();
+    }
+
+    final mapPath = 'assets/country/timezone_maps/${widget.countryCode}.png';
+    final countryName = _countryData!['name_ja'].toString().isNotEmpty
+        ? _countryData!['name_ja']
+        : _countryData!['name_en'];
+    
+    // 著作権情報（作者名を含む）
+    final copyrightInfo = _getTimezoneMapAttribution(widget.countryCode);
+
+    return Padding(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text(
+            'タイムゾーンマップ',
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 12),
+          GestureDetector(
+            onTap: () => _openFullScreenTimezoneMap(mapPath, countryName),
+            child: Stack(
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(12),
+                  child: Image.asset(
+                    mapPath,
+                    width: double.infinity,
+                    fit: BoxFit.fitWidth,
+                    errorBuilder: (context, error, stackTrace) {
+                      return const SizedBox.shrink();
+                    },
+                  ),
+                ),
+                Positioned(
+                  right: 8,
+                  bottom: 8,
+                  child: Container(
+                    padding: const EdgeInsets.all(6),
+                    decoration: BoxDecoration(
+                      color: Colors.black54,
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: const Icon(
+                      Icons.zoom_in,
+                      color: Colors.white,
+                      size: 20,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            '$copyrightInfo - タップで拡大',
+            style: TextStyle(
+              fontSize: 10,
+              color: Colors.grey[600],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// タイムゾーンマップの著作権情報を取得
+  String _getTimezoneMapAttribution(String countryCode) {
+    switch (countryCode) {
+      case 'US':
+        return 'Wikimedia Commons (パブリックドメイン)';
+      case 'AU':
+        return 'Tmaj333w, CC BY-SA 4.0, via Wikimedia Commons';
+      case 'BR':
+        return 'Hamjamguy & Heitordp, CC BY-SA 4.0, via Wikimedia Commons';
+      case 'CA':
+        return 'MapGrid, CC BY-SA 4.0, via Wikimedia Commons';
+      case 'ID':
+        return 'Flix11, CC BY-SA 4.0, via Wikimedia Commons';
+      case 'MX':
+        return 'RicHard-59, CC BY-SA 4.0, via Wikimedia Commons';
+      case 'RU':
+        return 'Sycewicz, CC BY-SA 4.0, via Wikimedia Commons';
+      default:
+        return 'Wikimedia Commons';
+    }
+  }
+
+  /// タイムゾーンマップを全画面で拡大表示
+  void _openFullScreenTimezoneMap(String mapPath, String countryName) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => _FullScreenTimezoneMapView(
+          mapPath: mapPath,
+          title: '$countryName タイムゾーンマップ',
+        ),
       ),
     );
   }
@@ -577,10 +689,7 @@ class _FullScreenMapView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.black,
       appBar: AppBar(
-        backgroundColor: Colors.black,
-        foregroundColor: Colors.white,
         title: Text(title),
         actions: [
           IconButton(
@@ -589,18 +698,66 @@ class _FullScreenMapView extends StatelessWidget {
           ),
         ],
       ),
-      body: Center(
-        child: InteractiveViewer(
-          minScale: 0.5,
-          maxScale: 4.0,
+      body: InteractiveViewer(
+        constrained: false,
+        minScale: 0.5,
+        maxScale: 6.0,
+        boundaryMargin: const EdgeInsets.all(100),
+        child: Center(
           child: Image.asset(
             mapPath,
             fit: BoxFit.contain,
             errorBuilder: (context, error, stackTrace) {
-              return const Center(
+              return Center(
                 child: Text(
                   '地図を読み込めませんでした',
-                  style: TextStyle(color: Colors.white),
+                  style: TextStyle(color: Theme.of(context).colorScheme.error),
+                ),
+              );
+            },
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// タイムゾーンマップの全画面表示ウィジェット
+class _FullScreenTimezoneMapView extends StatelessWidget {
+  final String mapPath;
+  final String title;
+
+  const _FullScreenTimezoneMapView({
+    required this.mapPath,
+    required this.title,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(title),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.close),
+            onPressed: () => Navigator.pop(context),
+          ),
+        ],
+      ),
+      body: InteractiveViewer(
+        constrained: false,
+        minScale: 0.5,
+        maxScale: 6.0,
+        boundaryMargin: const EdgeInsets.all(100),
+        child: Center(
+          child: Image.asset(
+            mapPath,
+            fit: BoxFit.contain,
+            errorBuilder: (context, error, stackTrace) {
+              return Center(
+                child: Text(
+                  'マップを読み込めませんでした',
+                  style: TextStyle(color: Theme.of(context).colorScheme.error),
                 ),
               );
             },
