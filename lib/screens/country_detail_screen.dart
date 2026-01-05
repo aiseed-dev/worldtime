@@ -79,14 +79,20 @@ class _CountryDetailScreenState extends State<CountryDetailScreen> {
       // タイムゾーン情報
       final tzInfo = getTimezoneDisplayInfo(timezoneName);
       
+      // 7カ国には詳細説明を使用、それ以外は従来のタイムゾーン数を案内
+      final countryGuidance = _getCountrySpecificGuidance(widget.countryCode);
+
       if (timezoneCount == 1) {
         speechText += '現在時刻$timeText。';
+      } else if (countryGuidance.isNotEmpty) {
+        // 複雑なタイムゾーンを持つ7カ国は詳細説明で代替
+        speechText += '代表時刻$timeText。$countryGuidance';
       } else {
         speechText += '$timezoneCount個のタイムゾーンがあります。代表時刻$timeText。';
       }
-      
-      // サマータイム情報
-      if (tzInfo.hasDst) {
+
+      // サマータイム情報（7カ国以外のみ、7カ国は詳細説明に含まれる）
+      if (countryGuidance.isEmpty && tzInfo.hasDst) {
         if (tzInfo.isDst) {
           speechText += '現在サマータイム中。';
         } else {
@@ -95,12 +101,6 @@ class _CountryDetailScreenState extends State<CountryDetailScreen> {
       }
     } catch (e) {
       // タイムゾーン情報取得に失敗した場合
-    }
-
-    // 複雑なタイムゾーンを持つ国には追加の音声案内を追加
-    final countryGuidance = _getCountrySpecificGuidance(widget.countryCode);
-    if (countryGuidance.isNotEmpty) {
-      speechText += countryGuidance;
     }
 
     await _ttsService.speak(speechText);
