@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:timezone/timezone.dart' as tz;
 import '../models/favorite_data.dart';
 import '../models/reminder.dart';
 import '../services/favorite_service.dart';
 import '../services/reminder_service.dart';
+import '../services/tts_service.dart';
+import '../utils/timezone_utils.dart';
 import '../widgets/timezone_header_widget.dart';
 import '../widgets/dst_schedule_widget.dart';
 import '../widgets/time_table_widget.dart';
@@ -20,6 +23,88 @@ class LocationDetailScreen extends StatefulWidget {
 
 class _LocationDetailScreenState extends State<LocationDetailScreen> {
   int _currentTabIndex = 0;
+  final TtsService _ttsService = TtsService.instance;
+
+  @override
+  void initState() {
+    super.initState();
+    _ttsService.addListener(_onTtsStateChanged);
+  }
+
+  @override
+  void dispose() {
+    _ttsService.removeListener(_onTtsStateChanged);
+    super.dispose();
+  }
+
+  void _onTtsStateChanged() {
+    if (mounted) {
+      setState(() {});
+    }
+  }
+
+  /// この地点の情報を読み上げ
+  Future<void> _speakLocationInfo() async {
+    if (!_ttsService.isEnabled) {
+      return;
+    }
+
+    // 読み上げ中なら停止
+    if (_ttsService.isSpeaking) {
+      await _ttsService.stop();
+      return;
+    }
+
+    try {
+      final location = tz.getLocation(widget.location.timezone);
+      final now = DateTime.now();
+      final localTime = tz.TZDateTime.from(now, location);
+      
+      // 日付
+      final dateText = '${localTime.month}月${localTime.day}日';
+      
+      // 曜日
+      const weekdays = ['月曜日', '火曜日', '水曜日', '木曜日', '金曜日', '土曜日', '日曜日'];
+      final weekdayText = weekdays[localTime.weekday - 1];
+      
+      // 時刻
+      final timeText = TtsService.formatTimeForSpeech(
+        localTime.hour,
+        localTime.minute,
+      );
+      
+      // タイムゾーン情報を取得（既存のユーティリティ関数を使用）
+      final tzInfo = getTimezoneDisplayInfo(widget.location.timezone);
+      final utcOffsetText = tzInfo.utcOffsetText;
+      final dstText = tzInfo.isDst ? '、サマータイム中' : '';
+
+      // 基準地点（お気に入りの最初）との時差を計算
+      final favorites = FavoriteService.instance.favorites;
+      String timeDiffText = '';
+      
+      if (favorites.isNotEmpty && favorites[0].id != widget.location.id) {
+        final baseLocation = tz.getLocation(favorites[0].timezone);
+        final baseTime = tz.TZDateTime.from(now, baseLocation);
+        final diffMinutes = localTime.timeZoneOffset.inMinutes - baseTime.timeZoneOffset.inMinutes;
+        final diffHours = diffMinutes ~/ 60;
+        final diffMins = diffMinutes.abs() % 60;
+        
+        if (diffMinutes == 0) {
+          timeDiffText = '、${favorites[0].name}と同じ時刻';
+        } else {
+          timeDiffText = '、${favorites[0].name}との時差${TtsService.formatTimeDifferenceForSpeech(diffHours, diffMins)}';
+        }
+      }
+
+      // 読み上げテキストを構築
+      // 例: 「ニューヨーク、12月27日金曜日、0時35分、EST UTCマイナス5時間、サマータイム中、東京との時差マイナス14時間」
+      final speechText = '${widget.location.name}、$dateText$weekdayText、$timeText、$utcOffsetText$dstText$timeDiffText';
+      
+      await _ttsService.speak(speechText);
+    } catch (e) {
+      await _ttsService.speak(widget.location.name);
+    }
+  }
 
   Map<String, dynamic> _prepareData() {
     // お気に入りを取得
@@ -49,6 +134,7 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     final data = _prepareData();
     final names = data['names'] as List<String>;
     final timezones = data['timezones'] as List<String>;
@@ -71,7 +157,31 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(widget.location.name),
+        title: GestureDetector(
+          onTap: _speakLocationInfo,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Flexible(
+                child: Text(
+                  widget.location.name,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+              // TTS 有効時にスピーカーアイコンを表示
+              if (_ttsService.isEnabled) ...[
+                const SizedBox(width: 8),
+                Icon(
+                  _ttsService.isSpeaking ? Icons.volume_up : Icons.volume_up_outlined,
+                  size: 20,
+                  color: _ttsService.isSpeaking
+                      ? Colors.blue
+                      : (isDark ? Colors.white70 : Colors.grey[600]),
+                ),
+              ],
+            ],
+          ),
+        ),
         actions: [
           // お気に入りボタン（自己完結型Widget）
           FavoriteButtonWidget(
@@ -81,31 +191,29 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
         ],
       ),
       body: tabBodies[_currentTabIndex],
-      bottomNavigationBar: BottomNavigationBar(
-        currentIndex: _currentTabIndex,
-        onTap: (index) {
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: _currentTabIndex,
+        onDestinationSelected: (index) {
           setState(() {
             _currentTabIndex = index;
           });
         },
-        type: BottomNavigationBarType.fixed,
-        selectedItemColor: Colors.blue,
-        unselectedItemColor: Colors.grey,
-        selectedIconTheme: const IconThemeData(
-          color: Colors.blue,
-          size: 24,
-        ),
-        unselectedIconTheme: const IconThemeData(
-          color: Colors.grey,
-          size: 24,
-        ),
-        items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.info_outline), label: '情報'),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.table_chart),
+        destinations: const [
+          NavigationDestination(
+            icon: Icon(Icons.info_outlined),
+            selectedIcon: Icon(Icons.info),
+            label: '情報',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.table_chart_outlined),
+            selectedIcon: Icon(Icons.table_chart),
             label: '時差早見表',
           ),
-          BottomNavigationBarItem(icon: Icon(Icons.schedule), label: '時差計算'),
+          NavigationDestination(
+            icon: Icon(Icons.schedule_outlined),
+            selectedIcon: Icon(Icons.schedule),
+            label: '時差計算',
+          ),
         ],
       ),
     );

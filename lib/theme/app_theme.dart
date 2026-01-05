@@ -158,6 +158,23 @@ class AppTheme {
       ),
     ),
 
+    navigationBarTheme: NavigationBarThemeData(
+      backgroundColor: Colors.white,
+      indicatorColor: Color(0xFFE2E8F0),
+      iconTheme: WidgetStateProperty.resolveWith((states) {
+        if (states.contains(WidgetState.selected)) {
+          return IconThemeData(color: _primaryGray);
+        }
+        return IconThemeData(color: Color(0xFF718096));
+      }),
+      labelTextStyle: WidgetStateProperty.resolveWith((states) {
+        if (states.contains(WidgetState.selected)) {
+          return TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: _primaryGray);
+        }
+        return TextStyle(fontSize: 12, color: Color(0xFF718096));
+      }),
+    ),
+
     scaffoldBackgroundColor: _lightBg,
   );
 
@@ -282,6 +299,23 @@ class AppTheme {
         borderRadius: BorderRadius.circular(8),
         borderSide: BorderSide(color: Color(0xFF90CDF4), width: 2),
       ),
+    ),
+
+    navigationBarTheme: NavigationBarThemeData(
+      backgroundColor: Color(0xFF171923),
+      indicatorColor: Color(0xFF2D3748),
+      iconTheme: WidgetStateProperty.resolveWith((states) {
+        if (states.contains(WidgetState.selected)) {
+          return IconThemeData(color: Color(0xFF90CDF4));
+        }
+        return IconThemeData(color: Color(0xFFA0AEC0));
+      }),
+      labelTextStyle: WidgetStateProperty.resolveWith((states) {
+        if (states.contains(WidgetState.selected)) {
+          return TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Color(0xFF90CDF4));
+        }
+        return TextStyle(fontSize: 12, color: Color(0xFFA0AEC0));
+      }),
     ),
 
     scaffoldBackgroundColor: _darkBg,

@@ -1,0 +1,55 @@
+{{define "content"}}
+<!-- メイン画面 -->
+<div id="main-page" class="world-clock-page">
+    <h1>世界の現在時刻</h1>
+
+    <div class="clock-list" id="clock-list">
+        <!-- JavaScriptで生成 -->
+    </div>
+
+    <div class="page-actions">
+        <button id="show-add-page" class="btn btn-primary">+ 追加</button>
+        <button id="show-edit-page" class="btn btn-secondary">編集</button>
+    </div>
+
+    <!-- アプリ案内セクション -->
+    <section class="app-promo">
+        <h2>📱 スマートフォンアプリ</h2>
+        <p>より快適にお使いいただけるスマートフォンアプリをテスト公開中です。</p>
+        <div class="app-promo-buttons">
+            <a href="https://app.timej.net/" class="btn btn-accent" target="_blank" rel="noopener">
+                アプリを試す（ベータ版）
+            </a>
+        </div>
+        <p class="app-promo-note">※ テスターとしてフィードバックをいただける方を募集しています。</p>
+    </section>
+</div>
+
+<!-- 追加画面 -->
+<div id="add-page" class="sub-page" style="display:none;">
+    <div class="sub-page-header">
+        <button id="back-from-add" class="btn-back">← 戻る</button>
+        <h1>都市を追加</h1>
+    </div>
+
+    <input type="text" id="add-search" class="search-input" placeholder="都市名で絞り込み...">
+
+    <div id="add-list" class="add-list">
+        <!-- JavaScriptで生成 -->
+    </div>
+</div>
+
+<!-- 編集画面 -->
+<div id="edit-page" class="sub-page" style="display:none;">
+    <div class="sub-page-header">
+        <button id="back-from-edit" class="btn-back">← 戻る</button>
+        <h1>削除・並べ替え</h1>
+    </div>
+
+    <p class="edit-hint">ドラッグで並べ替え</p>
+
+    <div id="edit-list" class="edit-list">
+        <!-- JavaScriptで生成 -->
+    </div>
+</div>
+{{end}}
