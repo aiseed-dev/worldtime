@@ -67,26 +67,36 @@ class _CountryDetailScreenState extends State<CountryDetailScreen> {
     final firstGroup = timezones[0];
     final firstTz = (firstGroup['timezones'] as List)[0];
     final timezoneName = firstTz['name'] as String;
-    
+
+    // 地点名を取得（キャッシュから、なければタイムゾーン名から生成）
+    final locationData = _locationDataCache[timezoneName];
+    final locationName = locationData?['name'] ?? _formatTimezoneName(timezoneName);
+
     String speechText = '$countryName。';
-    
+
     try {
       final location = tz.getLocation(timezoneName);
       final now = DateTime.now();
       final localTime = tz.TZDateTime.from(now, location);
       final timeText = TtsService.formatTimeForSpeech(localTime.hour, localTime.minute);
-      
+
       // タイムゾーン情報
       final tzInfo = getTimezoneDisplayInfo(timezoneName);
-      
+
+      // 7カ国には詳細説明を使用、それ以外は従来のタイムゾーン数を案内
+      final countryGuidance = _getCountrySpecificGuidance(widget.countryCode);
+
       if (timezoneCount == 1) {
         speechText += '現在時刻$timeText。';
+      } else if (countryGuidance.isNotEmpty) {
+        // 複雑なタイムゾーンを持つ7カ国は詳細説明で代替
+        speechText += '$locationName時間、$timeText。$countryGuidance';
       } else {
-        speechText += '$timezoneCount個のタイムゾーンがあります。代表時刻$timeText。';
+        speechText += '$timezoneCount個のタイムゾーンがあります。$locationName時間、$timeText。';
       }
-      
-      // サマータイム情報
-      if (tzInfo.hasDst) {
+
+      // サマータイム情報（7カ国以外のみ、7カ国は詳細説明に含まれる）
+      if (countryGuidance.isEmpty && tzInfo.hasDst) {
         if (tzInfo.isDst) {
           speechText += '現在サマータイム中。';
         } else {
@@ -98,6 +108,44 @@ class _CountryDetailScreenState extends State<CountryDetailScreen> {
     }
 
     await _ttsService.speak(speechText);
+  }
+
+  /// 複雑なタイムゾーンを持つ7カ国の詳細音声案内を取得
+  String _getCountrySpecificGuidance(String countryCode) {
+    switch (countryCode) {
+      case 'US':
+        return '東から順に、東部時間、中部時間、山岳部時間、太平洋時間、アラスカ時間、ハワイ時間があります。'
+            '東海岸とハワイでは6時間の時差があります。'
+            'ほとんどの地域でサマータイムを実施していますが、ハワイとアリゾナ州では実施していません。';
+      case 'AU':
+        return '東部、中部、西部の3つの時間帯に分かれ、東西で3時間の時差があります。'
+            'サマータイムは南東部の州のみで実施。'
+            'クイーンズランド州、西オーストラリア州、ノーザンテリトリーでは実施していません。'
+            'ロード・ハウ島では30分だけ進めるサマータイムを採用しています。';
+      case 'BR':
+        return '本土には3つのタイムゾーンがあり、東西で2時間の時差があります。'
+            'サンパウロやリオデジャネイロなど主要都市はUTCマイナス3時間。'
+            'アマゾン地域はマイナス4時間、最西端のアクレ州はマイナス5時間です。'
+            'サマータイムは2019年に廃止されました。';
+      case 'CA':
+        return '6つの主要なタイムゾーンがあり、東西で5時間半の時差があります。'
+            'ニューファンドランドは30分単位のオフセットを採用しています。'
+            'サスカチュワン州やユーコン準州など、サマータイムを採用していない地域もあります。';
+      case 'ID':
+        return '東西約5100キロに広がる島国で、3つのタイムゾーンがあります。'
+            'ジャカルタなど西部はUTCプラス7時間、バリ島など中部はプラス8時間、'
+            'パプア地域など東部はプラス9時間です。サマータイムはありません。';
+      case 'MX':
+        return '4つのタイムゾーンがあり、東西で3時間の時差があります。'
+            '首都メキシコシティは中部時間、カンクンは東部時間を採用。'
+            'サマータイムはアメリカ国境沿いとバハカリフォルニア州のみで実施しています。';
+      case 'RU':
+        return '世界最多の11のタイムゾーンがあり、東西で10時間の時差があります。'
+            'カリーニングラードのUTCプラス2から、カムチャツカのプラス12まで広がっています。'
+            'サマータイムは2011年に廃止され、2014年に通年標準時へ移行しました。';
+      default:
+        return '';
+    }
   }
 
   Future<void> _loadCountryData() async {
