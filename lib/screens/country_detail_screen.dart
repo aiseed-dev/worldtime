@@ -67,18 +67,22 @@ class _CountryDetailScreenState extends State<CountryDetailScreen> {
     final firstGroup = timezones[0];
     final firstTz = (firstGroup['timezones'] as List)[0];
     final timezoneName = firstTz['name'] as String;
-    
+
+    // 地点名を取得（キャッシュから、なければタイムゾーン名から生成）
+    final locationData = _locationDataCache[timezoneName];
+    final locationName = locationData?['name'] ?? _formatTimezoneName(timezoneName);
+
     String speechText = '$countryName。';
-    
+
     try {
       final location = tz.getLocation(timezoneName);
       final now = DateTime.now();
       final localTime = tz.TZDateTime.from(now, location);
       final timeText = TtsService.formatTimeForSpeech(localTime.hour, localTime.minute);
-      
+
       // タイムゾーン情報
       final tzInfo = getTimezoneDisplayInfo(timezoneName);
-      
+
       // 7カ国には詳細説明を使用、それ以外は従来のタイムゾーン数を案内
       final countryGuidance = _getCountrySpecificGuidance(widget.countryCode);
 
@@ -86,9 +90,9 @@ class _CountryDetailScreenState extends State<CountryDetailScreen> {
         speechText += '現在時刻$timeText。';
       } else if (countryGuidance.isNotEmpty) {
         // 複雑なタイムゾーンを持つ7カ国は詳細説明で代替
-        speechText += '代表時刻$timeText。$countryGuidance';
+        speechText += '$locationName時間、$timeText。$countryGuidance';
       } else {
-        speechText += '$timezoneCount個のタイムゾーンがあります。代表時刻$timeText。';
+        speechText += '$timezoneCount個のタイムゾーンがあります。$locationName時間、$timeText。';
       }
 
       // サマータイム情報（7カ国以外のみ、7カ国は詳細説明に含まれる）
