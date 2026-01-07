@@ -1,3 +1,4 @@
+import 'dart:ui';
 import 'package:flutter/material.dart';
 
 /// アプリのライフサイクル変化を監視するMixin
@@ -87,7 +88,7 @@ mixin LifecycleObserverMixin<T extends StatefulWidget> on State<T> implements Wi
       return null;
     }
     if (invocation.memberName == #didRequestAppExit) {
-      return Future.value();
+      return Future<AppExitResponse>.value(AppExitResponse.exit);
     }
     if (invocation.memberName == #handleStartBackGesture) {
       return false;

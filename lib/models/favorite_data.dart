@@ -125,13 +125,20 @@ class FavoriteData {
         ? '$countryName $stateName'
         : countryName;
 
+    // 英語の住所を構築（州, 国の順）
+    final countryNameEn = locationData['country_name_en'] ?? '';
+    final stateNameEn = locationData['state_name_en'] ?? '';
+    final addressEn = stateNameEn.isNotEmpty
+        ? '$stateNameEn, $countryNameEn'
+        : countryNameEn;
+
     return FavoriteData(
       id: locationData['id'],
       name: locationData['name'] ?? locationData['name_en'] ?? '',
       nameEn: locationData['name_en'],
       countryCode: locationData['country_code'],
       address: address.isNotEmpty ? address : null,
-      addressEn: address.isNotEmpty ? address : null,
+      addressEn: addressEn.isNotEmpty ? addressEn : null,
       timezone: locationData['timezone'],
       latitude: (locationData['lat'] as num).toDouble(),
       longitude: (locationData['lon'] as num).toDouble(),
