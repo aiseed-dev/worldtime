@@ -11,7 +11,7 @@ import 'digital_clock_widget.dart';
 import 'analog_clock_widget.dart';
 import 'ntp_check_dialog.dart';
 
-/// タイムゾーンヘッダー（時計と詳細情報を統合）- 薄紫背景
+/// タイムゾーンヘッダー（時計と詳細情報を統合）
 class TimezoneHeaderWidget extends StatefulWidget {
   final FavoriteData location;
   final FavoriteData? baseLocation;
@@ -35,7 +35,6 @@ class _TimezoneHeaderWidgetState extends State<TimezoneHeaderWidget>
   // 表示する文字列（変更検知用）
   String _dateString = '';
   String _timezoneName = '';
-  String _utcOffsetString = '';
   String? _timeDifferenceString;
 
   // タイムゾーン情報（DST含む）
@@ -83,10 +82,7 @@ class _TimezoneHeaderWidgetState extends State<TimezoneHeaderWidget>
     final newTimezoneName =
         getTimezoneName(widget.location.timezone, _millisecondsSinceEpoch) ??
         'Error';
-    final newUtcOffsetString = getUtcOffsetString(
-      widget.location.timezone,
-      _millisecondsSinceEpoch,
-    );
+
     final newTimeDifferenceString = getTimeDifferenceString(
       widget.location.timezone,
       widget.location.name,
@@ -99,14 +95,12 @@ class _TimezoneHeaderWidgetState extends State<TimezoneHeaderWidget>
     // 文字列が変わった場合のみsetState
     if (_dateString != newDateString ||
         _timezoneName != newTimezoneName ||
-        _utcOffsetString != newUtcOffsetString ||
         _timeDifferenceString != newTimeDifferenceString ||
         _timezoneInfo?.utcOffsetText != newTimezoneInfo.utcOffsetText ||
         _timezoneInfo?.isDst != newTimezoneInfo.isDst) {
       setState(() {
         _dateString = newDateString;
         _timezoneName = newTimezoneName;
-        _utcOffsetString = newUtcOffsetString;
         _timeDifferenceString = newTimeDifferenceString;
         _timezoneInfo = newTimezoneInfo;
       });
@@ -249,7 +243,7 @@ class _TimezoneHeaderWidgetState extends State<TimezoneHeaderWidget>
               children: [
                 // UTC差
                 Text(
-                  '協定世界時との時差: $_utcOffsetString',
+                  '協定世界時との時差: ${_timezoneInfo?.utcOffsetText ?? 'Error'}',
                   style: TextStyle(
                     fontSize: 14,
                     color: isDark ? Color(0xFFE8E3F5) : Color(0xFF1A202C),

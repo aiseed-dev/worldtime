@@ -448,7 +448,7 @@ class _LocationSearchScreenState extends State<LocationSearchScreen> {
           controller: _searchController,
           autofocus: false,
           decoration: InputDecoration(
-            hintText: '都市を検索（日本語・英語）...',
+            hintText: '都市を検索...',
             border: InputBorder.none,
             hintStyle: TextStyle(
               color: isDark ? Colors.white70 : Colors.grey[600],
