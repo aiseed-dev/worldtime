@@ -59,47 +59,54 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
       final location = tz.getLocation(widget.location.timezone);
       final now = DateTime.now();
       final localTime = tz.TZDateTime.from(now, location);
-      
+
       // 日付
       final dateText = '${localTime.month}月${localTime.day}日';
-      
+
       // 曜日
       const weekdays = ['月曜日', '火曜日', '水曜日', '木曜日', '金曜日', '土曜日', '日曜日'];
       final weekdayText = weekdays[localTime.weekday - 1];
-      
+
       // 時刻
       final timeText = TtsService.formatTimeForSpeech(
         localTime.hour,
         localTime.minute,
       );
-      
+
       // タイムゾーン情報を取得（既存のユーティリティ関数を使用）
+      final utcOffsetText = getUtcOffsetSpeechText(
+        widget.location.timezone,
+        now.millisecondsSinceEpoch,
+      );
       final tzInfo = getTimezoneDisplayInfo(widget.location.timezone);
-      final utcOffsetText = tzInfo.utcOffsetText;
       final dstText = tzInfo.isDst ? '、サマータイム中' : '';
 
       // 基準地点（お気に入りの最初）との時差を計算
       final favorites = FavoriteService.instance.favorites;
       String timeDiffText = '';
-      
+
       if (favorites.isNotEmpty && favorites[0].id != widget.location.id) {
         final baseLocation = tz.getLocation(favorites[0].timezone);
         final baseTime = tz.TZDateTime.from(now, baseLocation);
-        final diffMinutes = localTime.timeZoneOffset.inMinutes - baseTime.timeZoneOffset.inMinutes;
+        final diffMinutes =
+            localTime.timeZoneOffset.inMinutes -
+            baseTime.timeZoneOffset.inMinutes;
         final diffHours = diffMinutes ~/ 60;
         final diffMins = diffMinutes.abs() % 60;
-        
+
         if (diffMinutes == 0) {
           timeDiffText = '、${favorites[0].name}と同じ時刻';
         } else {
-          timeDiffText = '、${favorites[0].name}との時差${TtsService.formatTimeDifferenceForSpeech(diffHours, diffMins)}';
+          timeDiffText =
+              '、${favorites[0].name}との時差${TtsService.formatTimeDifferenceForSpeech(diffHours, diffMins)}';
         }
       }
 
       // 読み上げテキストを構築
-      // 例: 「ニューヨーク、12月27日金曜日、0時35分、EST UTCマイナス5時間、サマータイム中、東京との時差マイナス14時間」
-      final speechText = '${widget.location.name}、$dateText$weekdayText、$timeText、$utcOffsetText$dstText$timeDiffText';
-      
+      // 例: 「ニューヨーク、12月27日金曜日、0時35分、協定世界時より5時間遅れています、サマータイム中、東京との時差マイナス14時間」
+      final speechText =
+          '${widget.location.name}、$dateText$weekdayText、$timeText、$utcOffsetText$dstText$timeDiffText';
+
       await _ttsService.speak(speechText);
     } catch (e) {
       await _ttsService.speak(widget.location.name);
@@ -172,7 +179,9 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
               if (_ttsService.isEnabled) ...[
                 const SizedBox(width: 8),
                 Icon(
-                  _ttsService.isSpeaking ? Icons.volume_up : Icons.volume_up_outlined,
+                  _ttsService.isSpeaking
+                      ? Icons.volume_up
+                      : Icons.volume_up_outlined,
                   size: 20,
                   color: _ttsService.isSpeaking
                       ? Colors.blue
@@ -383,7 +392,7 @@ class _TimeCalculatorTab extends StatefulWidget {
 class _TimeCalculatorTabState extends State<_TimeCalculatorTab> {
   // TimeConverterWidgetから受け取る現在の時刻
   int _currentTimeMillis = DateTime.now().millisecondsSinceEpoch;
-  
+
   // 編集可能な地点リスト
   late List<FavoriteData> _editableLocations;
 
@@ -492,9 +501,9 @@ class _ReminderCreateScreen extends StatefulWidget {
 class _ReminderCreateScreenState extends State<_ReminderCreateScreen> {
   final _nameController = TextEditingController();
   final _memoController = TextEditingController();
-  
+
   late List<FavoriteData> _selectedLocations;
-  
+
   bool _notifyOnEvent = false;
   int? _notifyBeforeMillis;
 
@@ -524,9 +533,9 @@ class _ReminderCreateScreenState extends State<_ReminderCreateScreen> {
   /// 地点を削除
   void _removeLocation(int index) {
     if (_selectedLocations.length <= 1) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('最低1つの地点が必要です')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('最低1つの地点が必要です')));
       return;
     }
     setState(() {
@@ -550,18 +559,37 @@ class _ReminderCreateScreenState extends State<_ReminderCreateScreen> {
       builder: (context) => SimpleDialog(
         title: const Text('事前通知'),
         children: [
-          RadioListTile<int?>(
-            title: const Text('なし'),
-            value: null,
-            groupValue: _notifyBeforeMillis,
-            onChanged: (value) => Navigator.pop(context, value),
+          SimpleDialogOption(
+            onPressed: () => Navigator.pop(context, null),
+            child: Row(
+              children: [
+                Icon(
+                  _notifyBeforeMillis == null
+                      ? Icons.radio_button_checked
+                      : Icons.radio_button_off,
+                  color: Theme.of(context).colorScheme.primary,
+                ),
+                const SizedBox(width: 12),
+                const Text('なし'),
+              ],
+            ),
           ),
           ..._notificationOptions.entries.map((entry) {
-            return RadioListTile<int?>(
-              title: Text(entry.key),
-              value: entry.value,
-              groupValue: _notifyBeforeMillis,
-              onChanged: (value) => Navigator.pop(context, value),
+            final isSelected = _notifyBeforeMillis == entry.value;
+            return SimpleDialogOption(
+              onPressed: () => Navigator.pop(context, entry.value),
+              child: Row(
+                children: [
+                  Icon(
+                    isSelected
+                        ? Icons.radio_button_checked
+                        : Icons.radio_button_off,
+                    color: Theme.of(context).colorScheme.primary,
+                  ),
+                  const SizedBox(width: 12),
+                  Text(entry.key),
+                ],
+              ),
             );
           }),
         ],
@@ -580,9 +608,9 @@ class _ReminderCreateScreenState extends State<_ReminderCreateScreen> {
     final name = _nameController.text.trim();
 
     if (name.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('リマインダー名を入力してください')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('リマインダー名を入力してください')));
       return;
     }
 
@@ -692,206 +720,215 @@ class _ReminderCreateScreenState extends State<_ReminderCreateScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-            // リマインダー名・メモ入力エリア
-            Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  // リマインダー名
-                  TextField(
-                    controller: _nameController,
-                    decoration: const InputDecoration(
-                      labelText: 'リマインダー名',
-                      hintText: '例: パリオフィスとの会議',
-                      border: OutlineInputBorder(),
-                      prefixIcon: Icon(Icons.label_outline),
-                    ),
-                    autofocus: true,
-                  ),
-                  const SizedBox(height: 16),
-
-                  // メモ
-                  TextField(
-                    controller: _memoController,
-                    decoration: const InputDecoration(
-                      labelText: 'メモ（任意）',
-                      hintText: '例: 資料を準備',
-                      border: OutlineInputBorder(),
-                      prefixIcon: Icon(Icons.notes),
-                    ),
-                    maxLines: 2,
-                  ),
-                ],
-              ),
-            ),
-
-            // 地点リスト
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Row(
-                children: [
-                  Icon(
-                    Icons.place,
-                    size: 20,
-                    color: isDark ? Colors.blue.shade300 : Colors.blue.shade700,
-                  ),
-                  const SizedBox(width: 8),
-                  Text(
-                    '地点（${_selectedLocations.length}件）',
-                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 8),
-            
-            // ReorderableListView
-            Container(
-              margin: const EdgeInsets.symmetric(horizontal: 16),
-              decoration: BoxDecoration(
-                border: Border.all(color: Theme.of(context).dividerColor),
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: ReorderableListView.builder(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                buildDefaultDragHandles: false,
-                itemCount: _selectedLocations.length,
-                onReorder: _reorderLocations,
-                itemBuilder: (context, index) {
-                  final location = _selectedLocations[index];
-                  return ListTile(
-                    key: ValueKey(location.id),
-                    leading: ReorderableDragStartListener(
-                      index: index,
-                      child: const Icon(Icons.drag_handle),
-                    ),
-                    title: Text(
-                      location.name,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    subtitle: Text(
-                      location.timezone,
-                      style: Theme.of(context).textTheme.bodySmall,
-                    ),
-                    trailing: IconButton(
-                      icon: Icon(
-                        Icons.close,
-                        color: _selectedLocations.length > 1
-                            ? Colors.red.shade400
-                            : Colors.grey,
+              // リマインダー名・メモ入力エリア
+              Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    // リマインダー名
+                    TextField(
+                      controller: _nameController,
+                      decoration: const InputDecoration(
+                        labelText: 'リマインダー名',
+                        hintText: '例: パリオフィスとの会議',
+                        border: OutlineInputBorder(),
+                        prefixIcon: Icon(Icons.label_outline),
                       ),
-                      onPressed: _selectedLocations.length > 1
-                          ? () => _removeLocation(index)
-                          : null,
-                      tooltip: '削除',
+                      autofocus: true,
                     ),
-                  );
-                },
-              ),
-            ),
+                    const SizedBox(height: 16),
 
-            const SizedBox(height: 24),
-
-            // 通知設定
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Row(
-                    children: [
-                      Icon(
-                        Icons.notifications_outlined,
-                        size: 20,
-                        color: isDark ? Colors.blue.shade300 : Colors.blue.shade700,
+                    // メモ
+                    TextField(
+                      controller: _memoController,
+                      decoration: const InputDecoration(
+                        labelText: 'メモ（任意）',
+                        hintText: '例: 資料を準備',
+                        border: OutlineInputBorder(),
+                        prefixIcon: Icon(Icons.notes),
                       ),
-                      const SizedBox(width: 8),
-                      Text(
-                        '通知設定',
-                        style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                          fontWeight: FontWeight.bold,
+                      maxLines: 2,
+                    ),
+                  ],
+                ),
+              ),
+
+              // 地点リスト
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: Row(
+                  children: [
+                    Icon(
+                      Icons.place,
+                      size: 20,
+                      color: isDark
+                          ? Colors.blue.shade300
+                          : Colors.blue.shade700,
+                    ),
+                    const SizedBox(width: 8),
+                    Text(
+                      '地点（${_selectedLocations.length}件）',
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 8),
+
+              // ReorderableListView
+              Container(
+                margin: const EdgeInsets.symmetric(horizontal: 16),
+                decoration: BoxDecoration(
+                  border: Border.all(color: Theme.of(context).dividerColor),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: ReorderableListView.builder(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  buildDefaultDragHandles: false,
+                  itemCount: _selectedLocations.length,
+                  onReorder: _reorderLocations,
+                  itemBuilder: (context, index) {
+                    final location = _selectedLocations[index];
+                    return ListTile(
+                      key: ValueKey(location.id),
+                      leading: ReorderableDragStartListener(
+                        index: index,
+                        child: const Icon(Icons.drag_handle),
+                      ),
+                      title: Text(
+                        location.name,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      subtitle: Text(
+                        location.timezone,
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
+                      trailing: IconButton(
+                        icon: Icon(
+                          Icons.close,
+                          color: _selectedLocations.length > 1
+                              ? Colors.red.shade400
+                              : Colors.grey,
                         ),
+                        onPressed: _selectedLocations.length > 1
+                            ? () => _removeLocation(index)
+                            : null,
+                        tooltip: '削除',
                       ),
-                    ],
-                  ),
-                  const SizedBox(height: 12),
+                    );
+                  },
+                ),
+              ),
 
-                  // イベント時刻に通知
-                  SwitchListTile(
-                    contentPadding: EdgeInsets.zero,
-                    title: const Text('イベント時刻に通知'),
-                    subtitle: const Text('設定した時刻に通知を表示'),
-                    value: _notifyOnEvent,
-                    onChanged: (value) {
-                      setState(() {
-                        _notifyOnEvent = value;
-                      });
-                    },
-                  ),
+              const SizedBox(height: 24),
 
-                  const Divider(),
-
-                  // 事前通知
-                  ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    title: const Text('事前通知'),
-                    subtitle: Text(
-                      _notifyBeforeMillis == null
-                          ? 'なし'
-                          : _notificationOptions.entries
-                                .firstWhere(
-                                  (e) => e.value == _notifyBeforeMillis,
-                                  orElse: () => const MapEntry('カスタム', 0),
-                                )
-                                .key,
-                    ),
-                    trailing: const Icon(Icons.chevron_right),
-                    onTap: _showPreNotificationDialog,
-                  ),
-                  // Android通知遅延の注意書き
-                  if (Theme.of(context).platform == TargetPlatform.android)
-                    Padding(
-                      padding: const EdgeInsets.only(top: 16),
-                      child: Container(
-                        padding: const EdgeInsets.all(12),
-                        decoration: BoxDecoration(
-                          color: isDark ? Colors.orange.shade900.withOpacity(0.3) : Colors.orange.shade50,
-                          border: Border.all(color: Colors.orange.shade200),
-                          borderRadius: BorderRadius.circular(8),
+              // 通知設定
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Row(
+                      children: [
+                        Icon(
+                          Icons.notifications_outlined,
+                          size: 20,
+                          color: isDark
+                              ? Colors.blue.shade300
+                              : Colors.blue.shade700,
                         ),
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Icon(
-                              Icons.info_outline,
-                              size: 20,
-                              color: isDark ? Colors.orange.shade300 : Colors.orange.shade700,
-                            ),
-                            const SizedBox(width: 8),
-                            Expanded(
-                              child: Text(
-                                'Android端末では、バッテリー最適化により通知が数分以上遅れる場合があります。',
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  color: isDark ? Colors.orange.shade200 : Colors.orange.shade900,
+                        const SizedBox(width: 8),
+                        Text(
+                          '通知設定',
+                          style: Theme.of(context).textTheme.titleMedium
+                              ?.copyWith(fontWeight: FontWeight.bold),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 12),
+
+                    // イベント時刻に通知
+                    SwitchListTile(
+                      contentPadding: EdgeInsets.zero,
+                      title: const Text('イベント時刻に通知'),
+                      subtitle: const Text('設定した時刻に通知を表示'),
+                      value: _notifyOnEvent,
+                      onChanged: (value) {
+                        setState(() {
+                          _notifyOnEvent = value;
+                        });
+                      },
+                    ),
+
+                    const Divider(),
+
+                    // 事前通知
+                    ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      title: const Text('事前通知'),
+                      subtitle: Text(
+                        _notifyBeforeMillis == null
+                            ? 'なし'
+                            : _notificationOptions.entries
+                                  .firstWhere(
+                                    (e) => e.value == _notifyBeforeMillis,
+                                    orElse: () => const MapEntry('カスタム', 0),
+                                  )
+                                  .key,
+                      ),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: _showPreNotificationDialog,
+                    ),
+                    // Android通知遅延の注意書き
+                    if (Theme.of(context).platform == TargetPlatform.android)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 16),
+                        child: Container(
+                          padding: const EdgeInsets.all(12),
+                          decoration: BoxDecoration(
+                            color: isDark
+                                ? Colors.orange.shade900.withOpacity(0.3)
+                                : Colors.orange.shade50,
+                            border: Border.all(color: Colors.orange.shade200),
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Icon(
+                                Icons.info_outline,
+                                size: 20,
+                                color: isDark
+                                    ? Colors.orange.shade300
+                                    : Colors.orange.shade700,
+                              ),
+                              const SizedBox(width: 8),
+                              Expanded(
+                                child: Text(
+                                  'Android端末では、バッテリー最適化により通知が数分以上遅れる場合があります。',
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    color: isDark
+                                        ? Colors.orange.shade200
+                                        : Colors.orange.shade900,
+                                  ),
                                 ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
                       ),
-                    ),
-                ],
+                  ],
+                ),
               ),
-            ),
 
-            const SizedBox(height: 32),
-          ],
-        ),
+              const SizedBox(height: 32),
+            ],
+          ),
         ),
       ),
     );

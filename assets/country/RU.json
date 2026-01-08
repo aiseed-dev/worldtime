@@ -5,23 +5,7 @@
   "country_comment": "ロシアのタイムゾーンは、世界最多の11個に分かれています。最も西のUTC+2（カリーニングラード）から、最も東のUTC+12（カムチャツカ）まで、国内で10時間の時差があります。\nサマータイム（夏時間）はありません。2011年に一度「通年夏時間」を採用することで廃止されましたが、冬の朝が暗くなりすぎるという副作用のため、2014年に「通年標準時（冬時間）」へと移行し直されました。",
   "timezones": [
     {
-      "comment": "カリーニングラード時間",
-      "offset": [
-        7200000
-      ],
-      "hasDst": false,
-      "end": null,
-      "next_end": null,
-      "timezones": [
-        {
-          "name": "Europe/Kaliningrad",
-          "coordinates": "+5443+02030",
-          "comment": "MSK-01 - Kaliningrad"
-        }
-      ]
-    },
-    {
-      "comment": "モスクワ時間",
+      "comment": "MSK",
       "offset": [
         10800000
       ],
@@ -47,7 +31,23 @@
       ]
     },
     {
-      "comment": "サマラ時間",
+      "comment": "MSK-01",
+      "offset": [
+        7200000
+      ],
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
+      "timezones": [
+        {
+          "name": "Europe/Kaliningrad",
+          "coordinates": "+5443+02030",
+          "comment": "MSK-01 - Kaliningrad"
+        }
+      ]
+    },
+    {
+      "comment": "MSK+01",
       "offset": [
         14400000
       ],
@@ -78,7 +78,7 @@
       ]
     },
     {
-      "comment": "エカテリンブルク時間",
+      "comment": "MSK+02",
       "offset": [
         18000000
       ],
@@ -94,7 +94,7 @@
       ]
     },
     {
-      "comment": "オムスク時間",
+      "comment": "MSK+03",
       "offset": [
         21600000
       ],
@@ -110,7 +110,7 @@
       ]
     },
     {
-      "comment": "クラスノヤルスク時間",
+      "comment": "MSK+04",
       "offset": [
         25200000
       ],
@@ -146,7 +146,7 @@
       ]
     },
     {
-      "comment": "イルクーツク時間",
+      "comment": "MSK+05",
       "offset": [
         28800000
       ],
@@ -162,7 +162,7 @@
       ]
     },
     {
-      "comment": "ヤクーツク時間",
+      "comment": "MSK+06",
       "offset": [
         32400000
       ],
@@ -188,7 +188,7 @@
       ]
     },
     {
-      "comment": "ウラジオストク時間",
+      "comment": "MSK+07",
       "offset": [
         36000000
       ],
@@ -209,7 +209,7 @@
       ]
     },
     {
-      "comment": "マガダン時間",
+      "comment": "MSK+08",
       "offset": [
         39600000
       ],
@@ -235,7 +235,7 @@
       ]
     },
     {
-      "comment": "カムチャツカ時間",
+      "comment": "MSK+0",
       "offset": [
         43200000
       ],

@@ -30,7 +30,7 @@ String? getTimezoneName(String timezone, int millisecondsSinceEpoch) {
   }
 }
 
-/// UTC時差文字列を取得（例: UTC +9）
+/// UTC時差文字列を取得（例: +9）
 String getUtcOffsetString(String timezone, int millisecondsSinceEpoch) {
   try {
     final tzLocation = tz.getLocation(timezone);
@@ -38,10 +38,45 @@ String getUtcOffsetString(String timezone, int millisecondsSinceEpoch) {
         .lookupTimeZone(millisecondsSinceEpoch)
         .timeZone
         .offset;
-    final utcHours = offset / (1000 * 3600);
-    return 'UTC ${utcHours >= 0 ? '+' : ''}${utcHours.toStringAsFixed(0)}';
+    return formatOffset(offset);
   } catch (e) {
     return 'Error';
+  }
+}
+
+/// 音声読み上げ用UTC時差文字列を取得
+/// 例: 「協定世界時より5時間遅れています」「協定世界時より9時間進んでいます」
+String getUtcOffsetSpeechText(String timezone, int millisecondsSinceEpoch) {
+  try {
+    final tzLocation = tz.getLocation(timezone);
+    final offset = tzLocation
+        .lookupTimeZone(millisecondsSinceEpoch)
+        .timeZone
+        .offset;
+    final totalMinutes = offset ~/ (1000 * 60);
+    final hours = totalMinutes.abs() ~/ 60;
+    final minutes = totalMinutes.abs() % 60;
+
+    if (totalMinutes == 0) {
+      return '協定世界時と同じ時刻です';
+    }
+
+    String timeDiff;
+    if (hours > 0 && minutes > 0) {
+      timeDiff = '$hours時間$minutes分';
+    } else if (hours > 0) {
+      timeDiff = '$hours時間';
+    } else {
+      timeDiff = '$minutes分';
+    }
+
+    if (totalMinutes > 0) {
+      return '協定世界時より$timeDiff進んでいます';
+    } else {
+      return '協定世界時より$timeDiff遅れています';
+    }
+  } catch (e) {
+    return '';
   }
 }
 

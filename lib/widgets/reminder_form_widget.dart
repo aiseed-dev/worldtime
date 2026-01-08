@@ -1,8 +1,10 @@
 // lib/widgets/reminder_form_widget.dart
+import 'dart:async';
 import 'package:flutter/material.dart';
 import '../models/reminder.dart';
 import '../services/reminder_service.dart';
 import '../services/favorite_service.dart';
+import '../services/speech_service.dart';
 import 'time_converter_widget.dart';
 
 class ReminderFormWidget extends StatefulWidget {
@@ -17,6 +19,7 @@ class ReminderFormWidget extends StatefulWidget {
 class _ReminderFormWidgetState extends State<ReminderFormWidget> {
   final ReminderService _reminderService = ReminderService.instance;
   final FavoriteService _favoriteService = FavoriteService.instance;
+  final SpeechService _speechService = SpeechService.instance;
 
   late TextEditingController _nameController;
   late TextEditingController _memoController;
@@ -25,6 +28,11 @@ class _ReminderFormWidgetState extends State<ReminderFormWidget> {
   List<String> _favoriteNames = [];
   List<String> _favoriteTimezones = [];
   bool _hasError = false;
+
+  // 音声入力関連
+  bool _isListeningName = false;
+  bool _isListeningMemo = false;
+  StreamSubscription<String>? _statusSubscription;
 
   late bool _notifyOnEvent;
   late int? _notifyBeforeMillis;
@@ -62,6 +70,25 @@ class _ReminderFormWidgetState extends State<ReminderFormWidget> {
     }
 
     _initializeFavorites();
+    _initSpeech();
+  }
+
+  /// 音声認識の初期化
+  Future<void> _initSpeech() async {
+    await _speechService.initialize();
+
+    // ステータス変更を購読
+    _statusSubscription = _speechService.statusStream.listen((status) {
+      debugPrint('ReminderForm Speech status: $status');
+      if (status == 'done' || status == 'notListening') {
+        if (mounted) {
+          setState(() {
+            _isListeningName = false;
+            _isListeningMemo = false;
+          });
+        }
+      }
+    });
   }
 
   void _initializeFavorites() {
@@ -87,9 +114,59 @@ class _ReminderFormWidgetState extends State<ReminderFormWidget> {
 
   @override
   void dispose() {
+    _statusSubscription?.cancel();
     _nameController.dispose();
     _memoController.dispose();
     super.dispose();
+  }
+
+  /// 音声入力を開始/停止
+  Future<void> _toggleListening({required bool isName}) async {
+    final isListening = isName ? _isListeningName : _isListeningMemo;
+    final controller = isName ? _nameController : _memoController;
+
+    if (isListening) {
+      await _speechService.stop();
+      setState(() {
+        if (isName) {
+          _isListeningName = false;
+        } else {
+          _isListeningMemo = false;
+        }
+      });
+    } else {
+      if (_speechService.speechEnabled) {
+        setState(() {
+          // 他のフィールドのリスニングを停止
+          _isListeningName = isName;
+          _isListeningMemo = !isName;
+        });
+        await _speechService.listen(
+          onResult: (result) {
+            final words = result.recognizedWords;
+            setState(() {
+              controller.text = words;
+              controller.selection = TextSelection.fromPosition(
+                TextPosition(offset: controller.text.length),
+              );
+            });
+          },
+          localeId: 'ja_JP',
+          listenFor: const Duration(seconds: 30),
+          pauseFor: const Duration(seconds: 3),
+        );
+      } else {
+        // 音声認識が利用できない場合
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('音声認識が利用できません'),
+              duration: Duration(seconds: 2),
+            ),
+          );
+        }
+      }
+    }
   }
 
   /// TimeConverterWidgetから時刻が変更された時のコールバック
@@ -310,11 +387,19 @@ class _ReminderFormWidgetState extends State<ReminderFormWidget> {
               // リマインダー名
               TextField(
                 controller: _nameController,
-                decoration: const InputDecoration(
+                decoration: InputDecoration(
                   labelText: 'リマインダー名',
                   hintText: '例: パリオフィスとの会議、ロンドン出張',
-                  border: OutlineInputBorder(),
-                  prefixIcon: Icon(Icons.label_outline),
+                  border: const OutlineInputBorder(),
+                  prefixIcon: const Icon(Icons.label_outline),
+                  suffixIcon: IconButton(
+                    icon: Icon(
+                      _isListeningName ? Icons.mic : Icons.mic_none,
+                      color: _isListeningName ? Colors.red : null,
+                    ),
+                    onPressed: () => _toggleListening(isName: true),
+                    tooltip: '音声入力',
+                  ),
                 ),
                 autofocus: widget.reminder == null,
               ),
@@ -323,11 +408,19 @@ class _ReminderFormWidgetState extends State<ReminderFormWidget> {
               // メモ
               TextField(
                 controller: _memoController,
-                decoration: const InputDecoration(
+                decoration: InputDecoration(
                   labelText: 'メモ（任意）',
                   hintText: '例: 資料を準備、パスポート確認',
-                  border: OutlineInputBorder(),
-                  prefixIcon: Icon(Icons.notes),
+                  border: const OutlineInputBorder(),
+                  prefixIcon: const Icon(Icons.notes),
+                  suffixIcon: IconButton(
+                    icon: Icon(
+                      _isListeningMemo ? Icons.mic : Icons.mic_none,
+                      color: _isListeningMemo ? Colors.red : null,
+                    ),
+                    onPressed: () => _toggleListening(isName: false),
+                    tooltip: '音声入力',
+                  ),
                 ),
                 maxLines: 3,
               ),
@@ -453,18 +546,37 @@ class _ReminderFormWidgetState extends State<ReminderFormWidget> {
       builder: (context) => SimpleDialog(
         title: const Text('事前通知'),
         children: [
-          RadioListTile<int?>(
-            title: const Text('なし'),
-            value: null,
-            groupValue: _notifyBeforeMillis,
-            onChanged: (value) => Navigator.pop(context, value),
+          SimpleDialogOption(
+            onPressed: () => Navigator.pop(context, null),
+            child: Row(
+              children: [
+                Icon(
+                  _notifyBeforeMillis == null
+                      ? Icons.radio_button_checked
+                      : Icons.radio_button_off,
+                  color: Theme.of(context).colorScheme.primary,
+                ),
+                const SizedBox(width: 12),
+                const Text('なし'),
+              ],
+            ),
           ),
           ..._notificationOptions.entries.map((entry) {
-            return RadioListTile<int?>(
-              title: Text(entry.key),
-              value: entry.value,
-              groupValue: _notifyBeforeMillis,
-              onChanged: (value) => Navigator.pop(context, value),
+            final isSelected = _notifyBeforeMillis == entry.value;
+            return SimpleDialogOption(
+              onPressed: () => Navigator.pop(context, entry.value),
+              child: Row(
+                children: [
+                  Icon(
+                    isSelected
+                        ? Icons.radio_button_checked
+                        : Icons.radio_button_off,
+                    color: Theme.of(context).colorScheme.primary,
+                  ),
+                  const SizedBox(width: 12),
+                  Text(entry.key),
+                ],
+              ),
             );
           }),
         ],

@@ -59,10 +59,10 @@ class _CountryDetailScreenState extends State<CountryDetailScreen> {
     final countryName = _countryData!['name_ja'].toString().isNotEmpty
         ? _countryData!['name_ja']
         : _countryData!['name_en'];
-    
+
     final timezones = _countryData!['timezones'] as List;
     final timezoneCount = timezones.length;
-    
+
     // 最初のタイムゾーンの現在時刻を取得
     final firstGroup = timezones[0];
     final firstTz = (firstGroup['timezones'] as List)[0];
@@ -70,7 +70,8 @@ class _CountryDetailScreenState extends State<CountryDetailScreen> {
 
     // 地点名を取得（キャッシュから、なければタイムゾーン名から生成）
     final locationData = _locationDataCache[timezoneName];
-    final locationName = locationData?['name'] ?? _formatTimezoneName(timezoneName);
+    final locationName =
+        locationData?['name'] ?? _formatTimezoneName(timezoneName);
 
     String speechText = '$countryName。';
 
@@ -78,7 +79,10 @@ class _CountryDetailScreenState extends State<CountryDetailScreen> {
       final location = tz.getLocation(timezoneName);
       final now = DateTime.now();
       final localTime = tz.TZDateTime.from(now, location);
-      final timeText = TtsService.formatTimeForSpeech(localTime.hour, localTime.minute);
+      final timeText = TtsService.formatTimeForSpeech(
+        localTime.hour,
+        localTime.minute,
+      );
 
       // タイムゾーン情報
       final tzInfo = getTimezoneDisplayInfo(timezoneName);
@@ -87,20 +91,42 @@ class _CountryDetailScreenState extends State<CountryDetailScreen> {
       final countryGuidance = _getCountrySpecificGuidance(widget.countryCode);
 
       if (timezoneCount == 1) {
-        speechText += '現在時刻$timeText。';
+        // 単一タイムゾーンの国は時差情報も読み上げ
+        final utcInfo = getUtcOffsetSpeechText(
+          timezoneName,
+          now.millisecondsSinceEpoch,
+        );
+        if (tzInfo.isDst) {
+          // サマータイム中
+          speechText += '現在サマータイム中で、$utcInfo、現在時刻$timeText。';
+        } else {
+          // 標準時
+          speechText += '標準時では$utcInfoタイムゾーンを採用していて、現在時刻$timeText。';
+          // サマータイム制度があれば追加
+          if (tzInfo.hasDst) {
+            speechText += 'サマータイム制度あり。';
+          }
+        }
       } else if (countryGuidance.isNotEmpty) {
         // 複雑なタイムゾーンを持つ7カ国は詳細説明で代替
         speechText += '$locationName時間、$timeText。$countryGuidance';
       } else {
-        speechText += '$timezoneCount個のタイムゾーンがあります。$locationName時間、$timeText。';
-      }
-
-      // サマータイム情報（7カ国以外のみ、7カ国は詳細説明に含まれる）
-      if (countryGuidance.isEmpty && tzInfo.hasDst) {
+        // 複数タイムゾーン（7カ国以外）は、タイムゾーン数+都市名+UTC時差情報
+        final utcInfo = getUtcOffsetSpeechText(
+          timezoneName,
+          now.millisecondsSinceEpoch,
+        );
+        speechText += '$timezoneCount個のタイムゾーンがあります。$locationName時間、';
         if (tzInfo.isDst) {
-          speechText += '現在サマータイム中。';
+          // サマータイム中
+          speechText += '現在サマータイム中で、$utcInfo、現在時刻$timeText。';
         } else {
-          speechText += 'サマータイム制度あり。';
+          // 標準時
+          speechText += '標準時では$utcInfoタイムゾーンを採用していて、現在時刻$timeText。';
+          // サマータイム制度があれば追加
+          if (tzInfo.hasDst) {
+            speechText += 'サマータイム制度あり。';
+          }
         }
       }
     } catch (e) {
@@ -202,9 +228,13 @@ class _CountryDetailScreenState extends State<CountryDetailScreen> {
               if (_ttsService.isEnabled) ...[
                 const SizedBox(width: 8),
                 Icon(
-                  _ttsService.isSpeaking ? Icons.volume_up : Icons.volume_up_outlined,
+                  _ttsService.isSpeaking
+                      ? Icons.volume_up
+                      : Icons.volume_up_outlined,
                   size: 20,
-                  color: _ttsService.isSpeaking ? Colors.blue : Colors.grey[600],
+                  color: _ttsService.isSpeaking
+                      ? Colors.blue
+                      : Colors.grey[600],
                 ),
               ],
             ],
@@ -236,7 +266,7 @@ class _CountryDetailScreenState extends State<CountryDetailScreen> {
   Widget _buildTimezoneMapSection() {
     // タイムゾーンマップがある国リスト
     const timezoneMapCountries = ['AU', 'BR', 'CA', 'ID', 'MX', 'RU', 'US'];
-    
+
     if (!timezoneMapCountries.contains(widget.countryCode)) {
       return const SizedBox.shrink();
     }
@@ -245,7 +275,7 @@ class _CountryDetailScreenState extends State<CountryDetailScreen> {
     final countryName = _countryData!['name_ja'].toString().isNotEmpty
         ? _countryData!['name_ja']
         : _countryData!['name_en'];
-    
+
     // 著作権情報（作者名を含む）
     final copyrightInfo = _getTimezoneMapAttribution(widget.countryCode);
 
@@ -296,10 +326,7 @@ class _CountryDetailScreenState extends State<CountryDetailScreen> {
           const SizedBox(height: 4),
           Text(
             '$copyrightInfo - タップで拡大',
-            style: TextStyle(
-              fontSize: 10,
-              color: Colors.grey[600],
-            ),
+            style: TextStyle(fontSize: 10, color: Colors.grey[600]),
           ),
         ],
       ),
@@ -347,7 +374,7 @@ class _CountryDetailScreenState extends State<CountryDetailScreen> {
     final countryName = _countryData!['name_ja'].toString().isNotEmpty
         ? _countryData!['name_ja']
         : _countryData!['name_en'];
-    
+
     return Padding(
       padding: const EdgeInsets.all(16),
       child: Column(
@@ -395,10 +422,7 @@ class _CountryDetailScreenState extends State<CountryDetailScreen> {
           const SizedBox(height: 4),
           Text(
             '出典: CIA World Factbook (パブリックドメイン) - タップで拡大',
-            style: TextStyle(
-              fontSize: 10,
-              color: Colors.grey[600],
-            ),
+            style: TextStyle(fontSize: 10, color: Colors.grey[600]),
           ),
         ],
       ),
@@ -410,10 +434,8 @@ class _CountryDetailScreenState extends State<CountryDetailScreen> {
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => _FullScreenMapView(
-          mapPath: mapPath,
-          title: countryName,
-        ),
+        builder: (context) =>
+            _FullScreenMapView(mapPath: mapPath, title: countryName),
       ),
     );
   }
@@ -729,10 +751,7 @@ class _FullScreenMapView extends StatelessWidget {
   final String mapPath;
   final String title;
 
-  const _FullScreenMapView({
-    required this.mapPath,
-    required this.title,
-  });
+  const _FullScreenMapView({required this.mapPath, required this.title});
 
   @override
   Widget build(BuildContext context) {

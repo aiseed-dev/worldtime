@@ -1,8 +1,9 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:speech_to_text/speech_to_text.dart' as stt;
 import '../models/searched_location.dart';
 import '../services/location_service.dart';
+import '../services/speech_service.dart';
 import '../models/favorite_data.dart';
 import '../widgets/favorite_button_widget.dart';
 import '../utils/text_scale_utils.dart';
@@ -25,9 +26,8 @@ class _LocationSearchScreenState extends State<LocationSearchScreen> {
   final TextEditingController _searchController = TextEditingController();
   final ScrollController _scrollController = ScrollController();
 
-  // 音声入力関連
-  final stt.SpeechToText _speech = stt.SpeechToText();
-  bool _speechEnabled = false;
+  // 音声入力関連（シングルトンサービスを使用）
+  final SpeechService _speechService = SpeechService.instance;
   bool _isListening = false;
 
   List<SearchedLocation> _searchableLocations = [];
@@ -122,6 +122,9 @@ class _LocationSearchScreenState extends State<LocationSearchScreen> {
     '#',
   ];
 
+  // ステータスストリームのサブスクリプション
+  late final StreamSubscription<String> _statusSubscription;
+
   @override
   void initState() {
     super.initState();
@@ -133,26 +136,20 @@ class _LocationSearchScreenState extends State<LocationSearchScreen> {
 
   /// 音声認識の初期化
   Future<void> _initSpeech() async {
-    _speechEnabled = await _speech.initialize(
-      onStatus: (status) {
-        debugPrint('Speech status: $status');
-        if (status == 'done' || status == 'notListening') {
-          if (mounted) {
-            setState(() {
-              _isListening = false;
-            });
-          }
-        }
-      },
-      onError: (error) {
-        debugPrint('Speech error: $error');
+    await _speechService.initialize();
+
+    // ステータス変更を購読
+    _statusSubscription = _speechService.statusStream.listen((status) {
+      debugPrint('LocationSearchScreen Speech status: $status');
+      if (status == 'done' || status == 'notListening') {
         if (mounted) {
           setState(() {
             _isListening = false;
           });
         }
-      },
-    );
+      }
+    });
+
     if (mounted) {
       setState(() {});
     }
@@ -161,12 +158,12 @@ class _LocationSearchScreenState extends State<LocationSearchScreen> {
   /// 音声入力を開始/停止
   void _toggleListening() async {
     if (_isListening) {
-      await _speech.stop();
+      await _speechService.stop();
       setState(() {
         _isListening = false;
       });
     } else {
-      if (_speechEnabled) {
+      if (_speechService.speechEnabled) {
         setState(() {
           _isListening = true;
         });
@@ -174,10 +171,11 @@ class _LocationSearchScreenState extends State<LocationSearchScreen> {
         final localeId = _displayLanguage == DisplayLanguage.japanese
             ? 'ja_JP'
             : 'en_US';
-        await _speech.listen(
+        await _speechService.listen(
           onResult: (result) {
+            final words = result.recognizedWords;
             setState(() {
-              _searchController.text = result.recognizedWords;
+              _searchController.text = words;
               _searchController.selection = TextSelection.fromPosition(
                 TextPosition(offset: _searchController.text.length),
               );
@@ -203,6 +201,7 @@ class _LocationSearchScreenState extends State<LocationSearchScreen> {
 
   @override
   void dispose() {
+    _statusSubscription.cancel();
     _searchController.dispose();
     _scrollController.dispose();
     super.dispose();

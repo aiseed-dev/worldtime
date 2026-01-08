@@ -243,7 +243,7 @@ class _TimezoneHeaderWidgetState extends State<TimezoneHeaderWidget>
               children: [
                 // UTC差
                 Text(
-                  '協定世界時との時差: ${_timezoneInfo?.utcOffsetText ?? 'Error'}',
+                  '協定世界時との時差: UTC${getUtcOffsetString(widget.location.timezone, _millisecondsSinceEpoch)}',
                   style: TextStyle(
                     fontSize: 14,
                     color: isDark ? Color(0xFFE8E3F5) : Color(0xFF1A202C),
