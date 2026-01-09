@@ -96,16 +96,18 @@ class _CountryDetailScreenState extends State<CountryDetailScreen> {
           timezoneName,
           now.millisecondsSinceEpoch,
         );
-        if (tzInfo.isDst) {
-          // サマータイム中
-          speechText += '現在サマータイム中で、$utcInfo、現在時刻$timeText。';
-        } else {
-          // 標準時
-          speechText += '標準時では$utcInfoタイムゾーンを採用していて、現在時刻$timeText。';
-          // サマータイム制度があれば追加
-          if (tzInfo.hasDst) {
-            speechText += 'サマータイム制度あり。';
+        if (tzInfo.hasDst) {
+          // サマータイム制度がある国
+          if (tzInfo.isDst) {
+            // サマータイム期間中
+            speechText += '現在は、サマータイム期間で、$utcInfo。現在時刻$timeText。';
+          } else {
+            // 標準時
+            speechText += '現在は、標準時で、$utcInfo。現在時刻$timeText。';
           }
+        } else {
+          // サマータイム制度がない国
+          speechText += '$utcInfo。現在時刻$timeText。';
         }
       } else if (countryGuidance.isNotEmpty) {
         // 複雑なタイムゾーンを持つ7カ国は詳細説明で代替
@@ -117,16 +119,18 @@ class _CountryDetailScreenState extends State<CountryDetailScreen> {
           now.millisecondsSinceEpoch,
         );
         speechText += '$timezoneCount個のタイムゾーンがあります。$locationName時間、';
-        if (tzInfo.isDst) {
-          // サマータイム中
-          speechText += '現在サマータイム中で、$utcInfo、現在時刻$timeText。';
-        } else {
-          // 標準時
-          speechText += '標準時では$utcInfoタイムゾーンを採用していて、現在時刻$timeText。';
-          // サマータイム制度があれば追加
-          if (tzInfo.hasDst) {
-            speechText += 'サマータイム制度あり。';
+        if (tzInfo.hasDst) {
+          // サマータイム制度がある国
+          if (tzInfo.isDst) {
+            // サマータイム期間中
+            speechText += '現在は、サマータイム期間で、$utcInfo。現在時刻$timeText。';
+          } else {
+            // 標準時
+            speechText += '現在は、標準時で、$utcInfo。現在時刻$timeText。';
           }
+        } else {
+          // サマータイム制度がない国
+          speechText += '$utcInfo。現在時刻$timeText。';
         }
       }
     } catch (e) {
