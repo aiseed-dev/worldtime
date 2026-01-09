@@ -435,7 +435,9 @@ class _AboutScreenState extends State<AboutScreen> {
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
               secondary: Icon(
-                _ttsService.isEnabled ? Icons.record_voice_over : Icons.voice_over_off,
+                _ttsService.isEnabled
+                    ? Icons.record_voice_over
+                    : Icons.voice_over_off,
                 size: 20,
               ),
               title: const Text('音声読み上げを有効にする'),
@@ -544,36 +546,34 @@ class _AboutScreenState extends State<AboutScreen> {
 
   /// テーマモード選択ダイアログ
   Future<void> _showThemeModeDialog(BuildContext context) async {
+    final currentMode = _settingsService.themeMode;
     final result = await showDialog<ThemeMode>(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (context) => SimpleDialog(
         title: const Text('テーマ'),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            RadioListTile<ThemeMode>(
-              title: const Text('システム設定に従う'),
-              subtitle: const Text('端末の設定に合わせて自動切り替え'),
-              value: ThemeMode.system,
-              groupValue: _settingsService.themeMode,
-              onChanged: (value) => Navigator.pop(context, value),
-            ),
-            RadioListTile<ThemeMode>(
-              title: const Text('ライトモード'),
-              subtitle: const Text('常に明るいテーマを使用'),
-              value: ThemeMode.light,
-              groupValue: _settingsService.themeMode,
-              onChanged: (value) => Navigator.pop(context, value),
-            ),
-            RadioListTile<ThemeMode>(
-              title: const Text('ダークモード'),
-              subtitle: const Text('常に暗いテーマを使用'),
-              value: ThemeMode.dark,
-              groupValue: _settingsService.themeMode,
-              onChanged: (value) => Navigator.pop(context, value),
-            ),
-          ],
-        ),
+        children: [
+          _buildThemeModeOption(
+            context,
+            title: 'システム設定に従う',
+            subtitle: '端末の設定に合わせて自動切り替え',
+            value: ThemeMode.system,
+            currentValue: currentMode,
+          ),
+          _buildThemeModeOption(
+            context,
+            title: 'ライトモード',
+            subtitle: '常に明るいテーマを使用',
+            value: ThemeMode.light,
+            currentValue: currentMode,
+          ),
+          _buildThemeModeOption(
+            context,
+            title: 'ダークモード',
+            subtitle: '常に暗いテーマを使用',
+            value: ThemeMode.dark,
+            currentValue: currentMode,
+          ),
+        ],
       ),
     );
 
@@ -583,33 +583,67 @@ class _AboutScreenState extends State<AboutScreen> {
     }
   }
 
+  Widget _buildThemeModeOption(
+    BuildContext context, {
+    required String title,
+    required String subtitle,
+    required ThemeMode value,
+    required ThemeMode currentValue,
+  }) {
+    final isSelected = value == currentValue;
+    return SimpleDialogOption(
+      onPressed: () => Navigator.pop(context, value),
+      child: Row(
+        children: [
+          Icon(
+            isSelected ? Icons.radio_button_checked : Icons.radio_button_off,
+            color: Theme.of(context).colorScheme.primary,
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title),
+                Text(
+                  subtitle,
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodySmall?.copyWith(color: Colors.grey),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   /// 時計タイプ選択ダイアログ
   Future<void> _showClockTypeDialog(BuildContext context) async {
+    final currentType = _settingsService.clockType;
     final result = await showDialog<ClockType>(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (context) => SimpleDialog(
         title: const Text('時計の表示'),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            RadioListTile<ClockType>(
-              title: const Text('デジタル時計'),
-              subtitle: const Text('数字で時刻を表示'),
-              secondary: const Icon(Icons.access_time),
-              value: ClockType.digital,
-              groupValue: _settingsService.clockType,
-              onChanged: (value) => Navigator.pop(context, value),
-            ),
-            RadioListTile<ClockType>(
-              title: const Text('アナログ時計'),
-              subtitle: const Text('針で時刻を表示'),
-              secondary: const Icon(Icons.access_time_outlined),
-              value: ClockType.analog,
-              groupValue: _settingsService.clockType,
-              onChanged: (value) => Navigator.pop(context, value),
-            ),
-          ],
-        ),
+        children: [
+          _buildClockTypeOption(
+            context,
+            title: 'デジタル時計',
+            subtitle: '数字で時刻を表示',
+            icon: Icons.access_time,
+            value: ClockType.digital,
+            currentValue: currentType,
+          ),
+          _buildClockTypeOption(
+            context,
+            title: 'アナログ時計',
+            subtitle: '針で時刻を表示',
+            icon: Icons.access_time_outlined,
+            value: ClockType.analog,
+            currentValue: currentType,
+          ),
+        ],
       ),
     );
 
@@ -617,6 +651,45 @@ class _AboutScreenState extends State<AboutScreen> {
       await _settingsService.setClockType(result);
       setState(() {});
     }
+  }
+
+  Widget _buildClockTypeOption(
+    BuildContext context, {
+    required String title,
+    required String subtitle,
+    required IconData icon,
+    required ClockType value,
+    required ClockType currentValue,
+  }) {
+    final isSelected = value == currentValue;
+    return SimpleDialogOption(
+      onPressed: () => Navigator.pop(context, value),
+      child: Row(
+        children: [
+          Icon(
+            isSelected ? Icons.radio_button_checked : Icons.radio_button_off,
+            color: Theme.of(context).colorScheme.primary,
+          ),
+          const SizedBox(width: 12),
+          Icon(icon, size: 24),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title),
+                Text(
+                  subtitle,
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodySmall?.copyWith(color: Colors.grey),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
   }
 
   String _getThemeModeLabel(ThemeMode mode) {
