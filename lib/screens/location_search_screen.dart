@@ -452,6 +452,17 @@ class _LocationSearchScreenState extends State<LocationSearchScreen> {
             hintStyle: TextStyle(
               color: isDark ? Colors.white70 : Colors.grey[600],
             ),
+            suffixIcon: _searchQuery.isNotEmpty
+                ? IconButton(
+                    icon: Icon(
+                      Icons.clear,
+                      color: isDark ? Colors.white70 : Colors.grey[600],
+                    ),
+                    onPressed: () {
+                      _searchController.clear();
+                    },
+                  )
+                : null,
           ),
           style: TextStyle(
             color: isDark ? Colors.white : Colors.black,
