@@ -299,13 +299,17 @@ class _ReminderFormWidgetState extends State<ReminderFormWidget> {
 
     // レスポンシブ判定
     final screenWidth = MediaQuery.of(context).size.width;
+    final screenHeight = MediaQuery.of(context).size.height;
     final isDesktop = screenWidth > 600;
 
     if (isDesktop) {
       // デスクトップ：Dialog形式
       return Dialog(
         child: Container(
-          constraints: const BoxConstraints(maxWidth: 700, maxHeight: 800),
+          constraints: BoxConstraints(
+            maxWidth: 700,
+            maxHeight: screenHeight * 0.9, // 画面高さの90%
+          ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,

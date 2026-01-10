@@ -81,6 +81,7 @@ class _ReminderScreenState extends State<ReminderScreen> {
   Future<void> _showCreateReminderDialog() async {
     final result = await showDialog<bool>(
       context: context,
+      barrierDismissible: false,
       builder: (context) => const ReminderFormWidget(),
     );
 
@@ -93,6 +94,7 @@ class _ReminderScreenState extends State<ReminderScreen> {
   Future<void> _showEditReminderDialog(Reminder reminder) async {
     final result = await showDialog<bool>(
       context: context,
+      barrierDismissible: false,
       builder: (context) => ReminderFormWidget(reminder: reminder),
     );
 
