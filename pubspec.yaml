@@ -47,12 +47,16 @@ dependencies:
   sqflite_common_ffi: ^2.3.6
   flutter_native_splash: ^2.4.7
   flutter_local_notifications: ^19.5.0
-
   path: any
   url_launcher: ^6.3.2
   speech_to_text: ^7.3.0
   flutter_tts: ^4.2.0
   app_links: ^6.3.3
+  google_sign_in: ^6.2.1
+  googleapis: ^13.2.0
+  googleapis_auth: ^1.6.0
+  extension_google_sign_in_as_googleapis_auth: ^2.0.12
+  device_calendar_plus: ^0.3.3
 dev_dependencies:
   flutter_test:
     sdk: flutter

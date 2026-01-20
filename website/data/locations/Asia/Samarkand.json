@@ -1,0 +1,16 @@
+{
+  "id": "Asia/Samarkand",
+  "name": "サマルカンド",
+  "name_en": "Samarkand",
+  "timezone": "Asia/Samarkand",
+  "country_code": "UZ",
+  "country_name": "ウズベキスタン",
+  "country_name_en": "Uzbekistan",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 39.66667,
+  "lon": 66.8,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

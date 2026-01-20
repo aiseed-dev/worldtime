@@ -1,0 +1,16 @@
+{
+  "id": "Asia/Ankara",
+  "name": "アンカラ",
+  "name_en": "Ankara",
+  "timezone": "Europe/Istanbul",
+  "country_code": "TR",
+  "country_name": "トルコ",
+  "country_name_en": "Turkey",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 39.875,
+  "lon": 32.8333,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

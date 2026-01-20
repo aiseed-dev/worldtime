@@ -1,0 +1,16 @@
+{
+  "id": "America/Sao_Paulo",
+  "name": "サンパウロ",
+  "name_en": "Sao Paulo",
+  "timezone": "America/Sao_Paulo",
+  "country_code": "BR",
+  "country_name": "ブラジル",
+  "country_name_en": "Brazil",
+  "state_name": "サンパウロ州 ",
+  "state_name_en": "São Paulo ",
+  "lat": -23.53333,
+  "lon": -46.61667,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

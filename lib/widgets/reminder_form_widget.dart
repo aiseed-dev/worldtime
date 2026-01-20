@@ -5,6 +5,7 @@ import '../models/reminder.dart';
 import '../services/reminder_service.dart';
 import '../services/favorite_service.dart';
 import '../services/speech_service.dart';
+import '../services/calendar_service.dart';
 import 'time_converter_widget.dart';
 
 class ReminderFormWidget extends StatefulWidget {
@@ -36,6 +37,28 @@ class _ReminderFormWidgetState extends State<ReminderFormWidget> {
 
   late bool _notifyOnEvent;
   late int? _notifyBeforeMillis;
+
+  // カレンダー連携
+  final CalendarService _calendarService = CalendarService.instance;
+  bool _addToCalendar = false;
+  bool _isCalendarLoading = false;
+
+  // カレンダーUIテキスト（選択されたタイプに応じて動的に変更）
+  String get _calendarSubtitleText {
+    if (_calendarService.currentType == CalendarType.google) {
+      return 'Googleカレンダーにイベントを作成';
+    } else {
+      return 'デバイスのカレンダーにイベントを作成';
+    }
+  }
+
+  String get _calendarRequirementText {
+    if (_calendarService.currentType == CalendarType.google) {
+      return 'Googleアカウントでサインインが必要';
+    } else {
+      return 'カレンダーへのアクセス許可が必要';
+    }
+  }
 
   // 通知オプション（ミリ秒）
   static const Map<String, int> _notificationOptions = {
@@ -228,9 +251,10 @@ class _ReminderFormWidgetState extends State<ReminderFormWidget> {
     final memo = _memoController.text.trim();
 
     try {
+      Reminder savedReminder;
       if (widget.reminder != null) {
         // 編集モード
-        final updatedReminder = _reminderService
+        savedReminder = _reminderService
             .createReminderFromCurrentFavorites(
               name: name,
               eventTimeMillis: _selectedMillisFromEpoch,
@@ -240,17 +264,29 @@ class _ReminderFormWidgetState extends State<ReminderFormWidget> {
             )
             .copyWith(id: widget.reminder!.id);
 
-        await _reminderService.updateReminder(updatedReminder);
+        await _reminderService.updateReminder(savedReminder);
       } else {
         // 新規作成モード
-        final reminder = _reminderService.createReminderFromCurrentFavorites(
+        savedReminder = _reminderService.createReminderFromCurrentFavorites(
           name: name,
           eventTimeMillis: _selectedMillisFromEpoch,
           memo: memo.isEmpty ? null : memo,
           notifyOnEvent: _notifyOnEvent,
           notifyBeforeMillis: _notifyBeforeMillis,
         );
-        await _reminderService.addReminder(reminder);
+        await _reminderService.addReminder(savedReminder);
+      }
+
+      // カレンダーに追加
+      if (_addToCalendar && _calendarService.isSignedIn) {
+        final calendarSuccess = await _calendarService.addReminderToCalendar(
+          reminder: savedReminder,
+        );
+        if (!calendarSuccess && mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('カレンダーへの追加に失敗しましたが、リマインダーは保存されました')),
+          );
+        }
       }
 
       if (mounted) {
@@ -527,18 +563,84 @@ class _ReminderFormWidgetState extends State<ReminderFormWidget> {
                   ),
                   const SizedBox(width: 8),
                   Expanded(
-                    child: Text(
-                      'Android端末では、バッテリー最適化により通知が数分以上遅れる場合があります。',
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: Colors.orange.shade900,
-                      ),
-                    ),
+                    child: Text('Android端末では、バッテリー最適化により通知が数分以上遅れる場合があります。'),
                   ),
                 ],
               ),
             ),
           ),
+
+        // カレンダー連携セクション
+        const SizedBox(height: 24),
+        Row(
+          children: [
+            Icon(
+              Icons.calendar_month_outlined,
+              size: 20,
+              color: isDark ? Colors.green.shade300 : Colors.green.shade700,
+            ),
+            const SizedBox(width: 8),
+            Text(
+              'カレンダー連携',
+              style: Theme.of(
+                context,
+              ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+            ),
+          ],
+        ),
+        const SizedBox(height: 12),
+
+        // カレンダータイプ選択（複数タイプが利用可能な場合のみ表示）
+        if (_calendarService.availableTypes.length > 1)
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            title: const Text('カレンダーの種類'),
+            subtitle: Text(
+              _calendarService.currentType == CalendarType.google
+                  ? 'Googleカレンダー'
+                  : 'デバイスのカレンダー',
+            ),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => _showCalendarTypeDialog(),
+          ),
+
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          title: const Text('カレンダーに追加'),
+          subtitle: Text(
+            _calendarService.hasPermission
+                ? _calendarSubtitleText
+                : _calendarRequirementText,
+          ),
+          value: _addToCalendar,
+          onChanged: _isCalendarLoading
+              ? null
+              : (value) async {
+                  if (value && !_calendarService.isSignedIn) {
+                    // サインインが必要
+                    setState(() => _isCalendarLoading = true);
+                    final success = await _calendarService.signIn();
+                    setState(() {
+                      _isCalendarLoading = false;
+                      _addToCalendar = success;
+                    });
+                    if (!success && mounted) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text('カレンダーへのアクセスが許可されませんでした')),
+                      );
+                    }
+                  } else {
+                    setState(() => _addToCalendar = value);
+                  }
+                },
+          secondary: _isCalendarLoading
+              ? const SizedBox(
+                  width: 24,
+                  height: 24,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                )
+              : null,
+        ),
       ],
     );
   }
@@ -590,6 +692,59 @@ class _ReminderFormWidgetState extends State<ReminderFormWidget> {
     if (result != _notifyBeforeMillis) {
       setState(() {
         _notifyBeforeMillis = result;
+      });
+    }
+  }
+
+  /// カレンダータイプ選択ダイアログ
+  Future<void> _showCalendarTypeDialog() async {
+    final result = await showDialog<CalendarType>(
+      context: context,
+      builder: (context) => SimpleDialog(
+        title: const Text('カレンダーの種類'),
+        children: _calendarService.availableTypes.map((type) {
+          final isSelected = _calendarService.currentType == type;
+          final label = type == CalendarType.google
+              ? 'Googleカレンダー'
+              : 'デバイスのカレンダー';
+          final subtitle = type == CalendarType.google
+              ? 'Googleアカウントにサインインが必要'
+              : 'iOS標準/Androidローカルカレンダー';
+          return SimpleDialogOption(
+            onPressed: () => Navigator.pop(context, type),
+            child: Row(
+              children: [
+                Icon(
+                  isSelected
+                      ? Icons.radio_button_checked
+                      : Icons.radio_button_off,
+                  color: Theme.of(context).colorScheme.primary,
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(label),
+                      Text(
+                        subtitle,
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          );
+        }).toList(),
+      ),
+    );
+
+    if (result != null && result != _calendarService.currentType) {
+      await _calendarService.setCalendarType(result);
+      // タイプ変更時はカレンダー追加をオフに（再認証が必要）
+      setState(() {
+        _addToCalendar = false;
       });
     }
   }

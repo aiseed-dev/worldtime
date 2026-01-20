@@ -1,0 +1,16 @@
+{
+  "id": "America/Creston",
+  "name": "クレストン",
+  "name_en": "Creston",
+  "timezone": "America/Creston",
+  "country_code": "CA",
+  "country_name": "カナダ",
+  "country_name_en": "Canada",
+  "state_name": "British Columbia",
+  "state_name_en": "British Columbia",
+  "lat": 49.1,
+  "lon": -116.516667,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

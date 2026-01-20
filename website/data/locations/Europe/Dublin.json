@@ -1,0 +1,16 @@
+{
+  "id": "Europe/Dublin",
+  "name": "ダブリン",
+  "name_en": "Dublin",
+  "timezone": "Europe/Dublin",
+  "country_code": "IE",
+  "country_name": "アイルランド",
+  "country_name_en": "Ireland",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 53.33333,
+  "lon": -6.25,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

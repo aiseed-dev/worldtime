@@ -1,0 +1,16 @@
+{
+  "id": "Pacific/Christchurch",
+  "name": "クライストチャーチ",
+  "name_en": "Christchurch",
+  "timezone": "Pacific/Auckland",
+  "country_code": "NZ",
+  "country_name": "ニュージーランド",
+  "country_name_en": "New Zealand",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": -43.53,
+  "lon": 172.620278,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

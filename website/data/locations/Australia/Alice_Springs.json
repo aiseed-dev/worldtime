@@ -1,0 +1,16 @@
+{
+  "id": "Australia/Alice_Springs",
+  "name": "アリススプリングス",
+  "name_en": "Alice Springs",
+  "timezone": "Australia/Darwin",
+  "country_code": "AU",
+  "country_name": "オーストラリア",
+  "country_name_en": "Australia",
+  "state_name": "ノーザンテリトリー",
+  "state_name_en": "Northern Territory ",
+  "lat": -23.7,
+  "lon": 133.87,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

@@ -1,0 +1,16 @@
+{
+  "id": "America/Yellowknife",
+  "name": "イエローナイフ",
+  "name_en": "Yellowknife",
+  "timezone": "America/Yellowknife",
+  "country_code": "CA",
+  "country_name": "カナダ",
+  "country_name_en": "Canada",
+  "state_name": "ノースウエスト準州",
+  "state_name_en": "Northwest Territories",
+  "lat": 62.45,
+  "lon": -114.35,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

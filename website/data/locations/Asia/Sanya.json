@@ -1,0 +1,16 @@
+{
+  "id": "Asia/Sanya",
+  "name": "三亜（ハイナン島）",
+  "name_en": "Sanya",
+  "timezone": "Asia/Shanghai",
+  "country_code": "CN",
+  "country_name": "中国",
+  "country_name_en": "People's Republic of China",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 18.253333,
+  "lon": 109.503611,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

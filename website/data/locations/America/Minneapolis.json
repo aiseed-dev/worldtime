@@ -1,0 +1,16 @@
+{
+  "id": "America/Minneapolis",
+  "name": "ミネアポリス",
+  "name_en": "Minneapolis",
+  "timezone": "America/Chicago",
+  "country_code": "US",
+  "country_name": "アメリカ",
+  "country_name_en": "United States",
+  "state_name": "ミネソタ州",
+  "state_name_en": "Minnesota",
+  "lat": 44.983333,
+  "lon": -93.266667,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

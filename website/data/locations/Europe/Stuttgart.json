@@ -1,0 +1,16 @@
+{
+  "id": "Europe/Stuttgart",
+  "name": "シュトゥットガルト",
+  "name_en": "Stuttgart",
+  "timezone": "Europe/Berlin",
+  "country_code": "DE",
+  "country_name": "ドイツ",
+  "country_name_en": "Germany",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 48.778611,
+  "lon": 9.179444,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

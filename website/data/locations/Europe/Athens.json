@@ -1,0 +1,16 @@
+{
+  "id": "Europe/Athens",
+  "name": "アテネ",
+  "name_en": "Athens",
+  "timezone": "Europe/Athens",
+  "country_code": "GR",
+  "country_name": "ギリシャ",
+  "country_name_en": "Greece",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 37.96667,
+  "lon": 23.71667,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

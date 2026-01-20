@@ -1,0 +1,16 @@
+{
+  "id": "Australia/Perth",
+  "name": "パース",
+  "name_en": "Perth",
+  "timezone": "Australia/Perth",
+  "country_code": "AU",
+  "country_name": "オーストラリア",
+  "country_name_en": "Australia",
+  "state_name": "西オーストラリア州",
+  "state_name_en": "Western Australia ",
+  "lat": -31.95,
+  "lon": 115.85,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

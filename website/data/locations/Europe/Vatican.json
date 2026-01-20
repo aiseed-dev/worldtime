@@ -1,0 +1,16 @@
+{
+  "id": "Europe/Vatican",
+  "name": "バチカン",
+  "name_en": "Vatican",
+  "timezone": "Europe/Vatican",
+  "country_code": "VA",
+  "country_name": "バチカン ",
+  "country_name_en": "Vatican City",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 41.9,
+  "lon": 12.45,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

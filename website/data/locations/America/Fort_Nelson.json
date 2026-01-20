@@ -1,0 +1,16 @@
+{
+  "id": "America/Fort_Nelson",
+  "name": "フォート・ネルソン",
+  "name_en": "Fort Nelson",
+  "timezone": "America/Fort_Nelson",
+  "country_code": "CA",
+  "country_name": "カナダ",
+  "country_name_en": "Canada",
+  "state_name": "ブリティッシュコロンビア州",
+  "state_name_en": "British Columbia",
+  "lat": 58.8057352,
+  "lon": -122.696922,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

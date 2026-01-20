@@ -1,0 +1,16 @@
+{
+  "id": "America/Bogota",
+  "name": "ボゴタ",
+  "name_en": "Bogota",
+  "timezone": "America/Bogota",
+  "country_code": "CO",
+  "country_name": "コロンビア",
+  "country_name_en": "Colombia",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 4.6,
+  "lon": -74.08333,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

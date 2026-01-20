@@ -1,0 +1,52 @@
+{{define "content"}}
+<div class="location-index-page">
+    <h1>世界の主要な都市の一覧</h1>
+    <p class="page-description">世界の主要な都市をあいうえお順に表示しています。</p>
+
+    <div class="search-box">
+        <input type="text" id="location-search" class="search-input" placeholder="都市名で検索...">
+    </div>
+
+    <div class="location-list" id="location-list">
+        {{range $initial, $locations := .GroupedLocations}}
+        <div class="location-group" data-initial="{{$initial}}">
+            <h5 class="location-initial">{{$initial}}</h5>
+            <ul class="location-items">
+                {{range $locations}}
+                <li class="location-item" data-name="{{.Name}}" data-name-en="{{.NameEn}}">
+                    <a href="/WorldTime/Location/{{.ID}}">{{.Name}}</a>
+                    （<a href="/WorldTime/Country/{{.CountryCode}}">{{.CountryName}}</a>）
+                </li>
+                {{end}}
+            </ul>
+        </div>
+        {{end}}
+    </div>
+</div>
+
+<script>
+    (function () {
+        const searchInput = document.getElementById('location-search');
+        const locationList = document.getElementById('location-list');
+
+        searchInput.addEventListener('input', function () {
+            const query = this.value.toLowerCase();
+            const items = locationList.querySelectorAll('.location-item');
+            const groups = locationList.querySelectorAll('.location-group');
+
+            items.forEach(item => {
+                const name = item.dataset.name.toLowerCase();
+                const nameEn = (item.dataset.nameEn || '').toLowerCase();
+                const matches = name.includes(query) || nameEn.includes(query);
+                item.style.display = matches ? '' : 'none';
+            });
+
+            // 空のグループを非表示
+            groups.forEach(group => {
+                const visibleItems = group.querySelectorAll('.location-item:not([style*="display: none"])');
+                group.style.display = visibleItems.length > 0 ? '' : 'none';
+            });
+        });
+    })();
+</script>
+{{end}}

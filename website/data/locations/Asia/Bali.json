@@ -1,0 +1,16 @@
+{
+  "id": "Asia/Bali",
+  "name": "バリ島",
+  "name_en": "Bali",
+  "timezone": "Asia/Makassar",
+  "country_code": "ID",
+  "country_name": "インドネシア",
+  "country_name_en": "Indonesia",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": -8.65,
+  "lon": 115.216667,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

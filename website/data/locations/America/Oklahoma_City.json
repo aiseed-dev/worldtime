@@ -1,0 +1,16 @@
+{
+  "id": "America/Oklahoma_City",
+  "name": "オクラホマシティ",
+  "name_en": "Oklahoma City",
+  "timezone": "America/Chicago",
+  "country_code": "US",
+  "country_name": "アメリカ",
+  "country_name_en": "United States",
+  "state_name": "オクラホマ州",
+  "state_name_en": "Oklahoma",
+  "lat": 35.471654,
+  "lon": -97.521324,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

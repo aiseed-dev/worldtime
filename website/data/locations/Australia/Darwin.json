@@ -1,0 +1,16 @@
+{
+  "id": "Australia/Darwin",
+  "name": "ダーウィン",
+  "name_en": "Darwin",
+  "timezone": "Australia/Darwin",
+  "country_code": "AU",
+  "country_name": "オーストラリア",
+  "country_name_en": "Australia",
+  "state_name": "ノーザンテリトリー",
+  "state_name_en": "Northern Territory ",
+  "lat": -12.46667,
+  "lon": 130.83333,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

@@ -1,0 +1,16 @@
+{
+  "id": "Australia/Hobart",
+  "name": "ホバート",
+  "name_en": "Hobart",
+  "timezone": "Australia/Hobart",
+  "country_code": "AU",
+  "country_name": "オーストラリア",
+  "country_name_en": "Australia",
+  "state_name": "タスマニア州",
+  "state_name_en": "Tasmania ",
+  "lat": -42.88333,
+  "lon": 147.31667,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

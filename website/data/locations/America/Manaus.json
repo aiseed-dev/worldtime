@@ -1,0 +1,16 @@
+{
+  "id": "America/Manaus",
+  "name": "マナウス",
+  "name_en": "Manaus",
+  "timezone": "America/Manaus",
+  "country_code": "BR",
+  "country_name": "ブラジル",
+  "country_name_en": "Brazil",
+  "state_name": "アマゾナス州 ",
+  "state_name_en": "Amazonas ",
+  "lat": -3.13333,
+  "lon": -60.01667,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

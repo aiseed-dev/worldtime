@@ -1,0 +1,16 @@
+{
+  "id": "Asia/Kashgar",
+  "name": "カシュガル",
+  "name_en": "Kashgar",
+  "timezone": "Asia/Urumqi",
+  "country_code": "CN",
+  "country_name": "中国",
+  "country_name_en": "People's Republic of China",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 39.48333,
+  "lon": 75.98333,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

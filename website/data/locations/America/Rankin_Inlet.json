@@ -1,0 +1,16 @@
+{
+  "id": "America/Rankin_Inlet",
+  "name": "ランキンインレット",
+  "name_en": "Rankin Inlet",
+  "timezone": "America/Rankin_Inlet",
+  "country_code": "CA",
+  "country_name": "カナダ",
+  "country_name_en": "Canada",
+  "state_name": "ヌナブト準州",
+  "state_name_en": "Nunavut",
+  "lat": 62.81667,
+  "lon": -92.06667,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

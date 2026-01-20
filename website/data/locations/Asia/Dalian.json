@@ -1,0 +1,16 @@
+{
+  "id": "Asia/Dalian",
+  "name": "大連",
+  "name_en": "Dalian",
+  "timezone": "Asia/Shanghai",
+  "country_code": "CN",
+  "country_name": "中国",
+  "country_name_en": "People's Republic of China",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 38.920833,
+  "lon": 121.639167,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

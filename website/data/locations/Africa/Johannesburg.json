@@ -1,0 +1,16 @@
+{
+  "id": "Africa/Johannesburg",
+  "name": "ヨハネスブルグ",
+  "name_en": "Johannesburg",
+  "timezone": "Africa/Johannesburg",
+  "country_code": "ZA",
+  "country_name": "南アフリカ",
+  "country_name_en": "South Africa",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": -26.25,
+  "lon": 28.0,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

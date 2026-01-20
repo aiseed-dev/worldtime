@@ -1,12 +1,10 @@
 /**
  * WorldTime - World Clock JavaScript
- * 一覧から追加 + 編集画面（並べ替え・削除）
+ * Temporal API対応版（Chrome 144+, Firefox）
  */
 
-let timezoneData = {};
 let locationsData = [];
 let userCities = [];
-let editMode = false;
 
 // デフォルト都市リスト
 const DEFAULT_CITIES = [
@@ -20,51 +18,14 @@ const DEFAULT_CITIES = [
 ];
 
 document.addEventListener('DOMContentLoaded', async () => {
-    await Promise.all([loadTimezoneData(), loadLocationsData()]);
+    console.log('Temporal API available:', hasTemporalAPI());
+    await loadLocationsData();
     loadUserCities();
     renderClocks();
     updateAllClocks();
     setInterval(updateAllClocks, 1000);
     setupEventListeners();
 });
-
-async function loadTimezoneData() {
-    // ユーザーの都市リストに基づいて個別ファイルを読み込み
-    const cities = loadUserCitiesSync();
-    await loadTimezonesForCities(cities.map(c => c.timezone));
-}
-
-// 同期的にuserCitiesを読み込む（ローカルストレージから）
-function loadUserCitiesSync() {
-    const saved = localStorage.getItem('worldtime_cities');
-    if (saved) {
-        try {
-            return JSON.parse(saved);
-        } catch (e) {
-            return [...DEFAULT_CITIES];
-        }
-    }
-    return [...DEFAULT_CITIES];
-}
-
-// 指定されたタイムゾーンのデータを読み込み
-async function loadTimezonesForCities(timezones) {
-    const uniqueTimezones = [...new Set(timezones)];
-    const fetches = uniqueTimezones
-        .filter(tz => !timezoneData[tz])  // 未読み込みのみ
-        .map(async tz => {
-            try {
-                const safeName = tz.replace('/', '_');
-                const response = await fetch(`/static/data/tz/${safeName}.json`);
-                if (response.ok) {
-                    timezoneData[tz] = await response.json();
-                }
-            } catch (error) {
-                console.error(`タイムゾーン ${tz} の読み込みに失敗:`, error);
-            }
-        });
-    await Promise.all(fetches);
-}
 
 async function loadLocationsData() {
     try {
@@ -92,7 +53,7 @@ function saveUserCities() {
     localStorage.setItem('worldtime_cities', JSON.stringify(userCities));
 }
 
-// メイン画面の時計をレンダリング（Flutter互換デザイン）
+// メイン画面の時計をレンダリング
 function renderClocks() {
     const container = document.getElementById('clock-list');
     if (!container) return;
@@ -100,7 +61,7 @@ function renderClocks() {
     const baseCity = userCities[0];
 
     container.innerHTML = userCities.map((city, index) => `
-        <a href="/WorldTime/Place/${city.timezone}" class="clock-card" data-timezone="${city.timezone}" data-index="${index}" data-base="${baseCity?.timezone || ''}">
+        <a href="/WorldTime/Location/${city.timezone}" class="clock-card" data-timezone="${city.timezone}" data-index="${index}" data-base="${baseCity?.timezone || ''}">
             <div class="clock-left">
                 <span class="time-diff"></span>
                 <span class="city-name">${city.name}</span>
@@ -160,22 +121,15 @@ function renderAddList(filter = '') {
 }
 
 function setupEventListeners() {
-    // 追加ボタン
     document.getElementById('show-add-page')?.addEventListener('click', showAddPage);
-
-    // 編集ボタン
     document.getElementById('show-edit-page')?.addEventListener('click', showEditPage);
-
-    // 戻るボタン
     document.getElementById('back-from-add')?.addEventListener('click', showMainPage);
     document.getElementById('back-from-edit')?.addEventListener('click', showMainPage);
 
-    // 追加画面の検索
     document.getElementById('add-search')?.addEventListener('input', (e) => {
         renderAddList(e.target.value);
     });
 
-    // 追加画面の都市クリック
     document.getElementById('add-list')?.addEventListener('click', (e) => {
         const item = e.target.closest('.add-item');
         if (item) {
@@ -184,7 +138,6 @@ function setupEventListeners() {
         }
     });
 
-    // 編集画面の削除ボタン
     document.getElementById('edit-list')?.addEventListener('click', (e) => {
         if (e.target.classList.contains('btn-delete-item')) {
             const index = parseInt(e.target.dataset.index);
@@ -199,7 +152,7 @@ function setupDragAndDrop() {
     let draggedItem = null;
 
     items.forEach(item => {
-        item.addEventListener('dragstart', (e) => {
+        item.addEventListener('dragstart', () => {
             draggedItem = item;
             item.classList.add('dragging');
         });
@@ -207,7 +160,6 @@ function setupDragAndDrop() {
         item.addEventListener('dragend', () => {
             item.classList.remove('dragging');
             draggedItem = null;
-            // 順序を保存
             saveOrderFromDOM();
         });
 
@@ -235,7 +187,6 @@ function saveOrderFromDOM() {
     });
     userCities = newOrder;
 
-    // インデックスを更新
     document.querySelectorAll('.edit-item').forEach((item, i) => {
         item.dataset.index = i;
         item.querySelector('.btn-delete-item').dataset.index = i;
@@ -270,12 +221,10 @@ function showEditPage() {
     window.location.hash = 'edit';
 }
 
-async function addCity(timezone, name) {
+function addCity(timezone, name) {
     if (userCities.some(c => c.timezone === timezone)) {
         return;
     }
-    // 新しい都市のタイムゾーンデータを読み込み
-    await loadTimezonesForCities([timezone]);
     userCities.push({ name, timezone });
     saveUserCities();
 }
@@ -297,11 +246,12 @@ function updateAllClocks() {
 }
 
 function updateClock(card, timezone) {
-    const now = Date.now();
-    const tzInfo = getTimezoneInfo(timezone, now);
+    const tzInfo = getTimezoneInfo(timezone);
     if (!tzInfo) return;
 
-    const localTime = new Date(now + tzInfo.offset * 1000);
+    const now = new Date();
+    const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
+    const localTime = new Date(utcMs + tzInfo.offsetMs);
     const baseTimezone = card.dataset.base;
 
     // デジタル時計（右側）
@@ -316,19 +266,19 @@ function updateClock(card, timezone) {
     const timeDiffEl = card.querySelector('.time-diff');
     if (timeDiffEl) {
         if (!baseTimezone || baseTimezone === timezone) {
-            // 基準都市: 日付を表示
             const weekdays = ['日', '月', '火', '水', '木', '金', '土'];
             const month = localTime.getUTCMonth() + 1;
             const day = localTime.getUTCDate();
             const wd = weekdays[localTime.getUTCDay()];
             timeDiffEl.textContent = `${month}月${day}日(${wd})`;
         } else {
-            // 時差を計算
-            const baseTzInfo = getTimezoneInfo(baseTimezone, now);
+            const baseTzInfo = getTimezoneInfo(baseTimezone);
             if (baseTzInfo) {
-                const diffSeconds = tzInfo.offset - baseTzInfo.offset;
-                const diffHours = diffSeconds / 3600;
-                const baseTime = new Date(now + baseTzInfo.offset * 1000);
+                const diffMs = tzInfo.offsetMs - baseTzInfo.offsetMs;
+                const diffHours = diffMs / (1000 * 60 * 60);
+
+                const baseUtcMs = now.getTime() + now.getTimezoneOffset() * 60000;
+                const baseTime = new Date(baseUtcMs + baseTzInfo.offsetMs);
                 const dayDiff = localTime.getUTCDate() - baseTime.getUTCDate();
 
                 let dayText = '';
@@ -337,9 +287,10 @@ function updateClock(card, timezone) {
                 else if (dayDiff !== 0) dayText = `${dayDiff > 0 ? '+' : ''}${dayDiff}日 `;
 
                 const sign = diffHours >= 0 ? '+' : '';
-                const diffText = diffHours % 1 === 0
-                    ? `${sign}${diffHours}時間`
-                    : `${sign}${Math.floor(diffHours)}時間${Math.abs(diffSeconds % 3600) / 60}分`;
+                const diffMinutes = Math.round((diffMs % (1000 * 60 * 60)) / (1000 * 60));
+                const diffText = diffMinutes === 0
+                    ? `${sign}${Math.round(diffHours)}時間`
+                    : `${sign}${Math.floor(diffHours)}時間${Math.abs(diffMinutes)}分`;
                 timeDiffEl.textContent = dayText + diffText;
             }
         }
@@ -348,32 +299,14 @@ function updateClock(card, timezone) {
     // タイムゾーン情報（左下）
     const tzInfoEl = card.querySelector('.tz-info');
     if (tzInfoEl) {
-        let text = formatUtcOffset(tzInfo.offset);
-        if (tzInfo.dst) {
-            text += ' ☀️';  // DSTアイコン
+        let text = tzInfo.abbreviation;
+        if (text && !text.startsWith('GMT') && !text.startsWith('UTC')) {
+            text += ' ' + tzInfo.offsetString;
+        } else {
+            text = tzInfo.offsetString;
         }
         tzInfoEl.textContent = text;
     }
-}
-
-function getTimezoneInfo(timezone, timestamp) {
-    const transitions = timezoneData[timezone];
-    if (!transitions) return null;
-
-    for (const t of transitions) {
-        if (timestamp >= t.start && timestamp < t.end) {
-            return { offset: t.offset, abbr: t.abbr, dst: t.dst };
-        }
-    }
-    const last = transitions[transitions.length - 1];
-    return { offset: last.offset, abbr: last.abbr, dst: last.dst };
-}
-
-function formatUtcOffset(sec) {
-    const h = Math.floor(Math.abs(sec) / 3600);
-    const m = Math.floor((Math.abs(sec) % 3600) / 60);
-    const sign = sec >= 0 ? '+' : '-';
-    return m === 0 ? `UTC${sign}${h}` : `UTC${sign}${h}:${String(m).padStart(2, '0')}`;
 }
 
 // ハッシュによるページ切り替え
@@ -384,6 +317,5 @@ window.addEventListener('hashchange', () => {
     else showMainPage();
 });
 
-// 初期ハッシュチェック
 if (window.location.hash === '#add') showAddPage();
 else if (window.location.hash === '#edit') showEditPage();

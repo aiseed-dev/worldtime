@@ -1,0 +1,16 @@
+{
+  "id": "Europe/London",
+  "name": "ロンドン",
+  "name_en": "London",
+  "timezone": "Europe/London",
+  "country_code": "GB",
+  "country_name": "イギリス",
+  "country_name_en": "United Kingdom",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 51.5,
+  "lon": -0.11667,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

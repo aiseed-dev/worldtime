@@ -1,0 +1,16 @@
+{
+  "id": "Asia/Taipei",
+  "name": "台北",
+  "name_en": "Taipei",
+  "timezone": "Asia/Taipei",
+  "country_code": "TW",
+  "country_name": "台湾",
+  "country_name_en": "Republic of China",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 25.05,
+  "lon": 121.5,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

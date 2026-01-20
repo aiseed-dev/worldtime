@@ -1,0 +1,16 @@
+{
+  "id": "America/Quito",
+  "name": "キト",
+  "name_en": "Quito",
+  "timezone": "America/Guayaquil",
+  "country_code": "EC",
+  "country_name": "エクアドル",
+  "country_name_en": "Ecuador",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": -0.216667,
+  "lon": -78.516667,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

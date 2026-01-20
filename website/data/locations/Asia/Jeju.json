@@ -1,0 +1,16 @@
+{
+  "id": "Asia/Jeju",
+  "name": "済州島",
+  "name_en": "Jeju",
+  "timezone": "Asia/Seoul",
+  "country_code": "KR",
+  "country_name": "韓国",
+  "country_name_en": "South Korea",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 33.5,
+  "lon": 126.516667,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

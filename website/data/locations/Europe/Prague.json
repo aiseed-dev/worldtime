@@ -1,0 +1,16 @@
+{
+  "id": "Europe/Prague",
+  "name": "プラハ",
+  "name_en": "Prague",
+  "timezone": "Europe/Prague",
+  "country_code": "CZ",
+  "country_name": "チェコ",
+  "country_name_en": "Czech Republic",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 50.08333,
+  "lon": 14.43333,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

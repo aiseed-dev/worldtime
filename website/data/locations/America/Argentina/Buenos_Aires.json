@@ -1,0 +1,16 @@
+{
+  "id": "America/Argentina/Buenos_Aires",
+  "name": "ブエノスアイレス",
+  "name_en": "Buenos_Aires",
+  "timezone": "America/Argentina/Buenos_Aires",
+  "country_code": "AR",
+  "country_name": "アルゼンチン",
+  "country_name_en": "Argentina",
+  "state_name": "ブエノスアイレス州",
+  "state_name_en": "Buenos Aires Province",
+  "lat": -34.61,
+  "lon": -58.369997,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

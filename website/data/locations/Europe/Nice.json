@@ -1,0 +1,16 @@
+{
+  "id": "Europe/Nice",
+  "name": "ニース",
+  "name_en": "Nice",
+  "timezone": "Europe/Paris",
+  "country_code": "FR",
+  "country_name": "フランス",
+  "country_name_en": "France",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 43.702778,
+  "lon": 7.269167,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

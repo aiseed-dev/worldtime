@@ -1,0 +1,16 @@
+{
+  "id": "America/Dominica",
+  "name": "ドミニカ島",
+  "name_en": "Dominica",
+  "timezone": "America/Dominica",
+  "country_code": "DM",
+  "country_name": "ドミニカ国",
+  "country_name_en": "Dominica",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 15.3,
+  "lon": -61.4,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

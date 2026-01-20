@@ -1,0 +1,16 @@
+{
+  "id": "America/Denver",
+  "name": "デンバー",
+  "name_en": "Denver",
+  "timezone": "America/Denver",
+  "country_code": "US",
+  "country_name": "アメリカ",
+  "country_name_en": "United States",
+  "state_name": "コロラド州",
+  "state_name_en": "Colorado",
+  "lat": 39.73333,
+  "lon": -104.98333,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

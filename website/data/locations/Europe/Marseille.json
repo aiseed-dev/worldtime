@@ -1,0 +1,16 @@
+{
+  "id": "Europe/Marseille",
+  "name": "マルセイユ",
+  "name_en": "Marseille",
+  "timezone": "Europe/Paris",
+  "country_code": "FR",
+  "country_name": "フランス",
+  "country_name_en": "France",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 43.2975,
+  "lon": 5.377222,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

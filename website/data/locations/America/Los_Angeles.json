@@ -1,0 +1,16 @@
+{
+  "id": "America/Los_Angeles",
+  "name": "ロサンゼルス",
+  "name_en": "Los Angeles",
+  "timezone": "America/Los_Angeles",
+  "country_code": "US",
+  "country_name": "アメリカ",
+  "country_name_en": "United States",
+  "state_name": "カリフォルニア州",
+  "state_name_en": "California",
+  "lat": 34.05,
+  "lon": -118.23333,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

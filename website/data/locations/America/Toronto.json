@@ -1,0 +1,16 @@
+{
+  "id": "America/Toronto",
+  "name": "トロント",
+  "name_en": "Toronto",
+  "timezone": "America/Toronto",
+  "country_code": "CA",
+  "country_name": "カナダ",
+  "country_name_en": "Canada",
+  "state_name": "オンタリオ州",
+  "state_name_en": "Ontario",
+  "lat": 43.65,
+  "lon": -79.38333,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

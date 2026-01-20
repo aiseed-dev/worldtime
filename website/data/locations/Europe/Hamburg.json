@@ -1,0 +1,16 @@
+{
+  "id": "Europe/Hamburg",
+  "name": "ハンブルク",
+  "name_en": "Hamburg",
+  "timezone": "Europe/Berlin",
+  "country_code": "DE",
+  "country_name": "ドイツ",
+  "country_name_en": "Germany",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 53.550278,
+  "lon": 9.992778,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

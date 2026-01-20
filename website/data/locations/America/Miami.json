@@ -1,0 +1,16 @@
+{
+  "id": "America/Miami",
+  "name": "マイアミ",
+  "name_en": "Miami",
+  "timezone": "America/New_York",
+  "country_code": "US",
+  "country_name": "アメリカ",
+  "country_name_en": "United States",
+  "state_name": "フロリダ州",
+  "state_name_en": "Florida",
+  "lat": 25.787676,
+  "lon": -80.224145,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

@@ -1,0 +1,16 @@
+{
+  "id": "Europe/Munich",
+  "name": "ミュンヘン",
+  "name_en": "Munich",
+  "timezone": "Europe/Berlin",
+  "country_code": "DE",
+  "country_name": "ドイツ",
+  "country_name_en": "Germany",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 48.133333,
+  "lon": 11.566667,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

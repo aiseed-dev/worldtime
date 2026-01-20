@@ -1,0 +1,16 @@
+{
+  "id": "Asia/Chongqing",
+  "name": "重慶",
+  "name_en": "Chongqing",
+  "timezone": "Asia/Shanghai",
+  "country_code": "CN",
+  "country_name": "中国",
+  "country_name_en": "People's Republic of China",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 29.56667,
+  "lon": 106.58333,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

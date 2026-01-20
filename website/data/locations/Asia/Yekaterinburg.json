@@ -1,0 +1,16 @@
+{
+  "id": "Asia/Yekaterinburg",
+  "name": "エカテリンブルグ",
+  "name_en": "Yekaterinburg",
+  "timezone": "Asia/Yekaterinburg",
+  "country_code": "RU",
+  "country_name": "ロシア",
+  "country_name_en": "Russia",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 56.85,
+  "lon": 60.6,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

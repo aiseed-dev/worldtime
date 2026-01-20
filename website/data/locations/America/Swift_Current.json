@@ -1,0 +1,16 @@
+{
+  "id": "America/Swift_Current",
+  "name": "スウィフトカレント",
+  "name_en": "Swift Current",
+  "timezone": "America/Swift_Current",
+  "country_code": "CA",
+  "country_name": "カナダ",
+  "country_name_en": "Canada",
+  "state_name": "サスカチュワン州",
+  "state_name_en": "Saskatchewan",
+  "lat": 50.28333,
+  "lon": -107.83333,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

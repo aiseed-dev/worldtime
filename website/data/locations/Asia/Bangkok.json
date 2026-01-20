@@ -1,0 +1,16 @@
+{
+  "id": "Asia/Bangkok",
+  "name": "バンコク",
+  "name_en": "Bangkok",
+  "timezone": "Asia/Bangkok",
+  "country_code": "TH",
+  "country_name": "タイ",
+  "country_name_en": "Thailand",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 13.75,
+  "lon": 100.51667,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

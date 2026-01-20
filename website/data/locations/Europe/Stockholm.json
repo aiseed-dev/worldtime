@@ -1,0 +1,16 @@
+{
+  "id": "Europe/Stockholm",
+  "name": "ストックホルム",
+  "name_en": "Stockholm",
+  "timezone": "Europe/Stockholm",
+  "country_code": "SE",
+  "country_name": "スウェーデン",
+  "country_name_en": "Sweden",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 59.33333,
+  "lon": 18.05,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

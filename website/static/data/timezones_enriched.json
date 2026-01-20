@@ -1,0 +1,6086 @@
+{
+  "Europe/Andorra": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "CET": {
+        "en": "Central European Time",
+        "ja": "中央ヨーロッパ時間",
+        "dst": false
+      },
+      "CEST": {
+        "en": "Central European Summer Time",
+        "ja": "中央ヨーロッパ夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Dubai": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "+04": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Kabul": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "+0430": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Antigua": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "AST": {
+        "en": "Atlantic Standard Time",
+        "ja": "大西洋標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Anguilla": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "AST": {
+        "en": "Atlantic Standard Time",
+        "ja": "大西洋標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Europe/Tirane": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "CET": {
+        "en": "Central European Time",
+        "ja": "中央ヨーロッパ時間",
+        "dst": false
+      },
+      "CEST": {
+        "en": "Central European Summer Time",
+        "ja": "中央ヨーロッパ夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Yerevan": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "+04": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Africa/Luanda": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "WAT": {
+        "en": "West Africa Time",
+        "ja": "西アフリカ時間",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Antarctica/McMurdo": {
+    "region_en": "New Zealand time - McMurdo, South Pole",
+    "region_ja": "ニュージーランド時間 - マクマード、南極点",
+    "abbr": {
+      "NZDT": {
+        "en": "New Zealand Daylight Time",
+        "ja": "ニュージーランド夏時間",
+        "dst": true
+      },
+      "NZST": {
+        "en": "New Zealand Standard Time",
+        "ja": "ニュージーランド標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Antarctica/Casey": {
+    "region_en": "Casey",
+    "region_ja": "ケーシー基地",
+    "abbr": {
+      "+08": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Antarctica/Davis": {
+    "region_en": "Davis",
+    "region_ja": "デービス基地",
+    "abbr": {
+      "+07": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Antarctica/DumontDUrville": {
+    "region_en": "Dumont-d'Urville",
+    "region_ja": "デュモン・デュルヴィル基地",
+    "abbr": {
+      "+10": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Antarctica/Mawson": {
+    "region_en": "Mawson",
+    "region_ja": "モーソン基地",
+    "abbr": {
+      "+05": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Antarctica/Palmer": {
+    "region_en": "Palmer",
+    "region_ja": "パーマー基地",
+    "abbr": {
+      "-03": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Antarctica/Rothera": {
+    "region_en": "Rothera",
+    "region_ja": "ロゼラ基地",
+    "abbr": {
+      "-03": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Antarctica/Syowa": {
+    "region_en": "Syowa",
+    "region_ja": "昭和基地",
+    "abbr": {
+      "+03": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Antarctica/Troll": {
+    "region_en": "Troll",
+    "region_ja": "トロール基地",
+    "abbr": {
+      "+00": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      },
+      "+02": {
+        "en": null,
+        "ja": null,
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Antarctica/Vostok": {
+    "region_en": "Vostok",
+    "region_ja": "ボストーク基地",
+    "abbr": {
+      "+05": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Argentina/Buenos_Aires": {
+    "region_en": "Buenos Aires (BA, CF)",
+    "region_ja": "ブエノスアイレス (BA, CF)",
+    "abbr": {
+      "-03": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Argentina/Cordoba": {
+    "region_en": "Argentina (most areas: CB, CC, CN, ER, FM, MN, SE, SF)",
+    "region_ja": "アルゼンチン (大部分: CB, CC, CN, ER, FM, MN, SE, SF)",
+    "abbr": {
+      "-03": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Argentina/Salta": {
+    "region_en": "Salta (SA, LP, NQ, RN)",
+    "region_ja": "サルタ (SA, LP, NQ, RN)",
+    "abbr": {
+      "-03": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Argentina/Jujuy": {
+    "region_en": "Jujuy (JY)",
+    "region_ja": "フフイ (JY)",
+    "abbr": {
+      "-03": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Argentina/Tucuman": {
+    "region_en": "Tucuman (TM)",
+    "region_ja": "トゥクマン (TM)",
+    "abbr": {
+      "-03": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Argentina/Catamarca": {
+    "region_en": "Catamarca (CT), Chubut (CH)",
+    "region_ja": "カタマルカ (CT)、チュブト (CH)",
+    "abbr": {
+      "-03": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Argentina/La_Rioja": {
+    "region_en": "La Rioja (LR)",
+    "region_ja": "ラ・リオハ (LR)",
+    "abbr": {
+      "-03": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Argentina/San_Juan": {
+    "region_en": "San Juan (SJ)",
+    "region_ja": "サン・フアン (SJ)",
+    "abbr": {
+      "-03": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Argentina/Mendoza": {
+    "region_en": "Mendoza (MZ)",
+    "region_ja": "メンドーサ (MZ)",
+    "abbr": {
+      "-03": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Argentina/San_Luis": {
+    "region_en": "San Luis (SL)",
+    "region_ja": "サン・ルイス (SL)",
+    "abbr": {
+      "-03": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Argentina/Rio_Gallegos": {
+    "region_en": "Santa Cruz (SC)",
+    "region_ja": "サンタクルス (SC)",
+    "abbr": {
+      "-03": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Argentina/Ushuaia": {
+    "region_en": "Tierra del Fuego (TF)",
+    "region_ja": "ティエラ・デル・フエゴ (TF)",
+    "abbr": {
+      "-03": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Pacific/Pago_Pago": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "SST": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Europe/Vienna": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "CET": {
+        "en": "Central European Time",
+        "ja": "中央ヨーロッパ時間",
+        "dst": false
+      },
+      "CEST": {
+        "en": "Central European Summer Time",
+        "ja": "中央ヨーロッパ夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Australia/Lord_Howe": {
+    "region_en": "Lord Howe Island",
+    "region_ja": "ロード・ハウ島",
+    "abbr": {
+      "+11": {
+        "en": null,
+        "ja": null,
+        "dst": true
+      },
+      "+1030": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Antarctica/Macquarie": {
+    "region_en": "Macquarie Island",
+    "region_ja": "マッコーリー島",
+    "abbr": {
+      "AEDT": {
+        "en": "Australian Eastern Daylight Time",
+        "ja": "オーストラリア東部夏時間",
+        "dst": true
+      },
+      "AEST": {
+        "en": "Australian Eastern Standard Time",
+        "ja": "オーストラリア東部標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Australia/Hobart": {
+    "region_en": "Tasmania",
+    "region_ja": "タスマニア",
+    "abbr": {
+      "AEDT": {
+        "en": "Australian Eastern Daylight Time",
+        "ja": "オーストラリア東部夏時間",
+        "dst": true
+      },
+      "AEST": {
+        "en": "Australian Eastern Standard Time",
+        "ja": "オーストラリア東部標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Australia/Melbourne": {
+    "region_en": "Victoria",
+    "region_ja": "ビクトリア",
+    "abbr": {
+      "AEDT": {
+        "en": "Australian Eastern Daylight Time",
+        "ja": "オーストラリア東部夏時間",
+        "dst": true
+      },
+      "AEST": {
+        "en": "Australian Eastern Standard Time",
+        "ja": "オーストラリア東部標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Australia/Sydney": {
+    "region_en": "New South Wales (most areas)",
+    "region_ja": "ニューサウスウェールズ (大部分)",
+    "abbr": {
+      "AEDT": {
+        "en": "Australian Eastern Daylight Time",
+        "ja": "オーストラリア東部夏時間",
+        "dst": true
+      },
+      "AEST": {
+        "en": "Australian Eastern Standard Time",
+        "ja": "オーストラリア東部標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Australia/Broken_Hill": {
+    "region_en": "New South Wales (Yancowinna)",
+    "region_ja": "ニューサウスウェールズ (ヤンカウィナ)",
+    "abbr": {
+      "ACDT": {
+        "en": "Australian Central Daylight Time",
+        "ja": "オーストラリア中部夏時間",
+        "dst": true
+      },
+      "ACST": {
+        "en": "Australian Central Standard Time",
+        "ja": "オーストラリア中部標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Australia/Brisbane": {
+    "region_en": "Queensland (most areas)",
+    "region_ja": "クイーンズランド (大部分)",
+    "abbr": {
+      "AEST": {
+        "en": "Australian Eastern Standard Time",
+        "ja": "オーストラリア東部標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Australia/Lindeman": {
+    "region_en": "Queensland (Whitsunday Islands)",
+    "region_ja": "クイーンズランド (ウィットサンデー諸島)",
+    "abbr": {
+      "AEST": {
+        "en": "Australian Eastern Standard Time",
+        "ja": "オーストラリア東部標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Australia/Adelaide": {
+    "region_en": "South Australia",
+    "region_ja": "南オーストラリア",
+    "abbr": {
+      "ACDT": {
+        "en": "Australian Central Daylight Time",
+        "ja": "オーストラリア中部夏時間",
+        "dst": true
+      },
+      "ACST": {
+        "en": "Australian Central Standard Time",
+        "ja": "オーストラリア中部標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Australia/Darwin": {
+    "region_en": "Northern Territory",
+    "region_ja": "ノーザンテリトリー",
+    "abbr": {
+      "ACST": {
+        "en": "Australian Central Standard Time",
+        "ja": "オーストラリア中部標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Australia/Perth": {
+    "region_en": "Western Australia (most areas)",
+    "region_ja": "西オーストラリア (大部分)",
+    "abbr": {
+      "AWST": {
+        "en": "Australian Western Standard Time",
+        "ja": "オーストラリア西部標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Australia/Eucla": {
+    "region_en": "Western Australia (Eucla)",
+    "region_ja": "西オーストラリア (ユークラ)",
+    "abbr": {
+      "+0845": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Aruba": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "AST": {
+        "en": "Atlantic Standard Time",
+        "ja": "大西洋標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Europe/Mariehamn": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "EET": {
+        "en": "Eastern European Time",
+        "ja": "東ヨーロッパ時間",
+        "dst": false
+      },
+      "EEST": {
+        "en": "Eastern European Summer Time",
+        "ja": "東ヨーロッパ夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Baku": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "+04": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Europe/Sarajevo": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "CET": {
+        "en": "Central European Time",
+        "ja": "中央ヨーロッパ時間",
+        "dst": false
+      },
+      "CEST": {
+        "en": "Central European Summer Time",
+        "ja": "中央ヨーロッパ夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Barbados": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "AST": {
+        "en": "Atlantic Standard Time",
+        "ja": "大西洋標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Dhaka": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "+06": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Europe/Brussels": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "CET": {
+        "en": "Central European Time",
+        "ja": "中央ヨーロッパ時間",
+        "dst": false
+      },
+      "CEST": {
+        "en": "Central European Summer Time",
+        "ja": "中央ヨーロッパ夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Africa/Ouagadougou": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "GMT": {
+        "en": "Greenwich Mean Time",
+        "ja": "グリニッジ標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Europe/Sofia": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "EET": {
+        "en": "Eastern European Time",
+        "ja": "東ヨーロッパ時間",
+        "dst": false
+      },
+      "EEST": {
+        "en": "Eastern European Summer Time",
+        "ja": "東ヨーロッパ夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Bahrain": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "+03": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Africa/Bujumbura": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "CAT": {
+        "en": "Central Africa Time",
+        "ja": "中央アフリカ時間",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Africa/Porto-Novo": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "WAT": {
+        "en": "West Africa Time",
+        "ja": "西アフリカ時間",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/St_Barthelemy": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "AST": {
+        "en": "Atlantic Standard Time",
+        "ja": "大西洋標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Atlantic/Bermuda": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "AST": {
+        "en": "Atlantic Standard Time",
+        "ja": "大西洋標準時",
+        "dst": false
+      },
+      "ADT": {
+        "en": "Atlantic Daylight Time",
+        "ja": "大西洋夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Brunei": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "+08": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/La_Paz": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "-04": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Kralendijk": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "AST": {
+        "en": "Atlantic Standard Time",
+        "ja": "大西洋標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Noronha": {
+    "region_en": "Atlantic islands",
+    "region_ja": "大西洋諸島",
+    "abbr": {
+      "-02": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Belem": {
+    "region_en": "Para (east), Amapa",
+    "region_ja": "パラー (東部)、アマパー",
+    "abbr": {
+      "-03": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Fortaleza": {
+    "region_en": "Brazil (northeast: MA, PI, CE, RN, PB)",
+    "region_ja": "ブラジル (北東部: MA, PI, CE, RN, PB)",
+    "abbr": {
+      "-03": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Recife": {
+    "region_en": "Pernambuco",
+    "region_ja": "ペルナンブーコ",
+    "abbr": {
+      "-03": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Araguaina": {
+    "region_en": "Tocantins",
+    "region_ja": "トカンチンス",
+    "abbr": {
+      "-03": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Maceio": {
+    "region_en": "Alagoas, Sergipe",
+    "region_ja": "アラゴアス、セルジッペ",
+    "abbr": {
+      "-03": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Bahia": {
+    "region_en": "Bahia",
+    "region_ja": "バイーア",
+    "abbr": {
+      "-03": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Sao_Paulo": {
+    "region_en": "Brazil (southeast: GO, DF, MG, ES, RJ, SP, PR, SC, RS)",
+    "region_ja": "ブラジル (南東部: GO, DF, MG, ES, RJ, SP, PR, SC, RS)",
+    "abbr": {
+      "-03": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Campo_Grande": {
+    "region_en": "Mato Grosso do Sul",
+    "region_ja": "マットグロッソ・ド・スル",
+    "abbr": {
+      "-04": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Cuiaba": {
+    "region_en": "Mato Grosso",
+    "region_ja": "マットグロッソ",
+    "abbr": {
+      "-04": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Santarem": {
+    "region_en": "Para (west)",
+    "region_ja": "パラー (西部)",
+    "abbr": {
+      "-03": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Porto_Velho": {
+    "region_en": "Rondonia",
+    "region_ja": "ロンドニア",
+    "abbr": {
+      "-04": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Boa_Vista": {
+    "region_en": "Roraima",
+    "region_ja": "ロライマ",
+    "abbr": {
+      "-04": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Manaus": {
+    "region_en": "Amazonas (east)",
+    "region_ja": "アマゾナス (東部)",
+    "abbr": {
+      "-04": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Eirunepe": {
+    "region_en": "Amazonas (west)",
+    "region_ja": "アマゾナス (西部)",
+    "abbr": {
+      "-05": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Rio_Branco": {
+    "region_en": "Acre",
+    "region_ja": "アクレ",
+    "abbr": {
+      "-05": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Nassau": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "EST": {
+        "en": "Eastern Standard Time",
+        "ja": "東部標準時",
+        "dst": false
+      },
+      "EDT": {
+        "en": "Eastern Daylight Time",
+        "ja": "東部夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Thimphu": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "+06": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Africa/Gaborone": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "CAT": {
+        "en": "Central Africa Time",
+        "ja": "中央アフリカ時間",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Europe/Minsk": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "+03": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Belize": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "CST": {
+        "en": "Central Standard Time",
+        "ja": "中部標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/St_Johns": {
+    "region_en": "Newfoundland, Labrador (SE)",
+    "region_ja": "ニューファンドランド、ラブラドール (南東部)",
+    "abbr": {
+      "NST": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      },
+      "NDT": {
+        "en": null,
+        "ja": null,
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Halifax": {
+    "region_en": "Atlantic - NS (most areas), PE",
+    "region_ja": "大西洋 - NS (大部分)、PE",
+    "abbr": {
+      "AST": {
+        "en": "Atlantic Standard Time",
+        "ja": "大西洋標準時",
+        "dst": false
+      },
+      "ADT": {
+        "en": "Atlantic Daylight Time",
+        "ja": "大西洋夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Glace_Bay": {
+    "region_en": "Atlantic - NS (Cape Breton)",
+    "region_ja": "大西洋 - NS (ケープブレトン)",
+    "abbr": {
+      "AST": {
+        "en": "Atlantic Standard Time",
+        "ja": "大西洋標準時",
+        "dst": false
+      },
+      "ADT": {
+        "en": "Atlantic Daylight Time",
+        "ja": "大西洋夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Moncton": {
+    "region_en": "Atlantic - New Brunswick",
+    "region_ja": "大西洋 - ニューブランズウィック",
+    "abbr": {
+      "AST": {
+        "en": "Atlantic Standard Time",
+        "ja": "大西洋標準時",
+        "dst": false
+      },
+      "ADT": {
+        "en": "Atlantic Daylight Time",
+        "ja": "大西洋夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Goose_Bay": {
+    "region_en": "Atlantic - Labrador (most areas)",
+    "region_ja": "大西洋 - ラブラドール (大部分)",
+    "abbr": {
+      "AST": {
+        "en": "Atlantic Standard Time",
+        "ja": "大西洋標準時",
+        "dst": false
+      },
+      "ADT": {
+        "en": "Atlantic Daylight Time",
+        "ja": "大西洋夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Blanc-Sablon": {
+    "region_en": "AST - QC (Lower North Shore)",
+    "region_ja": "大西洋標準時 - QC (ローワーノースショア)",
+    "abbr": {
+      "AST": {
+        "en": "Atlantic Standard Time",
+        "ja": "大西洋標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Toronto": {
+    "region_en": "Eastern - ON & QC (most areas)",
+    "region_ja": "東部 - ON & QC (大部分)",
+    "abbr": {
+      "EST": {
+        "en": "Eastern Standard Time",
+        "ja": "東部標準時",
+        "dst": false
+      },
+      "EDT": {
+        "en": "Eastern Daylight Time",
+        "ja": "東部夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Iqaluit": {
+    "region_en": "Eastern - NU (most areas)",
+    "region_ja": "東部 - NU (大部分)",
+    "abbr": {
+      "EST": {
+        "en": "Eastern Standard Time",
+        "ja": "東部標準時",
+        "dst": false
+      },
+      "EDT": {
+        "en": "Eastern Daylight Time",
+        "ja": "東部夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Atikokan": {
+    "region_en": "EST - ON (Atikokan), NU (Coral H)",
+    "region_ja": "東部標準時 - ON (アティコカン)、NU (コーラルハーバー)",
+    "abbr": {
+      "EST": {
+        "en": "Eastern Standard Time",
+        "ja": "東部標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Winnipeg": {
+    "region_en": "Central - ON (west), Manitoba",
+    "region_ja": "中部 - ON (西部)、マニトバ",
+    "abbr": {
+      "CST": {
+        "en": "Central Standard Time",
+        "ja": "中部標準時",
+        "dst": false
+      },
+      "CDT": {
+        "en": "Central Daylight Time",
+        "ja": "中部夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Resolute": {
+    "region_en": "Central - NU (Resolute)",
+    "region_ja": "中部 - NU (レゾリュート)",
+    "abbr": {
+      "CST": {
+        "en": "Central Standard Time",
+        "ja": "中部標準時",
+        "dst": false
+      },
+      "CDT": {
+        "en": "Central Daylight Time",
+        "ja": "中部夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Rankin_Inlet": {
+    "region_en": "Central - NU (central)",
+    "region_ja": "中部 - NU (中央部)",
+    "abbr": {
+      "CST": {
+        "en": "Central Standard Time",
+        "ja": "中部標準時",
+        "dst": false
+      },
+      "CDT": {
+        "en": "Central Daylight Time",
+        "ja": "中部夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Regina": {
+    "region_en": "CST - SK (most areas)",
+    "region_ja": "中部標準時 - SK (大部分)",
+    "abbr": {
+      "CST": {
+        "en": "Central Standard Time",
+        "ja": "中部標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Swift_Current": {
+    "region_en": "CST - SK (midwest)",
+    "region_ja": "中部標準時 - SK (中西部)",
+    "abbr": {
+      "CST": {
+        "en": "Central Standard Time",
+        "ja": "中部標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Edmonton": {
+    "region_en": "Mountain - AB, BC(E), NT(E), SK(W)",
+    "region_ja": "山岳部 - AB、BC (東部)、NT (東部)、SK (西部)",
+    "abbr": {
+      "MST": {
+        "en": "Mountain Standard Time",
+        "ja": "山岳部標準時",
+        "dst": false
+      },
+      "MDT": {
+        "en": "Mountain Daylight Time",
+        "ja": "山岳部夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Cambridge_Bay": {
+    "region_en": "Mountain - NU (west)",
+    "region_ja": "山岳部 - NU (西部)",
+    "abbr": {
+      "MST": {
+        "en": "Mountain Standard Time",
+        "ja": "山岳部標準時",
+        "dst": false
+      },
+      "MDT": {
+        "en": "Mountain Daylight Time",
+        "ja": "山岳部夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Inuvik": {
+    "region_en": "Mountain - NT (west)",
+    "region_ja": "山岳部 - NT (西部)",
+    "abbr": {
+      "MST": {
+        "en": "Mountain Standard Time",
+        "ja": "山岳部標準時",
+        "dst": false
+      },
+      "MDT": {
+        "en": "Mountain Daylight Time",
+        "ja": "山岳部夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Creston": {
+    "region_en": "MST - BC (Creston)",
+    "region_ja": "山岳標準時 - BC (クレストン)",
+    "abbr": {
+      "MST": {
+        "en": "Mountain Standard Time",
+        "ja": "山岳部標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Dawson_Creek": {
+    "region_en": "MST - BC (Dawson Cr, Ft St John)",
+    "region_ja": "山岳標準時 - BC (ドーソンクリーク、フォートセントジョン)",
+    "abbr": {
+      "MST": {
+        "en": "Mountain Standard Time",
+        "ja": "山岳部標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Fort_Nelson": {
+    "region_en": "MST - BC (Ft Nelson)",
+    "region_ja": "山岳標準時 - BC (フォートネルソン)",
+    "abbr": {
+      "MST": {
+        "en": "Mountain Standard Time",
+        "ja": "山岳部標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Whitehorse": {
+    "region_en": "MST - Yukon (east)",
+    "region_ja": "山岳標準時 - ユーコン (東部)",
+    "abbr": {
+      "MST": {
+        "en": "Mountain Standard Time",
+        "ja": "山岳部標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Dawson": {
+    "region_en": "MST - Yukon (west)",
+    "region_ja": "山岳標準時 - ユーコン (西部)",
+    "abbr": {
+      "MST": {
+        "en": "Mountain Standard Time",
+        "ja": "山岳部標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Vancouver": {
+    "region_en": "Pacific - BC (most areas)",
+    "region_ja": "太平洋 - BC (大部分)",
+    "abbr": {
+      "PST": {
+        "en": "Pacific Standard Time",
+        "ja": "太平洋標準時",
+        "dst": false
+      },
+      "PDT": {
+        "en": "Pacific Daylight Time",
+        "ja": "太平洋夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Indian/Cocos": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "+0630": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Africa/Kinshasa": {
+    "region_en": "Dem. Rep. of Congo (west)",
+    "region_ja": "コンゴ民主共和国 (西部)",
+    "abbr": {
+      "WAT": {
+        "en": "West Africa Time",
+        "ja": "西アフリカ時間",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Africa/Lubumbashi": {
+    "region_en": "Dem. Rep. of Congo (east)",
+    "region_ja": "コンゴ民主共和国 (東部)",
+    "abbr": {
+      "CAT": {
+        "en": "Central Africa Time",
+        "ja": "中央アフリカ時間",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Africa/Bangui": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "WAT": {
+        "en": "West Africa Time",
+        "ja": "西アフリカ時間",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Africa/Brazzaville": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "WAT": {
+        "en": "West Africa Time",
+        "ja": "西アフリカ時間",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Europe/Zurich": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "CET": {
+        "en": "Central European Time",
+        "ja": "中央ヨーロッパ時間",
+        "dst": false
+      },
+      "CEST": {
+        "en": "Central European Summer Time",
+        "ja": "中央ヨーロッパ夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Africa/Abidjan": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "GMT": {
+        "en": "Greenwich Mean Time",
+        "ja": "グリニッジ標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Pacific/Rarotonga": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "-10": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Santiago": {
+    "region_en": "most of Chile",
+    "region_ja": "チリ (大部分)",
+    "abbr": {
+      "-03": {
+        "en": null,
+        "ja": null,
+        "dst": true
+      },
+      "-04": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Coyhaique": {
+    "region_en": "Aysen Region",
+    "region_ja": "アイセン地域",
+    "abbr": {
+      "-03": {
+        "en": null,
+        "ja": null,
+        "dst": null
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Punta_Arenas": {
+    "region_en": "Magallanes Region",
+    "region_ja": "マガジャネス地域",
+    "abbr": {
+      "-03": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Pacific/Easter": {
+    "region_en": "Easter Island",
+    "region_ja": "イースター島",
+    "abbr": {
+      "-05": {
+        "en": null,
+        "ja": null,
+        "dst": true
+      },
+      "-06": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Africa/Douala": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "WAT": {
+        "en": "West Africa Time",
+        "ja": "西アフリカ時間",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Shanghai": {
+    "region_en": "Beijing Time",
+    "region_ja": "北京時間",
+    "abbr": {
+      "CST": {
+        "en": "Central Standard Time",
+        "ja": "中部標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Urumqi": {
+    "region_en": "Xinjiang Time",
+    "region_ja": "新疆時間",
+    "abbr": {
+      "+06": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Bogota": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "-05": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Costa_Rica": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "CST": {
+        "en": "Central Standard Time",
+        "ja": "中部標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Havana": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "CST": {
+        "en": "Central Standard Time",
+        "ja": "中部標準時",
+        "dst": false
+      },
+      "CDT": {
+        "en": "Central Daylight Time",
+        "ja": "中部夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Atlantic/Cape_Verde": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "-01": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Curacao": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "AST": {
+        "en": "Atlantic Standard Time",
+        "ja": "大西洋標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Indian/Christmas": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "+07": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Nicosia": {
+    "region_en": "most of Cyprus",
+    "region_ja": "キプロス (大部分)",
+    "abbr": {
+      "EET": {
+        "en": "Eastern European Time",
+        "ja": "東ヨーロッパ時間",
+        "dst": false
+      },
+      "EEST": {
+        "en": "Eastern European Summer Time",
+        "ja": "東ヨーロッパ夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Famagusta": {
+    "region_en": "Northern Cyprus",
+    "region_ja": "北キプロス",
+    "abbr": {
+      "EET": {
+        "en": "Eastern European Time",
+        "ja": "東ヨーロッパ時間",
+        "dst": false
+      },
+      "EEST": {
+        "en": "Eastern European Summer Time",
+        "ja": "東ヨーロッパ夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Europe/Prague": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "CET": {
+        "en": "Central European Time",
+        "ja": "中央ヨーロッパ時間",
+        "dst": false
+      },
+      "CEST": {
+        "en": "Central European Summer Time",
+        "ja": "中央ヨーロッパ夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Europe/Berlin": {
+    "region_en": "most of Germany",
+    "region_ja": "ドイツ (大部分)",
+    "abbr": {
+      "CET": {
+        "en": "Central European Time",
+        "ja": "中央ヨーロッパ時間",
+        "dst": false
+      },
+      "CEST": {
+        "en": "Central European Summer Time",
+        "ja": "中央ヨーロッパ夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Europe/Busingen": {
+    "region_en": "Busingen",
+    "region_ja": "ビュージンゲン",
+    "abbr": {
+      "CET": {
+        "en": "Central European Time",
+        "ja": "中央ヨーロッパ時間",
+        "dst": false
+      },
+      "CEST": {
+        "en": "Central European Summer Time",
+        "ja": "中央ヨーロッパ夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Africa/Djibouti": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "EAT": {
+        "en": "East Africa Time",
+        "ja": "東アフリカ時間",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Europe/Copenhagen": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "CET": {
+        "en": "Central European Time",
+        "ja": "中央ヨーロッパ時間",
+        "dst": false
+      },
+      "CEST": {
+        "en": "Central European Summer Time",
+        "ja": "中央ヨーロッパ夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Dominica": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "AST": {
+        "en": "Atlantic Standard Time",
+        "ja": "大西洋標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Santo_Domingo": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "AST": {
+        "en": "Atlantic Standard Time",
+        "ja": "大西洋標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Africa/Algiers": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "CET": {
+        "en": "Central European Time",
+        "ja": "中央ヨーロッパ時間",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Guayaquil": {
+    "region_en": "Ecuador (mainland)",
+    "region_ja": "エクアドル (本土)",
+    "abbr": {
+      "-05": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Pacific/Galapagos": {
+    "region_en": "Galapagos Islands",
+    "region_ja": "ガラパゴス諸島",
+    "abbr": {
+      "-06": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Europe/Tallinn": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "EET": {
+        "en": "Eastern European Time",
+        "ja": "東ヨーロッパ時間",
+        "dst": false
+      },
+      "EEST": {
+        "en": "Eastern European Summer Time",
+        "ja": "東ヨーロッパ夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Africa/Cairo": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "EET": {
+        "en": "Eastern European Time",
+        "ja": "東ヨーロッパ時間",
+        "dst": false
+      },
+      "EEST": {
+        "en": "Eastern European Summer Time",
+        "ja": "東ヨーロッパ夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Africa/El_Aaiun": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "+01": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      },
+      "+00": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": "Western Sahara: Same as Morocco, clock changes during Ramadan"
+  },
+  "Africa/Asmara": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "EAT": {
+        "en": "East Africa Time",
+        "ja": "東アフリカ時間",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Europe/Madrid": {
+    "region_en": "Spain (mainland)",
+    "region_ja": "スペイン (本土)",
+    "abbr": {
+      "CET": {
+        "en": "Central European Time",
+        "ja": "中央ヨーロッパ時間",
+        "dst": false
+      },
+      "CEST": {
+        "en": "Central European Summer Time",
+        "ja": "中央ヨーロッパ夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Africa/Ceuta": {
+    "region_en": "Ceuta, Melilla",
+    "region_ja": "セウタ、メリリャ",
+    "abbr": {
+      "CET": {
+        "en": "Central European Time",
+        "ja": "中央ヨーロッパ時間",
+        "dst": false
+      },
+      "CEST": {
+        "en": "Central European Summer Time",
+        "ja": "中央ヨーロッパ夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Atlantic/Canary": {
+    "region_en": "Canary Islands",
+    "region_ja": "カナリア諸島",
+    "abbr": {
+      "WET": {
+        "en": "Western European Time",
+        "ja": "西ヨーロッパ時間",
+        "dst": false
+      },
+      "WEST": {
+        "en": "Western European Summer Time",
+        "ja": "西ヨーロッパ夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Africa/Addis_Ababa": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "EAT": {
+        "en": "East Africa Time",
+        "ja": "東アフリカ時間",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Europe/Helsinki": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "EET": {
+        "en": "Eastern European Time",
+        "ja": "東ヨーロッパ時間",
+        "dst": false
+      },
+      "EEST": {
+        "en": "Eastern European Summer Time",
+        "ja": "東ヨーロッパ夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Pacific/Fiji": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "+12": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Atlantic/Stanley": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "-03": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Pacific/Chuuk": {
+    "region_en": "Chuuk/Truk, Yap",
+    "region_ja": "チューク/トラック、ヤップ",
+    "abbr": {
+      "+10": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Pacific/Pohnpei": {
+    "region_en": "Pohnpei/Ponape",
+    "region_ja": "ポンペイ/ポナペ",
+    "abbr": {
+      "+11": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Pacific/Kosrae": {
+    "region_en": "Kosrae",
+    "region_ja": "コスラエ",
+    "abbr": {
+      "+11": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Atlantic/Faroe": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "WET": {
+        "en": "Western European Time",
+        "ja": "西ヨーロッパ時間",
+        "dst": false
+      },
+      "WEST": {
+        "en": "Western European Summer Time",
+        "ja": "西ヨーロッパ夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Europe/Paris": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "CET": {
+        "en": "Central European Time",
+        "ja": "中央ヨーロッパ時間",
+        "dst": false
+      },
+      "CEST": {
+        "en": "Central European Summer Time",
+        "ja": "中央ヨーロッパ夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Africa/Libreville": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "WAT": {
+        "en": "West Africa Time",
+        "ja": "西アフリカ時間",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Europe/London": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "GMT": {
+        "en": "Greenwich Mean Time",
+        "ja": "グリニッジ標準時",
+        "dst": false
+      },
+      "BST": {
+        "en": "British Summer Time",
+        "ja": "英国夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Grenada": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "AST": {
+        "en": "Atlantic Standard Time",
+        "ja": "大西洋標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Tbilisi": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "+04": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Cayenne": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "-03": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Europe/Guernsey": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "GMT": {
+        "en": "Greenwich Mean Time",
+        "ja": "グリニッジ標準時",
+        "dst": false
+      },
+      "BST": {
+        "en": "British Summer Time",
+        "ja": "英国夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Africa/Accra": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "GMT": {
+        "en": "Greenwich Mean Time",
+        "ja": "グリニッジ標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Europe/Gibraltar": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "CET": {
+        "en": "Central European Time",
+        "ja": "中央ヨーロッパ時間",
+        "dst": false
+      },
+      "CEST": {
+        "en": "Central European Summer Time",
+        "ja": "中央ヨーロッパ夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Nuuk": {
+    "region_en": "most of Greenland",
+    "region_ja": "グリーンランド (大部分)",
+    "abbr": {
+      "-02": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      },
+      "-01": {
+        "en": null,
+        "ja": null,
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Danmarkshavn": {
+    "region_en": "National Park (east coast)",
+    "region_ja": "国立公園 (東海岸)",
+    "abbr": {
+      "GMT": {
+        "en": "Greenwich Mean Time",
+        "ja": "グリニッジ標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Scoresbysund": {
+    "region_en": "Scoresbysund/Ittoqqortoormiit",
+    "region_ja": "スコレスビスン/イトコルトルミート",
+    "abbr": {
+      "-02": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      },
+      "-01": {
+        "en": null,
+        "ja": null,
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Thule": {
+    "region_en": "Thule/Pituffik",
+    "region_ja": "チューレ/ピトゥフィク",
+    "abbr": {
+      "AST": {
+        "en": "Atlantic Standard Time",
+        "ja": "大西洋標準時",
+        "dst": false
+      },
+      "ADT": {
+        "en": "Atlantic Daylight Time",
+        "ja": "大西洋夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Africa/Banjul": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "GMT": {
+        "en": "Greenwich Mean Time",
+        "ja": "グリニッジ標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Africa/Conakry": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "GMT": {
+        "en": "Greenwich Mean Time",
+        "ja": "グリニッジ標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Guadeloupe": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "AST": {
+        "en": "Atlantic Standard Time",
+        "ja": "大西洋標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Africa/Malabo": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "WAT": {
+        "en": "West Africa Time",
+        "ja": "西アフリカ時間",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Europe/Athens": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "EET": {
+        "en": "Eastern European Time",
+        "ja": "東ヨーロッパ時間",
+        "dst": false
+      },
+      "EEST": {
+        "en": "Eastern European Summer Time",
+        "ja": "東ヨーロッパ夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Atlantic/South_Georgia": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "-02": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Guatemala": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "CST": {
+        "en": "Central Standard Time",
+        "ja": "中部標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Pacific/Guam": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "ChST": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Africa/Bissau": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "GMT": {
+        "en": "Greenwich Mean Time",
+        "ja": "グリニッジ標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Guyana": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "-04": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Hong_Kong": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "HKT": {
+        "en": "Hong Kong Time",
+        "ja": "香港時間",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Tegucigalpa": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "CST": {
+        "en": "Central Standard Time",
+        "ja": "中部標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Europe/Zagreb": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "CET": {
+        "en": "Central European Time",
+        "ja": "中央ヨーロッパ時間",
+        "dst": false
+      },
+      "CEST": {
+        "en": "Central European Summer Time",
+        "ja": "中央ヨーロッパ夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Port-au-Prince": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "EST": {
+        "en": "Eastern Standard Time",
+        "ja": "東部標準時",
+        "dst": false
+      },
+      "EDT": {
+        "en": "Eastern Daylight Time",
+        "ja": "東部夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Europe/Budapest": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "CET": {
+        "en": "Central European Time",
+        "ja": "中央ヨーロッパ時間",
+        "dst": false
+      },
+      "CEST": {
+        "en": "Central European Summer Time",
+        "ja": "中央ヨーロッパ夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Jakarta": {
+    "region_en": "Java, Sumatra",
+    "region_ja": "ジャワ、スマトラ",
+    "abbr": {
+      "WIB": {
+        "en": "Western Indonesian Time",
+        "ja": "インドネシア西部時間",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Pontianak": {
+    "region_en": "Borneo (west, central)",
+    "region_ja": "ボルネオ (西部、中部)",
+    "abbr": {
+      "WIB": {
+        "en": "Western Indonesian Time",
+        "ja": "インドネシア西部時間",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Makassar": {
+    "region_en": "Borneo (east, south), Sulawesi/Celebes, Bali, Nusa Tengarra, Timor (west)",
+    "region_ja": "ボルネオ (東部、南部)、スラウェシ/セレベス、バリ、ヌサ・トゥンガラ、ティモール (西部)",
+    "abbr": {
+      "WITA": {
+        "en": "Central Indonesian Time",
+        "ja": "インドネシア中部時間",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Jayapura": {
+    "region_en": "New Guinea (West Papua / Irian Jaya), Malukus/Moluccas",
+    "region_ja": "ニューギニア (西パプア/イリアンジャヤ)、マルク諸島/モルッカ諸島",
+    "abbr": {
+      "WIT": {
+        "en": "Eastern Indonesian Time",
+        "ja": "インドネシア東部時間",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Europe/Dublin": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "GMT": {
+        "en": "Greenwich Mean Time",
+        "ja": "グリニッジ標準時",
+        "dst": false
+      },
+      "IST": {
+        "en": "Irish Standard Time",
+        "ja": "アイルランド標準時",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": "Ireland legally defines IST as standard time, but uses same clock changes as UK"
+  },
+  "Asia/Jerusalem": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "IST": {
+        "en": "Irish Standard Time",
+        "ja": "アイルランド標準時",
+        "dst": false
+      },
+      "IDT": {
+        "en": null,
+        "ja": null,
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Europe/Isle_of_Man": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "GMT": {
+        "en": "Greenwich Mean Time",
+        "ja": "グリニッジ標準時",
+        "dst": false
+      },
+      "BST": {
+        "en": "British Summer Time",
+        "ja": "英国夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Kolkata": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "IST": {
+        "en": "Irish Standard Time",
+        "ja": "アイルランド標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Indian/Chagos": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "+06": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Baghdad": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "+03": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Tehran": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "+0330": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Atlantic/Reykjavik": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "GMT": {
+        "en": "Greenwich Mean Time",
+        "ja": "グリニッジ標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Europe/Rome": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "CET": {
+        "en": "Central European Time",
+        "ja": "中央ヨーロッパ時間",
+        "dst": false
+      },
+      "CEST": {
+        "en": "Central European Summer Time",
+        "ja": "中央ヨーロッパ夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Europe/Jersey": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "GMT": {
+        "en": "Greenwich Mean Time",
+        "ja": "グリニッジ標準時",
+        "dst": false
+      },
+      "BST": {
+        "en": "British Summer Time",
+        "ja": "英国夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Jamaica": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "EST": {
+        "en": "Eastern Standard Time",
+        "ja": "東部標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Amman": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "+03": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Tokyo": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "JST": {
+        "en": "Japan Standard Time",
+        "ja": "日本標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Africa/Nairobi": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "EAT": {
+        "en": "East Africa Time",
+        "ja": "東アフリカ時間",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Bishkek": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "+06": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Phnom_Penh": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "+07": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Pacific/Tarawa": {
+    "region_en": "Gilbert Islands",
+    "region_ja": "ギルバート諸島",
+    "abbr": {
+      "+12": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Pacific/Kanton": {
+    "region_en": "Phoenix Islands",
+    "region_ja": "フェニックス諸島",
+    "abbr": {
+      "+13": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Pacific/Kiritimati": {
+    "region_en": "Line Islands",
+    "region_ja": "ライン諸島",
+    "abbr": {
+      "+14": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Indian/Comoro": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "EAT": {
+        "en": "East Africa Time",
+        "ja": "東アフリカ時間",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/St_Kitts": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "AST": {
+        "en": "Atlantic Standard Time",
+        "ja": "大西洋標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Pyongyang": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "KST": {
+        "en": "Korea Standard Time",
+        "ja": "韓国標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Seoul": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "KST": {
+        "en": "Korea Standard Time",
+        "ja": "韓国標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Kuwait": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "+03": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Cayman": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "EST": {
+        "en": "Eastern Standard Time",
+        "ja": "東部標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Almaty": {
+    "region_en": "most of Kazakhstan",
+    "region_ja": "カザフスタン (大部分)",
+    "abbr": {
+      "+05": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Qyzylorda": {
+    "region_en": "Qyzylorda/Kyzylorda/Kzyl-Orda",
+    "region_ja": "クズロルダ",
+    "abbr": {
+      "+05": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Qostanay": {
+    "region_en": "Qostanay/Kostanay/Kustanay",
+    "region_ja": "コスタナイ",
+    "abbr": {
+      "+05": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Aqtobe": {
+    "region_en": "Aqtobe/Aktobe",
+    "region_ja": "アクトベ",
+    "abbr": {
+      "+05": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Aqtau": {
+    "region_en": "Mangghystau/Mankistau",
+    "region_ja": "マンギスタウ",
+    "abbr": {
+      "+05": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Atyrau": {
+    "region_en": "Atyrau/Atirau/Gur'yev",
+    "region_ja": "アティラウ",
+    "abbr": {
+      "+05": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Oral": {
+    "region_en": "West Kazakhstan",
+    "region_ja": "西カザフスタン",
+    "abbr": {
+      "+05": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Vientiane": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "+07": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Beirut": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "EET": {
+        "en": "Eastern European Time",
+        "ja": "東ヨーロッパ時間",
+        "dst": false
+      },
+      "EEST": {
+        "en": "Eastern European Summer Time",
+        "ja": "東ヨーロッパ夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/St_Lucia": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "AST": {
+        "en": "Atlantic Standard Time",
+        "ja": "大西洋標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Europe/Vaduz": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "CET": {
+        "en": "Central European Time",
+        "ja": "中央ヨーロッパ時間",
+        "dst": false
+      },
+      "CEST": {
+        "en": "Central European Summer Time",
+        "ja": "中央ヨーロッパ夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Colombo": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "+0530": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Africa/Monrovia": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "GMT": {
+        "en": "Greenwich Mean Time",
+        "ja": "グリニッジ標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Africa/Maseru": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "SAST": {
+        "en": "South Africa Standard Time",
+        "ja": "南アフリカ標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Europe/Vilnius": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "EET": {
+        "en": "Eastern European Time",
+        "ja": "東ヨーロッパ時間",
+        "dst": false
+      },
+      "EEST": {
+        "en": "Eastern European Summer Time",
+        "ja": "東ヨーロッパ夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Europe/Luxembourg": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "CET": {
+        "en": "Central European Time",
+        "ja": "中央ヨーロッパ時間",
+        "dst": false
+      },
+      "CEST": {
+        "en": "Central European Summer Time",
+        "ja": "中央ヨーロッパ夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Europe/Riga": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "EET": {
+        "en": "Eastern European Time",
+        "ja": "東ヨーロッパ時間",
+        "dst": false
+      },
+      "EEST": {
+        "en": "Eastern European Summer Time",
+        "ja": "東ヨーロッパ夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Africa/Tripoli": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "EET": {
+        "en": "Eastern European Time",
+        "ja": "東ヨーロッパ時間",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Africa/Casablanca": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "+01": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      },
+      "+00": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": "Clock changes during Ramadan period, not DST"
+  },
+  "Europe/Monaco": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "CET": {
+        "en": "Central European Time",
+        "ja": "中央ヨーロッパ時間",
+        "dst": false
+      },
+      "CEST": {
+        "en": "Central European Summer Time",
+        "ja": "中央ヨーロッパ夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Europe/Chisinau": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "EET": {
+        "en": "Eastern European Time",
+        "ja": "東ヨーロッパ時間",
+        "dst": false
+      },
+      "EEST": {
+        "en": "Eastern European Summer Time",
+        "ja": "東ヨーロッパ夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Europe/Podgorica": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "CET": {
+        "en": "Central European Time",
+        "ja": "中央ヨーロッパ時間",
+        "dst": false
+      },
+      "CEST": {
+        "en": "Central European Summer Time",
+        "ja": "中央ヨーロッパ夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Marigot": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "AST": {
+        "en": "Atlantic Standard Time",
+        "ja": "大西洋標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Indian/Antananarivo": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "EAT": {
+        "en": "East Africa Time",
+        "ja": "東アフリカ時間",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Pacific/Majuro": {
+    "region_en": "most of Marshall Islands",
+    "region_ja": "マーシャル諸島 (大部分)",
+    "abbr": {
+      "+12": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Pacific/Kwajalein": {
+    "region_en": "Kwajalein",
+    "region_ja": "クェゼリン",
+    "abbr": {
+      "+12": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Europe/Skopje": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "CET": {
+        "en": "Central European Time",
+        "ja": "中央ヨーロッパ時間",
+        "dst": false
+      },
+      "CEST": {
+        "en": "Central European Summer Time",
+        "ja": "中央ヨーロッパ夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Africa/Bamako": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "GMT": {
+        "en": "Greenwich Mean Time",
+        "ja": "グリニッジ標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Yangon": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "+0630": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Ulaanbaatar": {
+    "region_en": "most of Mongolia",
+    "region_ja": "モンゴル (大部分)",
+    "abbr": {
+      "+08": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Hovd": {
+    "region_en": "Bayan-Olgii, Hovd, Uvs",
+    "region_ja": "バヤン・ウルギー、ホブド、ウブス",
+    "abbr": {
+      "+07": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Macau": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "CST": {
+        "en": "Central Standard Time",
+        "ja": "中部標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Pacific/Saipan": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "ChST": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Martinique": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "AST": {
+        "en": "Atlantic Standard Time",
+        "ja": "大西洋標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Africa/Nouakchott": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "GMT": {
+        "en": "Greenwich Mean Time",
+        "ja": "グリニッジ標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Montserrat": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "AST": {
+        "en": "Atlantic Standard Time",
+        "ja": "大西洋標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Europe/Malta": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "CET": {
+        "en": "Central European Time",
+        "ja": "中央ヨーロッパ時間",
+        "dst": false
+      },
+      "CEST": {
+        "en": "Central European Summer Time",
+        "ja": "中央ヨーロッパ夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Indian/Mauritius": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "+04": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Indian/Maldives": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "+05": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Africa/Blantyre": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "CAT": {
+        "en": "Central Africa Time",
+        "ja": "中央アフリカ時間",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Mexico_City": {
+    "region_en": "Central Mexico",
+    "region_ja": "メキシコ中部",
+    "abbr": {
+      "CST": {
+        "en": "Central Standard Time",
+        "ja": "中部標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Cancun": {
+    "region_en": "Quintana Roo",
+    "region_ja": "キンタナ・ロー",
+    "abbr": {
+      "EST": {
+        "en": "Eastern Standard Time",
+        "ja": "東部標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Merida": {
+    "region_en": "Campeche, Yucatan",
+    "region_ja": "カンペチェ、ユカタン",
+    "abbr": {
+      "CST": {
+        "en": "Central Standard Time",
+        "ja": "中部標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Monterrey": {
+    "region_en": "Durango; Coahuila, Nuevo Leon, Tamaulipas (most areas)",
+    "region_ja": "ドゥランゴ、コアウイラ、ヌエボ・レオン、タマウリパス (大部分)",
+    "abbr": {
+      "CST": {
+        "en": "Central Standard Time",
+        "ja": "中部標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Matamoros": {
+    "region_en": "Coahuila, Nuevo Leon, Tamaulipas (US border)",
+    "region_ja": "コアウイラ、ヌエボ・レオン、タマウリパス (米国国境)",
+    "abbr": {
+      "CST": {
+        "en": "Central Standard Time",
+        "ja": "中部標準時",
+        "dst": false
+      },
+      "CDT": {
+        "en": "Central Daylight Time",
+        "ja": "中部夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Chihuahua": {
+    "region_en": "Chihuahua (most areas)",
+    "region_ja": "チワワ (大部分)",
+    "abbr": {
+      "CST": {
+        "en": "Central Standard Time",
+        "ja": "中部標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Ciudad_Juarez": {
+    "region_en": "Chihuahua (US border - west)",
+    "region_ja": "チワワ (米国国境 - 西部)",
+    "abbr": {
+      "MST": {
+        "en": "Mountain Standard Time",
+        "ja": "山岳部標準時",
+        "dst": false
+      },
+      "MDT": {
+        "en": "Mountain Daylight Time",
+        "ja": "山岳部夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Ojinaga": {
+    "region_en": "Chihuahua (US border - east)",
+    "region_ja": "チワワ (米国国境 - 東部)",
+    "abbr": {
+      "CST": {
+        "en": "Central Standard Time",
+        "ja": "中部標準時",
+        "dst": false
+      },
+      "CDT": {
+        "en": "Central Daylight Time",
+        "ja": "中部夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Mazatlan": {
+    "region_en": "Baja California Sur, Nayarit (most areas), Sinaloa",
+    "region_ja": "バハ・カリフォルニア・スル、ナヤリット (大部分)、シナロア",
+    "abbr": {
+      "MST": {
+        "en": "Mountain Standard Time",
+        "ja": "山岳部標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Bahia_Banderas": {
+    "region_en": "Bahia de Banderas",
+    "region_ja": "バイア・デ・バンデラス",
+    "abbr": {
+      "CST": {
+        "en": "Central Standard Time",
+        "ja": "中部標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Hermosillo": {
+    "region_en": "Sonora",
+    "region_ja": "ソノラ",
+    "abbr": {
+      "MST": {
+        "en": "Mountain Standard Time",
+        "ja": "山岳部標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Tijuana": {
+    "region_en": "Baja California",
+    "region_ja": "バハ・カリフォルニア",
+    "abbr": {
+      "PST": {
+        "en": "Pacific Standard Time",
+        "ja": "太平洋標準時",
+        "dst": false
+      },
+      "PDT": {
+        "en": "Pacific Daylight Time",
+        "ja": "太平洋夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Kuala_Lumpur": {
+    "region_en": "Malaysia (peninsula)",
+    "region_ja": "マレーシア (半島部)",
+    "abbr": {
+      "+08": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Kuching": {
+    "region_en": "Sabah, Sarawak",
+    "region_ja": "サバ、サラワク",
+    "abbr": {
+      "+08": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Africa/Maputo": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "CAT": {
+        "en": "Central Africa Time",
+        "ja": "中央アフリカ時間",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Africa/Windhoek": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "CAT": {
+        "en": "Central Africa Time",
+        "ja": "中央アフリカ時間",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Pacific/Noumea": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "+11": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Africa/Niamey": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "WAT": {
+        "en": "West Africa Time",
+        "ja": "西アフリカ時間",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Pacific/Norfolk": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "+12": {
+        "en": null,
+        "ja": null,
+        "dst": true
+      },
+      "+11": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Africa/Lagos": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "WAT": {
+        "en": "West Africa Time",
+        "ja": "西アフリカ時間",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Managua": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "CST": {
+        "en": "Central Standard Time",
+        "ja": "中部標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Europe/Amsterdam": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "CET": {
+        "en": "Central European Time",
+        "ja": "中央ヨーロッパ時間",
+        "dst": false
+      },
+      "CEST": {
+        "en": "Central European Summer Time",
+        "ja": "中央ヨーロッパ夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Europe/Oslo": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "CET": {
+        "en": "Central European Time",
+        "ja": "中央ヨーロッパ時間",
+        "dst": false
+      },
+      "CEST": {
+        "en": "Central European Summer Time",
+        "ja": "中央ヨーロッパ夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Kathmandu": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "+0545": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Pacific/Nauru": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "+12": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Pacific/Niue": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "-11": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Pacific/Auckland": {
+    "region_en": "most of New Zealand",
+    "region_ja": "ニュージーランド (大部分)",
+    "abbr": {
+      "NZDT": {
+        "en": "New Zealand Daylight Time",
+        "ja": "ニュージーランド夏時間",
+        "dst": true
+      },
+      "NZST": {
+        "en": "New Zealand Standard Time",
+        "ja": "ニュージーランド標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Pacific/Chatham": {
+    "region_en": "Chatham Islands",
+    "region_ja": "チャタム諸島",
+    "abbr": {
+      "+1345": {
+        "en": null,
+        "ja": null,
+        "dst": true
+      },
+      "+1245": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Muscat": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "+04": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Panama": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "EST": {
+        "en": "Eastern Standard Time",
+        "ja": "東部標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Lima": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "-05": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Pacific/Tahiti": {
+    "region_en": "Society Islands",
+    "region_ja": "ソシエテ諸島",
+    "abbr": {
+      "-10": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Pacific/Marquesas": {
+    "region_en": "Marquesas Islands",
+    "region_ja": "マルキーズ諸島",
+    "abbr": {
+      "-0930": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Pacific/Gambier": {
+    "region_en": "Gambier Islands",
+    "region_ja": "ガンビエ諸島",
+    "abbr": {
+      "-09": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Pacific/Port_Moresby": {
+    "region_en": "most of Papua New Guinea",
+    "region_ja": "パプアニューギニア (大部分)",
+    "abbr": {
+      "+10": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Pacific/Bougainville": {
+    "region_en": "Bougainville",
+    "region_ja": "ブーゲンビル",
+    "abbr": {
+      "+11": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Manila": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "PST": {
+        "en": "Pacific Standard Time",
+        "ja": "太平洋標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Karachi": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "PKT": {
+        "en": "Pakistan Standard Time",
+        "ja": "パキスタン標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Europe/Warsaw": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "CET": {
+        "en": "Central European Time",
+        "ja": "中央ヨーロッパ時間",
+        "dst": false
+      },
+      "CEST": {
+        "en": "Central European Summer Time",
+        "ja": "中央ヨーロッパ夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Miquelon": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "-03": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      },
+      "-02": {
+        "en": null,
+        "ja": null,
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Pacific/Pitcairn": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "-08": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Puerto_Rico": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "AST": {
+        "en": "Atlantic Standard Time",
+        "ja": "大西洋標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Gaza": {
+    "region_en": "Gaza Strip",
+    "region_ja": "ガザ地区",
+    "abbr": {
+      "EET": {
+        "en": "Eastern European Time",
+        "ja": "東ヨーロッパ時間",
+        "dst": false
+      },
+      "EEST": {
+        "en": "Eastern European Summer Time",
+        "ja": "東ヨーロッパ夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Hebron": {
+    "region_en": "West Bank",
+    "region_ja": "ヨルダン川西岸",
+    "abbr": {
+      "EET": {
+        "en": "Eastern European Time",
+        "ja": "東ヨーロッパ時間",
+        "dst": false
+      },
+      "EEST": {
+        "en": "Eastern European Summer Time",
+        "ja": "東ヨーロッパ夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Europe/Lisbon": {
+    "region_en": "Portugal (mainland)",
+    "region_ja": "ポルトガル (本土)",
+    "abbr": {
+      "WET": {
+        "en": "Western European Time",
+        "ja": "西ヨーロッパ時間",
+        "dst": false
+      },
+      "WEST": {
+        "en": "Western European Summer Time",
+        "ja": "西ヨーロッパ夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Atlantic/Madeira": {
+    "region_en": "Madeira Islands",
+    "region_ja": "マデイラ諸島",
+    "abbr": {
+      "WET": {
+        "en": "Western European Time",
+        "ja": "西ヨーロッパ時間",
+        "dst": false
+      },
+      "WEST": {
+        "en": "Western European Summer Time",
+        "ja": "西ヨーロッパ夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Atlantic/Azores": {
+    "region_en": "Azores",
+    "region_ja": "アゾレス諸島",
+    "abbr": {
+      "-01": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      },
+      "+00": {
+        "en": null,
+        "ja": null,
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Pacific/Palau": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "+09": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Asuncion": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "-03": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Qatar": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "+03": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Indian/Reunion": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "+04": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Europe/Bucharest": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "EET": {
+        "en": "Eastern European Time",
+        "ja": "東ヨーロッパ時間",
+        "dst": false
+      },
+      "EEST": {
+        "en": "Eastern European Summer Time",
+        "ja": "東ヨーロッパ夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Europe/Belgrade": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "CET": {
+        "en": "Central European Time",
+        "ja": "中央ヨーロッパ時間",
+        "dst": false
+      },
+      "CEST": {
+        "en": "Central European Summer Time",
+        "ja": "中央ヨーロッパ夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Europe/Kaliningrad": {
+    "region_en": "MSK-01 - Kaliningrad",
+    "region_ja": "MSK-01 - カリーニングラード",
+    "abbr": {
+      "EET": {
+        "en": "Eastern European Time",
+        "ja": "東ヨーロッパ時間",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Europe/Moscow": {
+    "region_en": "MSK+00 - Moscow area",
+    "region_ja": "MSK+00 - モスクワ地域",
+    "abbr": {
+      "MSK": {
+        "en": "Moscow Standard Time",
+        "ja": "モスクワ標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Europe/Simferopol": {
+    "region_en": "Crimea",
+    "region_ja": "クリミア",
+    "abbr": {
+      "MSK": {
+        "en": "Moscow Standard Time",
+        "ja": "モスクワ標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Europe/Kirov": {
+    "region_en": "MSK+00 - Kirov",
+    "region_ja": "MSK+00 - キーロフ",
+    "abbr": {
+      "MSK": {
+        "en": "Moscow Standard Time",
+        "ja": "モスクワ標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Europe/Volgograd": {
+    "region_en": "MSK+00 - Volgograd",
+    "region_ja": "MSK+00 - ボルゴグラード",
+    "abbr": {
+      "MSK": {
+        "en": "Moscow Standard Time",
+        "ja": "モスクワ標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Europe/Astrakhan": {
+    "region_en": "MSK+01 - Astrakhan",
+    "region_ja": "MSK+01 - アストラハン",
+    "abbr": {
+      "+04": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Europe/Saratov": {
+    "region_en": "MSK+01 - Saratov",
+    "region_ja": "MSK+01 - サラトフ",
+    "abbr": {
+      "+04": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Europe/Ulyanovsk": {
+    "region_en": "MSK+01 - Ulyanovsk",
+    "region_ja": "MSK+01 - ウリヤノフスク",
+    "abbr": {
+      "+04": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Europe/Samara": {
+    "region_en": "MSK+01 - Samara, Udmurtia",
+    "region_ja": "MSK+01 - サマラ、ウドムルト",
+    "abbr": {
+      "+04": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Yekaterinburg": {
+    "region_en": "MSK+02 - Urals",
+    "region_ja": "MSK+02 - ウラル",
+    "abbr": {
+      "+05": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Omsk": {
+    "region_en": "MSK+03 - Omsk",
+    "region_ja": "MSK+03 - オムスク",
+    "abbr": {
+      "+06": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Novosibirsk": {
+    "region_en": "MSK+04 - Novosibirsk",
+    "region_ja": "MSK+04 - ノボシビルスク",
+    "abbr": {
+      "+07": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Barnaul": {
+    "region_en": "MSK+04 - Altai",
+    "region_ja": "MSK+04 - アルタイ",
+    "abbr": {
+      "+07": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Tomsk": {
+    "region_en": "MSK+04 - Tomsk",
+    "region_ja": "MSK+04 - トムスク",
+    "abbr": {
+      "+07": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Novokuznetsk": {
+    "region_en": "MSK+04 - Kemerovo",
+    "region_ja": "MSK+04 - ケメロヴォ",
+    "abbr": {
+      "+07": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Krasnoyarsk": {
+    "region_en": "MSK+04 - Krasnoyarsk area",
+    "region_ja": "MSK+04 - クラスノヤルスク地域",
+    "abbr": {
+      "+07": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Irkutsk": {
+    "region_en": "MSK+05 - Irkutsk, Buryatia",
+    "region_ja": "MSK+05 - イルクーツク、ブリヤート",
+    "abbr": {
+      "+08": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Chita": {
+    "region_en": "MSK+06 - Zabaykalsky",
+    "region_ja": "MSK+06 - ザバイカリエ",
+    "abbr": {
+      "+09": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Yakutsk": {
+    "region_en": "MSK+06 - Lena River",
+    "region_ja": "MSK+06 - レナ川",
+    "abbr": {
+      "+09": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Khandyga": {
+    "region_en": "MSK+06 - Tomponsky, Ust-Maysky",
+    "region_ja": "MSK+06 - トンポンスキー、ウスチマヤ",
+    "abbr": {
+      "+09": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Vladivostok": {
+    "region_en": "MSK+07 - Amur River",
+    "region_ja": "MSK+07 - アムール川",
+    "abbr": {
+      "+10": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Ust-Nera": {
+    "region_en": "MSK+07 - Oymyakonsky",
+    "region_ja": "MSK+07 - オイミャコン",
+    "abbr": {
+      "+10": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Magadan": {
+    "region_en": "MSK+08 - Magadan",
+    "region_ja": "MSK+08 - マガダン",
+    "abbr": {
+      "+11": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Sakhalin": {
+    "region_en": "MSK+08 - Sakhalin Island",
+    "region_ja": "MSK+08 - サハリン島",
+    "abbr": {
+      "+11": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Srednekolymsk": {
+    "region_en": "MSK+08 - Sakha (E), N Kuril Is",
+    "region_ja": "MSK+08 - サハ (東部)、北クリル諸島",
+    "abbr": {
+      "+11": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Kamchatka": {
+    "region_en": "MSK+09 - Kamchatka",
+    "region_ja": "MSK+09 - カムチャツカ",
+    "abbr": {
+      "+12": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Anadyr": {
+    "region_en": "MSK+09 - Bering Sea",
+    "region_ja": "MSK+09 - ベーリング海",
+    "abbr": {
+      "+12": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Africa/Kigali": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "CAT": {
+        "en": "Central Africa Time",
+        "ja": "中央アフリカ時間",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Riyadh": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "+03": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Pacific/Guadalcanal": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "+11": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Indian/Mahe": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "+04": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Africa/Khartoum": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "CAT": {
+        "en": "Central Africa Time",
+        "ja": "中央アフリカ時間",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Europe/Stockholm": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "CET": {
+        "en": "Central European Time",
+        "ja": "中央ヨーロッパ時間",
+        "dst": false
+      },
+      "CEST": {
+        "en": "Central European Summer Time",
+        "ja": "中央ヨーロッパ夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Singapore": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "+08": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Atlantic/St_Helena": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "GMT": {
+        "en": "Greenwich Mean Time",
+        "ja": "グリニッジ標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Europe/Ljubljana": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "CET": {
+        "en": "Central European Time",
+        "ja": "中央ヨーロッパ時間",
+        "dst": false
+      },
+      "CEST": {
+        "en": "Central European Summer Time",
+        "ja": "中央ヨーロッパ夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Arctic/Longyearbyen": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "CET": {
+        "en": "Central European Time",
+        "ja": "中央ヨーロッパ時間",
+        "dst": false
+      },
+      "CEST": {
+        "en": "Central European Summer Time",
+        "ja": "中央ヨーロッパ夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Europe/Bratislava": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "CET": {
+        "en": "Central European Time",
+        "ja": "中央ヨーロッパ時間",
+        "dst": false
+      },
+      "CEST": {
+        "en": "Central European Summer Time",
+        "ja": "中央ヨーロッパ夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Africa/Freetown": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "GMT": {
+        "en": "Greenwich Mean Time",
+        "ja": "グリニッジ標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Europe/San_Marino": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "CET": {
+        "en": "Central European Time",
+        "ja": "中央ヨーロッパ時間",
+        "dst": false
+      },
+      "CEST": {
+        "en": "Central European Summer Time",
+        "ja": "中央ヨーロッパ夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Africa/Dakar": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "GMT": {
+        "en": "Greenwich Mean Time",
+        "ja": "グリニッジ標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Africa/Mogadishu": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "EAT": {
+        "en": "East Africa Time",
+        "ja": "東アフリカ時間",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Paramaribo": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "-03": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Africa/Juba": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "CAT": {
+        "en": "Central Africa Time",
+        "ja": "中央アフリカ時間",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Africa/Sao_Tome": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "GMT": {
+        "en": "Greenwich Mean Time",
+        "ja": "グリニッジ標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/El_Salvador": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "CST": {
+        "en": "Central Standard Time",
+        "ja": "中部標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Lower_Princes": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "AST": {
+        "en": "Atlantic Standard Time",
+        "ja": "大西洋標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Damascus": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "+03": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Africa/Mbabane": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "SAST": {
+        "en": "South Africa Standard Time",
+        "ja": "南アフリカ標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Grand_Turk": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "EST": {
+        "en": "Eastern Standard Time",
+        "ja": "東部標準時",
+        "dst": false
+      },
+      "EDT": {
+        "en": "Eastern Daylight Time",
+        "ja": "東部夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Africa/Ndjamena": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "WAT": {
+        "en": "West Africa Time",
+        "ja": "西アフリカ時間",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Indian/Kerguelen": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "+05": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Africa/Lome": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "GMT": {
+        "en": "Greenwich Mean Time",
+        "ja": "グリニッジ標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Bangkok": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "+07": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Dushanbe": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "+05": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Pacific/Fakaofo": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "+13": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Dili": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "+09": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Ashgabat": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "+05": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Africa/Tunis": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "CET": {
+        "en": "Central European Time",
+        "ja": "中央ヨーロッパ時間",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Pacific/Tongatapu": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "+13": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Europe/Istanbul": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "+03": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Port_of_Spain": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "AST": {
+        "en": "Atlantic Standard Time",
+        "ja": "大西洋標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Pacific/Funafuti": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "+12": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Taipei": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "CST": {
+        "en": "Central Standard Time",
+        "ja": "中部標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Africa/Dar_es_Salaam": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "EAT": {
+        "en": "East Africa Time",
+        "ja": "東アフリカ時間",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Europe/Kyiv": {
+    "region_en": "most of Ukraine",
+    "region_ja": "ウクライナ (大部分)",
+    "abbr": {
+      "EET": {
+        "en": "Eastern European Time",
+        "ja": "東ヨーロッパ時間",
+        "dst": false
+      },
+      "EEST": {
+        "en": "Eastern European Summer Time",
+        "ja": "東ヨーロッパ夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Africa/Kampala": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "EAT": {
+        "en": "East Africa Time",
+        "ja": "東アフリカ時間",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Pacific/Midway": {
+    "region_en": "Midway Islands",
+    "region_ja": "ミッドウェー諸島",
+    "abbr": {
+      "SST": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Pacific/Wake": {
+    "region_en": "Wake Island",
+    "region_ja": "ウェーク島",
+    "abbr": {
+      "+12": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/New_York": {
+    "region_en": "Eastern (most areas)",
+    "region_ja": "東部 (大部分)",
+    "abbr": {
+      "EST": {
+        "en": "Eastern Standard Time",
+        "ja": "東部標準時",
+        "dst": false
+      },
+      "EDT": {
+        "en": "Eastern Daylight Time",
+        "ja": "東部夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Detroit": {
+    "region_en": "Eastern - MI (most areas)",
+    "region_ja": "東部 - MI (大部分)",
+    "abbr": {
+      "EST": {
+        "en": "Eastern Standard Time",
+        "ja": "東部標準時",
+        "dst": false
+      },
+      "EDT": {
+        "en": "Eastern Daylight Time",
+        "ja": "東部夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Kentucky/Louisville": {
+    "region_en": "Eastern - KY (Louisville area)",
+    "region_ja": "東部 - KY (ルイビル地域)",
+    "abbr": {
+      "EST": {
+        "en": "Eastern Standard Time",
+        "ja": "東部標準時",
+        "dst": false
+      },
+      "EDT": {
+        "en": "Eastern Daylight Time",
+        "ja": "東部夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Kentucky/Monticello": {
+    "region_en": "Eastern - KY (Wayne)",
+    "region_ja": "東部 - KY (ウェイン)",
+    "abbr": {
+      "EST": {
+        "en": "Eastern Standard Time",
+        "ja": "東部標準時",
+        "dst": false
+      },
+      "EDT": {
+        "en": "Eastern Daylight Time",
+        "ja": "東部夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Indiana/Indianapolis": {
+    "region_en": "Eastern - IN (most areas)",
+    "region_ja": "東部 - IN (大部分)",
+    "abbr": {
+      "EST": {
+        "en": "Eastern Standard Time",
+        "ja": "東部標準時",
+        "dst": false
+      },
+      "EDT": {
+        "en": "Eastern Daylight Time",
+        "ja": "東部夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Indiana/Vincennes": {
+    "region_en": "Eastern - IN (Da, Du, K, Mn)",
+    "region_ja": "東部 - IN (Da, Du, K, Mn)",
+    "abbr": {
+      "EST": {
+        "en": "Eastern Standard Time",
+        "ja": "東部標準時",
+        "dst": false
+      },
+      "EDT": {
+        "en": "Eastern Daylight Time",
+        "ja": "東部夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Indiana/Winamac": {
+    "region_en": "Eastern - IN (Pulaski)",
+    "region_ja": "東部 - IN (プラスキ)",
+    "abbr": {
+      "EST": {
+        "en": "Eastern Standard Time",
+        "ja": "東部標準時",
+        "dst": false
+      },
+      "EDT": {
+        "en": "Eastern Daylight Time",
+        "ja": "東部夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Indiana/Marengo": {
+    "region_en": "Eastern - IN (Crawford)",
+    "region_ja": "東部 - IN (クロフォード)",
+    "abbr": {
+      "EST": {
+        "en": "Eastern Standard Time",
+        "ja": "東部標準時",
+        "dst": false
+      },
+      "EDT": {
+        "en": "Eastern Daylight Time",
+        "ja": "東部夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Indiana/Petersburg": {
+    "region_en": "Eastern - IN (Pike)",
+    "region_ja": "東部 - IN (パイク)",
+    "abbr": {
+      "EST": {
+        "en": "Eastern Standard Time",
+        "ja": "東部標準時",
+        "dst": false
+      },
+      "EDT": {
+        "en": "Eastern Daylight Time",
+        "ja": "東部夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Indiana/Vevay": {
+    "region_en": "Eastern - IN (Switzerland)",
+    "region_ja": "東部 - IN (スイッツァランド)",
+    "abbr": {
+      "EST": {
+        "en": "Eastern Standard Time",
+        "ja": "東部標準時",
+        "dst": false
+      },
+      "EDT": {
+        "en": "Eastern Daylight Time",
+        "ja": "東部夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Chicago": {
+    "region_en": "Central (most areas)",
+    "region_ja": "中部 (大部分)",
+    "abbr": {
+      "CST": {
+        "en": "Central Standard Time",
+        "ja": "中部標準時",
+        "dst": false
+      },
+      "CDT": {
+        "en": "Central Daylight Time",
+        "ja": "中部夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Indiana/Tell_City": {
+    "region_en": "Central - IN (Perry)",
+    "region_ja": "中部 - IN (ペリー)",
+    "abbr": {
+      "CST": {
+        "en": "Central Standard Time",
+        "ja": "中部標準時",
+        "dst": false
+      },
+      "CDT": {
+        "en": "Central Daylight Time",
+        "ja": "中部夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Indiana/Knox": {
+    "region_en": "Central - IN (Starke)",
+    "region_ja": "中部 - IN (スターク)",
+    "abbr": {
+      "CST": {
+        "en": "Central Standard Time",
+        "ja": "中部標準時",
+        "dst": false
+      },
+      "CDT": {
+        "en": "Central Daylight Time",
+        "ja": "中部夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Menominee": {
+    "region_en": "Central - MI (Wisconsin border)",
+    "region_ja": "中部 - MI (ウィスコンシン州境)",
+    "abbr": {
+      "CST": {
+        "en": "Central Standard Time",
+        "ja": "中部標準時",
+        "dst": false
+      },
+      "CDT": {
+        "en": "Central Daylight Time",
+        "ja": "中部夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/North_Dakota/Center": {
+    "region_en": "Central - ND (Oliver)",
+    "region_ja": "中部 - ND (オリバー)",
+    "abbr": {
+      "CST": {
+        "en": "Central Standard Time",
+        "ja": "中部標準時",
+        "dst": false
+      },
+      "CDT": {
+        "en": "Central Daylight Time",
+        "ja": "中部夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/North_Dakota/New_Salem": {
+    "region_en": "Central - ND (Morton rural)",
+    "region_ja": "中部 - ND (モートン郡部)",
+    "abbr": {
+      "CST": {
+        "en": "Central Standard Time",
+        "ja": "中部標準時",
+        "dst": false
+      },
+      "CDT": {
+        "en": "Central Daylight Time",
+        "ja": "中部夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/North_Dakota/Beulah": {
+    "region_en": "Central - ND (Mercer)",
+    "region_ja": "中部 - ND (マーサー)",
+    "abbr": {
+      "CST": {
+        "en": "Central Standard Time",
+        "ja": "中部標準時",
+        "dst": false
+      },
+      "CDT": {
+        "en": "Central Daylight Time",
+        "ja": "中部夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Denver": {
+    "region_en": "Mountain (most areas)",
+    "region_ja": "山岳部 (大部分)",
+    "abbr": {
+      "MST": {
+        "en": "Mountain Standard Time",
+        "ja": "山岳部標準時",
+        "dst": false
+      },
+      "MDT": {
+        "en": "Mountain Daylight Time",
+        "ja": "山岳部夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Boise": {
+    "region_en": "Mountain - ID (south), OR (east)",
+    "region_ja": "山岳部 - ID (南部)、OR (東部)",
+    "abbr": {
+      "MST": {
+        "en": "Mountain Standard Time",
+        "ja": "山岳部標準時",
+        "dst": false
+      },
+      "MDT": {
+        "en": "Mountain Daylight Time",
+        "ja": "山岳部夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Phoenix": {
+    "region_en": "MST - AZ (except Navajo)",
+    "region_ja": "山岳標準時 - AZ (ナバホ以外)",
+    "abbr": {
+      "MST": {
+        "en": "Mountain Standard Time",
+        "ja": "山岳部標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Los_Angeles": {
+    "region_en": "Pacific",
+    "region_ja": "太平洋",
+    "abbr": {
+      "PST": {
+        "en": "Pacific Standard Time",
+        "ja": "太平洋標準時",
+        "dst": false
+      },
+      "PDT": {
+        "en": "Pacific Daylight Time",
+        "ja": "太平洋夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Anchorage": {
+    "region_en": "Alaska (most areas)",
+    "region_ja": "アラスカ (大部分)",
+    "abbr": {
+      "AKST": {
+        "en": "Alaska Standard Time",
+        "ja": "アラスカ標準時",
+        "dst": false
+      },
+      "AKDT": {
+        "en": "Alaska Daylight Time",
+        "ja": "アラスカ夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Juneau": {
+    "region_en": "Alaska - Juneau area",
+    "region_ja": "アラスカ - ジュノー地域",
+    "abbr": {
+      "AKST": {
+        "en": "Alaska Standard Time",
+        "ja": "アラスカ標準時",
+        "dst": false
+      },
+      "AKDT": {
+        "en": "Alaska Daylight Time",
+        "ja": "アラスカ夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Sitka": {
+    "region_en": "Alaska - Sitka area",
+    "region_ja": "アラスカ - シトカ地域",
+    "abbr": {
+      "AKST": {
+        "en": "Alaska Standard Time",
+        "ja": "アラスカ標準時",
+        "dst": false
+      },
+      "AKDT": {
+        "en": "Alaska Daylight Time",
+        "ja": "アラスカ夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Metlakatla": {
+    "region_en": "Alaska - Annette Island",
+    "region_ja": "アラスカ - アネット島",
+    "abbr": {
+      "AKST": {
+        "en": "Alaska Standard Time",
+        "ja": "アラスカ標準時",
+        "dst": false
+      },
+      "AKDT": {
+        "en": "Alaska Daylight Time",
+        "ja": "アラスカ夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Yakutat": {
+    "region_en": "Alaska - Yakutat",
+    "region_ja": "アラスカ - ヤクタット",
+    "abbr": {
+      "AKST": {
+        "en": "Alaska Standard Time",
+        "ja": "アラスカ標準時",
+        "dst": false
+      },
+      "AKDT": {
+        "en": "Alaska Daylight Time",
+        "ja": "アラスカ夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Nome": {
+    "region_en": "Alaska (west)",
+    "region_ja": "アラスカ (西部)",
+    "abbr": {
+      "AKST": {
+        "en": "Alaska Standard Time",
+        "ja": "アラスカ標準時",
+        "dst": false
+      },
+      "AKDT": {
+        "en": "Alaska Daylight Time",
+        "ja": "アラスカ夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Adak": {
+    "region_en": "Alaska - western Aleutians",
+    "region_ja": "アラスカ - 西アリューシャン列島",
+    "abbr": {
+      "HST": {
+        "en": "Hawaii Standard Time",
+        "ja": "ハワイ標準時",
+        "dst": false
+      },
+      "HDT": {
+        "en": null,
+        "ja": null,
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Pacific/Honolulu": {
+    "region_en": "Hawaii",
+    "region_ja": "ハワイ",
+    "abbr": {
+      "HST": {
+        "en": "Hawaii Standard Time",
+        "ja": "ハワイ標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Montevideo": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "-03": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Samarkand": {
+    "region_en": "Uzbekistan (west)",
+    "region_ja": "ウズベキスタン (西部)",
+    "abbr": {
+      "+05": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Tashkent": {
+    "region_en": "Uzbekistan (east)",
+    "region_ja": "ウズベキスタン (東部)",
+    "abbr": {
+      "+05": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Europe/Vatican": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "CET": {
+        "en": "Central European Time",
+        "ja": "中央ヨーロッパ時間",
+        "dst": false
+      },
+      "CEST": {
+        "en": "Central European Summer Time",
+        "ja": "中央ヨーロッパ夏時間",
+        "dst": true
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/St_Vincent": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "AST": {
+        "en": "Atlantic Standard Time",
+        "ja": "大西洋標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Caracas": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "-04": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/Tortola": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "AST": {
+        "en": "Atlantic Standard Time",
+        "ja": "大西洋標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "America/St_Thomas": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "AST": {
+        "en": "Atlantic Standard Time",
+        "ja": "大西洋標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Ho_Chi_Minh": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "+07": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Pacific/Efate": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "+11": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Pacific/Wallis": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "+12": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Pacific/Apia": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "+13": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Asia/Aden": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "+03": {
+        "en": null,
+        "ja": null,
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Indian/Mayotte": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "EAT": {
+        "en": "East Africa Time",
+        "ja": "東アフリカ時間",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Africa/Johannesburg": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "SAST": {
+        "en": "South Africa Standard Time",
+        "ja": "南アフリカ標準時",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Africa/Lusaka": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "CAT": {
+        "en": "Central Africa Time",
+        "ja": "中央アフリカ時間",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  },
+  "Africa/Harare": {
+    "region_en": null,
+    "region_ja": null,
+    "abbr": {
+      "CAT": {
+        "en": "Central Africa Time",
+        "ja": "中央アフリカ時間",
+        "dst": false
+      }
+    },
+    "dst_period": null,
+    "notes": null
+  }
+}

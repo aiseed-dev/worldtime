@@ -1,0 +1,16 @@
+{
+  "id": "Asia/Astana",
+  "name": "アスタナ",
+  "name_en": "Astana",
+  "timezone": "Asia/Almaty",
+  "country_code": "KZ",
+  "country_name": "カザフスタン",
+  "country_name_en": "Kazakhstan",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 51.1807,
+  "lon": 71.461,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

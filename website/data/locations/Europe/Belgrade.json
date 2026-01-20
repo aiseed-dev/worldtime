@@ -1,0 +1,16 @@
+{
+  "id": "Europe/Belgrade",
+  "name": "ベオグラード",
+  "name_en": "Belgrade",
+  "timezone": "Europe/Belgrade",
+  "country_code": "RS",
+  "country_name": "セルビア",
+  "country_name_en": "Serbia",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 44.83333,
+  "lon": 20.5,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

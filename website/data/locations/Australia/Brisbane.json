@@ -1,0 +1,16 @@
+{
+  "id": "Australia/Brisbane",
+  "name": "ブリスベン",
+  "name_en": "Brisbane",
+  "timezone": "Australia/Brisbane",
+  "country_code": "AU",
+  "country_name": "オーストラリア",
+  "country_name_en": "Australia",
+  "state_name": "クイーンズランド州",
+  "state_name_en": "Queensland ",
+  "lat": -27.46667,
+  "lon": 153.03333,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

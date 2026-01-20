@@ -1,0 +1,16 @@
+{
+  "id": "America/Cayman",
+  "name": "ケイマン諸島",
+  "name_en": "Cayman",
+  "timezone": "America/Cayman",
+  "country_code": "KY",
+  "country_name": "ケイマン諸島",
+  "country_name_en": "Cayman Islands",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 19.3,
+  "lon": -81.38333,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

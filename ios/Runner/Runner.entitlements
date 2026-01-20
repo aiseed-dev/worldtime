@@ -5,6 +5,7 @@
 	<key>com.apple.developer.associated-domains</key>
 	<array>
 		<string>applinks:time-j.net</string>
+		<string>applinks:www.time-j.net</string>
 	</array>
 </dict>
 </plist>

@@ -1,0 +1,16 @@
+{
+  "id": "Pacific/Midway",
+  "name": "ミッドウェー島",
+  "name_en": "Midway",
+  "timezone": "Pacific/Midway",
+  "country_code": "UM",
+  "country_name": "合衆国領有小離島",
+  "country_name_en": "US minor outlying islands",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 28.21667,
+  "lon": -177.36667,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

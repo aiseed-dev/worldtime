@@ -3,6 +3,10 @@
     <uses-permission android:name="android.permission.RECORD_AUDIO"/>
     <uses-permission android:name="android.permission.INTERNET"/>
     
+    <!-- Calendar permissions for device_calendar_plus -->
+    <uses-permission android:name="android.permission.READ_CALENDAR"/>
+    <uses-permission android:name="android.permission.WRITE_CALENDAR"/>
+    
     <application
         android:label="世界時計"
         android:name="${applicationName}"
@@ -35,12 +39,12 @@
                 <category android:name="android.intent.category.BROWSABLE"/>
                 <data android:scheme="https" android:host="time-j.net"/>
             </intent-filter>
-            <!-- Custom scheme for testing -->
-            <intent-filter>
+            <!-- App Links for www.time-j.net -->
+            <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW"/>
                 <category android:name="android.intent.category.DEFAULT"/>
                 <category android:name="android.intent.category.BROWSABLE"/>
-                <data android:scheme="worldtime"/>
+                <data android:scheme="https" android:host="www.time-j.net"/>
             </intent-filter>
         </activity>
         <!-- Don't delete the meta-data below.

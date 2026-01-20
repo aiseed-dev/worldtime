@@ -1,0 +1,106 @@
+{
+  "exception_handled": [
+    {
+      "timezone": "Africa/El_Aaiun",
+      "note": "Western Sahara: Same as Morocco, clock changes during Ramadan",
+      "abbr": {
+        "+01": {
+          "en": null,
+          "ja": null,
+          "dst": false
+        },
+        "+00": {
+          "en": null,
+          "ja": null,
+          "dst": false
+        }
+      }
+    },
+    {
+      "timezone": "Europe/Dublin",
+      "note": "Ireland legally defines IST as standard time, but uses same clock changes as UK",
+      "abbr": {
+        "GMT": {
+          "en": "Greenwich Mean Time",
+          "ja": "グリニッジ標準時",
+          "dst": false
+        },
+        "IST": {
+          "en": "Irish Standard Time",
+          "ja": "アイルランド標準時",
+          "dst": true
+        }
+      }
+    },
+    {
+      "timezone": "Africa/Casablanca",
+      "note": "Clock changes during Ramadan period, not DST",
+      "abbr": {
+        "+01": {
+          "en": null,
+          "ja": null,
+          "dst": false
+        },
+        "+00": {
+          "en": null,
+          "ja": null,
+          "dst": false
+        }
+      }
+    }
+  ],
+  "special_cases": [
+    {
+      "timezone": "Antarctica/Troll",
+      "reason": [
+        "Non-standard DST offset: 120 minutes"
+      ],
+      "abbr": {
+        "+00": {
+          "en": null,
+          "ja": null,
+          "dst": false
+        },
+        "+02": {
+          "en": null,
+          "ja": null,
+          "dst": true
+        }
+      },
+      "transitions_count": 11
+    },
+    {
+      "timezone": "Australia/Lord_Howe",
+      "reason": [
+        "Non-standard DST offset: 30 minutes"
+      ],
+      "abbr": {
+        "+11": {
+          "en": null,
+          "ja": null,
+          "dst": true
+        },
+        "+1030": {
+          "en": null,
+          "ja": null,
+          "dst": false
+        }
+      },
+      "transitions_count": 11
+    },
+    {
+      "timezone": "America/Coyhaique",
+      "reason": [
+        "Non-standard DST offset: 0 minutes"
+      ],
+      "abbr": {
+        "-03": {
+          "en": null,
+          "ja": null,
+          "dst": null
+        }
+      },
+      "transitions_count": 2
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "Europe/Glasgow",
+  "name": "グラスゴー",
+  "name_en": "Glasgow",
+  "timezone": "Europe/London",
+  "country_code": "GB",
+  "country_name": "イギリス",
+  "country_name_en": "United Kingdom",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 55.858,
+  "lon": -4.259,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

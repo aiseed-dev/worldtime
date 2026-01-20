@@ -1,0 +1,93 @@
+{{define "content"}}
+<div class="location-page {{if .IsMobile}}is-mobile{{else}}is-desktop{{end}}">
+    <div class="location-header">
+        <h1>{{.Location.Name}}</h1>
+        {{if .Location.NameEn}}
+        <p class="location-name-en">{{.Location.NameEn}}</p>
+        {{end}}
+        {{if .Location.CountryName}}
+        <p class="location-country">{{.Location.CountryName}}</p>
+        {{end}}
+    </div>
+
+    <div class="location-clock">
+        <div class="current-time" id="current-time">--:--:--</div>
+        <div class="current-date" id="current-date">----/--/--</div>
+    </div>
+
+    <div class="location-info">
+        <div class="info-item">
+            <span class="info-label">タイムゾーン</span>
+            <span class="info-value">{{.Location.ID}}</span>
+        </div>
+        <div class="info-item">
+            <span class="info-label">UTC差</span>
+            <span class="info-value">{{.OffsetString}}</span>
+        </div>
+        {{if .CurrentAbbr}}
+        <div class="info-item">
+            <span class="info-label">略称</span>
+            <span class="info-value">{{.CurrentAbbr}}</span>
+        </div>
+        {{end}}
+        {{if .TimezoneData.HasDst}}
+        <div class="info-item">
+            <span class="info-label">サマータイム</span>
+            <span class="info-value">実施</span>
+        </div>
+        {{end}}
+    </div>
+
+    {{if .TimezoneData.Notes}}
+    <div class="location-notes">
+        <p>{{.TimezoneData.Notes}}</p>
+    </div>
+    {{end}}
+
+    <!-- アプリ案内 -->
+    <section class="app-promo app-promo-compact">
+        <p>📱 <a href="https://play.google.com/store/apps/details?id=net.timej.worldtime" target="_blank"
+                rel="noopener">アプリで見る</a></p>
+    </section>
+</div>
+
+<script>
+    (function () {
+        const timezone = '{{.Location.ID}}';
+        const fallbackOffsetSeconds = {{.CurrentOffset }
+    };
+
+    function getOffsetMs() {
+        // Temporal API対応ブラウザならそれを使用
+        if (typeof getTimezoneInfo === 'function') {
+            const info = getTimezoneInfo(timezone);
+            if (info) return info.offsetMs;
+        }
+        // フォールバック：サーバー提供のオフセット
+        return fallbackOffsetSeconds * 1000;
+    }
+
+    function updateClock() {
+        const now = new Date();
+        const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
+        const offsetMs = getOffsetMs();
+        const local = new Date(utcMs + offsetMs);
+
+        const hours = String(local.getUTCHours()).padStart(2, '0');
+        const minutes = String(local.getUTCMinutes()).padStart(2, '0');
+        const seconds = String(local.getUTCSeconds()).padStart(2, '0');
+        document.getElementById('current-time').textContent = hours + ':' + minutes + ':' + seconds;
+
+        const year = local.getUTCFullYear();
+        const month = String(local.getUTCMonth() + 1).padStart(2, '0');
+        const day = String(local.getUTCDate()).padStart(2, '0');
+        const weekdays = ['日', '月', '火', '水', '木', '金', '土'];
+        const weekday = weekdays[local.getUTCDay()];
+        document.getElementById('current-date').textContent = year + '/' + month + '/' + day + ' (' + weekday + ')';
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+    }) ();
+</script>
+{{end}}

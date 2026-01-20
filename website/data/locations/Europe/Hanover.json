@@ -1,0 +1,16 @@
+{
+  "id": "Europe/Hanover",
+  "name": "ハノーファー",
+  "name_en": "Hanover",
+  "timezone": "Europe/Berlin",
+  "country_code": "DE",
+  "country_name": "ドイツ",
+  "country_name_en": "Germany",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 52.374444,
+  "lon": 9.738611,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

@@ -1,0 +1,16 @@
+{
+  "id": "Australia/Eucla",
+  "name": "ユークラ",
+  "name_en": "Eucla",
+  "timezone": "Australia/Eucla",
+  "country_code": "AU",
+  "country_name": "オーストラリア",
+  "country_name_en": "Australia",
+  "state_name": "西オーストラリア州",
+  "state_name_en": "Western Australia ",
+  "lat": -31.71667,
+  "lon": 128.86667,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

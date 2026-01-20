@@ -1,0 +1,16 @@
+{
+  "id": "Pacific/Maui",
+  "name": "マウイ島",
+  "name_en": "Maui",
+  "timezone": "Pacific/Honolulu",
+  "country_code": "US",
+  "country_name": "アメリカ",
+  "country_name_en": "United States",
+  "state_name": "ハワイ州",
+  "state_name_en": "Hawaii",
+  "lat": 20.881667,
+  "lon": -156.4675,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

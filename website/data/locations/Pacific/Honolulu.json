@@ -1,0 +1,16 @@
+{
+  "id": "Pacific/Honolulu",
+  "name": "ホノルル（ハワイ）",
+  "name_en": "Honolulu",
+  "timezone": "Pacific/Honolulu",
+  "country_code": "US",
+  "country_name": "アメリカ",
+  "country_name_en": "United States",
+  "state_name": "ハワイ州",
+  "state_name_en": "Hawaii",
+  "lat": 21.3,
+  "lon": -157.85,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

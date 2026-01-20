@@ -1,0 +1,16 @@
+{
+  "id": "Asia/Yangon",
+  "name": "ヤンゴン",
+  "name_en": "Yangon",
+  "timezone": "Asia/Yangon",
+  "country_code": "MM",
+  "country_name": "ミャンマー",
+  "country_name_en": "Myanmar",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 16.78333,
+  "lon": 96.16667,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

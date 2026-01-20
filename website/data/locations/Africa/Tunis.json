@@ -1,0 +1,16 @@
+{
+  "id": "Africa/Tunis",
+  "name": "チュニス",
+  "name_en": "Tunis",
+  "timezone": "Africa/Tunis",
+  "country_code": "TN",
+  "country_name": "チュニジア",
+  "country_name_en": "Tunisia",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 36.8,
+  "lon": 10.18333,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

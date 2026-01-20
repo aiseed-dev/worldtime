@@ -1,0 +1,16 @@
+{
+  "id": "Asia/Dubai",
+  "name": "ドバイ",
+  "name_en": "Dubai",
+  "timezone": "Asia/Dubai",
+  "country_code": "AE",
+  "country_name": "アラブ首長国連邦",
+  "country_name_en": "United Arab Emirates",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 25.3,
+  "lon": 55.3,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

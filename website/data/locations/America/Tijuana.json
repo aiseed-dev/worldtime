@@ -1,0 +1,16 @@
+{
+  "id": "America/Tijuana",
+  "name": "ティファナ",
+  "name_en": "Tijuana",
+  "timezone": "America/Tijuana",
+  "country_code": "MX",
+  "country_name": "メキシコ",
+  "country_name_en": "Mexico",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 32.53333,
+  "lon": -117.01667,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

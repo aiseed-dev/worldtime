@@ -1,0 +1,16 @@
+{
+  "id": "Asia/Tel_Aviv",
+  "name": "テルアビブ",
+  "name_en": "Tel Aviv",
+  "timezone": "Asia/Jerusalem",
+  "country_code": "IL",
+  "country_name": "イスラエル",
+  "country_name_en": "Israel",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 32.066667,
+  "lon": 34.783333,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}

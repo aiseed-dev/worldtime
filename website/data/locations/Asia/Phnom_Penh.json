@@ -1,0 +1,16 @@
+{
+  "id": "Asia/Phnom_Penh",
+  "name": "プノンペン",
+  "name_en": "Phnom Penh",
+  "timezone": "Asia/Phnom_Penh",
+  "country_code": "KH",
+  "country_name": "カンボジア",
+  "country_name_en": "Cambodia",
+  "state_name": "",
+  "state_name_en": "",
+  "lat": 11.55,
+  "lon": 104.91667,
+  "note1": "",
+  "note2": "",
+  "note3": ""
+}
