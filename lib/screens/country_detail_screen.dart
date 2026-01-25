@@ -728,23 +728,20 @@ class _CountryDetailScreenState extends State<CountryDetailScreen> {
           child: Text(
             offsets
                 .map((o) {
-                  final hours = (o as int) / 3600000;
-                  return 'UTC${hours >= 0 ? '+' : ''}${hours.toStringAsFixed(1).replaceAll('.0', '')}';
+                  final totalMinutes = (o as int) ~/ 60000;
+                  final hours = totalMinutes ~/ 60;
+                  final minutes = totalMinutes.abs() % 60;
+                  final sign = hours >= 0 ? '+' : '';
+                  if (minutes == 0) {
+                    return 'UTC$sign$hours';
+                  } else {
+                    return 'UTC$sign$hours:${minutes.toString().padLeft(2, '0')}';
+                  }
                 })
                 .join(' / '),
             overflow: TextOverflow.ellipsis,
           ),
         ),
-        if (hasDst) ...[
-          const SizedBox(width: 8),
-          const Flexible(
-            child: Text(
-              '(サマータイムあり)',
-              style: TextStyle(fontSize: 12),
-              overflow: TextOverflow.ellipsis,
-            ),
-          ),
-        ],
       ],
     );
   }
