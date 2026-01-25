@@ -13,18 +13,18 @@ class NotificationService {
   factory NotificationService() => instance;
 
   final FlutterLocalNotificationsPlugin _notifications =
-  FlutterLocalNotificationsPlugin();
+      FlutterLocalNotificationsPlugin();
 
   bool _isInitialized = false;
-
 
   /// 初期化
   Future<void> initialize() async {
     if (_isInitialized) return;
 
     try {
-      const androidSettings =
-      AndroidInitializationSettings('@mipmap/ic_launcher');
+      const androidSettings = AndroidInitializationSettings(
+        '@mipmap/ic_launcher',
+      );
 
       const iosSettings = DarwinInitializationSettings(
         requestAlertPermission: false,
@@ -87,7 +87,8 @@ class NotificationService {
 
     await _notifications
         .resolvePlatformSpecificImplementation<
-        AndroidFlutterLocalNotificationsPlugin>()
+          AndroidFlutterLocalNotificationsPlugin
+        >()
         ?.createNotificationChannel(channel);
   }
 
@@ -97,27 +98,22 @@ class NotificationService {
       if (Platform.isIOS) {
         final bool? result = await _notifications
             .resolvePlatformSpecificImplementation<
-            IOSFlutterLocalNotificationsPlugin>()
-            ?.requestPermissions(
-          alert: true,
-          badge: true,
-          sound: true,
-        );
+              IOSFlutterLocalNotificationsPlugin
+            >()
+            ?.requestPermissions(alert: true, badge: true, sound: true);
         return result ?? false;
       } else if (Platform.isMacOS) {
         final bool? result = await _notifications
             .resolvePlatformSpecificImplementation<
-            MacOSFlutterLocalNotificationsPlugin>()
-            ?.requestPermissions(
-          alert: true,
-          badge: true,
-          sound: true,
-        );
+              MacOSFlutterLocalNotificationsPlugin
+            >()
+            ?.requestPermissions(alert: true, badge: true, sound: true);
         return result ?? false;
       } else if (Platform.isAndroid) {
         final bool? grantedNotificationPermission = await _notifications
             .resolvePlatformSpecificImplementation<
-            AndroidFlutterLocalNotificationsPlugin>()
+              AndroidFlutterLocalNotificationsPlugin
+            >()
             ?.requestNotificationsPermission();
 
         if (grantedNotificationPermission != true) {
@@ -162,7 +158,8 @@ class NotificationService {
     final hasPermission = await checkPermissions();
     if (!hasPermission) {
       debugPrint(
-          'Notification permission not granted. Skipping notification scheduling.');
+        'Notification permission not granted. Skipping notification scheduling.',
+      );
       return;
     }
 
@@ -190,8 +187,7 @@ class NotificationService {
       );
 
       if (Platform.isLinux) {
-        debugPrint(
-            'Warning: Linux does not support scheduled notifications.');
+        debugPrint('Warning: Linux does not support scheduled notifications.');
         return;
       }
 
@@ -229,13 +225,15 @@ class NotificationService {
     if (Platform.isAndroid) {
       final bool? areEnabled = await _notifications
           .resolvePlatformSpecificImplementation<
-          AndroidFlutterLocalNotificationsPlugin>()
+            AndroidFlutterLocalNotificationsPlugin
+          >()
           ?.areNotificationsEnabled();
       return areEnabled ?? false;
     } else if (Platform.isIOS) {
       final plugin = _notifications
           .resolvePlatformSpecificImplementation<
-          IOSFlutterLocalNotificationsPlugin>();
+            IOSFlutterLocalNotificationsPlugin
+          >();
 
       if (plugin == null) return false;
 
@@ -244,7 +242,8 @@ class NotificationService {
     } else if (Platform.isMacOS) {
       final plugin = _notifications
           .resolvePlatformSpecificImplementation<
-          MacOSFlutterLocalNotificationsPlugin>();
+            MacOSFlutterLocalNotificationsPlugin
+          >();
 
       if (plugin == null) return false;
 

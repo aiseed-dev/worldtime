@@ -1,5 +1,7 @@
 // lib/widgets/reminder_form_widget.dart
 import 'dart:async';
+import 'dart:io';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import '../models/reminder.dart';
 import '../services/reminder_service.dart';
@@ -38,26 +40,13 @@ class _ReminderFormWidgetState extends State<ReminderFormWidget> {
   late bool _notifyOnEvent;
   late int? _notifyBeforeMillis;
 
-  // カレンダー連携
+  // カレンダー連携（iOS/Androidのみ）
   final CalendarService _calendarService = CalendarService.instance;
-  bool _addToCalendar = false;
-  bool _isCalendarLoading = false;
 
-  // カレンダーUIテキスト（選択されたタイプに応じて動的に変更）
-  String get _calendarSubtitleText {
-    if (_calendarService.currentType == CalendarType.google) {
-      return 'Googleカレンダーにイベントを作成';
-    } else {
-      return 'デバイスのカレンダーにイベントを作成';
-    }
-  }
-
-  String get _calendarRequirementText {
-    if (_calendarService.currentType == CalendarType.google) {
-      return 'Googleアカウントでサインインが必要';
-    } else {
-      return 'カレンダーへのアクセス許可が必要';
-    }
+  // デバイスカレンダーが利用可能か判定
+  bool get _isCalendarSupported {
+    if (kIsWeb) return false;
+    return Platform.isIOS || Platform.isAndroid;
   }
 
   // 通知オプション（ミリ秒）
@@ -116,17 +105,25 @@ class _ReminderFormWidgetState extends State<ReminderFormWidget> {
 
   void _initializeFavorites() {
     try {
-      final favorites = _favoriteService.favorites;
-      if (favorites.isEmpty) {
-        setState(() {
-          _hasError = true;
-        });
-        return;
-      }
+      if (widget.reminder != null) {
+        // 編集モード: リマインダーの元の都市情報を使用
+        _favoriteNames = List.from(widget.reminder!.locationNamesJa);
+        _favoriteTimezones = List.from(widget.reminder!.timezones);
+        _hasError = false;
+      } else {
+        // 新規作成モード: 現在のお気に入りを使用
+        final favorites = _favoriteService.favorites;
+        if (favorites.isEmpty) {
+          setState(() {
+            _hasError = true;
+          });
+          return;
+        }
 
-      _favoriteNames = favorites.map((f) => f.name).toList();
-      _favoriteTimezones = favorites.map((f) => f.timezone).toList();
-      _hasError = false;
+        _favoriteNames = favorites.map((f) => f.name).toList();
+        _favoriteTimezones = favorites.map((f) => f.timezone).toList();
+        _hasError = false;
+      }
     } catch (e) {
       debugPrint('Error initializing favorites: $e');
       setState(() {
@@ -210,13 +207,31 @@ class _ReminderFormWidgetState extends State<ReminderFormWidget> {
       return;
     }
 
-    // 通知を有効にする場合、権限を確認
-    if (_notifyOnEvent || _notifyBeforeMillis != null) {
+    // iOS/Androidでは保存先選択ダイアログを表示
+    final saveDestination = await _showSaveDestinationDialog();
+    if (saveDestination == null) return; // キャンセル
+
+    final saveToApp = saveDestination == 'app' || saveDestination == 'both';
+    final saveToCalendar =
+        saveDestination == 'calendar' || saveDestination == 'both';
+
+    // カレンダーに保存する場合、権限を確認
+    if (saveToCalendar && !_calendarService.hasPermission) {
+      final granted = await _calendarService.initialize();
+      if (!granted && mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(const SnackBar(content: Text('カレンダーへのアクセスが許可されませんでした')));
+        return;
+      }
+    }
+
+    // アプリに保存する場合、通知権限を確認
+    if (saveToApp && (_notifyOnEvent || _notifyBeforeMillis != null)) {
       final hasPermission = await _reminderService.ensureNotificationPermission(
         context,
       );
       if (!hasPermission) {
-        // 権限がない場合、通知なしで保存するか確認
         final saveWithoutNotification = await showDialog<bool>(
           context: context,
           builder: (context) => AlertDialog(
@@ -238,11 +253,7 @@ class _ReminderFormWidgetState extends State<ReminderFormWidget> {
           ),
         );
 
-        if (saveWithoutNotification != true) {
-          return; // 保存をキャンセル
-        }
-
-        // 通知設定をオフにして保存
+        if (saveWithoutNotification != true) return;
         _notifyOnEvent = false;
         _notifyBeforeMillis = null;
       }
@@ -250,42 +261,79 @@ class _ReminderFormWidgetState extends State<ReminderFormWidget> {
 
     final memo = _memoController.text.trim();
 
+    // カレンダーのみに保存する場合はアプリ通知を無効化
+    final bool effectiveNotifyOnEvent = saveToCalendar && !saveToApp
+        ? false
+        : _notifyOnEvent;
+    final int? effectiveNotifyBeforeMillis = saveToCalendar && !saveToApp
+        ? null
+        : _notifyBeforeMillis;
+
     try {
       Reminder savedReminder;
-      if (widget.reminder != null) {
-        // 編集モード
-        savedReminder = _reminderService
-            .createReminderFromCurrentFavorites(
-              name: name,
-              eventTimeMillis: _selectedMillisFromEpoch,
-              memo: memo.isEmpty ? null : memo,
-              notifyOnEvent: _notifyOnEvent,
-              notifyBeforeMillis: _notifyBeforeMillis,
-            )
-            .copyWith(id: widget.reminder!.id);
 
-        await _reminderService.updateReminder(savedReminder);
+      if (saveToApp) {
+        // アプリに保存
+        if (widget.reminder != null) {
+          // 編集モード: 元のリマインダーの都市情報を保持
+          savedReminder = widget.reminder!.copyWith(
+            name: name,
+            eventTimeMillis: _selectedMillisFromEpoch,
+            memo: memo.isEmpty ? null : memo,
+            notifyOnEvent: effectiveNotifyOnEvent,
+            notifyBeforeMillis: effectiveNotifyBeforeMillis,
+          );
+          await _reminderService.updateReminder(savedReminder);
+        } else {
+          // 新規作成: 現在のお気に入りから作成
+          savedReminder = _reminderService.createReminderFromCurrentFavorites(
+            name: name,
+            eventTimeMillis: _selectedMillisFromEpoch,
+            memo: memo.isEmpty ? null : memo,
+            notifyOnEvent: effectiveNotifyOnEvent,
+            notifyBeforeMillis: effectiveNotifyBeforeMillis,
+          );
+          await _reminderService.addReminder(savedReminder);
+        }
       } else {
-        // 新規作成モード
-        savedReminder = _reminderService.createReminderFromCurrentFavorites(
-          name: name,
-          eventTimeMillis: _selectedMillisFromEpoch,
-          memo: memo.isEmpty ? null : memo,
-          notifyOnEvent: _notifyOnEvent,
-          notifyBeforeMillis: _notifyBeforeMillis,
-        );
-        await _reminderService.addReminder(savedReminder);
+        // カレンダーのみに保存する場合
+        if (widget.reminder != null) {
+          // 編集モード: 元のリマインダーの都市情報を使用
+          savedReminder = widget.reminder!.copyWith(
+            name: name,
+            eventTimeMillis: _selectedMillisFromEpoch,
+            memo: memo.isEmpty ? null : memo,
+            notifyOnEvent: false,
+            notifyBeforeMillis: null,
+          );
+        } else {
+          // 新規作成
+          savedReminder = _reminderService.createReminderFromCurrentFavorites(
+            name: name,
+            eventTimeMillis: _selectedMillisFromEpoch,
+            memo: memo.isEmpty ? null : memo,
+            notifyOnEvent: false,
+            notifyBeforeMillis: null,
+          );
+        }
       }
 
       // カレンダーに追加
-      if (_addToCalendar && _calendarService.isSignedIn) {
+      if (saveToCalendar) {
         final calendarSuccess = await _calendarService.addReminderToCalendar(
           reminder: savedReminder,
         );
         if (!calendarSuccess && mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('カレンダーへの追加に失敗しましたが、リマインダーは保存されました')),
+            SnackBar(
+              content: Text(
+                saveToApp
+                    ? 'カレンダーへの追加に失敗しましたが、リマインダーは保存されました'
+                    : 'カレンダーへの追加に失敗しました',
+              ),
+            ),
           );
+          if (!saveToApp) return;
         }
       }
 
@@ -299,6 +347,47 @@ class _ReminderFormWidgetState extends State<ReminderFormWidget> {
         ).showSnackBar(SnackBar(content: Text('保存に失敗しました: $e')));
       }
     }
+  }
+
+  /// 保存先選択ダイアログ
+  Future<String?> _showSaveDestinationDialog() async {
+    // デスクトップ/Webではダイアログをスキップしてアプリに保存
+    if (!_isCalendarSupported) return 'app';
+
+    final isEditing = widget.reminder != null;
+
+    return showDialog<String>(
+      context: context,
+      builder: (context) {
+        return SimpleDialog(
+          children: [
+            ListTile(
+              leading: const Icon(Icons.phone_android),
+              title: const Text('アプリ内リマインダーとして保存'),
+              onTap: () => Navigator.pop(context, 'app'),
+            ),
+            ListTile(
+              leading: const Icon(Icons.calendar_month),
+              title: const Text('デバイスカレンダーに保存'),
+              onTap: () => Navigator.pop(context, 'calendar'),
+            ),
+            ListTile(
+              leading: const Icon(Icons.check_circle_outline),
+              title: const Text('アプリとカレンダー両方に保存'),
+              onTap: () => Navigator.pop(context, 'both'),
+            ),
+            if (isEditing)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(24, 8, 24, 0),
+                child: Text(
+                  '※ デバイスカレンダーを選択すると、保存されたイベントは修正されず、このイベントが追加されます',
+                  style: TextStyle(fontSize: 12, color: Colors.amber.shade700),
+                ),
+              ),
+          ],
+        );
+      },
+    );
   }
 
   @override
@@ -569,78 +658,6 @@ class _ReminderFormWidgetState extends State<ReminderFormWidget> {
               ),
             ),
           ),
-
-        // カレンダー連携セクション
-        const SizedBox(height: 24),
-        Row(
-          children: [
-            Icon(
-              Icons.calendar_month_outlined,
-              size: 20,
-              color: isDark ? Colors.green.shade300 : Colors.green.shade700,
-            ),
-            const SizedBox(width: 8),
-            Text(
-              'カレンダー連携',
-              style: Theme.of(
-                context,
-              ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
-            ),
-          ],
-        ),
-        const SizedBox(height: 12),
-
-        // カレンダータイプ選択（複数タイプが利用可能な場合のみ表示）
-        if (_calendarService.availableTypes.length > 1)
-          ListTile(
-            contentPadding: EdgeInsets.zero,
-            title: const Text('カレンダーの種類'),
-            subtitle: Text(
-              _calendarService.currentType == CalendarType.google
-                  ? 'Googleカレンダー'
-                  : 'デバイスのカレンダー',
-            ),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => _showCalendarTypeDialog(),
-          ),
-
-        SwitchListTile(
-          contentPadding: EdgeInsets.zero,
-          title: const Text('カレンダーに追加'),
-          subtitle: Text(
-            _calendarService.hasPermission
-                ? _calendarSubtitleText
-                : _calendarRequirementText,
-          ),
-          value: _addToCalendar,
-          onChanged: _isCalendarLoading
-              ? null
-              : (value) async {
-                  if (value && !_calendarService.isSignedIn) {
-                    // サインインが必要
-                    setState(() => _isCalendarLoading = true);
-                    final success = await _calendarService.signIn();
-                    setState(() {
-                      _isCalendarLoading = false;
-                      _addToCalendar = success;
-                    });
-                    if (!success && mounted) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('カレンダーへのアクセスが許可されませんでした')),
-                      );
-                    }
-                  } else {
-                    setState(() => _addToCalendar = value);
-                  }
-                },
-          secondary: _isCalendarLoading
-              ? const SizedBox(
-                  width: 24,
-                  height: 24,
-                  child: CircularProgressIndicator(strokeWidth: 2),
-                )
-              : null,
-        ),
       ],
     );
   }
@@ -692,59 +709,6 @@ class _ReminderFormWidgetState extends State<ReminderFormWidget> {
     if (result != _notifyBeforeMillis) {
       setState(() {
         _notifyBeforeMillis = result;
-      });
-    }
-  }
-
-  /// カレンダータイプ選択ダイアログ
-  Future<void> _showCalendarTypeDialog() async {
-    final result = await showDialog<CalendarType>(
-      context: context,
-      builder: (context) => SimpleDialog(
-        title: const Text('カレンダーの種類'),
-        children: _calendarService.availableTypes.map((type) {
-          final isSelected = _calendarService.currentType == type;
-          final label = type == CalendarType.google
-              ? 'Googleカレンダー'
-              : 'デバイスのカレンダー';
-          final subtitle = type == CalendarType.google
-              ? 'Googleアカウントにサインインが必要'
-              : 'iOS標準/Androidローカルカレンダー';
-          return SimpleDialogOption(
-            onPressed: () => Navigator.pop(context, type),
-            child: Row(
-              children: [
-                Icon(
-                  isSelected
-                      ? Icons.radio_button_checked
-                      : Icons.radio_button_off,
-                  color: Theme.of(context).colorScheme.primary,
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(label),
-                      Text(
-                        subtitle,
-                        style: Theme.of(context).textTheme.bodySmall,
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          );
-        }).toList(),
-      ),
-    );
-
-    if (result != null && result != _calendarService.currentType) {
-      await _calendarService.setCalendarType(result);
-      // タイプ変更時はカレンダー追加をオフに（再認証が必要）
-      setState(() {
-        _addToCalendar = false;
       });
     }
   }

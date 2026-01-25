@@ -1,9 +1,12 @@
+import 'dart:io';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:timezone/timezone.dart' as tz;
 import '../models/favorite_data.dart';
 import '../models/reminder.dart';
 import '../services/favorite_service.dart';
 import '../services/reminder_service.dart';
+import '../services/calendar_service.dart';
 import '../services/tts_service.dart';
 import '../utils/timezone_utils.dart';
 import '../widgets/timezone_header_widget.dart';
@@ -603,6 +606,42 @@ class _ReminderCreateScreenState extends State<_ReminderCreateScreen> {
     }
   }
 
+  /// プラットフォーム判定
+  bool get _isCalendarSupported {
+    if (kIsWeb) return false;
+    return Platform.isIOS || Platform.isAndroid;
+  }
+
+  /// 保存先選択ダイアログ
+  Future<String?> _showSaveDestinationDialog() async {
+    if (!_isCalendarSupported) return 'app';
+
+    return showDialog<String>(
+      context: context,
+      builder: (context) {
+        return SimpleDialog(
+          children: [
+            ListTile(
+              leading: const Icon(Icons.phone_android),
+              title: const Text('アプリ内リマインダーとして保存'),
+              onTap: () => Navigator.pop(context, 'app'),
+            ),
+            ListTile(
+              leading: const Icon(Icons.calendar_month),
+              title: const Text('デバイスカレンダーに保存'),
+              onTap: () => Navigator.pop(context, 'calendar'),
+            ),
+            ListTile(
+              leading: const Icon(Icons.check_circle_outline),
+              title: const Text('アプリとカレンダー両方に保存'),
+              onTap: () => Navigator.pop(context, 'both'),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
   /// リマインダーを保存
   Future<void> _saveReminder() async {
     final name = _nameController.text.trim();
@@ -614,14 +653,34 @@ class _ReminderCreateScreenState extends State<_ReminderCreateScreen> {
       return;
     }
 
-    // 通知を有効にする場合、権限を確認
-    if (_notifyOnEvent || _notifyBeforeMillis != null) {
+    // 保存先選択ダイアログを表示
+    final saveDestination = await _showSaveDestinationDialog();
+    if (saveDestination == null) return;
+
+    final saveToApp = saveDestination == 'app' || saveDestination == 'both';
+    final saveToCalendar =
+        saveDestination == 'calendar' || saveDestination == 'both';
+
+    final calendarService = CalendarService.instance;
+
+    // カレンダーに保存する場合、権限を確認
+    if (saveToCalendar && !calendarService.hasPermission) {
+      final granted = await calendarService.initialize();
+      if (!granted && mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(const SnackBar(content: Text('カレンダーへのアクセスが許可されませんでした')));
+        return;
+      }
+    }
+
+    // アプリに保存する場合、通知権限を確認
+    if (saveToApp && (_notifyOnEvent || _notifyBeforeMillis != null)) {
       final reminderService = ReminderService.instance;
       final hasPermission = await reminderService.ensureNotificationPermission(
         context,
       );
       if (!hasPermission) {
-        // 権限がない場合、通知なしで保存するか確認
         final saveWithoutNotification = await showDialog<bool>(
           context: context,
           builder: (context) => AlertDialog(
@@ -643,17 +702,21 @@ class _ReminderCreateScreenState extends State<_ReminderCreateScreen> {
           ),
         );
 
-        if (saveWithoutNotification != true) {
-          return; // 保存をキャンセル
-        }
-
-        // 通知設定をオフにして保存
+        if (saveWithoutNotification != true) return;
         _notifyOnEvent = false;
         _notifyBeforeMillis = null;
       }
     }
 
     final memo = _memoController.text.trim();
+
+    // カレンダーのみに保存する場合はアプリ通知を無効化
+    final bool effectiveNotifyOnEvent = saveToCalendar && !saveToApp
+        ? false
+        : _notifyOnEvent;
+    final int? effectiveNotifyBeforeMillis = saveToCalendar && !saveToApp
+        ? null
+        : _notifyBeforeMillis;
 
     try {
       // 選択された地点からデータを抽出
@@ -673,16 +736,38 @@ class _ReminderCreateScreenState extends State<_ReminderCreateScreen> {
         eventTimeMillis: widget.eventTimeMillis,
         name: name,
         memo: memo.isEmpty ? null : memo,
-        notifyOnEvent: _notifyOnEvent,
-        notifyBeforeMillis: _notifyBeforeMillis,
+        notifyOnEvent: effectiveNotifyOnEvent,
+        notifyBeforeMillis: effectiveNotifyBeforeMillis,
         locationIds: locationIds,
         locationNamesJa: locationNamesJa,
         locationNamesEn: locationNamesEn,
         timezones: timezones,
       );
 
-      final reminderService = ReminderService.instance;
-      await reminderService.addReminder(reminder);
+      // アプリに保存
+      if (saveToApp) {
+        final reminderService = ReminderService.instance;
+        await reminderService.addReminder(reminder);
+      }
+
+      // カレンダーに追加
+      if (saveToCalendar) {
+        final calendarSuccess = await calendarService.addReminderToCalendar(
+          reminder: reminder,
+        );
+        if (!calendarSuccess && mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(
+                saveToApp
+                    ? 'カレンダーへの追加に失敗しましたが、リマインダーは保存されました'
+                    : 'カレンダーへの追加に失敗しました',
+              ),
+            ),
+          );
+          if (!saveToApp) return;
+        }
+      }
 
       if (mounted) {
         Navigator.pop(context, true);

@@ -5,6 +5,28 @@
   "country_comment": "カナダには6つの主要なタイムゾーン（東からニューファンドランド時間、大西洋時間、東部時間、中部時間、山岳部時間、太平洋時間）があります。ほとんどの地域ではアメリカと同じサマータイムを採用していて、3月の第2日曜日の早朝に時計を1時間進め、11月の第1日曜日の早朝に1時間戻します。サスカチュワン州のほぼ全域やユーコン準州のように、サマータイムを採用していない地域も混在していて、非常に複雑です。カナダでは、タイムゾーンを州や準州が決めているためです。",
   "timezones": [
     {
+      "comment": "東部時間",
+      "offset": [
+        -18000000,
+        -14400000
+      ],
+      "hasDst": true,
+      "end": 1762102800000,
+      "next_end": 1772985600000,
+      "timezones": [
+        {
+          "name": "America/Toronto",
+          "coordinates": "+4339-07923",
+          "comment": "Eastern - ON & QC (most areas)"
+        },
+        {
+          "name": "America/Iqaluit",
+          "coordinates": "+6344-06828",
+          "comment": "Eastern - NU (most areas)"
+        }
+      ]
+    },
+    {
       "comment": "ニューファンドランド時間",
       "offset": [
         -12600000,
@@ -66,28 +88,6 @@
           "name": "America/Blanc-Sablon",
           "coordinates": "+5125-05707",
           "comment": "AST - QC (Lower North Shore)"
-        }
-      ]
-    },
-    {
-      "comment": "東部時間",
-      "offset": [
-        -18000000,
-        -14400000
-      ],
-      "hasDst": true,
-      "end": 1762102800000,
-      "next_end": 1772985600000,
-      "timezones": [
-        {
-          "name": "America/Toronto",
-          "coordinates": "+4339-07923",
-          "comment": "Eastern - ON & QC (most areas)"
-        },
-        {
-          "name": "America/Iqaluit",
-          "coordinates": "+6344-06828",
-          "comment": "Eastern - NU (most areas)"
         }
       ]
     },
