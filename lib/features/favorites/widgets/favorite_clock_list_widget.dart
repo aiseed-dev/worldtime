@@ -3,9 +3,9 @@ import 'package:worldtime/features/favorites/models/favorite_data.dart';
 import 'package:worldtime/features/favorites/services/favorite_service.dart';
 import 'package:worldtime/features/location/screens/location_detail_screen.dart';
 import 'package:worldtime/main.dart';
-import 'clock_face_widget.dart';
-import 'time_difference_widget.dart';
-import 'timezone_info_widget.dart';
+import 'package:worldtime/features/clock/widgets/clock_face_widget.dart';
+import 'package:worldtime/features/clock/widgets/time_difference_widget.dart';
+import 'package:worldtime/features/clock/widgets/timezone_info_widget.dart';
 import 'package:worldtime/core/utils/text_scale_utils.dart';
 
 class FavoriteClockListWidget extends StatefulWidget {

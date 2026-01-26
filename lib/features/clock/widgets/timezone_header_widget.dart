@@ -7,9 +7,9 @@ import 'package:worldtime/features/favorites/models/favorite_data.dart';
 import 'package:worldtime/core/mixins/lifecycle_observer_mixin.dart';
 import 'package:worldtime/shared/utils/timezone_utils.dart';
 import 'package:worldtime/core/utils/text_scale_utils.dart';
-import 'digital_clock_widget.dart';
-import 'analog_clock_widget.dart';
-import 'ntp_check_dialog.dart';
+import 'package:worldtime/features/clock/widgets/digital_clock_widget.dart';
+import 'package:worldtime/features/clock/widgets/analog_clock_widget.dart';
+import 'package:worldtime/features/settings/widgets/ntp_check_dialog.dart';
 
 /// タイムゾーンヘッダー（時計と詳細情報を統合）
 class TimezoneHeaderWidget extends StatefulWidget {

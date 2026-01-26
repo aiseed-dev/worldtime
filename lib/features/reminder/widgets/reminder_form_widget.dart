@@ -8,7 +8,7 @@ import 'package:worldtime/features/reminder/services/reminder_service.dart';
 import 'package:worldtime/features/favorites/services/favorite_service.dart';
 import 'package:worldtime/shared/services/speech_service.dart';
 import 'package:worldtime/shared/services/calendar_service.dart';
-import 'time_converter_widget.dart';
+import 'package:worldtime/features/clock/widgets/time_converter_widget.dart';
 
 class ReminderFormWidget extends StatefulWidget {
   final Reminder? reminder; // 編集時は既存のリマインダーを渡す
