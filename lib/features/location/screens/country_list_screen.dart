@@ -3,8 +3,8 @@ import 'dart:convert';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import '../services/speech_service.dart';
-import '../utils/text_scale_utils.dart';
+import 'package:worldtime/shared/services/speech_service.dart';
+import 'package:worldtime/core/utils/text_scale_utils.dart';
 import 'country_detail_screen.dart';
 
 /// 表示言語

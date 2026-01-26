@@ -1,8 +1,8 @@
 // lib/screens/edit_favorites_screen.dart
 import 'package:flutter/material.dart';
-import '../models/favorite_data.dart';
-import '../services/favorite_service.dart';
-import '../utils/text_scale_utils.dart';
+import 'package:worldtime/features/favorites/models/favorite_data.dart';
+import 'package:worldtime/features/favorites/services/favorite_service.dart';
+import 'package:worldtime/core/utils/text_scale_utils.dart';
 
 /// お気に入り編集画面
 class EditFavoritesScreen extends StatefulWidget {

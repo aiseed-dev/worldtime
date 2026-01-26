@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import '../models/favorite_data.dart';
-import '../services/favorite_service.dart';
-import '../screens/location_detail_screen.dart';
-import '../main.dart';
+import 'package:worldtime/features/favorites/models/favorite_data.dart';
+import 'package:worldtime/features/favorites/services/favorite_service.dart';
+import 'package:worldtime/features/location/screens/location_detail_screen.dart';
+import 'package:worldtime/main.dart';
 import 'clock_face_widget.dart';
 import 'time_difference_widget.dart';
 import 'timezone_info_widget.dart';
-import '../utils/text_scale_utils.dart';
+import 'package:worldtime/core/utils/text_scale_utils.dart';
 
 class FavoriteClockListWidget extends StatefulWidget {
   const FavoriteClockListWidget({super.key});

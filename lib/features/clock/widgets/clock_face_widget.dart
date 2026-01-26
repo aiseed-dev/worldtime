@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import '../models/clock_type.dart';
-import '../services/settings_service.dart';
+import 'package:worldtime/features/clock/models/clock_type.dart';
+import 'package:worldtime/core/services/settings_service.dart';
 import 'analog_clock_widget.dart';
 import 'digital_clock_widget.dart';
 

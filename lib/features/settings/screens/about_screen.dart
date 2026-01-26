@@ -1,10 +1,10 @@
 // lib/screens/about_screen.dart
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
-import '../models/clock_type.dart';
-import '../services/notification_service.dart';
-import '../services/settings_service.dart';
-import '../services/tts_service.dart';
+import 'package:worldtime/features/clock/models/clock_type.dart';
+import 'package:worldtime/core/services/notification_service.dart';
+import 'package:worldtime/core/services/settings_service.dart';
+import 'package:worldtime/shared/services/tts_service.dart';
 
 class AboutScreen extends StatefulWidget {
   const AboutScreen({super.key});

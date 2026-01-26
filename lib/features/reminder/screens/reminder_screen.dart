@@ -4,12 +4,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:timezone/timezone.dart' as tz;
-import '../models/reminder.dart';
-import '../services/reminder_service.dart';
-import '../widgets/reminder_form_widget.dart';
-import '../widgets/reminder_detail_widget.dart';
-import '../utils/text_scale_utils.dart';
-import '../screens/about_screen.dart';
+import 'package:worldtime/features/reminder/models/reminder.dart';
+import 'package:worldtime/features/reminder/services/reminder_service.dart';
+import 'package:worldtime/features/reminder/widgets/reminder_form_widget.dart';
+import 'package:worldtime/features/reminder/widgets/reminder_detail_widget.dart';
+import 'package:worldtime/core/utils/text_scale_utils.dart';
+import 'package:worldtime/features/settings/screens/about_screen.dart';
 
 class ReminderScreen extends StatefulWidget {
   const ReminderScreen({super.key});

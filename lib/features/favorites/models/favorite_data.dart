@@ -1,4 +1,4 @@
-import '../models/location_data.dart';
+import 'package:worldtime/features/location/models/location_data.dart';
 
 /// お気に入りデータ
 class FavoriteData {

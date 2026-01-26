@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:timezone/timezone.dart' as tz;
-import '../widgets/favorite_clock_list_widget.dart';
-import '../screens/edit_favorites_screen.dart';
-import '../screens/about_screen.dart';
-import '../utils/text_scale_utils.dart';
-import '../services/tts_service.dart';
-import '../services/favorite_service.dart';
+import 'package:worldtime/features/favorites/widgets/favorite_clock_list_widget.dart';
+import 'package:worldtime/features/favorites/screens/edit_favorites_screen.dart';
+import 'package:worldtime/features/settings/screens/about_screen.dart';
+import 'package:worldtime/core/utils/text_scale_utils.dart';
+import 'package:worldtime/shared/services/tts_service.dart';
+import 'package:worldtime/features/favorites/services/favorite_service.dart';
 
 class WorldClockScreen extends StatefulWidget {
   const WorldClockScreen({super.key});

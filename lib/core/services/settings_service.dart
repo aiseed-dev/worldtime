@@ -1,7 +1,7 @@
 // lib/services/settings_service.dart
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../models/clock_type.dart';
+import 'package:worldtime/features/clock/models/clock_type.dart';
 
 /// 設定管理サービス（メモリベース、同期処理）
 class SettingsService extends ChangeNotifier {

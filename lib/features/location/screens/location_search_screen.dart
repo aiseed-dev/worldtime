@@ -1,12 +1,12 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import '../models/searched_location.dart';
-import '../services/location_service.dart';
-import '../services/speech_service.dart';
-import '../models/favorite_data.dart';
-import '../widgets/favorite_button_widget.dart';
-import '../utils/text_scale_utils.dart';
+import 'package:worldtime/features/location/models/searched_location.dart';
+import 'package:worldtime/features/location/services/location_service.dart';
+import 'package:worldtime/shared/services/speech_service.dart';
+import 'package:worldtime/features/favorites/models/favorite_data.dart';
+import 'package:worldtime/features/favorites/widgets/favorite_button_widget.dart';
+import 'package:worldtime/core/utils/text_scale_utils.dart';
 import 'country_detail_screen.dart';
 import 'location_detail_screen.dart';
 

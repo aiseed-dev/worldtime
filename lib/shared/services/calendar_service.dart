@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:device_calendar_plus/device_calendar_plus.dart';
 import 'package:timezone/timezone.dart' as timezone;
-import '../models/reminder.dart';
+import 'package:worldtime/features/reminder/models/reminder.dart';
 
 /// デバイスカレンダー連携サービス（iOS/Android専用）
 class CalendarService {

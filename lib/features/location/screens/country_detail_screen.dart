@@ -5,10 +5,10 @@ import 'dart:convert';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter/material.dart';
 import 'package:timezone/timezone.dart' as tz;
-import '../models/favorite_data.dart';
-import '../widgets/country_timezone_clock.dart';
-import '../services/tts_service.dart';
-import '../utils/timezone_utils.dart';
+import 'package:worldtime/features/favorites/models/favorite_data.dart';
+import 'package:worldtime/features/clock/widgets/country_timezone_clock.dart';
+import 'package:worldtime/shared/services/tts_service.dart';
+import 'package:worldtime/shared/utils/timezone_utils.dart';
 import 'location_detail_screen.dart';
 
 class CountryDetailScreen extends StatefulWidget {

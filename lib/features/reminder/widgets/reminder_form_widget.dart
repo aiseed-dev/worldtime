@@ -3,11 +3,11 @@ import 'dart:async';
 import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import '../models/reminder.dart';
-import '../services/reminder_service.dart';
-import '../services/favorite_service.dart';
-import '../services/speech_service.dart';
-import '../services/calendar_service.dart';
+import 'package:worldtime/features/reminder/models/reminder.dart';
+import 'package:worldtime/features/reminder/services/reminder_service.dart';
+import 'package:worldtime/features/favorites/services/favorite_service.dart';
+import 'package:worldtime/shared/services/speech_service.dart';
+import 'package:worldtime/shared/services/calendar_service.dart';
 import 'time_converter_widget.dart';
 
 class ReminderFormWidget extends StatefulWidget {

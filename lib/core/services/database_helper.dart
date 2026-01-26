@@ -4,7 +4,7 @@ import 'package:sqflite/sqflite.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:path/path.dart';
 import 'package:flutter/foundation.dart';
-import '../models/reminder.dart';
+import 'package:worldtime/features/reminder/models/reminder.dart';
 
 /// データベースヘルパー（SQLiteの操作を担当）
 class DatabaseHelper {

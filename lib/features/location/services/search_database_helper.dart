@@ -4,7 +4,7 @@ import 'package:sqflite/sqflite.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:path/path.dart';
 import 'package:flutter/foundation.dart';
-import '../models/searched_location.dart';
+import 'package:worldtime/features/location/models/searched_location.dart';
 
 /// 検索用データベースヘルパー（読み取り専用）
 class SearchDatabaseHelper {

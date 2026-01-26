@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../utils/ntp_utils.dart';
+import 'package:worldtime/core/utils/ntp_utils.dart';
 
 /// NTPチェック結果を表示するダイアログ
 Future<void> showNtpCheckDialog(BuildContext context, String timezone) async {

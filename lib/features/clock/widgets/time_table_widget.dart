@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'time_table_daily_widget.dart';
-import '../utils/time_table_utils.dart';
+import 'package:worldtime/features/clock/utils/time_table_utils.dart';
 
 /// 時差早見表のデータ準備と表示を行う親Widget
 class TimeTableWidget extends StatelessWidget {

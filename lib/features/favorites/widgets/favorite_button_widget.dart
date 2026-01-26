@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import '../models/favorite_data.dart';
-import '../services/favorite_service.dart';
-import '../services/location_service.dart';
-import '../main.dart';
+import 'package:worldtime/features/favorites/models/favorite_data.dart';
+import 'package:worldtime/features/favorites/services/favorite_service.dart';
+import 'package:worldtime/features/location/services/location_service.dart';
+import 'package:worldtime/main.dart';
 
 
 /// お気に入りボタン（自己完結型）

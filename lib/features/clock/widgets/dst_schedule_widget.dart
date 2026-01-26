@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:timezone/timezone.dart' as tz;
 import 'package:flutter/services.dart';
-import '../theme/app_theme.dart';
-import '../utils/timezone_utils.dart';
-import '../utils/text_scale_utils.dart';
+import 'package:worldtime/core/theme/app_theme.dart';
+import 'package:worldtime/shared/utils/timezone_utils.dart';
+import 'package:worldtime/core/utils/text_scale_utils.dart';
 
 /// サマータイム&タイムゾーン情報表示
 class DstScheduleWidget extends StatelessWidget {

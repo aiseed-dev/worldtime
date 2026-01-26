@@ -1,8 +1,8 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import '../utils/time_table_utils.dart';
-import '../utils/text_scale_utils.dart';
-import '../theme/app_theme.dart';
+import 'package:worldtime/features/clock/utils/time_table_utils.dart';
+import 'package:worldtime/core/utils/text_scale_utils.dart';
+import 'package:worldtime/core/theme/app_theme.dart';
 
 /// 時差早見表の表示専用Widget（汎用的な表示Widget）
 class TimeTableDailyWidget extends StatelessWidget {

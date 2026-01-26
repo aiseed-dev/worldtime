@@ -2,9 +2,9 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:timezone/timezone.dart' as tz;
 import 'package:intl/intl.dart';
-import '../mixins/lifecycle_observer_mixin.dart';
-import '../utils/timezone_utils.dart';
-import '../utils/text_scale_utils.dart';
+import 'package:worldtime/core/mixins/lifecycle_observer_mixin.dart';
+import 'package:worldtime/shared/utils/timezone_utils.dart';
+import 'package:worldtime/core/utils/text_scale_utils.dart';
 
 /// 基準地点との時差を表示するWidget
 class TimeDifferenceWidget extends StatefulWidget {

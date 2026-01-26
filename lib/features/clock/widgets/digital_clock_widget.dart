@@ -2,9 +2,9 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:timezone/timezone.dart' as tz;
-import '../mixins/lifecycle_observer_mixin.dart';
-import '../services/settings_service.dart';
-import '../utils/text_scale_utils.dart';
+import 'package:worldtime/core/mixins/lifecycle_observer_mixin.dart';
+import 'package:worldtime/core/services/settings_service.dart';
+import 'package:worldtime/core/utils/text_scale_utils.dart';
 
 /// デジタル時計Widget（タイマー内蔵）
 class DigitalClockWidget extends StatefulWidget {

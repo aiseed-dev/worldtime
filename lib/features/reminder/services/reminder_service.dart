@@ -1,10 +1,10 @@
 // lib/services/reminder_service.dart
 import 'package:timezone/timezone.dart' as tz;
 import 'package:flutter/material.dart';
-import '../models/reminder.dart';
-import '../services/database_helper.dart';
-import '../services/notification_service.dart';
-import '../services/favorite_service.dart';
+import 'package:worldtime/features/reminder/models/reminder.dart';
+import 'package:worldtime/core/services/database_helper.dart';
+import 'package:worldtime/core/services/notification_service.dart';
+import 'package:worldtime/features/favorites/services/favorite_service.dart';
 
 /// リマインダー管理サービス（データベースベース）
 class ReminderService {

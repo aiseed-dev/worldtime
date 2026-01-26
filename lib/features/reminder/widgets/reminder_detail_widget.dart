@@ -3,9 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:timezone/timezone.dart' as tz;
-import '../models/reminder.dart';
-import '../services/reminder_service.dart';
-import '../utils/text_scale_utils.dart';
+import 'package:worldtime/features/reminder/models/reminder.dart';
+import 'package:worldtime/features/reminder/services/reminder_service.dart';
+import 'package:worldtime/core/utils/text_scale_utils.dart';
 
 class ReminderDetailWidget extends StatelessWidget {
   final Reminder reminder;

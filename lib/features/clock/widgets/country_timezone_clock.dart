@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:timezone/timezone.dart' as tz;
 import 'package:intl/intl.dart';
 import 'dart:async';
-import '../utils/text_scale_utils.dart';
+import 'package:worldtime/core/utils/text_scale_utils.dart';
 
 /// 国別タイムゾーン時計（自己完結型Widget）
 class CountryTimezoneClock extends StatefulWidget {

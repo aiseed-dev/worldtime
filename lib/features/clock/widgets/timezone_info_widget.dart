@@ -1,8 +1,8 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
-import '../mixins/lifecycle_observer_mixin.dart';
-import '../utils/timezone_utils.dart';
-import '../utils/text_scale_utils.dart';
+import 'package:worldtime/core/mixins/lifecycle_observer_mixin.dart';
+import 'package:worldtime/shared/utils/timezone_utils.dart';
+import 'package:worldtime/core/utils/text_scale_utils.dart';
 
 /// UTCオフセットと昼夜・DSTアイコンを表示するWidget
 class TimezoneInfoWidget extends StatefulWidget {

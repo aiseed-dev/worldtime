@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'package:flutter/services.dart';
-import '../models/location_data.dart';
-import '../models/searched_location.dart';
+import 'package:worldtime/features/location/models/location_data.dart';
+import 'package:worldtime/features/location/models/searched_location.dart';
 import 'search_database_helper.dart';
 
 /// 地点データを管理するサービス（シングルトン）

@@ -2,8 +2,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:convert';
-import '../models/favorite_data.dart';
-import '../services/location_service.dart';
+import 'package:worldtime/features/favorites/models/favorite_data.dart';
+import 'package:worldtime/features/location/services/location_service.dart';
 
 /// お気に入り管理サービス（メモリベース、同期処理）
 class FavoriteService {

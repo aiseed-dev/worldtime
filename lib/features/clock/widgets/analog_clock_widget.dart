@@ -2,8 +2,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_analog_clock/flutter_analog_clock.dart';
 import 'package:timezone/timezone.dart' as tz;
-import '../mixins/lifecycle_observer_mixin.dart';
-import '../services/settings_service.dart';
+import 'package:worldtime/core/mixins/lifecycle_observer_mixin.dart';
+import 'package:worldtime/core/services/settings_service.dart';
 
 /// アナログ時計Widget（タイマー内蔵）
 class AnalogClockWidget extends StatefulWidget {

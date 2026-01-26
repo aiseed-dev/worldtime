@@ -2,8 +2,8 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:timezone/timezone.dart' as tz;
-import '../utils/timezone_utils.dart';
-import '../utils/text_scale_utils.dart';
+import 'package:worldtime/shared/utils/timezone_utils.dart';
+import 'package:worldtime/core/utils/text_scale_utils.dart';
 import 'infinite_slider_widget.dart';
 
 class TimeConverterWidget extends StatefulWidget {
