@@ -1,9 +1,9 @@
-// lib/screens/main_screen.dart
+// lib/navigation/main_screen.dart
 import 'package:flutter/material.dart';
-import 'world_clock_screen.dart';
-import 'location_search_screen.dart';
-import 'country_list_screen.dart';
-import 'reminder_screen.dart';
+import 'package:worldtime/features/clock/screens/world_clock_screen.dart';
+import 'package:worldtime/features/location/screens/location_search_screen.dart';
+import 'package:worldtime/features/location/screens/country_list_screen.dart';
+import 'package:worldtime/features/reminder/screens/reminder_screen.dart';
 
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});

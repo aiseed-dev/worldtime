@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:timezone/data/latest_all.dart' as tz;
-import 'package:worldtime/navigation/main_screen.dart';
-import 'services/favorite_service.dart';
 import 'package:intl/date_symbol_data_local.dart';
-import 'theme/app_theme.dart';
-import 'services/database_helper.dart';
-import 'services/settings_service.dart';
-import 'services/reminder_service.dart';
-import 'services/tts_service.dart';
-import 'services/deep_link_service.dart';
+import 'package:worldtime/navigation/main_screen.dart';
+import 'package:worldtime/core/theme/app_theme.dart';
+import 'package:worldtime/core/services/database_helper.dart';
+import 'package:worldtime/core/services/settings_service.dart';
+import 'package:worldtime/core/services/deep_link_service.dart';
+import 'package:worldtime/features/favorites/services/favorite_service.dart';
+import 'package:worldtime/features/reminder/services/reminder_service.dart';
+import 'package:worldtime/shared/services/tts_service.dart';
 
 final RouteObserver<PageRoute> routeObserver = RouteObserver<PageRoute>();
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
