@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:timezone/data/latest_all.dart' as tz;
-import 'package:worldtime/screens/main_screen.dart';
+import 'package:worldtime/navigation/main_screen.dart';
 import 'services/favorite_service.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'theme/app_theme.dart';
