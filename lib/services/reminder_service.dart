@@ -179,6 +179,7 @@ class ReminderService {
     String? memo,
     bool notifyOnEvent = false,
     int? notifyBeforeMillis,
+    int? notifyBeforeMillis2,
   }) {
     final favoriteService = FavoriteService.instance;
     final favorites = favoriteService.favorites;
@@ -201,6 +202,7 @@ class ReminderService {
       memo: memo,
       notifyOnEvent: notifyOnEvent,
       notifyBeforeMillis: notifyBeforeMillis,
+      notifyBeforeMillis2: notifyBeforeMillis2,
       locationIds: locationIds,
       locationNamesJa: locationNamesJa,
       locationNamesEn: locationNamesEn,
@@ -254,7 +256,7 @@ class ReminderService {
     final nowMillis = DateTime.now().millisecondsSinceEpoch;
 
     try {
-      // イベント時刻の通知
+      // イベント時刻の通知（notifyOnEventがtrue、または通知が「予定の時刻」=0の場合）
       if (reminder.notifyOnEvent && reminder.eventTimeMillis > nowMillis) {
         final tzEventTime = tz.TZDateTime.fromMillisecondsSinceEpoch(
           tz.UTC,
@@ -270,8 +272,8 @@ class ReminderService {
         );
       }
 
-      // 事前通知
-      if (reminder.hasPreNotification) {
+      // 事前通知（通知1）
+      if (reminder.hasPreNotification && reminder.notifyBeforeMillis! > 0) {
         final preNotificationMillis = reminder.preNotificationTimeMillis!;
         if (preNotificationMillis > nowMillis) {
           final preNotificationId = reminder.id! + 1000000;
@@ -283,8 +285,28 @@ class ReminderService {
           await _notificationService.scheduleReminderNotification(
             id: preNotificationId,
             title: '世界時計リマインダー',
-            body: _buildPreNotificationBody(reminder),
+            body: _buildPreNotificationBody(reminder, isSecondary: false),
             scheduledTime: tzPreTime,
+            payload: reminder.id.toString(),
+          );
+        }
+      }
+
+      // 事前通知（予備通知）
+      if (reminder.hasPreNotification2) {
+        final preNotificationMillis2 = reminder.preNotificationTimeMillis2!;
+        if (preNotificationMillis2 > nowMillis) {
+          final preNotificationId2 = reminder.id! + 2000000;
+          final tzPreTime2 = tz.TZDateTime.fromMillisecondsSinceEpoch(
+            tz.UTC,
+            preNotificationMillis2,
+          );
+
+          await _notificationService.scheduleReminderNotification(
+            id: preNotificationId2,
+            title: '世界時計リマインダー',
+            body: _buildPreNotificationBody(reminder, isSecondary: true),
+            scheduledTime: tzPreTime2,
             payload: reminder.id.toString(),
           );
         }
@@ -335,15 +357,21 @@ class ReminderService {
   }
 
   /// 事前通知の本文を作成
-  String _buildPreNotificationBody(Reminder reminder) {
+  String _buildPreNotificationBody(
+    Reminder reminder, {
+    bool isSecondary = false,
+  }) {
     final buffer = StringBuffer();
 
     // リマインダー名
     buffer.write(reminder.name);
 
     // 事前通知時間
-    if (reminder.notifyBeforeMillis != null) {
-      final minutes = reminder.notifyBeforeMillis! ~/ (60 * 1000);
+    final millis = isSecondary
+        ? reminder.notifyBeforeMillis2
+        : reminder.notifyBeforeMillis;
+    if (millis != null && millis > 0) {
+      final minutes = millis ~/ (60 * 1000);
       final hours = minutes ~/ 60;
       final days = hours ~/ 24;
 

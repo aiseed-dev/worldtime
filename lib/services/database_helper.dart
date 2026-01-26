@@ -16,7 +16,7 @@ class DatabaseHelper {
 
   static Database? _database;
   static const String _dbName = 'worldclock.db';
-  static const int _dbVersion = 1;
+  static const int _dbVersion = 2;
 
   /// データベースインスタンスを取得
   Future<Database> get database async {
@@ -32,7 +32,6 @@ class DatabaseHelper {
       databaseFactory = databaseFactoryFfi;
     }
   }
-
 
   /// データベースを初期化
   Future<Database> _initDatabase() async {
@@ -59,6 +58,7 @@ class DatabaseHelper {
         memo TEXT,
         notify_on_event INTEGER NOT NULL DEFAULT 0,
         notify_before_millis INTEGER,
+        notify_before_millis_2 INTEGER,
         location_ids TEXT NOT NULL,
         location_names_ja TEXT NOT NULL,
         location_names_en TEXT NOT NULL,
@@ -80,7 +80,14 @@ class DatabaseHelper {
   /// データベースアップグレード
   Future<void> _onUpgrade(Database db, int oldVersion, int newVersion) async {
     debugPrint('Database upgrade: $oldVersion -> $newVersion');
-    // 将来のバージョンアップ時に使用
+
+    // v1 -> v2: 予備通知カラムを追加
+    if (oldVersion < 2) {
+      await db.execute(
+        'ALTER TABLE reminders ADD COLUMN notify_before_millis_2 INTEGER',
+      );
+      debugPrint('Added notify_before_millis_2 column');
+    }
   }
 
   /// リマインダーを挿入
@@ -145,7 +152,9 @@ class DatabaseHelper {
   /// 全リマインダーを取得
   Future<List<Reminder>> getAllReminders({bool ascending = true}) async {
     final db = await database;
-    final orderBy = ascending ? 'event_time_millis ASC' : 'event_time_millis DESC';
+    final orderBy = ascending
+        ? 'event_time_millis ASC'
+        : 'event_time_millis DESC';
     final maps = await db.query('reminders', orderBy: orderBy);
     return maps.map((map) => Reminder.fromMap(map)).toList();
   }

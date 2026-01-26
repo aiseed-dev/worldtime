@@ -1,7 +1,6 @@
 // lib/services/calendar_service.dart
 import 'dart:io';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:device_calendar_plus/device_calendar_plus.dart';
 import 'package:timezone/timezone.dart' as timezone;
 import '../models/reminder.dart';

@@ -39,6 +39,7 @@ class _ReminderFormWidgetState extends State<ReminderFormWidget> {
 
   late bool _notifyOnEvent;
   late int? _notifyBeforeMillis;
+  late int? _notifyBeforeMillis2; // 予備通知
 
   // カレンダー連携（iOS/Androidのみ）
   final CalendarService _calendarService = CalendarService.instance;
@@ -49,13 +50,17 @@ class _ReminderFormWidgetState extends State<ReminderFormWidget> {
     return Platform.isIOS || Platform.isAndroid;
   }
 
-  // 通知オプション（ミリ秒）
+  // 通知オプション（ミリ秒）- iOSカレンダー仕様
   static const Map<String, int> _notificationOptions = {
+    '予定の時刻': 0, // イベント時に通知
+    '5分前': 5 * 60 * 1000,
     '10分前': 10 * 60 * 1000,
+    '15分前': 15 * 60 * 1000,
     '30分前': 30 * 60 * 1000,
     '1時間前': 60 * 60 * 1000,
-    '3時間前': 3 * 60 * 60 * 1000,
+    '2時間前': 2 * 60 * 60 * 1000,
     '1日前': 24 * 60 * 60 * 1000,
+    '2日前': 2 * 24 * 60 * 60 * 1000,
     '1週間前': 7 * 24 * 60 * 60 * 1000,
   };
 
@@ -71,14 +76,22 @@ class _ReminderFormWidgetState extends State<ReminderFormWidget> {
       _selectedMillisFromEpoch = widget.reminder!.eventTimeMillis;
       _notifyOnEvent = widget.reminder!.notifyOnEvent;
       _notifyBeforeMillis = widget.reminder!.notifyBeforeMillis;
+      _notifyBeforeMillis2 = widget.reminder!.notifyBeforeMillis2;
     } else {
       _nameController = TextEditingController();
       _memoController = TextEditingController();
       _selectedMillisFromEpoch = DateTime.now()
           .add(const Duration(hours: 1))
           .millisecondsSinceEpoch;
-      _notifyOnEvent = false;
-      _notifyBeforeMillis = null;
+      // Androidはデフォルト10分前、iOSは通知なし
+      if (!kIsWeb && Platform.isAndroid) {
+        _notifyOnEvent = false;
+        _notifyBeforeMillis = 10 * 60 * 1000; // 10分前
+      } else {
+        _notifyOnEvent = false;
+        _notifyBeforeMillis = null;
+      }
+      _notifyBeforeMillis2 = null;
     }
 
     _initializeFavorites();
@@ -268,6 +281,9 @@ class _ReminderFormWidgetState extends State<ReminderFormWidget> {
     final int? effectiveNotifyBeforeMillis = saveToCalendar && !saveToApp
         ? null
         : _notifyBeforeMillis;
+    final int? effectiveNotifyBeforeMillis2 = saveToCalendar && !saveToApp
+        ? null
+        : _notifyBeforeMillis2;
 
     try {
       Reminder savedReminder;
@@ -282,6 +298,7 @@ class _ReminderFormWidgetState extends State<ReminderFormWidget> {
             memo: memo.isEmpty ? null : memo,
             notifyOnEvent: effectiveNotifyOnEvent,
             notifyBeforeMillis: effectiveNotifyBeforeMillis,
+            notifyBeforeMillis2: effectiveNotifyBeforeMillis2,
           );
           await _reminderService.updateReminder(savedReminder);
         } else {
@@ -292,6 +309,7 @@ class _ReminderFormWidgetState extends State<ReminderFormWidget> {
             memo: memo.isEmpty ? null : memo,
             notifyOnEvent: effectiveNotifyOnEvent,
             notifyBeforeMillis: effectiveNotifyBeforeMillis,
+            notifyBeforeMillis2: effectiveNotifyBeforeMillis2,
           );
           await _reminderService.addReminder(savedReminder);
         }
@@ -305,6 +323,7 @@ class _ReminderFormWidgetState extends State<ReminderFormWidget> {
             memo: memo.isEmpty ? null : memo,
             notifyOnEvent: false,
             notifyBeforeMillis: null,
+            notifyBeforeMillis2: null,
           );
         } else {
           // 新規作成
@@ -314,6 +333,7 @@ class _ReminderFormWidgetState extends State<ReminderFormWidget> {
             memo: memo.isEmpty ? null : memo,
             notifyOnEvent: false,
             notifyBeforeMillis: null,
+            notifyBeforeMillis2: null,
           );
         }
       }
@@ -376,14 +396,16 @@ class _ReminderFormWidgetState extends State<ReminderFormWidget> {
               title: const Text('アプリとカレンダー両方に保存'),
               onTap: () => Navigator.pop(context, 'both'),
             ),
-            if (isEditing)
-              Padding(
-                padding: const EdgeInsets.fromLTRB(24, 8, 24, 0),
-                child: Text(
-                  '※ デバイスカレンダーを選択すると、保存されたイベントは修正されず、このイベントが追加されます',
-                  style: TextStyle(fontSize: 12, color: Colors.amber.shade700),
-                ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(24, 8, 24, 0),
+              child: Text(
+                isEditing
+                    ? '※ デバイスカレンダーを選択すると、保存されたイベントは修正されず、このイベントが追加されます。'
+                          'また、デバイスカレンダーの通知については既定の設定が適用され、こちらの設定は反映されません。'
+                    : '※ デバイスカレンダーの通知については既定の設定が適用され、こちらの設定は反映されません。',
+                style: TextStyle(fontSize: 12, color: Colors.amber.shade700),
               ),
+            ),
           ],
         );
       },
@@ -598,38 +620,26 @@ class _ReminderFormWidgetState extends State<ReminderFormWidget> {
         ),
         const SizedBox(height: 12),
 
-        // イベント時刻に通知
-        SwitchListTile(
-          contentPadding: EdgeInsets.zero,
-          title: const Text('イベント時刻に通知'),
-          subtitle: const Text('設定した時刻に通知を表示'),
-          value: _notifyOnEvent,
-          onChanged: (value) {
-            setState(() {
-              _notifyOnEvent = value;
-            });
-          },
-        ),
-
-        const Divider(),
-
-        // 事前通知
+        // 通知
         ListTile(
           contentPadding: EdgeInsets.zero,
-          title: const Text('事前通知'),
-          subtitle: Text(
-            _notifyBeforeMillis == null
-                ? 'なし'
-                : _notificationOptions.entries
-                      .firstWhere(
-                        (e) => e.value == _notifyBeforeMillis,
-                        orElse: () => const MapEntry('カスタム', 0),
-                      )
-                      .key,
-          ),
+          title: const Text('通知'),
+          subtitle: Text(_getNotificationLabel(_notifyBeforeMillis)),
           trailing: const Icon(Icons.chevron_right),
-          onTap: () => _showPreNotificationDialog(),
+          onTap: () => _showNotificationDialog(isPrimary: true),
         ),
+
+        // 予備の通知（通知が設定されている場合のみ表示）
+        if (_notifyBeforeMillis != null) ...[
+          const Divider(height: 1),
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            title: const Text('予備の通知'),
+            subtitle: Text(_getNotificationLabel(_notifyBeforeMillis2)),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => _showNotificationDialog(isPrimary: false),
+          ),
+        ],
 
         // Android通知遅延の注意書き
         if (Theme.of(context).platform == TargetPlatform.android)
@@ -662,19 +672,33 @@ class _ReminderFormWidgetState extends State<ReminderFormWidget> {
     );
   }
 
-  // 5. 事前通知選択ダイアログを追加
-  Future<void> _showPreNotificationDialog() async {
+  /// 通知オプションのラベル取得
+  String _getNotificationLabel(int? millis) {
+    if (millis == null) return 'なし';
+    if (millis == 0) return '予定の時刻';
+    return _notificationOptions.entries
+        .firstWhere(
+          (e) => e.value == millis,
+          orElse: () => const MapEntry('カスタム', 0),
+        )
+        .key;
+  }
+
+  /// 通知選択ダイアログ
+  Future<void> _showNotificationDialog({required bool isPrimary}) async {
+    final currentValue = isPrimary ? _notifyBeforeMillis : _notifyBeforeMillis2;
+
     final result = await showDialog<int?>(
       context: context,
       builder: (context) => SimpleDialog(
-        title: const Text('事前通知'),
+        title: Text(isPrimary ? '通知' : '予備の通知'),
         children: [
           SimpleDialogOption(
-            onPressed: () => Navigator.pop(context, null),
+            onPressed: () => Navigator.pop(context, -1), // -1 = なし
             child: Row(
               children: [
                 Icon(
-                  _notifyBeforeMillis == null
+                  currentValue == null
                       ? Icons.radio_button_checked
                       : Icons.radio_button_off,
                   color: Theme.of(context).colorScheme.primary,
@@ -685,7 +709,7 @@ class _ReminderFormWidgetState extends State<ReminderFormWidget> {
             ),
           ),
           ..._notificationOptions.entries.map((entry) {
-            final isSelected = _notifyBeforeMillis == entry.value;
+            final isSelected = currentValue == entry.value;
             return SimpleDialogOption(
               onPressed: () => Navigator.pop(context, entry.value),
               child: Row(
@@ -706,9 +730,17 @@ class _ReminderFormWidgetState extends State<ReminderFormWidget> {
       ),
     );
 
-    if (result != _notifyBeforeMillis) {
+    if (result != null) {
       setState(() {
-        _notifyBeforeMillis = result;
+        if (isPrimary) {
+          _notifyBeforeMillis = result == -1 ? null : result;
+          // 通知をなしにした場合、予備通知もクリア
+          if (result == -1) _notifyBeforeMillis2 = null;
+          // 「予定の時刻」を選択した場合、notifyOnEventをtrueにする
+          _notifyOnEvent = result == 0;
+        } else {
+          _notifyBeforeMillis2 = result == -1 ? null : result;
+        }
       });
     }
   }

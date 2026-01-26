@@ -509,14 +509,19 @@ class _ReminderCreateScreenState extends State<_ReminderCreateScreen> {
 
   bool _notifyOnEvent = false;
   int? _notifyBeforeMillis;
+  int? _notifyBeforeMillis2; // 予備通知
 
-  // 通知オプション（ミリ秒）
+  // 通知オプション（ミリ秒）- iOSカレンダー仕様
   static const Map<String, int> _notificationOptions = {
+    '予定の時刻': 0, // イベント時に通知
+    '5分前': 5 * 60 * 1000,
     '10分前': 10 * 60 * 1000,
+    '15分前': 15 * 60 * 1000,
     '30分前': 30 * 60 * 1000,
     '1時間前': 60 * 60 * 1000,
-    '3時間前': 3 * 60 * 60 * 1000,
+    '2時間前': 2 * 60 * 60 * 1000,
     '1日前': 24 * 60 * 60 * 1000,
+    '2日前': 2 * 24 * 60 * 60 * 1000,
     '1週間前': 7 * 24 * 60 * 60 * 1000,
   };
 
@@ -524,6 +529,10 @@ class _ReminderCreateScreenState extends State<_ReminderCreateScreen> {
   void initState() {
     super.initState();
     _selectedLocations = List.from(widget.locations);
+    // Androidはデフォルト10分前
+    if (!kIsWeb && Platform.isAndroid) {
+      _notifyBeforeMillis = 10 * 60 * 1000;
+    }
   }
 
   @override
@@ -555,19 +564,21 @@ class _ReminderCreateScreenState extends State<_ReminderCreateScreen> {
     });
   }
 
-  /// 事前通知選択ダイアログを表示
-  Future<void> _showPreNotificationDialog() async {
+  /// 通知選択ダイアログを表示
+  Future<void> _showNotificationDialog({required bool isPrimary}) async {
+    final currentValue = isPrimary ? _notifyBeforeMillis : _notifyBeforeMillis2;
+
     final result = await showDialog<int?>(
       context: context,
       builder: (context) => SimpleDialog(
-        title: const Text('事前通知'),
+        title: Text(isPrimary ? '通知' : '予備の通知'),
         children: [
           SimpleDialogOption(
-            onPressed: () => Navigator.pop(context, null),
+            onPressed: () => Navigator.pop(context, -1), // -1 = なし
             child: Row(
               children: [
                 Icon(
-                  _notifyBeforeMillis == null
+                  currentValue == null
                       ? Icons.radio_button_checked
                       : Icons.radio_button_off,
                   color: Theme.of(context).colorScheme.primary,
@@ -578,7 +589,7 @@ class _ReminderCreateScreenState extends State<_ReminderCreateScreen> {
             ),
           ),
           ..._notificationOptions.entries.map((entry) {
-            final isSelected = _notifyBeforeMillis == entry.value;
+            final isSelected = currentValue == entry.value;
             return SimpleDialogOption(
               onPressed: () => Navigator.pop(context, entry.value),
               child: Row(
@@ -599,11 +610,31 @@ class _ReminderCreateScreenState extends State<_ReminderCreateScreen> {
       ),
     );
 
-    if (result != _notifyBeforeMillis) {
+    if (result != null) {
       setState(() {
-        _notifyBeforeMillis = result;
+        if (isPrimary) {
+          _notifyBeforeMillis = result == -1 ? null : result;
+          // 通知をなしにした場合、予備通知もクリア
+          if (result == -1) _notifyBeforeMillis2 = null;
+          // 「予定の時刻」を選択した場合、notifyOnEventをtrueにする
+          _notifyOnEvent = result == 0;
+        } else {
+          _notifyBeforeMillis2 = result == -1 ? null : result;
+        }
       });
     }
+  }
+
+  /// 通知オプションのラベル取得
+  String _getNotificationLabel(int? millis) {
+    if (millis == null) return 'なし';
+    if (millis == 0) return '予定の時刻';
+    return _notificationOptions.entries
+        .firstWhere(
+          (e) => e.value == millis,
+          orElse: () => const MapEntry('カスタム', 0),
+        )
+        .key;
   }
 
   /// プラットフォーム判定
@@ -635,6 +666,13 @@ class _ReminderCreateScreenState extends State<_ReminderCreateScreen> {
               leading: const Icon(Icons.check_circle_outline),
               title: const Text('アプリとカレンダー両方に保存'),
               onTap: () => Navigator.pop(context, 'both'),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(24, 8, 24, 0),
+              child: Text(
+                '※ デバイスカレンダーの通知については既定の設定が適用され、こちらの設定は反映されません。',
+                style: TextStyle(fontSize: 12, color: Colors.amber.shade700),
+              ),
             ),
           ],
         );
@@ -717,6 +755,9 @@ class _ReminderCreateScreenState extends State<_ReminderCreateScreen> {
     final int? effectiveNotifyBeforeMillis = saveToCalendar && !saveToApp
         ? null
         : _notifyBeforeMillis;
+    final int? effectiveNotifyBeforeMillis2 = saveToCalendar && !saveToApp
+        ? null
+        : _notifyBeforeMillis2;
 
     try {
       // 選択された地点からデータを抽出
@@ -738,6 +779,7 @@ class _ReminderCreateScreenState extends State<_ReminderCreateScreen> {
         memo: memo.isEmpty ? null : memo,
         notifyOnEvent: effectiveNotifyOnEvent,
         notifyBeforeMillis: effectiveNotifyBeforeMillis,
+        notifyBeforeMillis2: effectiveNotifyBeforeMillis2,
         locationIds: locationIds,
         locationNamesJa: locationNamesJa,
         locationNamesEn: locationNamesEn,
@@ -936,38 +978,30 @@ class _ReminderCreateScreenState extends State<_ReminderCreateScreen> {
                     ),
                     const SizedBox(height: 12),
 
-                    // イベント時刻に通知
-                    SwitchListTile(
-                      contentPadding: EdgeInsets.zero,
-                      title: const Text('イベント時刻に通知'),
-                      subtitle: const Text('設定した時刻に通知を表示'),
-                      value: _notifyOnEvent,
-                      onChanged: (value) {
-                        setState(() {
-                          _notifyOnEvent = value;
-                        });
-                      },
-                    ),
-
-                    const Divider(),
-
-                    // 事前通知
+                    // 通知
                     ListTile(
                       contentPadding: EdgeInsets.zero,
-                      title: const Text('事前通知'),
+                      title: const Text('通知'),
                       subtitle: Text(
-                        _notifyBeforeMillis == null
-                            ? 'なし'
-                            : _notificationOptions.entries
-                                  .firstWhere(
-                                    (e) => e.value == _notifyBeforeMillis,
-                                    orElse: () => const MapEntry('カスタム', 0),
-                                  )
-                                  .key,
+                        _getNotificationLabel(_notifyBeforeMillis),
                       ),
                       trailing: const Icon(Icons.chevron_right),
-                      onTap: _showPreNotificationDialog,
+                      onTap: () => _showNotificationDialog(isPrimary: true),
                     ),
+
+                    // 予備の通知（通知が設定されている場合のみ表示）
+                    if (_notifyBeforeMillis != null) ...[
+                      const Divider(height: 1),
+                      ListTile(
+                        contentPadding: EdgeInsets.zero,
+                        title: const Text('予備の通知'),
+                        subtitle: Text(
+                          _getNotificationLabel(_notifyBeforeMillis2),
+                        ),
+                        trailing: const Icon(Icons.chevron_right),
+                        onTap: () => _showNotificationDialog(isPrimary: false),
+                      ),
+                    ],
                     // Android通知遅延の注意書き
                     if (Theme.of(context).platform == TargetPlatform.android)
                       Padding(
