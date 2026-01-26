@@ -23,10 +23,14 @@ class ReminderDetailWidget extends StatelessWidget {
   String _formatTimezoneForReminder(tz.TimeZone timeZone) {
     final offset = timeZone.offset;
     final hours = offset ~/ Duration.millisecondsPerHour;
-    final minutes = (offset.abs() % Duration.millisecondsPerHour) ~/ Duration.millisecondsPerMinute;
+    final minutes =
+        (offset.abs() % Duration.millisecondsPerHour) ~/
+        Duration.millisecondsPerMinute;
 
     final sign = hours >= 0 ? '+' : '';
-    final minutesPart = minutes > 0 ? ':${minutes.toString().padLeft(2, '0')}' : '';
+    final minutesPart = minutes > 0
+        ? ':${minutes.toString().padLeft(2, '0')}'
+        : '';
     final abbreviation = timeZone.abbreviation;
 
     return 'UTC$sign$hours$minutesPart${abbreviation.isNotEmpty ? ' ($abbreviation)' : ''}';
@@ -69,7 +73,9 @@ class ReminderDetailWidget extends StatelessWidget {
         );
         final nameJa = reminder.locationNamesJa[i];
         final nameEn = reminder.locationNamesEn[i];
-        buffer.writeln('$nameJa ($nameEn): ${DateFormat('yyyy/MM/dd HH:mm').format(time)}');
+        buffer.writeln(
+          '$nameJa ($nameEn): ${DateFormat('yyyy/MM/dd HH:mm').format(time)}',
+        );
       } catch (e) {
         // エラーは無視
       }
@@ -78,17 +84,13 @@ class ReminderDetailWidget extends StatelessWidget {
     return buffer.toString();
   }
 
-
   /// クリップボードにコピー
   void _copyToClipboard(BuildContext context) {
     final text = _formatReminderText(reminder);
     Clipboard.setData(ClipboardData(text: text));
 
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('コピーしました'),
-        duration: Duration(seconds: 2),
-      ),
+      const SnackBar(content: Text('コピーしました'), duration: Duration(seconds: 2)),
     );
   }
 
@@ -114,10 +116,7 @@ class ReminderDetailWidget extends StatelessWidget {
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text(
-              '削除',
-              style: TextStyle(color: Colors.red),
-            ),
+            child: const Text('削除', style: TextStyle(color: Colors.red)),
           ),
         ],
       ),
@@ -134,9 +133,9 @@ class ReminderDetailWidget extends StatelessWidget {
         }
       } catch (e) {
         if (context.mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('削除に失敗しました: $e')),
-          );
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text('削除に失敗しました: $e')));
         }
       }
     }
@@ -162,7 +161,9 @@ class ReminderDetailWidget extends StatelessWidget {
                     reminder.isPast ? Icons.event_busy : Icons.event_available,
                     color: reminder.isPast
                         ? (isDark ? Colors.grey.shade500 : Colors.grey.shade600)
-                        : (isDark ? Colors.blue.shade300 : Colors.blue.shade700),
+                        : (isDark
+                              ? Colors.blue.shade300
+                              : Colors.blue.shade700),
                     size: 32,
                   ),
                   const SizedBox(width: 12),
@@ -204,7 +205,9 @@ class ReminderDetailWidget extends StatelessWidget {
                     color: reminder.isPast
                         ? Colors.grey
                         : (reminder.hasNotification
-                              ? (isDark ? Colors.blue.shade300 : Colors.blue.shade700)
+                              ? (isDark
+                                    ? Colors.blue.shade300
+                                    : Colors.blue.shade700)
                               : Colors.grey),
                   ),
                   const SizedBox(width: 8),
@@ -219,11 +222,15 @@ class ReminderDetailWidget extends StatelessWidget {
                             label: Text(
                               'イベント経過',
                               style: TextStyle(
-                                color: isDark ? Colors.grey.shade400 : Colors.grey.shade700,
+                                color: isDark
+                                    ? Colors.grey.shade400
+                                    : Colors.grey.shade700,
                               ),
                             ),
                             visualDensity: VisualDensity.compact,
-                            backgroundColor: isDark ? Colors.grey.shade800 : Colors.grey.shade200,
+                            backgroundColor: isDark
+                                ? Colors.grey.shade800
+                                : Colors.grey.shade200,
                             side: BorderSide.none,
                           )
                         // 通知設定（イベント経過前のみ）
@@ -233,9 +240,23 @@ class ReminderDetailWidget extends StatelessWidget {
                               label: Text('イベント時刻'),
                               visualDensity: VisualDensity.compact,
                             ),
-                          if (reminder.notifyBeforeMillis != null)
+                          if (reminder.notifyBeforeMillis != null &&
+                              reminder.notifyBeforeMillis! > 0)
                             Chip(
-                              label: Text(_formatNotifyBefore(reminder.notifyBeforeMillis!)),
+                              label: Text(
+                                _formatNotifyBefore(
+                                  reminder.notifyBeforeMillis!,
+                                ),
+                              ),
+                              visualDensity: VisualDensity.compact,
+                            ),
+                          if (reminder.notifyBeforeMillis2 != null)
+                            Chip(
+                              label: Text(
+                                _formatNotifyBefore(
+                                  reminder.notifyBeforeMillis2!,
+                                ),
+                              ),
                               visualDensity: VisualDensity.compact,
                             ),
                         ] else
@@ -243,11 +264,15 @@ class ReminderDetailWidget extends StatelessWidget {
                             label: Text(
                               '通知なし',
                               style: TextStyle(
-                                color: isDark ? Colors.grey.shade400 : Colors.grey.shade700,
+                                color: isDark
+                                    ? Colors.grey.shade400
+                                    : Colors.grey.shade700,
                               ),
                             ),
                             visualDensity: VisualDensity.compact,
-                            backgroundColor: isDark ? Colors.grey.shade800 : Colors.grey.shade200,
+                            backgroundColor: isDark
+                                ? Colors.grey.shade800
+                                : Colors.grey.shade200,
                             side: BorderSide.none,
                           ),
                       ],
@@ -274,7 +299,9 @@ class ReminderDetailWidget extends StatelessWidget {
                       reminder.eventTimeMillis,
                     );
                     final isFirst = index == 0;
-                    final tzInfo = _formatTimezoneForReminder(tzLocation.timeZone(reminder.eventTimeMillis));
+                    final tzInfo = _formatTimezoneForReminder(
+                      tzLocation.timeZone(reminder.eventTimeMillis),
+                    );
 
                     return Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -293,9 +320,13 @@ class ReminderDetailWidget extends StatelessWidget {
                                     nameJa,
                                     style: TextStyle(
                                       fontSize: 16,
-                                      fontWeight: isFirst ? FontWeight.bold : FontWeight.w500,
+                                      fontWeight: isFirst
+                                          ? FontWeight.bold
+                                          : FontWeight.w500,
                                       color: isFirst
-                                          ? (isDark ? Colors.blue.shade300 : Colors.blue.shade700)
+                                          ? (isDark
+                                                ? Colors.blue.shade300
+                                                : Colors.blue.shade700)
                                           : null,
                                     ),
                                   ),
@@ -315,12 +346,19 @@ class ReminderDetailWidget extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.end,
                               children: [
                                 Text(
-                                  DateFormat('yyyy/MM/dd (E)', 'ja').format(tzTime),
+                                  DateFormat(
+                                    'yyyy/MM/dd (E)',
+                                    'ja',
+                                  ).format(tzTime),
                                   style: TextStyle(
                                     fontSize: 14,
-                                    fontWeight: isFirst ? FontWeight.bold : FontWeight.w500,
+                                    fontWeight: isFirst
+                                        ? FontWeight.bold
+                                        : FontWeight.w500,
                                     color: isFirst
-                                        ? (isDark ? Colors.blue.shade300 : Colors.blue.shade700)
+                                        ? (isDark
+                                              ? Colors.blue.shade300
+                                              : Colors.blue.shade700)
                                         : null,
                                   ),
                                 ),
@@ -328,9 +366,13 @@ class ReminderDetailWidget extends StatelessWidget {
                                   DateFormat('HH:mm').format(tzTime),
                                   style: TextStyle(
                                     fontSize: 14,
-                                    fontWeight: isFirst ? FontWeight.bold : FontWeight.w500,
+                                    fontWeight: isFirst
+                                        ? FontWeight.bold
+                                        : FontWeight.w500,
                                     color: isFirst
-                                        ? (isDark ? Colors.blue.shade300 : Colors.blue.shade700)
+                                        ? (isDark
+                                              ? Colors.blue.shade300
+                                              : Colors.blue.shade700)
                                         : null,
                                   ),
                                 ),
