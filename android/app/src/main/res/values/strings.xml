@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">世界時計</string>
+    <string name="widget_description">お気に入りの都市の時刻を表示</string>
+    <string name="widget_name">世界時計ウィジェット</string>
+</resources>
