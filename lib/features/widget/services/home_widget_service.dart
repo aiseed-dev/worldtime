@@ -41,11 +41,7 @@ class HomeWidgetService {
         return;
       }
 
-      // 基準地点（最初のお気に入り）
-      final referenceLocation = favorites.first;
-      final referenceTimezone = tz.getLocation(referenceLocation.timezone);
       final now = DateTime.now();
-      final referenceNow = tz.TZDateTime.from(now, referenceTimezone);
 
       // 最大3都市分のデータを作成
       final cities = <Map<String, String>>[];
@@ -56,7 +52,6 @@ class HomeWidgetService {
         final cityData = _buildCityData(
           favorite: favorite,
           now: now,
-          referenceNow: referenceNow,
         );
         cities.add(cityData);
       }
@@ -81,7 +76,6 @@ class HomeWidgetService {
   Map<String, String> _buildCityData({
     required FavoriteData favorite,
     required DateTime now,
-    required tz.TZDateTime referenceNow,
   }) {
     final timezone = tz.getLocation(favorite.timezone);
     final localTime = tz.TZDateTime.from(now, timezone);
@@ -90,24 +84,12 @@ class HomeWidgetService {
     final timeFormat = DateFormat('HH:mm');
     final timeStr = timeFormat.format(localTime);
 
-    // 時差計算
-    final diffMinutes = localTime.timeZoneOffset.inMinutes -
-                        referenceNow.timeZoneOffset.inMinutes;
-    final diffHours = diffMinutes / 60;
-    String diffStr = '';
-    if (diffHours > 0) {
-      diffStr = '+${diffHours.toStringAsFixed(diffHours.truncateToDouble() == diffHours ? 0 : 1)}';
-    } else if (diffHours < 0) {
-      diffStr = diffHours.toStringAsFixed(diffHours.truncateToDouble() == diffHours ? 0 : 1);
-    }
-
     // 国旗絵文字を取得
     final flag = _countryCodeToEmoji(favorite.countryCode ?? '');
 
     return {
       'name': favorite.name,
       'time': timeStr,
-      'diff': diffStr,
       'flag': flag,
     };
   }

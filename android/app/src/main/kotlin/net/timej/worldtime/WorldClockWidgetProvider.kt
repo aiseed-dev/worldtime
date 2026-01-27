@@ -43,9 +43,9 @@ class WorldClockWidgetProvider : HomeWidgetProvider() {
 
     private fun updateCityViews(views: RemoteViews, cities: JSONArray) {
         val cityContainers = listOf(
-            Triple(R.id.city1_container, R.id.city1_flag, Triple(R.id.city1_name, R.id.city1_time, R.id.city1_diff)),
-            Triple(R.id.city2_container, R.id.city2_flag, Triple(R.id.city2_name, R.id.city2_time, R.id.city2_diff)),
-            Triple(R.id.city3_container, R.id.city3_flag, Triple(R.id.city3_name, R.id.city3_time, R.id.city3_diff))
+            Triple(R.id.city1_container, R.id.city1_flag, Pair(R.id.city1_name, R.id.city1_time)),
+            Triple(R.id.city2_container, R.id.city2_flag, Pair(R.id.city2_name, R.id.city2_time)),
+            Triple(R.id.city3_container, R.id.city3_flag, Pair(R.id.city3_name, R.id.city3_time))
         )
 
         // まず全て非表示
@@ -57,13 +57,12 @@ class WorldClockWidgetProvider : HomeWidgetProvider() {
         for (i in 0 until minOf(cities.length(), 3)) {
             val city = cities.getJSONObject(i)
             val (containerId, flagId, ids) = cityContainers[i]
-            val (nameId, timeId, diffId) = ids
+            val (nameId, timeId) = ids
 
             views.setViewVisibility(containerId, View.VISIBLE)
             views.setTextViewText(flagId, city.optString("flag", ""))
             views.setTextViewText(nameId, city.optString("name", ""))
             views.setTextViewText(timeId, city.optString("time", "--:--"))
-            views.setTextViewText(diffId, city.optString("diff", ""))
         }
     }
 

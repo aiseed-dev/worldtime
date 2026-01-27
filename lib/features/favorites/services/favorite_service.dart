@@ -85,6 +85,9 @@ class FavoriteService {
   // 変更フラグ
   bool _hasChanges = false;
 
+  // お気に入り変更時のコールバック
+  void Function()? onFavoritesChanged;
+
   /// 変更があったかチェック（リセットしない）
   bool hasChanges() {
     return _hasChanges;
@@ -105,6 +108,9 @@ class FavoriteService {
 
       // 順序を保存
       prefs.setStringList(_favoriteIdsKey, _favoriteIds);
+
+      // コールバックを呼び出し
+      onFavoritesChanged?.call();
     });
   }
 

@@ -67,12 +67,17 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
         setState(() {});
       }
     };
+    // お気に入り変更時にウィジェットを更新
+    FavoriteService.instance.onFavoritesChanged = () {
+      HomeWidgetService.instance.updateWidget();
+    };
   }
 
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _settingsService.onThemeChanged = null;
+    FavoriteService.instance.onFavoritesChanged = null;
     DeepLinkService.instance.dispose();
     super.dispose();
   }
