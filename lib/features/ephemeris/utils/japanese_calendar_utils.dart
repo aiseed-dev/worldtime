@@ -615,27 +615,53 @@ class JapaneseCalendarUtils {
   }
 
   /// 指定日の直前の朔（新月）を求める
+  /// 当日が朔の場合は当日の朔を返す
   static DateTime findPreviousNewMoon(DateTime date) {
-    var searchDate = date;
     final currentAngle = calculateLunarPhaseAngle(date);
 
     // 現在の位相から直前の朔を推定
-    final daysBack = currentAngle / 12.19;
-    searchDate = date.subtract(Duration(hours: (daysBack * 24).round()));
+    // 位相が非常に小さい場合（朔に近い）は、当日の朔を探す
+    double daysBack;
+    if (currentAngle < 10) {
+      // 朔に近い場合は少し戻る
+      daysBack = currentAngle / 12.19 + 0.5;
+    } else {
+      daysBack = currentAngle / 12.19;
+    }
 
-    return findNewMoon(searchDate);
+    final searchDate = date.subtract(Duration(hours: (daysBack * 24).round()));
+    final newMoon = findNewMoon(searchDate);
+
+    // 見つかった朔が指定日より後なら、もう一朔前を探す
+    if (newMoon.isAfter(date)) {
+      return findNewMoon(newMoon.subtract(const Duration(days: 25)));
+    }
+
+    return newMoon;
   }
 
   /// 指定日の直後の朔（新月）を求める
   static DateTime findNextNewMoon(DateTime date) {
-    var searchDate = date;
     final currentAngle = calculateLunarPhaseAngle(date);
 
     // 現在の位相から次の朔を推定
-    final daysForward = (360 - currentAngle) / 12.19;
-    searchDate = date.add(Duration(hours: (daysForward * 24).round()));
+    double daysForward;
+    if (currentAngle > 350) {
+      // 朔に近い場合は少し進める
+      daysForward = (360 - currentAngle) / 12.19 + 0.5;
+    } else {
+      daysForward = (360 - currentAngle) / 12.19;
+    }
 
-    return findNewMoon(searchDate);
+    final searchDate = date.add(Duration(hours: (daysForward * 24).round()));
+    final newMoon = findNewMoon(searchDate);
+
+    // 見つかった朔が指定日より前なら、もう一朔後を探す
+    if (newMoon.isBefore(date)) {
+      return findNewMoon(newMoon.add(const Duration(days: 35)));
+    }
+
+    return newMoon;
   }
 
   /// 指定した太陽黄経に達する日時を求める（二十四節気用）
@@ -664,15 +690,23 @@ class JapaneseCalendarUtils {
 
   /// 旧暦を高精度計算で求める
   static (int month, int day, bool isLeapMonth) calculateLunarDatePrecise(DateTime date) {
-    // JSTで計算
-    final jstDate = DateTime(date.year, date.month, date.day, 12);
+    // JSTの正午で計算（朔の判定は日本時間ベース）
+    final jstNoon = DateTime(date.year, date.month, date.day, 12);
 
     // 直前の朔を求める
-    final prevNewMoon = findPreviousNewMoon(jstDate);
+    final prevNewMoon = findPreviousNewMoon(jstNoon);
 
-    // 朔からの日数 = 旧暦の日
-    final daysDiff = jstDate.difference(prevNewMoon).inDays;
-    final lunarDay = daysDiff + 1;
+    // 朔の日のJST日付を取得（朔が何日に属するか）
+    final newMoonDay = DateTime(prevNewMoon.year, prevNewMoon.month, prevNewMoon.day);
+    final targetDay = DateTime(date.year, date.month, date.day);
+
+    // 朔の日から何日目か（朔の日=1日）
+    final daysDiff = targetDay.difference(newMoonDay).inDays;
+    var lunarDay = daysDiff + 1;
+
+    // 範囲チェック
+    if (lunarDay < 1) lunarDay = 1;
+    if (lunarDay > 30) lunarDay = 30;
 
     // 旧暦月の決定（中気による）
     // 冬至を含む月を11月とする規則に基づく
@@ -689,61 +723,80 @@ class JapaneseCalendarUtils {
     // この朔から次の朔までの期間に含まれる中気を調べる
     final nextNewMoon = findNextNewMoon(newMoonDate.add(const Duration(days: 1)));
 
-    // 中気（雨水、春分、穀雨...）の黄経: 330, 0, 30, 60, ...
-    // 各中気に対応する月: 1月=雨水(330°), 2月=春分(0°), 3月=穀雨(30°)...
-    // 実際には: 11月=冬至(270°), 12月=大寒(300°), 1月=雨水(330°), 2月=春分(0°)...
-    final zhongqiToMonth = {
-      270: 11, // 冬至
-      300: 12, // 大寒
-      330: 1,  // 雨水
-      0: 2,    // 春分
-      30: 3,   // 穀雨
-      60: 4,   // 小満
-      90: 5,   // 夏至
-      120: 6,  // 大暑
-      150: 7,  // 処暑
-      180: 8,  // 秋分
-      210: 9,  // 霜降
-      240: 10, // 小雪
-    };
+    // 朔と次の朔の太陽黄経を求める
+    final sunLongStart = calculateSolarLongitudeHighPrecision(newMoonDate);
+    final sunLongEnd = calculateSolarLongitudeHighPrecision(nextNewMoon);
 
-    // 朔の時点での太陽黄経
-    final sunLongAtNewMoon = calculateSolarLongitudeHighPrecision(newMoonDate);
+    // 中気と対応する月（黄経順）
+    // 中気は30度ごと: 春分(0°)=2月, 穀雨(30°)=3月, ...
+    final zhongqiList = [
+      (0.0, 2),    // 春分
+      (30.0, 3),   // 穀雨
+      (60.0, 4),   // 小満
+      (90.0, 5),   // 夏至
+      (120.0, 6),  // 大暑
+      (150.0, 7),  // 処暑
+      (180.0, 8),  // 秋分
+      (210.0, 9),  // 霜降
+      (240.0, 10), // 小雪
+      (270.0, 11), // 冬至
+      (300.0, 12), // 大寒
+      (330.0, 1),  // 雨水
+    ];
 
     // この朔から次の朔までに含まれる中気を探す
-    for (final entry in zhongqiToMonth.entries) {
-      final zhongqiLong = entry.key.toDouble();
-      final month = entry.value;
+    for (final (zhongqiLong, month) in zhongqiList) {
+      bool containsZhongqi;
 
-      // 中気の日を求める
-      final zhongqiDate = findSolarLongitudeDate(zhongqiLong, newMoonDate);
+      if (sunLongEnd >= sunLongStart) {
+        // 通常ケース（0度をまたがない）
+        containsZhongqi = zhongqiLong > sunLongStart && zhongqiLong <= sunLongEnd;
+      } else {
+        // 0度をまたぐケース（例: 350° → 20°）
+        containsZhongqi = zhongqiLong > sunLongStart || zhongqiLong <= sunLongEnd;
+      }
 
-      // この朔から次の朔の間に中気があるか
-      if (zhongqiDate.isAfter(newMoonDate) &&
-          zhongqiDate.isBefore(nextNewMoon)) {
+      if (containsZhongqi) {
         return month;
       }
     }
 
     // 中気がない場合は閏月（前月と同じ月番号）
-    // 直前の朔の月を返す
-    final prevNewMoon = findPreviousNewMoon(newMoonDate.subtract(const Duration(days: 1)));
-    return _determineLunarMonth(prevNewMoon);
+    // 太陽黄経から直前の中気を推定
+    var prevZhongqiLong = (sunLongStart / 30.0).floor() * 30.0;
+    for (final (zhongqiLong, month) in zhongqiList) {
+      if ((zhongqiLong - prevZhongqiLong).abs() < 1 ||
+          (zhongqiLong - prevZhongqiLong - 360).abs() < 1) {
+        return month;
+      }
+    }
+
+    // フォールバック
+    return ((sunLongStart / 30).floor() + 2) % 12 + 1;
   }
 
   /// 閏月判定（中気を含まない月が閏月）
   static bool _isLeapMonthPrecise(DateTime newMoonDate) {
     final nextNewMoon = findNextNewMoon(newMoonDate.add(const Duration(days: 1)));
 
+    // 朔と次の朔の太陽黄経を求める
+    final sunLongStart = calculateSolarLongitudeHighPrecision(newMoonDate);
+    final sunLongEnd = calculateSolarLongitudeHighPrecision(nextNewMoon);
+
     // 中気の黄経リスト
-    final zhongqiLongitudes = [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330];
+    final zhongqiLongitudes = [0.0, 30.0, 60.0, 90.0, 120.0, 150.0, 180.0, 210.0, 240.0, 270.0, 300.0, 330.0];
 
     // この朔から次の朔までに中気があるかチェック
     for (final zhongqiLong in zhongqiLongitudes) {
-      final zhongqiDate = findSolarLongitudeDate(zhongqiLong.toDouble(), newMoonDate);
+      bool containsZhongqi;
 
-      if (zhongqiDate.isAfter(newMoonDate) &&
-          zhongqiDate.isBefore(nextNewMoon)) {
+      if (sunLongEnd >= sunLongStart) {
+        containsZhongqi = zhongqiLong > sunLongStart && zhongqiLong <= sunLongEnd;
+      } else {
+        containsZhongqi = zhongqiLong > sunLongStart || zhongqiLong <= sunLongEnd;
+      }
+
+      if (containsZhongqi) {
         return false; // 中気があるので閏月ではない
       }
     }
