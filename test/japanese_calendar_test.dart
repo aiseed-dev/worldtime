@@ -1,18 +1,12 @@
 // test/japanese_calendar_test.dart
 import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:timezone/data/latest_all.dart' as tz;
 import 'package:worldtime/features/ephemeris/utils/japanese_calendar_utils.dart';
 
 void main() {
-  setUpAll(() {
-    tz.initializeTimeZones();
-  });
-
   group('JapaneseCalendarUtils 旧暦計算テスト', () {
     test('2026年1月27日は12月9日', () {
-      final date = DateTime.utc(2026, 1, 27, 3); // JST noon
-      final result = JapaneseCalendarUtils.calculateLunarDatePrecise(date);
+      final result = JapaneseCalendarUtils.calculateLunarDatePrecise(2026, 1, 27);
 
       expect(result.$1, 12, reason: '月が一致しない');
       expect(result.$2, 9, reason: '日が一致しない');
@@ -40,10 +34,8 @@ void main() {
         final expectedDay = int.parse(parts[3]);
         final expectedRokuyo = parts[4];
 
-        // JST noon としてテスト
-        final date = DateTime.utc(year, month, day, 3);
-        final result = JapaneseCalendarUtils.calculateLunarDatePrecise(date);
-        final rokuyo = JapaneseCalendarUtils.calculateRokuyo(date);
+        final result = JapaneseCalendarUtils.calculateLunarDatePrecise(year, month, day);
+        final rokuyo = JapaneseCalendarUtils.calculateRokuyo(year, month, day);
 
         if (result.$1 != expectedMonth || result.$2 != expectedDay) {
           errorCount++;
@@ -92,8 +84,7 @@ void main() {
         final expectedMonth = int.parse(parts[2]);
         final expectedDay = int.parse(parts[3]);
 
-        final date = DateTime.utc(year, month, day, 3);
-        final result = JapaneseCalendarUtils.calculateLunarDatePrecise(date);
+        final result = JapaneseCalendarUtils.calculateLunarDatePrecise(year, month, day);
 
         totalTests++;
 
@@ -125,8 +116,7 @@ void main() {
 
     test('六曜の計算検証', () {
       // 2026年1月27日は友引
-      final date = DateTime.utc(2026, 1, 27, 3);
-      final rokuyo = JapaneseCalendarUtils.calculateRokuyo(date);
+      final rokuyo = JapaneseCalendarUtils.calculateRokuyo(2026, 1, 27);
       expect(rokuyo.name, '友引');
     });
   });

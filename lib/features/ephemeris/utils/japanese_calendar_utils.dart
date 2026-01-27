@@ -437,21 +437,21 @@ class JapaneseCalendarUtils {
   // 旧暦関連（LunarCalendarUtilsへの委譲）
   // ============================================================
 
-  /// 旧暦を計算（互換性のため維持）
+  /// 旧暦を計算
   static (int month, int day, bool isLeapMonth) calculateLunarDatePrecise(
-      DateTime date) {
-    final lunar = LunarCalendarUtils.calculateLunarDate(date);
+      int year, int month, int day) {
+    final lunar = LunarCalendarUtils.calculateLunarDate(year, month, day);
     return (lunar.month, lunar.day, lunar.isLeapMonth);
   }
 
   /// 旧暦の日付文字列を取得
-  static String getLunarDateString(DateTime date) {
-    return LunarCalendarUtils.calculateLunarDate(date).displayString;
+  static String getLunarDateString(int year, int month, int day) {
+    return LunarCalendarUtils.calculateLunarDate(year, month, day).displayString;
   }
 
   /// 旧暦の詳細情報を取得
-  static LunarDateInfo getLunarDateInfo(DateTime date) {
-    final lunar = LunarCalendarUtils.calculateLunarDate(date);
+  static LunarDateInfo getLunarDateInfo(int year, int month, int day) {
+    final lunar = LunarCalendarUtils.calculateLunarDate(year, month, day);
     return LunarDateInfo(
       month: lunar.month,
       day: lunar.day,
@@ -465,8 +465,8 @@ class JapaneseCalendarUtils {
   // ============================================================
 
   /// 六曜を計算（旧暦の月日から算出）
-  static RokuyoData calculateRokuyo(DateTime date) {
-    final lunar = LunarCalendarUtils.calculateLunarDate(date);
+  static RokuyoData calculateRokuyo(int year, int month, int day) {
+    final lunar = LunarCalendarUtils.calculateLunarDate(year, month, day);
     final index = (lunar.month + lunar.day - 2) % 6;
     final rokuyo = _rokuyo[index];
 
@@ -480,10 +480,11 @@ class JapaneseCalendarUtils {
   }
 
   /// 日干支を計算
-  static EtoData calculateEto(DateTime date) {
+  static EtoData calculateEto(int year, int month, int day) {
     // 基準日: 1984年1月1日 = 甲子（きのえね）
     final baseDate = DateTime(1984, 1, 1);
-    final daysDiff = date.difference(baseDate).inDays;
+    final targetDate = DateTime(year, month, day);
+    final daysDiff = targetDate.difference(baseDate).inDays;
 
     var index = daysDiff % 60;
     if (index < 0) index += 60;
@@ -504,10 +505,11 @@ class JapaneseCalendarUtils {
   }
 
   /// 二十八宿を計算
-  static NijuhashiShukuData calculateNijuhashiShuku(DateTime date) {
+  static NijuhashiShukuData calculateNijuhashiShuku(int year, int month, int day) {
     // 基準日: 2026年1月1日 = 井宿（21番目）
     final baseDate = DateTime(2026, 1, 1);
-    final daysDiff = date.difference(baseDate).inDays;
+    final targetDate = DateTime(year, month, day);
+    final daysDiff = targetDate.difference(baseDate).inDays;
 
     var index = (daysDiff + 21) % 28;
     if (index < 0) index += 28;
@@ -523,8 +525,8 @@ class JapaneseCalendarUtils {
   }
 
   /// 二十七宿を計算
-  static NijushichiShukuData calculateNijushichiShuku(DateTime date) {
-    final lunar = LunarCalendarUtils.calculateLunarDate(date);
+  static NijushichiShukuData calculateNijushichiShuku(int year, int month, int day) {
+    final lunar = LunarCalendarUtils.calculateLunarDate(year, month, day);
     var index = (lunar.day - 1) % 27;
     if (index < 0) index += 27;
 
@@ -539,10 +541,11 @@ class JapaneseCalendarUtils {
   }
 
   /// 日家九星を計算
-  static KyuseiData calculateKyusei(DateTime date) {
+  static KyuseiData calculateKyusei(int year, int month, int day) {
     // 基準日: 2026年1月1日 = 三碧木星（index 2）
     final baseDate = DateTime(2026, 1, 1);
-    final daysDiff = date.difference(baseDate).inDays;
+    final targetDate = DateTime(year, month, day);
+    final daysDiff = targetDate.difference(baseDate).inDays;
 
     var index = (2 + daysDiff % 9 + 9) % 9;
 
@@ -556,11 +559,11 @@ class JapaneseCalendarUtils {
   }
 
   /// 十二直を計算
-  static JunichokuData calculateJunichoku(DateTime date) {
-    final eto = calculateEto(date);
+  static JunichokuData calculateJunichoku(int year, int month, int day) {
+    final eto = calculateEto(year, month, day);
     final shiIndex = _junishi.indexWhere((e) => e.$1 == eto.shi);
 
-    final solarTerm = getCurrentSolarTerm(date);
+    final solarTerm = getCurrentSolarTerm(year, month, day);
     var setsugetsuIndex = (solarTerm.index - 21 + 24) % 24;
     final monthIndex = setsugetsuIndex ~/ 2;
 
@@ -583,14 +586,15 @@ class JapaneseCalendarUtils {
   // ============================================================
 
   /// 太陽黄経を計算（度）
-  static double calculateSolarLongitude(DateTime date) {
+  static double calculateSolarLongitude(int year, int month, int day) {
+    final date = DateTime(year, month, day, 12); // 正午
     final jd = _toJulianDate(date);
     return _longitudeOfSun(_toJulianCentury(jd));
   }
 
   /// 現在の二十四節気を取得（直前の節気）
-  static SolarTermData getCurrentSolarTerm(DateTime date) {
-    final solarLong = calculateSolarLongitude(date);
+  static SolarTermData getCurrentSolarTerm(int year, int month, int day) {
+    final solarLong = calculateSolarLongitude(year, month, day);
     var index = (solarLong / 15).floor();
     if (index >= 24) index = 0;
 
@@ -606,10 +610,11 @@ class JapaneseCalendarUtils {
   }
 
   /// 指定日の二十四節気を取得（該当日なら返す、なければnull）
-  static SolarTermData? getSolarTermForDate(DateTime date) {
-    final solarLong = calculateSolarLongitude(date);
+  static SolarTermData? getSolarTermForDate(int year, int month, int day) {
+    final solarLong = calculateSolarLongitude(year, month, day);
+    final prevDate = DateTime(year, month, day).subtract(const Duration(days: 1));
     final prevSolarLong =
-        calculateSolarLongitude(date.subtract(const Duration(days: 1)));
+        calculateSolarLongitude(prevDate.year, prevDate.month, prevDate.day);
 
     for (var i = 0; i < 24; i++) {
       final targetLong = (i * 15.0) % 360;
@@ -637,17 +642,18 @@ class JapaneseCalendarUtils {
   }
 
   /// 次の二十四節気を取得
-  static (SolarTermData, DateTime) getNextSolarTerm(DateTime date) {
-    final solarLong = calculateSolarLongitude(date);
+  static (SolarTermData, DateTime) getNextSolarTerm(int year, int month, int day) {
+    final solarLong = calculateSolarLongitude(year, month, day);
 
     final currentIndex = (solarLong / 15).floor();
     final nextIndex = (currentIndex + 1) % 24;
     final nextLong = nextIndex * 15.0;
 
-    var searchDate = date;
+    var searchDate = DateTime(year, month, day);
     for (var i = 0; i < 20; i++) {
       searchDate = searchDate.add(const Duration(days: 1));
-      final searchLong = calculateSolarLongitude(searchDate);
+      final searchLong = calculateSolarLongitude(
+          searchDate.year, searchDate.month, searchDate.day);
 
       bool crossed;
       if (nextLong == 0) {
@@ -688,12 +694,13 @@ class JapaneseCalendarUtils {
 
   /// 今後の二十四節気リストを取得
   static List<(SolarTermData, DateTime)> getUpcomingSolarTerms(
-      DateTime from, int count) {
+      int year, int month, int day, int count) {
     final terms = <(SolarTermData, DateTime)>[];
-    var searchDate = from;
+    var searchDate = DateTime(year, month, day);
 
     for (var i = 0; i < count && i < 24; i++) {
-      final (term, termDate) = getNextSolarTerm(searchDate);
+      final (term, termDate) = getNextSolarTerm(
+          searchDate.year, searchDate.month, searchDate.day);
       terms.add((term, termDate));
       searchDate = termDate.add(const Duration(days: 1));
     }
@@ -702,8 +709,8 @@ class JapaneseCalendarUtils {
   }
 
   /// 現在の七十二候を取得
-  static SeasonData getCurrentSeason72(DateTime date) {
-    final solarLong = calculateSolarLongitude(date);
+  static SeasonData getCurrentSeason72(int year, int month, int day) {
+    final solarLong = calculateSolarLongitude(year, month, day);
 
     var index = (solarLong / 5).floor();
     if (index >= 72) index = 0;
@@ -723,10 +730,10 @@ class JapaneseCalendarUtils {
   // ============================================================
 
   /// 暦注を計算
-  static List<RekichuData> calculateRekichu(DateTime date) {
+  static List<RekichuData> calculateRekichu(int year, int month, int day) {
     final rekichu = <RekichuData>[];
 
-    if (_isFujojuNichi(date)) {
+    if (_isFujojuNichi(year, month, day)) {
       rekichu.add(const RekichuData(
         name: '不成就日',
         nameReading: 'ふじょうじゅにち',
@@ -735,7 +742,7 @@ class JapaneseCalendarUtils {
       ));
     }
 
-    if (_isJippogure(date)) {
+    if (_isJippogure(year, month, day)) {
       rekichu.add(const RekichuData(
         name: '十方暮',
         nameReading: 'じっぽうぐれ',
@@ -744,7 +751,7 @@ class JapaneseCalendarUtils {
       ));
     }
 
-    if (_isTenshaichi(date)) {
+    if (_isTenshaichi(year, month, day)) {
       rekichu.add(const RekichuData(
         name: '天赦日',
         nameReading: 'てんしゃにち',
@@ -753,7 +760,7 @@ class JapaneseCalendarUtils {
       ));
     }
 
-    if (_isIchiryuManbaibi(date)) {
+    if (_isIchiryuManbaibi(year, month, day)) {
       rekichu.add(const RekichuData(
         name: '一粒万倍日',
         nameReading: 'いちりゅうまんばいび',
@@ -762,7 +769,7 @@ class JapaneseCalendarUtils {
       ));
     }
 
-    final eto = calculateEto(date);
+    final eto = calculateEto(year, month, day);
     if (eto.shi == '寅') {
       rekichu.add(const RekichuData(
         name: '寅の日',
@@ -802,20 +809,20 @@ class JapaneseCalendarUtils {
     return rekichu;
   }
 
-  /// 今日の暦データをまとめて取得
-  static Map<String, dynamic> getCalendarDataForDate(DateTime date) {
+  /// 指定日の暦データをまとめて取得
+  static Map<String, dynamic> getCalendarDataForDate(int year, int month, int day) {
     return {
-      'rokuyo': calculateRokuyo(date),
-      'eto': calculateEto(date),
-      'junichoku': calculateJunichoku(date),
-      'nijuhashiShuku': calculateNijuhashiShuku(date),
-      'nijushichiShuku': calculateNijushichiShuku(date),
-      'kyusei': calculateKyusei(date),
-      'solarTerm': getSolarTermForDate(date),
-      'currentSolarTerm': getCurrentSolarTerm(date),
-      'season72': getCurrentSeason72(date),
-      'rekichu': calculateRekichu(date),
-      'lunarDate': getLunarDateString(date),
+      'rokuyo': calculateRokuyo(year, month, day),
+      'eto': calculateEto(year, month, day),
+      'junichoku': calculateJunichoku(year, month, day),
+      'nijuhashiShuku': calculateNijuhashiShuku(year, month, day),
+      'nijushichiShuku': calculateNijushichiShuku(year, month, day),
+      'kyusei': calculateKyusei(year, month, day),
+      'solarTerm': getSolarTermForDate(year, month, day),
+      'currentSolarTerm': getCurrentSolarTerm(year, month, day),
+      'season72': getCurrentSeason72(year, month, day),
+      'rekichu': calculateRekichu(year, month, day),
+      'lunarDate': getLunarDateString(year, month, day),
     };
   }
 
@@ -823,9 +830,8 @@ class JapaneseCalendarUtils {
   // 内部ヘルパー
   // ============================================================
 
-  static bool _isFujojuNichi(DateTime date) {
-    final day = date.day;
-    final solarTerm = getCurrentSolarTerm(date);
+  static bool _isFujojuNichi(int year, int month, int day) {
+    final solarTerm = getCurrentSolarTerm(year, month, day);
     var setsugetsuIndex = (solarTerm.index - 21 + 24) % 24;
     final monthIndex = setsugetsuIndex ~/ 2;
 
@@ -836,15 +842,15 @@ class JapaneseCalendarUtils {
     return pattern.contains(day);
   }
 
-  static bool _isJippogure(DateTime date) {
-    final eto = calculateEto(date);
+  static bool _isJippogure(int year, int month, int day) {
+    final eto = calculateEto(year, month, day);
     final index = eto.index;
     return (index >= 20 && index <= 29) || (index >= 50 && index <= 59);
   }
 
-  static bool _isTenshaichi(DateTime date) {
-    final solarTerm = getCurrentSolarTerm(date);
-    final eto = calculateEto(date);
+  static bool _isTenshaichi(int year, int month, int day) {
+    final solarTerm = getCurrentSolarTerm(year, month, day);
+    final eto = calculateEto(year, month, day);
     final seasonIndex = solarTerm.index;
 
     String? targetKanshi;
@@ -861,9 +867,9 @@ class JapaneseCalendarUtils {
     return eto.kanshi == targetKanshi;
   }
 
-  static bool _isIchiryuManbaibi(DateTime date) {
-    final solarTerm = getCurrentSolarTerm(date);
-    final eto = calculateEto(date);
+  static bool _isIchiryuManbaibi(int year, int month, int day) {
+    final solarTerm = getCurrentSolarTerm(year, month, day);
+    final eto = calculateEto(year, month, day);
 
     var setsugetsuIndex = (solarTerm.index - 21 + 24) % 24;
     final monthIndex = (setsugetsuIndex ~/ 2) + 1;

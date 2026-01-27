@@ -1,11 +1,10 @@
 // lib/features/ephemeris/utils/lunar_calendar_utils.dart
 import 'dart:math';
-import 'package:timezone/timezone.dart' as timezone;
 
 /// 旧暦計算ユーティリティ
 ///
-/// 旧暦の計算にはJST（日本標準時）が必要なため、
-/// timezoneパッケージを使用して正確な日付変換を行う。
+/// 旧暦（和暦）を計算する。
+/// 入力は年月日（グレゴリオ暦）で、タイムゾーンは関係しない。
 ///
 /// 原典: 高野英明氏の QREKI.AWK
 /// 参考: qreki_dart (https://github.com/Anishishi/qreki-dart)
@@ -15,9 +14,13 @@ class LunarCalendarUtils {
   /// タイムゾーンオフセット（日本時間: 9時間）
   static const double _jstOffset = 9.0 / 24.0;
 
-  /// 旧暦日付情報
-  static LunarDate calculateLunarDate(DateTime date) {
-    final result = _calculateLunarDatePrecise(date);
+  /// 旧暦日付情報を計算
+  ///
+  /// [year] 西暦年
+  /// [month] 月 (1-12)
+  /// [day] 日 (1-31)
+  static LunarDate calculateLunarDate(int year, int month, int day) {
+    final result = _calculateLunarDatePrecise(year, month, day);
     return LunarDate(
       month: result.$1,
       day: result.$2,
@@ -27,18 +30,10 @@ class LunarCalendarUtils {
 
   /// 旧暦を計算（内部実装）
   static (int month, int day, bool isLeapMonth) _calculateLunarDatePrecise(
-      DateTime date) {
-    // JSTタイムゾーンを取得
-    final jst = timezone.getLocation('Asia/Tokyo');
-
-    // 入力日をJSTに変換して、JST日付を取得
-    final utcDate = date.toUtc();
-    final jstDate = timezone.TZDateTime.from(utcDate, jst);
-
-    // JST正午のUTC時刻を計算
+      int year, int month, int day) {
+    // 指定日の正午（JST）のユリウス日を計算
     // JST正午 = UTC 03:00
-    final jstNoonUtc =
-        DateTime.utc(jstDate.year, jstDate.month, jstDate.day, 3);
+    final jstNoonUtc = DateTime.utc(year, month, day, 3);
     final tm = _toJulianDate(jstNoonUtc);
     const tzOffset = _jstOffset;
 
