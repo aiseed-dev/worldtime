@@ -585,13 +585,14 @@ class JapaneseCalendarUtils {
   /// 六曜を計算
   static RokuyoData calculateRokuyo(DateTime date) {
     // 旧暦の月と日から計算
-    // 簡易計算: (旧暦月 + 旧暦日) % 6
-    // ここでは近似的な計算を使用
+    // 旧暦n月1日は (n-1) % 6 の六曜で始まる
+    // 1月1日=先勝, 2月1日=友引, 3月1日=先負, 4月1日=仏滅, 5月1日=大安, 6月1日=赤口
     final lunarDate = _approximateLunarDate(date);
     final lunarMonth = lunarDate.$1;
     final lunarDay = lunarDate.$2;
 
-    final index = (lunarMonth + lunarDay - 1) % 6;
+    // (旧暦月 - 1 + 旧暦日 - 1) % 6 = (旧暦月 + 旧暦日 - 2) % 6
+    final index = (lunarMonth + lunarDay - 2) % 6;
     final rokuyo = _rokuyo[index];
 
     return RokuyoData(
@@ -605,24 +606,25 @@ class JapaneseCalendarUtils {
 
   /// 旧暦の近似計算（月と日を返す）
   static (int, int) _approximateLunarDate(DateTime date) {
-    // 基準日: 2000年1月6日 = 旧暦1999年12月1日（新月）
-    const baseYear = 2000;
-    const baseMonth = 1;
-    const baseDay = 6;
-    final baseDate = DateTime(baseYear, baseMonth, baseDay);
+    // 基準日: 2025年12月20日 = 旧暦2025年11月1日（新月）
+    // これは2026年1月1日が旧暦11月13日になるように調整
+    final baseDate = DateTime(2025, 12, 20);
+    const baseLunarMonth = 11;
 
     // 朔望月
     const synodicMonth = 29.530588853;
 
     // 基準日からの日数
-    final daysDiff = date.difference(baseDate).inDays;
+    final daysDiff = date.difference(baseDate).inDays.toDouble();
 
-    // 旧暦の月を計算
-    final monthsSinceBase = daysDiff / synodicMonth;
-    var lunarMonth = ((monthsSinceBase % 12) + 12).floor() % 12 + 1;
+    // 基準日からの月数
+    final monthsSinceBase = (daysDiff / synodicMonth).floor();
+
+    // 旧暦の月を計算（11月から開始）
+    var lunarMonth = ((baseLunarMonth - 1 + monthsSinceBase) % 12) + 1;
 
     // 旧暦の日を計算
-    final daysInCurrentMonth = daysDiff % synodicMonth;
+    final daysInCurrentMonth = daysDiff - (monthsSinceBase * synodicMonth);
     var lunarDay = daysInCurrentMonth.floor() + 1;
     if (lunarDay > 30) lunarDay = 30;
     if (lunarDay < 1) lunarDay = 1;
@@ -672,8 +674,7 @@ class JapaneseCalendarUtils {
 
   /// 十二直を計算
   static JunichokuData calculateJunichoku(DateTime date) {
-    // 節切りで計算（節入り日からの日数と、その月の建の位置から計算）
-    // 簡易計算: 節入り日の十二支と当日の十二支の差から求める
+    // 節切りで計算（節月の十二支が「建」）
 
     // 当日の干支
     final eto = calculateEto(date);
@@ -681,13 +682,14 @@ class JapaneseCalendarUtils {
 
     // 節月（立春から始まる月）を取得
     final solarTerm = getCurrentSolarTerm(date);
-    // 節月のインデックス（立春=0, 啓蟄=1, ...）
+    // 節月のインデックス（立春=0, 啓蟄=2, ..., 小寒=22, 大雪=20）
     // _solarTermsでは立春が21番目
     var setsugetsuIndex = (solarTerm.index - 21 + 24) % 24;
-    final monthIndex = setsugetsuIndex ~/ 2; // 0-11
+    final monthIndex = setsugetsuIndex ~/ 2; // 0-11 (寅月=0, 卯月=1, ..., 子月=10, 丑月=11)
 
     // その月の「建」の十二支
-    final kenShiIndex = monthIndex; // 寅月=0が建、卯月=1が建、...
+    // 寅月(0)→寅(2), 卯月(1)→卯(3), ..., 子月(10)→子(0), 丑月(11)→丑(1)
+    final kenShiIndex = (monthIndex + 2) % 12;
 
     // 十二直のインデックス = (当日の十二支 - 建の十二支 + 12) % 12
     var junichokuIndex = (shiIndex - kenShiIndex + 12) % 12;
@@ -705,12 +707,12 @@ class JapaneseCalendarUtils {
 
   /// 二十八宿を計算
   static NijuhashiShukuData calculateNijuhashiShuku(DateTime date) {
-    // 基準日: 2000年1月1日 = 牛宿（8番目）
-    final baseDate = DateTime(2000, 1, 1);
+    // 基準日: 2026年1月1日 = 井宿（21番目）
+    final baseDate = DateTime(2026, 1, 1);
     final daysDiff = date.difference(baseDate).inDays;
 
     // 28で割った余り
-    var index = (daysDiff + 8) % 28;
+    var index = (daysDiff + 21) % 28;
     if (index < 0) index += 28;
 
     final shuku = _nijuhashiShuku[index];
@@ -745,16 +747,14 @@ class JapaneseCalendarUtils {
 
   /// 日家九星を計算
   static KyuseiData calculateKyusei(DateTime date) {
-    // 冬至を基準に計算
-    // 簡易計算: 基準日からの日数で計算
-    // 基準日: 2000年1月1日 = 五黄土星
-    final baseDate = DateTime(2000, 1, 1);
+    // 基準日: 2026年1月1日 = 三碧木星（index 2）
+    final baseDate = DateTime(2026, 1, 1);
     final daysDiff = date.difference(baseDate).inDays;
 
-    // 陽遁・陰遁の切り替えを考慮
-    // 夏至後は陰遁（9から1へ）、冬至後は陽遁（1から9へ）
-    // 簡易計算として、9日周期で計算
-    var index = (4 - daysDiff % 9 + 9) % 9; // 5黄土星(index=4)を基準
+    // 陽遁（1→9へ増加）・陰遁（9→1へ減少）の切り替え
+    // 夏至付近で陰遁に切り替わり、冬至付近で陽遁に切り替わる
+    // 簡易計算: 基準日の九星から日数を加算（9日周期）
+    var index = (2 + daysDiff % 9 + 9) % 9;
 
     final kyusei = _kyusei[index];
 
@@ -875,32 +875,29 @@ class JapaneseCalendarUtils {
 
   /// 不成就日かどうか
   static bool _isFujojuNichi(DateTime date) {
-    // 不成就日は月ごとに決まった日
-    // 1月・7月: 3,11,19,27日
-    // 2月・8月: 2,10,18,26日
-    // 3月・9月: 1,9,17,25日
-    // 4月・10月: 4,12,20,28日
-    // 5月・11月: 5,13,21,29日
-    // 6月・12月: 6,14,22,30日
-    final month = date.month;
+    // 不成就日は節月ごとに決まったパターン（8日周期）
+    // 子月(大雪〜): 1,9,17,25  丑月(小寒〜): 2,10,18,26
+    // 寅月(立春〜): 3,11,19,27 卯月(啓蟄〜): 4,12,20,28
+    // 辰月(清明〜): 5,13,21,29 巳月(立夏〜): 6,14,22,30
+    // 午月(芒種〜): 1,9,17,25  未月(小暑〜): 2,10,18,26
+    // 申月(立秋〜): 3,11,19,27 酉月(白露〜): 4,12,20,28
+    // 戌月(寒露〜): 5,13,21,29 亥月(立冬〜): 6,14,22,30
+
     final day = date.day;
 
-    final patterns = {
-      1: [3, 11, 19, 27],
-      2: [2, 10, 18, 26],
-      3: [1, 9, 17, 25],
-      4: [4, 12, 20, 28],
-      5: [5, 13, 21, 29],
-      6: [6, 14, 22, 30],
-      7: [3, 11, 19, 27],
-      8: [2, 10, 18, 26],
-      9: [1, 9, 17, 25],
-      10: [4, 12, 20, 28],
-      11: [5, 13, 21, 29],
-      12: [6, 14, 22, 30],
-    };
+    // 節月を取得
+    final solarTerm = getCurrentSolarTerm(date);
+    var setsugetsuIndex = (solarTerm.index - 21 + 24) % 24;
+    final monthIndex = setsugetsuIndex ~/ 2; // 0-11
 
-    return patterns[month]?.contains(day) ?? false;
+    // 節月による開始日（0:寅月=3, 1:卯月=4, ..., 10:子月=1, 11:丑月=2）
+    final startDays = [3, 4, 5, 6, 1, 2, 3, 4, 5, 6, 1, 2];
+    final startDay = startDays[monthIndex];
+
+    // 8日周期のパターン
+    final pattern = [startDay, startDay + 8, startDay + 16, startDay + 24];
+
+    return pattern.contains(day);
   }
 
   /// 十方暮かどうか
@@ -980,26 +977,32 @@ class JapaneseCalendarUtils {
 
   /// 滅門日かどうか
   static bool _isMetsumonnichi(DateTime date) {
-    // 各月の特定の日
-    final month = date.month;
+    // 滅門日は節月ごとの特定の日
+    // 12日周期で発生
     final day = date.day;
 
+    // 節月を取得
+    final solarTerm = getCurrentSolarTerm(date);
+    var setsugetsuIndex = (solarTerm.index - 21 + 24) % 24;
+    final monthIndex = setsugetsuIndex ~/ 2; // 0-11
+
+    // 節月による滅門日（12日周期）
     final patterns = {
-      1: [13],
-      2: [11],
-      3: [9],
-      4: [7],
-      5: [5],
-      6: [3],
-      7: [1, 29],
-      8: [27],
-      9: [25],
-      10: [23],
-      11: [21],
-      12: [19],
+      0: [12, 24],  // 寅月
+      1: [11, 23],  // 卯月
+      2: [10, 22],  // 辰月
+      3: [9, 21],   // 巳月
+      4: [8, 20],   // 午月
+      5: [7, 19],   // 未月
+      6: [6, 18, 30], // 申月
+      7: [5, 17, 29], // 酉月
+      8: [4, 16, 28], // 戌月
+      9: [3, 15, 27], // 亥月
+      10: [12, 24], // 子月
+      11: [12, 24], // 丑月
     };
 
-    return patterns[month]?.contains(day) ?? false;
+    return patterns[monthIndex]?.contains(day) ?? false;
   }
 
   /// 今日の暦データをまとめて取得
