@@ -413,7 +413,12 @@ class JapaneseCalendarUtils {
 
   // ============================================================
   // 水路部式高精度略算式（VSOP87/ELP2000-82B ベース）
-  // 出典: https://nue2004.info/column/misc001/calculation.htm
+  //
+  // 原典: おまつさん「太陽と月の視黄経の略算式」
+  //       https://omatsuja2.blogspot.com/2021/02/calcLongitude.html
+  //
+  // 参考: 鵺帝国「旧暦の計算法」
+  //       https://nue2004.info/column/misc001/calculation.htm
   // ============================================================
 
   /// ユリウス年数 JY(t) を計算
