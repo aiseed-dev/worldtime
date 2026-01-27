@@ -1,5 +1,6 @@
 // lib/features/ephemeris/utils/japanese_calendar_utils.dart
 import 'dart:math';
+import 'package:timezone/timezone.dart' as tz;
 import 'lunar_calendar_utils.dart';
 
 /// 二十四節気データ
@@ -445,13 +446,18 @@ class JapaneseCalendarUtils {
   }
 
   /// 旧暦の日付文字列を取得
-  static String getLunarDateString(int year, int month, int day) {
-    return LunarCalendarUtils.calculateLunarDate(year, month, day).displayString;
+  static String getLunarDateString(int year, int month, int day,
+      {tz.Location? location}) {
+    return LunarCalendarUtils.calculateLunarDate(year, month, day,
+            location: location)
+        .displayString;
   }
 
   /// 旧暦の詳細情報を取得
-  static LunarDateInfo getLunarDateInfo(int year, int month, int day) {
-    final lunar = LunarCalendarUtils.calculateLunarDate(year, month, day);
+  static LunarDateInfo getLunarDateInfo(int year, int month, int day,
+      {tz.Location? location}) {
+    final lunar = LunarCalendarUtils.calculateLunarDate(year, month, day,
+        location: location);
     return LunarDateInfo(
       month: lunar.month,
       day: lunar.day,
@@ -465,8 +471,10 @@ class JapaneseCalendarUtils {
   // ============================================================
 
   /// 六曜を計算（旧暦の月日から算出）
-  static RokuyoData calculateRokuyo(int year, int month, int day) {
-    final lunar = LunarCalendarUtils.calculateLunarDate(year, month, day);
+  static RokuyoData calculateRokuyo(int year, int month, int day,
+      {tz.Location? location}) {
+    final lunar = LunarCalendarUtils.calculateLunarDate(year, month, day,
+        location: location);
     final index = (lunar.month + lunar.day - 2) % 6;
     final rokuyo = _rokuyo[index];
 

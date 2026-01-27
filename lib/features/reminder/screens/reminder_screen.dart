@@ -8,6 +8,7 @@ import 'package:worldtime/features/reminder/models/reminder.dart';
 import 'package:worldtime/features/reminder/services/reminder_service.dart';
 import 'package:worldtime/features/reminder/widgets/reminder_form_widget.dart';
 import 'package:worldtime/features/reminder/widgets/reminder_detail_widget.dart';
+import 'package:worldtime/features/favorites/services/favorite_service.dart';
 import 'package:worldtime/core/utils/text_scale_utils.dart';
 import 'package:worldtime/features/settings/screens/about_screen.dart';
 import 'package:worldtime/features/ephemeris/utils/japanese_calendar_utils.dart';
@@ -22,6 +23,7 @@ class ReminderScreen extends StatefulWidget {
 class _ReminderScreenState extends State<ReminderScreen>
     with SingleTickerProviderStateMixin {
   final ReminderService _reminderService = ReminderService.instance;
+  final FavoriteService _favoriteService = FavoriteService.instance;
   bool _isInitialized = false;
   bool _hasError = false;
   Timer? _updateTimer;
@@ -374,12 +376,20 @@ class _ReminderScreenState extends State<ReminderScreen>
     final date = _selectedDate;
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
+    // お気に入り0番目のタイムゾーンを取得
+    final favorites = _favoriteService.favorites;
+    final location = favorites.isNotEmpty
+        ? tz.getLocation(favorites[0].timezone)
+        : null;
+
     // 暦データを取得
     final year = date.year;
     final month = date.month;
     final day = date.day;
-    final lunarDateInfo = JapaneseCalendarUtils.getLunarDateInfo(year, month, day);
-    final rokuyo = JapaneseCalendarUtils.calculateRokuyo(year, month, day);
+    final lunarDateInfo =
+        JapaneseCalendarUtils.getLunarDateInfo(year, month, day, location: location);
+    final rokuyo =
+        JapaneseCalendarUtils.calculateRokuyo(year, month, day, location: location);
     final eto = JapaneseCalendarUtils.calculateEto(year, month, day);
     final junichoku = JapaneseCalendarUtils.calculateJunichoku(year, month, day);
     final nijuhashiShuku = JapaneseCalendarUtils.calculateNijuhashiShuku(year, month, day);
