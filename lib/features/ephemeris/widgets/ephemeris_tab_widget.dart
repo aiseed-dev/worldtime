@@ -108,8 +108,8 @@ class _EphemerisTabWidgetState extends State<EphemerisTabWidget> {
   }
 
   Widget _buildDailyView() {
-    final lat = widget.location.lat ?? 0.0;
-    final lon = widget.location.lon ?? 0.0;
+    final lat = widget.location.latitude;
+    final lon = widget.location.longitude;
     final tzLocation = tz.getLocation(widget.location.timezone);
     final localDate = tz.TZDateTime.from(_selectedDate, tzLocation);
 
@@ -299,8 +299,8 @@ class _EphemerisTabWidgetState extends State<EphemerisTabWidget> {
   }
 
   Widget _buildMonthlyView() {
-    final lat = widget.location.lat ?? 0.0;
-    final lon = widget.location.lon ?? 0.0;
+    final lat = widget.location.latitude;
+    final lon = widget.location.longitude;
     final tzLocation = tz.getLocation(widget.location.timezone);
     final year = _selectedDate.year;
     final month = _selectedDate.month;
