@@ -81,7 +81,7 @@ class LunarCalendarUtils {
     final hasLeapMonth = jdToLocalDay(saku[4]) <= jdToLocalDay(chuki[3]);
 
     // 月名を設定
-    // 注: 朔（新月）の日は前月の最終日。翌日が新月の1日。
+    // 注: 新月を含む日を毎月１日とする
     final monthData = <List<dynamic>>[];
     if (hasLeapMonth) {
       var leapFound = false;
@@ -89,10 +89,9 @@ class LunarCalendarUtils {
 
       for (var i = 0; i < 5; i++) {
         final sakuLocalDay = jdToLocalDay(saku[i]);
-        final monthStartDay = sakuLocalDay + 1; // 朔の翌日が月初
 
         if (i == 0) {
-          monthData.add([monthNum, 0, monthStartDay]);
+          monthData.add([monthNum, 0, sakuLocalDay]);
           monthNum = (monthNum % 12) + 1;
           continue;
         }
@@ -108,17 +107,17 @@ class LunarCalendarUtils {
         }
 
         if (!leapFound && chukiIdx == null) {
-          monthData.add([monthNum, 1, monthStartDay]);
+          monthData.add([monthNum, 1, sakuLocalDay]);
           leapFound = true;
         } else {
-          monthData.add([monthNum, 0, monthStartDay]);
+          monthData.add([monthNum, 0, sakuLocalDay]);
           monthNum = (monthNum % 12) + 1;
         }
       }
     } else {
       var monthNum = 11;
       for (var i = 0; i < 5; i++) {
-        monthData.add([monthNum, 0, jdToLocalDay(saku[i]) + 1]); // 朔の翌日が月初
+        monthData.add([monthNum, 0, jdToLocalDay(saku[i])]);
         monthNum = (monthNum % 12) + 1;
       }
     }
