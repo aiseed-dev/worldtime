@@ -1,5 +1,6 @@
 // lib/features/ephemeris/utils/japanese_calendar_utils.dart
 import 'dart:math';
+import 'package:timezone/timezone.dart' as timezone;
 
 /// 二十四節気データ
 class SolarTermData {
@@ -861,37 +862,46 @@ class JapaneseCalendarUtils {
   }
 
   /// 旧暦を計算（qreki_dart アルゴリズム）
+  /// 入力は任意のタイムゾーンのDateTime（UTCに変換して計算）
   static (int month, int day, bool isLeapMonth) calculateLunarDatePrecise(DateTime date) {
-    // JST正午のユリウス日を使用
-    final jstNoon = DateTime(date.year, date.month, date.day, 12);
-    final tm = _toJulianDate(jstNoon);
-    const tz = _jstOffset;
+    // JSTタイムゾーンを取得
+    final jst = timezone.getLocation('Asia/Tokyo');
+
+    // 入力日をJSTに変換して、JST日付を取得
+    final utcDate = date.toUtc();
+    final jstDate = timezone.TZDateTime.from(utcDate, jst);
+
+    // JST正午のUTC時刻を計算
+    // JST正午 = UTC 03:00
+    final jstNoonUtc = DateTime.utc(jstDate.year, jstDate.month, jstDate.day, 3);
+    final tm = _toJulianDate(jstNoonUtc);
+    const tzOffset = _jstOffset;
 
     // 直前の冬至を求める（旧暦の基準点）
     // 冬至は太陽黄経270°
-    final nibun = _findWinterSolstice(tm, tz);
+    final nibun = _findWinterSolstice(tm, tzOffset);
 
     // 中気を4つ求める
     final chuki = <double>[0, 0, 0, 0];
-    chuki[0] = _chukiFromJD(nibun, tz);
+    chuki[0] = _chukiFromJD(nibun, tzOffset);
     for (var i = 1; i < 4; i++) {
-      chuki[i] = _chukiFromJD(chuki[i - 1] + 32, tz);
+      chuki[i] = _chukiFromJD(chuki[i - 1] + 32, tzOffset);
     }
 
     // 朔を5つ求める
     final saku = <double>[0, 0, 0, 0, 0];
-    saku[0] = _sakuFromJD(nibun, tz);
+    saku[0] = _sakuFromJD(nibun, tzOffset);
 
     // 最初の朔が冬至より後なら、もう1つ前の朔を探す
     if (saku[0] > nibun) {
-      saku[0] = _sakuFromJD(saku[0] - 30, tz);
+      saku[0] = _sakuFromJD(saku[0] - 30, tzOffset);
     }
 
     for (var i = 1; i < 5; i++) {
-      saku[i] = _sakuFromJD(saku[i - 1] + 30, tz);
+      saku[i] = _sakuFromJD(saku[i - 1] + 30, tzOffset);
       // 間隔が26日以内なら再計算
       if ((saku[i] - saku[i - 1]).abs() <= 26) {
-        saku[i] = _sakuFromJD(saku[i - 1] + 35, tz);
+        saku[i] = _sakuFromJD(saku[i - 1] + 35, tzOffset);
       }
     }
 
