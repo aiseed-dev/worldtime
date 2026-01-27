@@ -2,8 +2,6 @@
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:home_widget/home_widget.dart';
-import 'package:timezone/timezone.dart' as tz;
-import 'package:intl/intl.dart';
 import 'package:worldtime/features/favorites/services/favorite_service.dart';
 import 'package:worldtime/features/favorites/models/favorite_data.dart';
 
@@ -30,7 +28,7 @@ class HomeWidgetService {
     await updateWidget();
   }
 
-  /// ウィジェットを更新
+  /// ウィジェットを更新（タイムゾーン情報を保存）
   Future<void> updateWidget() async {
     try {
       final favoriteService = FavoriteService.instance;
@@ -41,18 +39,13 @@ class HomeWidgetService {
         return;
       }
 
-      final now = DateTime.now();
-
-      // 最大3都市分のデータを作成
+      // 最大3都市分のタイムゾーン情報を作成
       final cities = <Map<String, String>>[];
       final displayCount = favorites.length.clamp(0, 3);
 
       for (var i = 0; i < displayCount; i++) {
         final favorite = favorites[i];
-        final cityData = _buildCityData(
-          favorite: favorite,
-          now: now,
-        );
+        final cityData = _buildCityData(favorite: favorite);
         cities.add(cityData);
       }
 
@@ -72,24 +65,16 @@ class HomeWidgetService {
     }
   }
 
-  /// 都市データを構築
+  /// 都市データを構築（タイムゾーン情報のみ）
   Map<String, String> _buildCityData({
     required FavoriteData favorite,
-    required DateTime now,
   }) {
-    final timezone = tz.getLocation(favorite.timezone);
-    final localTime = tz.TZDateTime.from(now, timezone);
-
-    // 時刻フォーマット
-    final timeFormat = DateFormat('HH:mm');
-    final timeStr = timeFormat.format(localTime);
-
     // 国旗絵文字を取得
     final flag = _countryCodeToEmoji(favorite.countryCode ?? '');
 
     return {
       'name': favorite.name,
-      'time': timeStr,
+      'timezone': favorite.timezone,
       'flag': flag,
     };
   }
