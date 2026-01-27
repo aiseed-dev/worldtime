@@ -4,25 +4,32 @@ import 'package:timezone/timezone.dart' as tz;
 
 /// 旧暦計算ユーティリティ
 ///
-/// 旧暦（和暦）を計算する。
-/// 入力は年月日（グレゴリオ暦）で、タイムゾーンは関係しない。
-/// 天文計算は日本標準時（JST）を基準に行う。
+/// 旧暦（太陰太陽暦）を計算する。
+/// 入力は年月日（グレゴリオ暦）とタイムゾーン。
+/// タイムゾーンによって旧暦の日付が異なる場合がある。
 ///
 /// 原典: 高野英明氏の QREKI.AWK
 /// 参考: qreki_dart (https://github.com/Anishishi/qreki-dart)
 class LunarCalendarUtils {
   static const double _deg2rad = pi / 180.0;
 
-  /// JST タイムゾーン
-  static final _jst = tz.getLocation('Asia/Tokyo');
+  /// デフォルトタイムゾーン（日本）
+  static final _defaultLocation = tz.getLocation('Asia/Tokyo');
 
   /// 旧暦日付情報を計算
   ///
   /// [year] 西暦年
   /// [month] 月 (1-12)
   /// [day] 日 (1-31)
-  static LunarDate calculateLunarDate(int year, int month, int day) {
-    final result = _calculateLunarDatePrecise(year, month, day);
+  /// [location] タイムゾーン（省略時は日本標準時）
+  static LunarDate calculateLunarDate(
+    int year,
+    int month,
+    int day, {
+    tz.Location? location,
+  }) {
+    final loc = location ?? _defaultLocation;
+    final result = _calculateLunarDatePrecise(year, month, day, loc);
     return LunarDate(
       month: result.$1,
       day: result.$2,
@@ -32,10 +39,16 @@ class LunarCalendarUtils {
 
   /// 旧暦を計算（内部実装）
   static (int month, int day, bool isLeapMonth) _calculateLunarDatePrecise(
-      int year, int month, int day) {
-    // 指定日の正午（JST）のユリウス日を計算
-    final jstNoon = tz.TZDateTime(_jst, year, month, day, 12);
-    final tm = _toJulianDate(jstNoon);
+      int year, int month, int day, tz.Location location) {
+    // 指定日の正午（現地時間）のユリウス日を計算
+    final localNoon = tz.TZDateTime(location, year, month, day, 12);
+    final tm = _toJulianDate(localNoon);
+
+    // タイムゾーンオフセット（日単位）
+    final tzOffset = localNoon.timeZoneOffset.inHours / 24.0;
+
+    // JDをローカル日付の通日に変換する関数
+    int jdToLocalDay(double jd) => _jdToLocalDay(jd, tzOffset);
 
     // 直前の冬至を求める（旧暦の基準点）
     final nibun = _findWinterSolstice(tm);
@@ -64,8 +77,8 @@ class LunarCalendarUtils {
       }
     }
 
-    // 閏月判定（JST日付で比較）
-    final hasLeapMonth = _jdToJstDay(saku[4]) <= _jdToJstDay(chuki[3]);
+    // 閏月判定（ローカル日付で比較）
+    final hasLeapMonth = jdToLocalDay(saku[4]) <= jdToLocalDay(chuki[3]);
 
     // 月名を設定
     final monthData = <List<dynamic>>[];
@@ -74,18 +87,18 @@ class LunarCalendarUtils {
       var monthNum = 11;
 
       for (var i = 0; i < 5; i++) {
-        final sakuJstDay = _jdToJstDay(saku[i]);
+        final sakuLocalDay = jdToLocalDay(saku[i]);
 
         if (i == 0) {
-          monthData.add([monthNum, 0, sakuJstDay]);
+          monthData.add([monthNum, 0, sakuLocalDay]);
           monthNum = (monthNum % 12) + 1;
           continue;
         }
 
         int? chukiIdx;
         for (var j = 0; j < 4; j++) {
-          if (_jdToJstDay(chuki[j]) > sakuJstDay) {
-            if (i < 4 && _jdToJstDay(chuki[j]) < _jdToJstDay(saku[i + 1])) {
+          if (jdToLocalDay(chuki[j]) > sakuLocalDay) {
+            if (i < 4 && jdToLocalDay(chuki[j]) < jdToLocalDay(saku[i + 1])) {
               chukiIdx = j;
             }
             break;
@@ -93,23 +106,23 @@ class LunarCalendarUtils {
         }
 
         if (!leapFound && chukiIdx == null) {
-          monthData.add([monthNum, 1, sakuJstDay]);
+          monthData.add([monthNum, 1, sakuLocalDay]);
           leapFound = true;
         } else {
-          monthData.add([monthNum, 0, sakuJstDay]);
+          monthData.add([monthNum, 0, sakuLocalDay]);
           monthNum = (monthNum % 12) + 1;
         }
       }
     } else {
       var monthNum = 11;
       for (var i = 0; i < 5; i++) {
-        monthData.add([monthNum, 0, _jdToJstDay(saku[i])]);
+        monthData.add([monthNum, 0, jdToLocalDay(saku[i])]);
         monthNum = (monthNum % 12) + 1;
       }
     }
 
     // 対象日がどの月に属するか
-    final targetDay = _jdToJstDay(tm);
+    final targetDay = jdToLocalDay(tm);
     var lunarMonth = 1;
     var lunarDay = 1;
     var isLeapMonth = false;
@@ -129,12 +142,12 @@ class LunarCalendarUtils {
     return (lunarMonth, lunarDay, isLeapMonth);
   }
 
-  /// ユリウス日（UT）をJST日付の通日に変換
-  /// JST = UT + 9時間、JDは正午で日が変わる
-  static int _jdToJstDay(double jd) {
-    // JST midnight = UT 15:00 前日 = JD - 0.375 + 0.5 = JD + 0.125
-    // なので JST day = (jd + 0.375 - 0.5).floor() = (jd - 0.125).floor()
-    return (jd - 0.125).floor();
+  /// ユリウス日（UT）をローカル日付の通日に変換
+  /// [tzOffset] タイムゾーンオフセット（日単位、例: JST=9/24=0.375）
+  static int _jdToLocalDay(double jd, double tzOffset) {
+    // JDは正午で日が変わるため、-0.5 のオフセットが必要
+    // ローカル時間 = UT + tzOffset
+    return (jd + tzOffset - 0.5).floor();
   }
 
   // ============================================================
