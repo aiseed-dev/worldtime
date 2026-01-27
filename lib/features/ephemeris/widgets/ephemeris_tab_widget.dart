@@ -59,13 +59,16 @@ class _EphemerisTabWidgetState extends State<EphemerisTabWidget> {
               });
             },
           ),
-          GestureDetector(
-            onTap: () => _selectDate(context),
-            child: Text(
-              dateFormat.format(localDate),
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
+          Flexible(
+            child: GestureDetector(
+              onTap: () => _selectDate(context),
+              child: Text(
+                dateFormat.format(localDate),
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
+                overflow: TextOverflow.ellipsis,
+              ),
             ),
           ),
           IconButton(
@@ -467,10 +470,20 @@ class _EphemerisTabWidgetState extends State<EphemerisTabWidget> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(label),
-          Text(
-            value,
-            style: const TextStyle(fontWeight: FontWeight.bold),
+          Flexible(
+            child: Text(
+              label,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+          const SizedBox(width: 8),
+          Flexible(
+            child: Text(
+              value,
+              style: const TextStyle(fontWeight: FontWeight.bold),
+              overflow: TextOverflow.ellipsis,
+              textAlign: TextAlign.end,
+            ),
           ),
         ],
       ),
