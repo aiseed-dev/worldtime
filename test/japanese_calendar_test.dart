@@ -1,9 +1,14 @@
 // test/japanese_calendar_test.dart
 import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:timezone/data/latest.dart' as tz;
 import 'package:worldtime/features/ephemeris/utils/japanese_calendar_utils.dart';
 
 void main() {
+  setUpAll(() {
+    tz.initializeTimeZones();
+  });
+
   group('JapaneseCalendarUtils 旧暦計算テスト', () {
     test('2026年1月27日は12月9日', () {
       final result = JapaneseCalendarUtils.calculateLunarDatePrecise(2026, 1, 27);
