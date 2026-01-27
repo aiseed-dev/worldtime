@@ -920,6 +920,13 @@ class JapaneseCalendarUtils {
       for (var i = 0; i < 5; i++) {
         final sakuDay = saku[i].floor();
 
+        // 最初の月（i=0）は冬至を含むので絶対に閏月ではない
+        if (i == 0) {
+          monthData.add([monthNum, 0, sakuDay]);
+          monthNum = (monthNum % 12) + 1;
+          continue;
+        }
+
         // この朔の次の中気を探す
         int? chukiIdx;
         for (var j = 0; j < 4; j++) {
@@ -951,7 +958,8 @@ class JapaneseCalendarUtils {
     }
 
     // 対象日がどの月に属するか
-    final targetDay = tm.floor();
+    // saku値にはtzOffsetが含まれているので、tmにも加算して比較
+    final targetDay = (tm + tzOffset).floor();
     var lunarMonth = 1;
     var lunarDay = 1;
     var isLeapMonth = false;
