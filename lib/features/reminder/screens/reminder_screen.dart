@@ -375,18 +375,21 @@ class _ReminderScreenState extends State<ReminderScreen>
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     // 暦データを取得
-    final lunarDateInfo = JapaneseCalendarUtils.getLunarDateInfo(date);
-    final rokuyo = JapaneseCalendarUtils.calculateRokuyo(date);
-    final eto = JapaneseCalendarUtils.calculateEto(date);
-    final junichoku = JapaneseCalendarUtils.calculateJunichoku(date);
-    final nijuhashiShuku = JapaneseCalendarUtils.calculateNijuhashiShuku(date);
+    final year = date.year;
+    final month = date.month;
+    final day = date.day;
+    final lunarDateInfo = JapaneseCalendarUtils.getLunarDateInfo(year, month, day);
+    final rokuyo = JapaneseCalendarUtils.calculateRokuyo(year, month, day);
+    final eto = JapaneseCalendarUtils.calculateEto(year, month, day);
+    final junichoku = JapaneseCalendarUtils.calculateJunichoku(year, month, day);
+    final nijuhashiShuku = JapaneseCalendarUtils.calculateNijuhashiShuku(year, month, day);
     final nijushichiShuku =
-        JapaneseCalendarUtils.calculateNijushichiShuku(date);
-    final kyusei = JapaneseCalendarUtils.calculateKyusei(date);
-    final solarTerm = JapaneseCalendarUtils.getSolarTermForDate(date);
-    final currentSolarTerm = JapaneseCalendarUtils.getCurrentSolarTerm(date);
-    final season72 = JapaneseCalendarUtils.getCurrentSeason72(date);
-    final rekichu = JapaneseCalendarUtils.calculateRekichu(date);
+        JapaneseCalendarUtils.calculateNijushichiShuku(year, month, day);
+    final kyusei = JapaneseCalendarUtils.calculateKyusei(year, month, day);
+    final solarTerm = JapaneseCalendarUtils.getSolarTermForDate(year, month, day);
+    final currentSolarTerm = JapaneseCalendarUtils.getCurrentSolarTerm(year, month, day);
+    final season72 = JapaneseCalendarUtils.getCurrentSeason72(year, month, day);
+    final rekichu = JapaneseCalendarUtils.calculateRekichu(year, month, day);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
