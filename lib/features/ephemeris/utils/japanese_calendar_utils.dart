@@ -54,6 +54,98 @@ class RokuyoData {
   });
 }
 
+/// 干支（日干支）データ
+class EtoData {
+  final int index; // 0-59
+  final String kanshi; // 干支（例：甲子）
+  final String kanshiReading; // 読み（例：きのえね）
+  final String kan; // 十干
+  final String shi; // 十二支
+
+  const EtoData({
+    required this.index,
+    required this.kanshi,
+    required this.kanshiReading,
+    required this.kan,
+    required this.shi,
+  });
+}
+
+/// 十二直データ
+class JunichokuData {
+  final int index; // 0-11
+  final String name; // 名称
+  final String nameReading; // 読み
+  final String fortune; // 吉凶
+  final String description; // 説明
+
+  const JunichokuData({
+    required this.index,
+    required this.name,
+    required this.nameReading,
+    required this.fortune,
+    required this.description,
+  });
+}
+
+/// 二十八宿データ
+class NijuhashiShukuData {
+  final int index; // 0-27
+  final String name; // 名称
+  final String nameReading; // 読み
+  final String description; // 説明
+
+  const NijuhashiShukuData({
+    required this.index,
+    required this.name,
+    required this.nameReading,
+    required this.description,
+  });
+}
+
+/// 二十七宿データ
+class NijushichiShukuData {
+  final int index; // 0-26
+  final String name; // 名称
+  final String nameReading; // 読み
+  final String description; // 説明
+
+  const NijushichiShukuData({
+    required this.index,
+    required this.name,
+    required this.nameReading,
+    required this.description,
+  });
+}
+
+/// 九星データ
+class KyuseiData {
+  final int index; // 0-8
+  final String name; // 名称
+  final String nameReading; // 読み
+
+  const KyuseiData({
+    required this.index,
+    required this.name,
+    required this.nameReading,
+  });
+}
+
+/// 暦注データ
+class RekichuData {
+  final String name; // 名称
+  final String nameReading; // 読み
+  final String description; // 説明
+  final bool isGood; // 吉日かどうか
+
+  const RekichuData({
+    required this.name,
+    required this.nameReading,
+    required this.description,
+    required this.isGood,
+  });
+}
+
 /// 日本の暦計算ユーティリティ
 class JapaneseCalendarUtils {
   static const double _deg2rad = pi / 180.0;
@@ -195,6 +287,128 @@ class JapaneseCalendarUtils {
     ('仏滅', 'ぶつめつ', '一日中凶', '万事に凶'),
     ('大安', 'たいあん', '一日中吉', '万事に吉'),
     ('赤口', 'しゃっこう', '正午のみ吉', '火の元・刃物に注意'),
+  ];
+
+  /// 十干の定義
+  static const List<(String, String)> _jikkan = [
+    ('甲', 'きのえ'),
+    ('乙', 'きのと'),
+    ('丙', 'ひのえ'),
+    ('丁', 'ひのと'),
+    ('戊', 'つちのえ'),
+    ('己', 'つちのと'),
+    ('庚', 'かのえ'),
+    ('辛', 'かのと'),
+    ('壬', 'みずのえ'),
+    ('癸', 'みずのと'),
+  ];
+
+  /// 十二支の定義
+  static const List<(String, String)> _junishi = [
+    ('子', 'ね'),
+    ('丑', 'うし'),
+    ('寅', 'とら'),
+    ('卯', 'う'),
+    ('辰', 'たつ'),
+    ('巳', 'み'),
+    ('午', 'うま'),
+    ('未', 'ひつじ'),
+    ('申', 'さる'),
+    ('酉', 'とり'),
+    ('戌', 'いぬ'),
+    ('亥', 'い'),
+  ];
+
+  /// 十二直の定義
+  static const List<(String, String, String, String)> _junichoku = [
+    ('建', 'たつ', '中吉', '万事に用いて吉。ただし動土は凶'),
+    ('除', 'のぞく', '小吉', '掃除・治療吉。婚礼・旅行は凶'),
+    ('満', 'みつ', '大吉', '万事に吉'),
+    ('平', 'たいら', '大吉', '万事に吉'),
+    ('定', 'さだん', '小吉', '建築・移転・婚礼吉。訴訟・旅行は凶'),
+    ('執', 'とる', '小吉', '建築・種まき吉。金銭出入りは凶'),
+    ('破', 'やぶる', '凶', '訴訟・出陣は吉。祝い事は凶'),
+    ('危', 'あやぶ', '凶', '万事控えめに。高所作業は凶'),
+    ('成', 'なる', '小吉', '新規事業・建築吉。訴訟は凶'),
+    ('納', 'おさん', '小吉', '物品購入・新築吉。婚礼・見合いは凶'),
+    ('開', 'ひらく', '大吉', '開店・移転吉。葬儀は凶'),
+    ('閉', 'とづ', '凶', '金銭出入り・建墓吉。開店・棟上げは凶'),
+  ];
+
+  /// 二十八宿の定義
+  static const List<(String, String, String)> _nijuhashiShuku = [
+    ('角', 'かく', '衣類裁断・建築・結婚吉。葬式は凶'),
+    ('亢', 'こう', '結納・衣類裁断吉。種まきは凶'),
+    ('氐', 'てい', '結婚・開店・酒造り吉'),
+    ('房', 'ぼう', '結婚・旅行・移転・開店・祭祀吉'),
+    ('心', 'しん', '祭祀・移転・旅行吉。造作・葬式は凶'),
+    ('尾', 'び', '結婚・開店・移転・造作・新規事業吉'),
+    ('箕', 'き', '動土・池掘り・仕入れ・集金・改築吉。結婚・葬式は凶'),
+    ('斗', 'と', '土掘り・開店・造作吉'),
+    ('牛', 'ぎゅう', '移転・旅行・金談は凶'),
+    ('女', 'じょ', '稽古始め・お披露目吉。訴訟・結婚・葬式は凶'),
+    ('虚', 'きょ', '入学・家建築吉。相談事・造作は凶'),
+    ('危', 'き', '壁塗り・船造り・酒作り吉。衣類裁断・高所作業は凶'),
+    ('室', 'しつ', '結婚・祝い事・祭祀・井戸掘り吉'),
+    ('壁', 'へき', '開店・旅行・結婚・衣類裁断・新規事業開始吉'),
+    ('奎', 'けい', '家建築・文芸・樹木植替え吉'),
+    ('婁', 'ろう', '婚礼・造作吉'),
+    ('胃', 'い', '就職・婚礼・造作吉。衣類裁断は凶'),
+    ('昴', 'ぼう', '神仏詣で・祝い事吉。衣類裁断・葬式は凶'),
+    ('畢', 'ひつ', '祭祀・婚礼・棟上げ・新規取引開始吉'),
+    ('觜', 'し', '稽古始め・運搬始め吉。造作は凶'),
+    ('参', 'しん', '仕入れ・納入・取引開始・祝い事・縁談吉'),
+    ('井', 'せい', '神仏詣で・種蒔き・動土・普請吉'),
+    ('鬼', 'き', '万事に吉'),
+    ('柳', 'りゅう', '物事を断る吉。婚礼・新規事業は凶'),
+    ('星', 'せい', '乗馬始め・便所改造吉。婚礼・葬式は凶'),
+    ('張', 'ちょう', '就職・見合い・神仏祈願・祝い事吉'),
+    ('翼', 'よく', '耕作始め・種蒔き・出行・旅行吉'),
+    ('軫', 'しん', '地鎮祭・棟上げ・井戸掘り・神仏祭祀・祝い事吉'),
+  ];
+
+  /// 二十七宿の定義
+  static const List<(String, String, String)> _nijushichiShuku = [
+    ('角', 'かく', '衣類裁断・柱立・普請造作・結婚は吉'),
+    ('亢', 'こう', '衣類仕立・物品購入・種蒔きは吉'),
+    ('氐', 'てい', '結婚・開店・結納・酒造りは吉'),
+    ('房', 'ぼう', '結婚・旅行・移転・開店・祭祀は吉'),
+    ('心', 'しん', '祭祀・移転・旅行は吉、造作・葬式は凶'),
+    ('尾', 'び', '結婚・開店・移転・造作・新規事業は吉'),
+    ('箕', 'き', '動土・池掘り・仕入れ・集金・改築は吉'),
+    ('斗', 'と', '土掘り・開店・造作は吉'),
+    ('女', 'じょ', '稽古始め・お披露目は吉'),
+    ('虚', 'きょ', '入学・習い事始めは吉'),
+    ('危', 'き', '壁塗り・船普請・酒作りは吉'),
+    ('室', 'しつ', '結婚・祝い事・祭祀・井戸掘りは吉'),
+    ('壁', 'へき', '開店・旅行・結婚・衣類裁断は吉'),
+    ('奎', 'けい', '開店・文芸・樹木植え替えは吉'),
+    ('婁', 'ろう', '婚礼・造作は大吉'),
+    ('胃', 'い', '就職・婚礼・造作は吉'),
+    ('昴', 'ぼう', '神仏詣で・祝い事は吉'),
+    ('畢', 'ひつ', '祭祀・婚礼・棟上げ・新規取引開始は吉'),
+    ('觜', 'し', '稽古始め・運搬始めは吉'),
+    ('参', 'しん', '仕入れ・納入・取引開始・祝い事・縁談は吉'),
+    ('井', 'せい', '神仏詣で・種蒔き・動土・普請は吉'),
+    ('鬼', 'き', '万事に大吉'),
+    ('柳', 'りゅう', '物事を断るに吉'),
+    ('星', 'せい', '乗馬始め・便所改造は吉'),
+    ('張', 'ちょう', '就職・見合い・神仏祈願・祝い事は吉'),
+    ('翼', 'よく', '耕作始め・種蒔き・出行・旅行は吉'),
+    ('軫', 'しん', '地鎮祭・棟上げ・井戸掘りは吉'),
+  ];
+
+  /// 九星の定義
+  static const List<(String, String)> _kyusei = [
+    ('一白水星', 'いっぱくすいせい'),
+    ('二黒土星', 'じこくどせい'),
+    ('三碧木星', 'さんぺきもくせい'),
+    ('四緑木星', 'しろくもくせい'),
+    ('五黄土星', 'ごおうどせい'),
+    ('六白金星', 'ろっぱくきんせい'),
+    ('七赤金星', 'しちせききんせい'),
+    ('八白土星', 'はっぱくどせい'),
+    ('九紫火星', 'きゅうしかせい'),
   ];
 
   /// 太陽黄経を計算（度）
@@ -429,5 +643,378 @@ class JapaneseCalendarUtils {
     }
 
     return terms;
+  }
+
+  /// 日干支を計算
+  static EtoData calculateEto(DateTime date) {
+    // 基準日: 1984年1月1日 = 甲子（きのえね）
+    final baseDate = DateTime(1984, 1, 1);
+    final daysDiff = date.difference(baseDate).inDays;
+
+    // 60で割った余りが干支のインデックス
+    var index = daysDiff % 60;
+    if (index < 0) index += 60;
+
+    final kanIndex = index % 10;
+    final shiIndex = index % 12;
+
+    final kan = _jikkan[kanIndex];
+    final shi = _junishi[shiIndex];
+
+    return EtoData(
+      index: index,
+      kanshi: '${kan.$1}${shi.$1}',
+      kanshiReading: '${kan.$2}${shi.$2}',
+      kan: kan.$1,
+      shi: shi.$1,
+    );
+  }
+
+  /// 十二直を計算
+  static JunichokuData calculateJunichoku(DateTime date) {
+    // 節切りで計算（節入り日からの日数と、その月の建の位置から計算）
+    // 簡易計算: 節入り日の十二支と当日の十二支の差から求める
+
+    // 当日の干支
+    final eto = calculateEto(date);
+    final shiIndex = _junishi.indexWhere((e) => e.$1 == eto.shi);
+
+    // 節月（立春から始まる月）を取得
+    final solarTerm = getCurrentSolarTerm(date);
+    // 節月のインデックス（立春=0, 啓蟄=1, ...）
+    // _solarTermsでは立春が21番目
+    var setsugetsuIndex = (solarTerm.index - 21 + 24) % 24;
+    final monthIndex = setsugetsuIndex ~/ 2; // 0-11
+
+    // その月の「建」の十二支
+    final kenShiIndex = monthIndex; // 寅月=0が建、卯月=1が建、...
+
+    // 十二直のインデックス = (当日の十二支 - 建の十二支 + 12) % 12
+    var junichokuIndex = (shiIndex - kenShiIndex + 12) % 12;
+
+    final junichoku = _junichoku[junichokuIndex];
+
+    return JunichokuData(
+      index: junichokuIndex,
+      name: junichoku.$1,
+      nameReading: junichoku.$2,
+      fortune: junichoku.$3,
+      description: junichoku.$4,
+    );
+  }
+
+  /// 二十八宿を計算
+  static NijuhashiShukuData calculateNijuhashiShuku(DateTime date) {
+    // 基準日: 2000年1月1日 = 牛宿（8番目）
+    final baseDate = DateTime(2000, 1, 1);
+    final daysDiff = date.difference(baseDate).inDays;
+
+    // 28で割った余り
+    var index = (daysDiff + 8) % 28;
+    if (index < 0) index += 28;
+
+    final shuku = _nijuhashiShuku[index];
+
+    return NijuhashiShukuData(
+      index: index,
+      name: shuku.$1,
+      nameReading: shuku.$2,
+      description: shuku.$3,
+    );
+  }
+
+  /// 二十七宿を計算
+  static NijushichiShukuData calculateNijushichiShuku(DateTime date) {
+    // 旧暦の日付から計算（月の宿）
+    final lunarDate = _approximateLunarDate(date);
+    final lunarDay = lunarDate.$2;
+
+    // 27で割った余り
+    var index = (lunarDay - 1) % 27;
+    if (index < 0) index += 27;
+
+    final shuku = _nijushichiShuku[index];
+
+    return NijushichiShukuData(
+      index: index,
+      name: shuku.$1,
+      nameReading: shuku.$2,
+      description: shuku.$3,
+    );
+  }
+
+  /// 日家九星を計算
+  static KyuseiData calculateKyusei(DateTime date) {
+    // 冬至を基準に計算
+    // 簡易計算: 基準日からの日数で計算
+    // 基準日: 2000年1月1日 = 五黄土星
+    final baseDate = DateTime(2000, 1, 1);
+    final daysDiff = date.difference(baseDate).inDays;
+
+    // 陽遁・陰遁の切り替えを考慮
+    // 夏至後は陰遁（9から1へ）、冬至後は陽遁（1から9へ）
+    // 簡易計算として、9日周期で計算
+    var index = (4 - daysDiff % 9 + 9) % 9; // 5黄土星(index=4)を基準
+
+    final kyusei = _kyusei[index];
+
+    return KyuseiData(
+      index: index,
+      name: kyusei.$1,
+      nameReading: kyusei.$2,
+    );
+  }
+
+  /// 暦注（選日）を計算
+  static List<RekichuData> calculateRekichu(DateTime date) {
+    final rekichu = <RekichuData>[];
+
+    // 不成就日を計算
+    if (_isFujojuNichi(date)) {
+      rekichu.add(const RekichuData(
+        name: '不成就日',
+        nameReading: 'ふじょうじゅにち',
+        description: '凶日。ことに事業開始等大凶',
+        isGood: false,
+      ));
+    }
+
+    // 十方暮を計算
+    if (_isJippogure(date)) {
+      rekichu.add(const RekichuData(
+        name: '十方暮',
+        nameReading: 'じっぽうぐれ',
+        description: '万事うまくいかない日',
+        isGood: false,
+      ));
+    }
+
+    // 天赦日を計算
+    if (_isTenshaichi(date)) {
+      rekichu.add(const RekichuData(
+        name: '天赦日',
+        nameReading: 'てんしゃにち',
+        description: '最上の大吉日。万事に吉',
+        isGood: true,
+      ));
+    }
+
+    // 一粒万倍日を計算
+    if (_isIchiryuManbaibi(date)) {
+      rekichu.add(const RekichuData(
+        name: '一粒万倍日',
+        nameReading: 'いちりゅうまんばいび',
+        description: '種蒔き・事始めに吉。借金は凶',
+        isGood: true,
+      ));
+    }
+
+    // 復日を計算
+    if (_isFukubi(date)) {
+      rekichu.add(const RekichuData(
+        name: '復日',
+        nameReading: 'ぶくにち',
+        description: '慶事ますます吉、凶事ますます凶',
+        isGood: true, // 条件付き
+      ));
+    }
+
+    // 滅門日を計算
+    if (_isMetsumonnichi(date)) {
+      rekichu.add(const RekichuData(
+        name: '滅門日',
+        nameReading: 'めつもんにち',
+        description: '凶日。何事も控えるべき日',
+        isGood: false,
+      ));
+    }
+
+    // 寅の日を計算
+    final eto = calculateEto(date);
+    if (eto.shi == '寅') {
+      rekichu.add(const RekichuData(
+        name: '寅の日',
+        nameReading: 'とらのひ',
+        description: '金運招来、旅行の出発に吉',
+        isGood: true,
+      ));
+    }
+
+    // 巳の日を計算
+    if (eto.shi == '巳') {
+      rekichu.add(const RekichuData(
+        name: '巳の日',
+        nameReading: 'みのひ',
+        description: '弁財天の縁日、金運に吉',
+        isGood: true,
+      ));
+    }
+
+    // 庚申を計算
+    if (eto.kanshi == '庚申') {
+      rekichu.add(const RekichuData(
+        name: '庚申',
+        nameReading: 'こうしん',
+        description: '帝釈天・青面金剛の縁日',
+        isGood: true,
+      ));
+    }
+
+    // 甲子を計算
+    if (eto.kanshi == '甲子') {
+      rekichu.add(const RekichuData(
+        name: '甲子',
+        nameReading: 'きのえね',
+        description: '大黒天の縁日、物事始めに最良',
+        isGood: true,
+      ));
+    }
+
+    return rekichu;
+  }
+
+  /// 不成就日かどうか
+  static bool _isFujojuNichi(DateTime date) {
+    // 不成就日は月ごとに決まった日
+    // 1月・7月: 3,11,19,27日
+    // 2月・8月: 2,10,18,26日
+    // 3月・9月: 1,9,17,25日
+    // 4月・10月: 4,12,20,28日
+    // 5月・11月: 5,13,21,29日
+    // 6月・12月: 6,14,22,30日
+    final month = date.month;
+    final day = date.day;
+
+    final patterns = {
+      1: [3, 11, 19, 27],
+      2: [2, 10, 18, 26],
+      3: [1, 9, 17, 25],
+      4: [4, 12, 20, 28],
+      5: [5, 13, 21, 29],
+      6: [6, 14, 22, 30],
+      7: [3, 11, 19, 27],
+      8: [2, 10, 18, 26],
+      9: [1, 9, 17, 25],
+      10: [4, 12, 20, 28],
+      11: [5, 13, 21, 29],
+      12: [6, 14, 22, 30],
+    };
+
+    return patterns[month]?.contains(day) ?? false;
+  }
+
+  /// 十方暮かどうか
+  static bool _isJippogure(DateTime date) {
+    // 甲申から癸巳までの10日間
+    final eto = calculateEto(date);
+    final startEto = ['甲申', '甲寅'].contains(eto.kanshi);
+
+    // 60干支のうち、甲申(20)から癸巳(29)、甲寅(50)から癸亥(59)が十方暮
+    final index = eto.index;
+    return (index >= 20 && index <= 29) || (index >= 50 && index <= 59);
+  }
+
+  /// 天赦日かどうか
+  static bool _isTenshaichi(DateTime date) {
+    // 春: 戊寅、夏: 甲午、秋: 戊申、冬: 甲子
+    final solarTerm = getCurrentSolarTerm(date);
+    final eto = calculateEto(date);
+
+    // 季節を判定（立春〜立夏前が春など）
+    final seasonIndex = solarTerm.index;
+    String? targetKanshi;
+
+    if (seasonIndex >= 21 || seasonIndex < 3) {
+      // 春（立春〜清明）
+      targetKanshi = '戊寅';
+    } else if (seasonIndex >= 3 && seasonIndex < 9) {
+      // 夏（立夏〜小暑）
+      targetKanshi = '甲午';
+    } else if (seasonIndex >= 9 && seasonIndex < 15) {
+      // 秋（立秋〜寒露）
+      targetKanshi = '戊申';
+    } else {
+      // 冬（立冬〜大寒）
+      targetKanshi = '甲子';
+    }
+
+    return eto.kanshi == targetKanshi;
+  }
+
+  /// 一粒万倍日かどうか
+  static bool _isIchiryuManbaibi(DateTime date) {
+    // 月ごとに決まった干支の日
+    final solarTerm = getCurrentSolarTerm(date);
+    final eto = calculateEto(date);
+
+    // 節月を計算
+    var setsugetsuIndex = (solarTerm.index - 21 + 24) % 24;
+    final monthIndex = (setsugetsuIndex ~/ 2) + 1; // 1-12
+
+    final patterns = {
+      1: ['丑', '午'],
+      2: ['酉', '寅'],
+      3: ['子', '卯'],
+      4: ['卯', '辰'],
+      5: ['巳', '午'],
+      6: ['酉', '午'],
+      7: ['子', '未'],
+      8: ['卯', '申'],
+      9: ['酉', '午'],
+      10: ['酉', '戌'],
+      11: ['亥', '子'],
+      12: ['卯', '子'],
+    };
+
+    return patterns[monthIndex]?.contains(eto.shi) ?? false;
+  }
+
+  /// 復日かどうか
+  static bool _isFukubi(DateTime date) {
+    // 甲甲、乙乙、丙丙...のように干と支の五行が同じ日
+    // 簡易計算: 特定の干支の日
+    final eto = calculateEto(date);
+    final fukubiKanshi = ['甲寅', '乙卯', '丙午', '丁巳', '戊辰', '戊戌', '己丑', '己未', '庚申', '辛酉', '壬子', '癸亥'];
+    return fukubiKanshi.contains(eto.kanshi);
+  }
+
+  /// 滅門日かどうか
+  static bool _isMetsumonnichi(DateTime date) {
+    // 各月の特定の日
+    final month = date.month;
+    final day = date.day;
+
+    final patterns = {
+      1: [13],
+      2: [11],
+      3: [9],
+      4: [7],
+      5: [5],
+      6: [3],
+      7: [1, 29],
+      8: [27],
+      9: [25],
+      10: [23],
+      11: [21],
+      12: [19],
+    };
+
+    return patterns[month]?.contains(day) ?? false;
+  }
+
+  /// 今日の暦データをまとめて取得
+  static Map<String, dynamic> getCalendarDataForDate(DateTime date) {
+    return {
+      'rokuyo': calculateRokuyo(date),
+      'eto': calculateEto(date),
+      'junichoku': calculateJunichoku(date),
+      'nijuhashiShuku': calculateNijuhashiShuku(date),
+      'nijushichiShuku': calculateNijushichiShuku(date),
+      'kyusei': calculateKyusei(date),
+      'solarTerm': getSolarTermForDate(date),
+      'currentSolarTerm': getCurrentSolarTerm(date),
+      'season72': getCurrentSeason72(date),
+      'rekichu': calculateRekichu(date),
+    };
   }
 }
