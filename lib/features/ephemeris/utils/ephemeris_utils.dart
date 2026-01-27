@@ -53,15 +53,27 @@ class EphemerisUtils {
   static const double _rad2deg = 180.0 / pi;
 
   /// 日の出/日の入り時刻を計算（NOAAアルゴリズム）
+  ///
+  /// [elevation] 標高（メートル）を指定すると、地平線の俯角を補正します。
+  /// 標高が高いほど日の出が早く、日の入りが遅くなります。
   static SunTimesData calculateSunTimes({
     required DateTime date,
     required double latitude,
     required double longitude,
+    double? elevation,
     double zenith = 90.833, // 標準: 90°50' (大気屈折補正込み)
   }) {
     try {
       // 緯度の範囲を制限（-89.9〜89.9度、極点付近での0除算を防止）
       final clampedLatitude = latitude.clamp(-89.9, 89.9);
+
+      // 標高による天頂角の補正
+      // 俯角 = 0.0353 × √(標高m) 度
+      double adjustedZenith = zenith;
+      if (elevation != null && elevation > 0) {
+        final dipAngle = 0.0353 * sqrt(elevation);
+        adjustedZenith = zenith - dipAngle;
+      }
 
       // ユリウス日を計算
       final jd = _toJulianDate(date);
@@ -138,7 +150,7 @@ class EphemerisUtils {
         return const SunTimesData(dayLength: Duration.zero);
       }
 
-      final cosHourAngle = (cos(_deg2rad * zenith) / (cosLatitude * cosSunDeclin)) -
+      final cosHourAngle = (cos(_deg2rad * adjustedZenith) / (cosLatitude * cosSunDeclin)) -
           tan(_deg2rad * clampedLatitude) * tan(_deg2rad * sunDeclin);
 
       // 南中時刻（UTC分）

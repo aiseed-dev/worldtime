@@ -110,6 +110,7 @@ class _EphemerisTabWidgetState extends State<EphemerisTabWidget> {
   Widget _buildDailyView() {
     final lat = widget.location.latitude;
     final lon = widget.location.longitude;
+    final elevation = widget.location.elevation;
     final tzLocation = tz.getLocation(widget.location.timezone);
     final localDate = tz.TZDateTime.from(_selectedDate, tzLocation);
 
@@ -118,6 +119,7 @@ class _EphemerisTabWidgetState extends State<EphemerisTabWidget> {
       date: localDate,
       latitude: lat,
       longitude: lon,
+      elevation: elevation,
     );
 
     // 月齢計算
@@ -301,6 +303,7 @@ class _EphemerisTabWidgetState extends State<EphemerisTabWidget> {
   Widget _buildMonthlyView() {
     final lat = widget.location.latitude;
     final lon = widget.location.longitude;
+    final elevation = widget.location.elevation;
     final tzLocation = tz.getLocation(widget.location.timezone);
     final year = _selectedDate.year;
     final month = _selectedDate.month;
@@ -369,6 +372,7 @@ class _EphemerisTabWidgetState extends State<EphemerisTabWidget> {
                 date: date,
                 latitude: lat,
                 longitude: lon,
+                elevation: elevation,
               );
 
               String sunriseStr = '--:--';

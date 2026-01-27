@@ -11,6 +11,7 @@ class FavoriteData {
   final String timezone;
   final double latitude;
   final double longitude;
+  final double? elevation; // 標高（メートル）
   final String? memo;
   final DateTime createdAt;
 
@@ -24,6 +25,7 @@ class FavoriteData {
     required this.timezone,
     required this.latitude,
     required this.longitude,
+    this.elevation,
     this.memo,
     DateTime? createdAt,
   }) : createdAt = createdAt ?? DateTime.now();
@@ -38,6 +40,7 @@ class FavoriteData {
     'timezone': timezone,
     'latitude': latitude,
     'longitude': longitude,
+    'elevation': elevation,
     'memo': memo,
     'createdAt': createdAt.toIso8601String(),
   };
@@ -52,6 +55,9 @@ class FavoriteData {
     timezone: json['timezone'],
     latitude: json['latitude'],
     longitude: json['longitude'],
+    elevation: json['elevation'] != null
+        ? (json['elevation'] as num).toDouble()
+        : null,
     memo: json['memo'],
     createdAt: json['createdAt'] != null
         ? DateTime.parse(json['createdAt'])
@@ -76,6 +82,7 @@ class FavoriteData {
       timezone: locationData.timezone,
       latitude: locationData.lat,
       longitude: locationData.lon,
+      elevation: locationData.elevation,
       memo: memo,
     );
   }
@@ -142,6 +149,9 @@ class FavoriteData {
       timezone: locationData['timezone'],
       latitude: (locationData['lat'] as num).toDouble(),
       longitude: (locationData['lon'] as num).toDouble(),
+      elevation: locationData['elevation'] != null
+          ? (locationData['elevation'] as num).toDouble()
+          : null,
     );
   }
 
@@ -157,6 +167,12 @@ class FavoriteData {
       timezone: geoData['timezone']['timeZoneId'],
       latitude: (geoData['lat'] as num).toDouble(),
       longitude: (geoData['lng'] as num).toDouble(),
+      // GeoNames APIはSRTM標高データを含む場合がある
+      elevation: geoData['srtm3'] != null
+          ? (geoData['srtm3'] as num).toDouble()
+          : (geoData['elevation'] != null
+              ? (geoData['elevation'] as num).toDouble()
+              : null),
     );
   }
 
@@ -166,6 +182,7 @@ class FavoriteData {
     required String timezone,
     required double latitude,
     required double longitude,
+    double? elevation,
     String? countryCode,
     String? address,
   }) {
@@ -182,6 +199,7 @@ class FavoriteData {
       timezone: timezone,
       latitude: latitude,
       longitude: longitude,
+      elevation: elevation,
     );
   }
 }
