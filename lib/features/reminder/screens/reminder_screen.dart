@@ -10,6 +10,7 @@ import 'package:worldtime/features/reminder/widgets/reminder_form_widget.dart';
 import 'package:worldtime/features/reminder/widgets/reminder_detail_widget.dart';
 import 'package:worldtime/core/utils/text_scale_utils.dart';
 import 'package:worldtime/features/settings/screens/about_screen.dart';
+import 'package:worldtime/features/ephemeris/utils/japanese_calendar_utils.dart';
 
 class ReminderScreen extends StatefulWidget {
   const ReminderScreen({super.key});
@@ -245,10 +246,199 @@ class _ReminderScreenState extends State<ReminderScreen> {
           ),
         ],
       ),
-      body: _reminders.isEmpty
-          ? _buildEmptyState()
-          : _buildReminderList(_reminders),
+      body: Column(
+        children: [
+          // 今日の暦情報
+          _buildTodayCalendarCard(),
+          // リマインダーリスト
+          Expanded(
+            child: _reminders.isEmpty
+                ? _buildEmptyState()
+                : _buildReminderList(_reminders),
+          ),
+        ],
+      ),
     );
+  }
+
+  /// 今日の暦情報カード
+  Widget _buildTodayCalendarCard() {
+    final today = DateTime.now();
+    final dateFormat = DateFormat('M月d日(E)', 'ja');
+
+    // 六曜
+    final rokuyo = JapaneseCalendarUtils.calculateRokuyo(today);
+
+    // 七十二候
+    final season72 = JapaneseCalendarUtils.getCurrentSeason72(today);
+
+    // 二十四節気（当日かどうか）
+    final solarTerm = JapaneseCalendarUtils.getSolarTermForDate(today);
+
+    // 現在の二十四節気の期間
+    final currentSolarTerm = JapaneseCalendarUtils.getCurrentSolarTerm(today);
+
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
+    return Card(
+      margin: const EdgeInsets.all(12),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // 日付と六曜
+            Row(
+              children: [
+                const Icon(Icons.calendar_today, size: 20),
+                const SizedBox(width: 8),
+                Text(
+                  dateFormat.format(today),
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                  decoration: BoxDecoration(
+                    color: _getRokuyoColor(rokuyo.name, isDark),
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                  child: Text(
+                    rokuyo.name,
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.bold,
+                      color: _getRokuyoTextColor(rokuyo.name, isDark),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            // 二十四節気
+            if (solarTerm != null) ...[
+              Row(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                    decoration: BoxDecoration(
+                      color: Colors.orange.withOpacity(0.2),
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                    child: const Text(
+                      '節気',
+                      style: TextStyle(
+                        fontSize: 10,
+                        color: Colors.orange,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Text(
+                    '${solarTerm.name}（${solarTerm.nameReading}）',
+                    style: const TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 4),
+            ] else if (currentSolarTerm != null) ...[
+              Row(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                    decoration: BoxDecoration(
+                      color: Colors.grey.withOpacity(0.2),
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                    child: Text(
+                      '節気',
+                      style: TextStyle(
+                        fontSize: 10,
+                        color: Colors.grey.shade600,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Text(
+                    '${currentSolarTerm.name}（${currentSolarTerm.nameReading}）',
+                    style: TextStyle(color: Colors.grey.shade600),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 4),
+            ],
+            // 七十二候
+            if (season72 != null) ...[
+              Row(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                    decoration: BoxDecoration(
+                      color: Colors.green.withOpacity(0.2),
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                    child: const Text(
+                      '候',
+                      style: TextStyle(
+                        fontSize: 10,
+                        color: Colors.green,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      '${season72.name}（${season72.nameReading}）',
+                      style: const TextStyle(fontSize: 13),
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// 六曜の背景色を取得
+  Color _getRokuyoColor(String name, bool isDark) {
+    switch (name) {
+      case '大安':
+        return isDark ? Colors.red.shade900 : Colors.red.shade50;
+      case '仏滅':
+        return isDark ? Colors.grey.shade800 : Colors.grey.shade200;
+      case '赤口':
+        return isDark ? Colors.orange.shade900 : Colors.orange.shade50;
+      case '先勝':
+      case '先負':
+      case '友引':
+      default:
+        return isDark ? Colors.blue.shade900 : Colors.blue.shade50;
+    }
+  }
+
+  /// 六曜のテキスト色を取得
+  Color _getRokuyoTextColor(String name, bool isDark) {
+    switch (name) {
+      case '大安':
+        return isDark ? Colors.red.shade200 : Colors.red.shade700;
+      case '仏滅':
+        return isDark ? Colors.grey.shade400 : Colors.grey.shade700;
+      case '赤口':
+        return isDark ? Colors.orange.shade200 : Colors.orange.shade700;
+      case '先勝':
+      case '先負':
+      case '友引':
+      default:
+        return isDark ? Colors.blue.shade200 : Colors.blue.shade700;
+    }
   }
 
   /// 空の状態
