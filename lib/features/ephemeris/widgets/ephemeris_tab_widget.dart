@@ -2,7 +2,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:timezone/timezone.dart' as tz;
-import 'package:solar_calculator/solar_calculator.dart';
 import 'package:worldtime/features/favorites/models/favorite_data.dart';
 import 'package:worldtime/features/ephemeris/utils/ephemeris_utils.dart';
 
@@ -36,9 +35,7 @@ class _EphemerisTabWidgetState extends State<EphemerisTabWidget> {
         _buildViewToggle(),
         // コンテンツ
         Expanded(
-          child: _showMonthlyView
-              ? _buildMonthlyView()
-              : _buildDailyView(),
+          child: _showMonthlyView ? _buildMonthlyView() : _buildDailyView(),
         ),
       ],
     );
@@ -116,13 +113,12 @@ class _EphemerisTabWidgetState extends State<EphemerisTabWidget> {
     final tzLocation = tz.getLocation(widget.location.timezone);
     final localDate = tz.TZDateTime.from(_selectedDate, tzLocation);
 
-    // 日の出/日の入り計算
-    final instant = Instant(
-      year: localDate.year,
-      month: localDate.month,
-      day: localDate.day,
+    // 日の出/日の入り計算（自前のNOAAアルゴリズム）
+    final sunTimes = EphemerisUtils.calculateSunTimes(
+      date: localDate,
+      latitude: lat,
+      longitude: lon,
     );
-    final calc = SolarCalculator(instant, lat, lon);
 
     // 月齢計算
     final moonPhase = EphemerisUtils.calculateMoonPhase(localDate);
@@ -133,7 +129,7 @@ class _EphemerisTabWidgetState extends State<EphemerisTabWidget> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           // 太陽情報
-          _buildSunCard(calc, tzLocation),
+          _buildSunCard(sunTimes, tzLocation),
           const SizedBox(height: 16),
           // 月情報
           _buildMoonCard(moonPhase),
@@ -145,33 +141,35 @@ class _EphemerisTabWidgetState extends State<EphemerisTabWidget> {
     );
   }
 
-  Widget _buildSunCard(SolarCalculator calc, tz.Location tzLocation) {
-    final sunrise = calc.sunriseTime;
-    final sunset = calc.sunsetTime;
+  Widget _buildSunCard(SunTimesData sunTimes, tz.Location tzLocation) {
     final timeFormat = DateFormat('HH:mm');
 
-    DateTime? sunriseLocal;
-    DateTime? sunsetLocal;
-    Duration? dayLength;
+    String sunriseStr = '---';
+    String sunsetStr = '---';
+    String dayLengthStr = '---';
 
-    if (sunrise != null && sunset != null) {
-      sunriseLocal = tz.TZDateTime(
-        tzLocation,
-        _selectedDate.year,
-        _selectedDate.month,
-        _selectedDate.day,
-        sunrise.hour,
-        sunrise.minute,
-      );
-      sunsetLocal = tz.TZDateTime(
-        tzLocation,
-        _selectedDate.year,
-        _selectedDate.month,
-        _selectedDate.day,
-        sunset.hour,
-        sunset.minute,
-      );
-      dayLength = sunsetLocal.difference(sunriseLocal);
+    if (sunTimes.sunrise != null) {
+      final sunriseLocal = tz.TZDateTime.from(sunTimes.sunrise!, tzLocation);
+      sunriseStr = timeFormat.format(sunriseLocal);
+    }
+
+    if (sunTimes.sunset != null) {
+      final sunsetLocal = tz.TZDateTime.from(sunTimes.sunset!, tzLocation);
+      sunsetStr = timeFormat.format(sunsetLocal);
+    }
+
+    if (sunTimes.dayLength != null) {
+      final hours = sunTimes.dayLength!.inHours;
+      final minutes = sunTimes.dayLength!.inMinutes % 60;
+      dayLengthStr = '$hours時間${minutes}分';
+    }
+
+    // 極夜/白夜の表示
+    String? specialNote;
+    if (sunTimes.isPolarNight) {
+      specialNote = '極夜（太陽が昇らない）';
+    } else if (sunTimes.isMidnightSun) {
+      specialNote = '白夜（太陽が沈まない）';
     }
 
     return Card(
@@ -193,24 +191,25 @@ class _EphemerisTabWidgetState extends State<EphemerisTabWidget> {
               ],
             ),
             const Divider(),
-            _buildInfoRow(
-              '🌅 日の出',
-              sunriseLocal != null ? timeFormat.format(sunriseLocal) : '---',
-            ),
-            _buildInfoRow(
-              '🌇 日の入り',
-              sunsetLocal != null ? timeFormat.format(sunsetLocal) : '---',
-            ),
-            _buildInfoRow(
-              '☀️ 昼の長さ',
-              dayLength != null
-                  ? '${dayLength.inHours}時間${dayLength.inMinutes % 60}分'
-                  : '---',
-            ),
-            _buildInfoRow(
-              '📐 南中高度',
-              '${calc.sunNoonElevation.toStringAsFixed(1)}°',
-            ),
+            if (specialNote != null)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Text(
+                  specialNote,
+                  style: TextStyle(
+                    color: Colors.orange[700],
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+            _buildInfoRow('🌅 日の出', sunriseStr),
+            _buildInfoRow('🌇 日の入り', sunsetStr),
+            _buildInfoRow('☀️ 昼の長さ', dayLengthStr),
+            if (sunTimes.noonElevation != null)
+              _buildInfoRow(
+                '📐 南中高度',
+                '${sunTimes.noonElevation!.toStringAsFixed(1)}°',
+              ),
           ],
         ),
       ),
@@ -345,12 +344,14 @@ class _EphemerisTabWidgetState extends State<EphemerisTabWidget> {
           padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
           child: const Row(
             children: [
-              SizedBox(width: 40, child: Text('日', textAlign: TextAlign.center)),
+              SizedBox(
+                  width: 40, child: Text('日', textAlign: TextAlign.center)),
               SizedBox(width: 8),
               Expanded(child: Text('日の出', textAlign: TextAlign.center)),
               Expanded(child: Text('日の入', textAlign: TextAlign.center)),
               Expanded(child: Text('昼時間', textAlign: TextAlign.center)),
-              SizedBox(width: 50, child: Text('月', textAlign: TextAlign.center)),
+              SizedBox(
+                  width: 50, child: Text('月', textAlign: TextAlign.center)),
             ],
           ),
         ),
@@ -364,23 +365,32 @@ class _EphemerisTabWidgetState extends State<EphemerisTabWidget> {
               final localDate = tz.TZDateTime.from(date, tzLocation);
 
               // 日の出/日の入り
-              final instant = Instant(year: year, month: month, day: day);
-              final calc = SolarCalculator(instant, lat, lon);
-              final sunrise = calc.sunriseTime;
-              final sunset = calc.sunsetTime;
+              final sunTimes = EphemerisUtils.calculateSunTimes(
+                date: date,
+                latitude: lat,
+                longitude: lon,
+              );
 
               String sunriseStr = '--:--';
               String sunsetStr = '--:--';
               String dayLengthStr = '--:--';
 
-              if (sunrise != null && sunset != null) {
+              if (sunTimes.sunrise != null) {
+                final sunriseLocal =
+                    tz.TZDateTime.from(sunTimes.sunrise!, tzLocation);
                 sunriseStr =
-                    '${sunrise.hour.toString().padLeft(2, '0')}:${sunrise.minute.toString().padLeft(2, '0')}';
+                    '${sunriseLocal.hour.toString().padLeft(2, '0')}:${sunriseLocal.minute.toString().padLeft(2, '0')}';
+              }
+
+              if (sunTimes.sunset != null) {
+                final sunsetLocal =
+                    tz.TZDateTime.from(sunTimes.sunset!, tzLocation);
                 sunsetStr =
-                    '${sunset.hour.toString().padLeft(2, '0')}:${sunset.minute.toString().padLeft(2, '0')}';
-                final totalMinutes =
-                    (sunset.hour * 60 + sunset.minute) -
-                    (sunrise.hour * 60 + sunrise.minute);
+                    '${sunsetLocal.hour.toString().padLeft(2, '0')}:${sunsetLocal.minute.toString().padLeft(2, '0')}';
+              }
+
+              if (sunTimes.dayLength != null) {
+                final totalMinutes = sunTimes.dayLength!.inMinutes;
                 dayLengthStr =
                     '${totalMinutes ~/ 60}:${(totalMinutes % 60).toString().padLeft(2, '0')}';
               }
@@ -389,9 +399,6 @@ class _EphemerisTabWidgetState extends State<EphemerisTabWidget> {
               final moonPhase = EphemerisUtils.calculateMoonPhase(date);
 
               // 曜日で色分け
-              final isWeekend =
-                  localDate.weekday == DateTime.saturday ||
-                  localDate.weekday == DateTime.sunday;
               final isSaturday = localDate.weekday == DateTime.saturday;
               final isSunday = localDate.weekday == DateTime.sunday;
 

@@ -25,6 +25,8 @@ class SunTimesData {
   final Duration? dayLength;
   final DateTime? civilDawn; // 市民薄明開始
   final DateTime? civilDusk; // 市民薄明終了
+  final double? solarNoon; // 南中時刻（時間）
+  final double? noonElevation; // 南中高度
 
   const SunTimesData({
     this.sunrise,
@@ -32,17 +34,195 @@ class SunTimesData {
     this.dayLength,
     this.civilDawn,
     this.civilDusk,
+    this.solarNoon,
+    this.noonElevation,
   });
 
   /// 極夜かどうか
-  bool get isPolarNight => sunrise == null && sunset == null && dayLength == Duration.zero;
+  bool get isPolarNight =>
+      sunrise == null && sunset == null && dayLength == Duration.zero;
 
   /// 白夜かどうか
-  bool get isMidnightSun => sunrise == null && sunset == null && dayLength != Duration.zero;
+  bool get isMidnightSun =>
+      sunrise == null && sunset == null && dayLength != Duration.zero;
 }
 
-/// 暦計算ユーティリティ
+/// 暦計算ユーティリティ（NOAAアルゴリズム使用）
 class EphemerisUtils {
+  static const double _deg2rad = pi / 180.0;
+  static const double _rad2deg = 180.0 / pi;
+
+  /// 日の出/日の入り時刻を計算（NOAAアルゴリズム）
+  static SunTimesData calculateSunTimes({
+    required DateTime date,
+    required double latitude,
+    required double longitude,
+    double zenith = 90.833, // 標準: 90°50' (大気屈折補正込み)
+  }) {
+    // ユリウス日を計算
+    final jd = _toJulianDate(date);
+    final jc = (jd - 2451545.0) / 36525.0; // ユリウス世紀
+
+    // 太陽の幾何学的平均黄経
+    final geomMeanLongSun =
+        (280.46646 + jc * (36000.76983 + 0.0003032 * jc)) % 360;
+
+    // 太陽の幾何学的平均近点角
+    final geomMeanAnomSun =
+        357.52911 + jc * (35999.05029 - 0.0001537 * jc);
+
+    // 地球の軌道離心率
+    final eccentEarthOrbit =
+        0.016708634 - jc * (0.000042037 + 0.0000001267 * jc);
+
+    // 太陽の中心方程式
+    final sunEqOfCtr = sin(_deg2rad * geomMeanAnomSun) *
+            (1.914602 - jc * (0.004817 + 0.000014 * jc)) +
+        sin(_deg2rad * 2 * geomMeanAnomSun) * (0.019993 - 0.000101 * jc) +
+        sin(_deg2rad * 3 * geomMeanAnomSun) * 0.000289;
+
+    // 太陽の真黄経
+    final sunTrueLong = geomMeanLongSun + sunEqOfCtr;
+
+    // 太陽の視黄経
+    final sunAppLong = sunTrueLong -
+        0.00569 -
+        0.00478 * sin(_deg2rad * (125.04 - 1934.136 * jc));
+
+    // 黄道傾斜角
+    final meanObliqEcliptic = 23 +
+        (26 +
+                ((21.448 -
+                        jc *
+                            (46.8150 +
+                                jc * (0.00059 - jc * 0.001813)))) /
+                    60) /
+            60;
+    final obliqCorr = meanObliqEcliptic +
+        0.00256 * cos(_deg2rad * (125.04 - 1934.136 * jc));
+
+    // 太陽の赤緯
+    final sunDeclin = _rad2deg *
+        asin(sin(_deg2rad * obliqCorr) * sin(_deg2rad * sunAppLong));
+
+    // 均時差（分）
+    final varY = tan(_deg2rad * obliqCorr / 2) * tan(_deg2rad * obliqCorr / 2);
+    final eqOfTime = 4 *
+        _rad2deg *
+        (varY * sin(2 * _deg2rad * geomMeanLongSun) -
+            2 * eccentEarthOrbit * sin(_deg2rad * geomMeanAnomSun) +
+            4 *
+                eccentEarthOrbit *
+                varY *
+                sin(_deg2rad * geomMeanAnomSun) *
+                cos(2 * _deg2rad * geomMeanLongSun) -
+            0.5 * varY * varY * sin(4 * _deg2rad * geomMeanLongSun) -
+            1.25 *
+                eccentEarthOrbit *
+                eccentEarthOrbit *
+                sin(2 * _deg2rad * geomMeanAnomSun));
+
+    // 日の出/日の入り時角
+    final cosHourAngle = (cos(_deg2rad * zenith) /
+                (cos(_deg2rad * latitude) * cos(_deg2rad * sunDeclin))) -
+            tan(_deg2rad * latitude) * tan(_deg2rad * sunDeclin);
+
+    // 南中時刻（UTC分）
+    final solarNoonMinutes = (720 - 4 * longitude - eqOfTime);
+    final solarNoonHours = solarNoonMinutes / 60;
+
+    // 南中高度
+    final noonElevation = 90 - (latitude - sunDeclin).abs();
+
+    // 極夜・白夜チェック
+    if (cosHourAngle > 1) {
+      // 極夜（太陽が昇らない）
+      return SunTimesData(
+        dayLength: Duration.zero,
+        solarNoon: solarNoonHours,
+        noonElevation: noonElevation,
+      );
+    } else if (cosHourAngle < -1) {
+      // 白夜（太陽が沈まない）
+      return SunTimesData(
+        dayLength: const Duration(hours: 24),
+        solarNoon: solarNoonHours,
+        noonElevation: noonElevation,
+      );
+    }
+
+    final hourAngle = _rad2deg * acos(cosHourAngle);
+
+    // 日の出時刻（UTC分）
+    final sunriseMinutes = solarNoonMinutes - hourAngle * 4;
+    // 日の入り時刻（UTC分）
+    final sunsetMinutes = solarNoonMinutes + hourAngle * 4;
+
+    // UTCのDateTime変換
+    final baseDate = DateTime.utc(date.year, date.month, date.day);
+    final sunrise = baseDate.add(Duration(
+      hours: (sunriseMinutes / 60).floor(),
+      minutes: (sunriseMinutes % 60).round(),
+    ));
+    final sunset = baseDate.add(Duration(
+      hours: (sunsetMinutes / 60).floor(),
+      minutes: (sunsetMinutes % 60).round(),
+    ));
+
+    final dayLength = sunset.difference(sunrise);
+
+    // 市民薄明を計算（太陽高度-6°）
+    final civilZenith = 96.0;
+    final cosCivilHourAngle = (cos(_deg2rad * civilZenith) /
+                (cos(_deg2rad * latitude) * cos(_deg2rad * sunDeclin))) -
+            tan(_deg2rad * latitude) * tan(_deg2rad * sunDeclin);
+
+    DateTime? civilDawn;
+    DateTime? civilDusk;
+    if (cosCivilHourAngle >= -1 && cosCivilHourAngle <= 1) {
+      final civilHourAngle = _rad2deg * acos(cosCivilHourAngle);
+      final civilDawnMinutes = solarNoonMinutes - civilHourAngle * 4;
+      final civilDuskMinutes = solarNoonMinutes + civilHourAngle * 4;
+      civilDawn = baseDate.add(Duration(
+        hours: (civilDawnMinutes / 60).floor(),
+        minutes: (civilDawnMinutes % 60).round(),
+      ));
+      civilDusk = baseDate.add(Duration(
+        hours: (civilDuskMinutes / 60).floor(),
+        minutes: (civilDuskMinutes % 60).round(),
+      ));
+    }
+
+    return SunTimesData(
+      sunrise: sunrise,
+      sunset: sunset,
+      dayLength: dayLength,
+      civilDawn: civilDawn,
+      civilDusk: civilDusk,
+      solarNoon: solarNoonHours,
+      noonElevation: noonElevation,
+    );
+  }
+
+  /// ユリウス日を計算
+  static double _toJulianDate(DateTime date) {
+    final y = date.year;
+    final m = date.month;
+    final d = date.day + (date.hour + date.minute / 60.0) / 24.0;
+
+    final a = (14 - m) ~/ 12;
+    final yy = y + 4800 - a;
+    final mm = m + 12 * a - 3;
+
+    return d +
+        ((153 * mm + 2) ~/ 5) +
+        365 * yy +
+        (yy ~/ 4) -
+        (yy ~/ 100) +
+        (yy ~/ 400) -
+        32045;
+  }
+
   /// 月齢を計算
   static MoonPhaseData calculateMoonPhase(DateTime date) {
     // 基準日: 2000年1月6日 18:14 UTC（新月）
@@ -52,7 +232,8 @@ class EphemerisUtils {
     const synodicMonth = 29.530588853;
 
     // 基準日からの日数
-    final daysSinceBase = date.toUtc().difference(baseNewMoon).inSeconds / 86400.0;
+    final daysSinceBase =
+        date.toUtc().difference(baseNewMoon).inSeconds / 86400.0;
 
     // 月齢（0〜29.5の範囲に正規化）
     double age = daysSinceBase % synodicMonth;
@@ -97,13 +278,15 @@ class EphemerisUtils {
   }
 
   /// 次の月相イベントを取得
-  static List<(DateTime, String, String)> getUpcomingMoonPhases(DateTime from, int count) {
+  static List<(DateTime, String, String)> getUpcomingMoonPhases(
+      DateTime from, int count) {
     final phases = <(DateTime, String, String)>[];
     const synodicMonth = 29.530588853;
     final baseNewMoon = DateTime.utc(2000, 1, 6, 18, 14);
 
     // 現在の月齢を計算
-    final daysSinceBase = from.toUtc().difference(baseNewMoon).inSeconds / 86400.0;
+    final daysSinceBase =
+        from.toUtc().difference(baseNewMoon).inSeconds / 86400.0;
     double currentAge = daysSinceBase % synodicMonth;
     if (currentAge < 0) currentAge += synodicMonth;
 
@@ -121,7 +304,8 @@ class EphemerisUtils {
         double daysUntil = targetAge - currentAge;
         if (daysUntil <= 0) daysUntil += synodicMonth;
 
-        final phaseDate = searchDate.add(Duration(hours: (daysUntil * 24).round()));
+        final phaseDate =
+            searchDate.add(Duration(hours: (daysUntil * 24).round()));
         if (phaseDate.isAfter(from) && phases.length < count) {
           // 重複チェック
           if (phases.isEmpty ||
@@ -130,37 +314,12 @@ class EphemerisUtils {
           }
         }
       }
-      searchDate = searchDate.add(Duration(days: 30));
+      searchDate = searchDate.add(const Duration(days: 30));
       currentAge = 0;
     }
 
     phases.sort((a, b) => a.$1.compareTo(b.$1));
     return phases.take(count).toList();
-  }
-
-  /// 1ヶ月分の暦データを生成
-  static List<DailyEphemeris> getMonthlyEphemeris({
-    required int year,
-    required int month,
-    required double latitude,
-    required double longitude,
-    required String timezone,
-  }) {
-    final result = <DailyEphemeris>[];
-    final daysInMonth = DateTime(year, month + 1, 0).day;
-
-    for (var day = 1; day <= daysInMonth; day++) {
-      final date = DateTime(year, month, day);
-      final moonPhase = calculateMoonPhase(date);
-
-      result.add(DailyEphemeris(
-        date: date,
-        moonPhase: moonPhase,
-        // 日の出/日の入りはsolar_calculatorで計算（後で追加）
-      ));
-    }
-
-    return result;
   }
 }
 
