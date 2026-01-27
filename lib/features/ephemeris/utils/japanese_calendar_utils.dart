@@ -146,18 +146,6 @@ class RekichuData {
   });
 }
 
-/// 新月（朔）テーブルエントリ
-class _NewMoonEntry {
-  final int year; // 新暦年
-  final int month; // 新暦月
-  final int day; // 新暦日
-  final int lunarMonth; // 旧暦月
-  final bool isLeapMonth; // 閏月かどうか
-
-  const _NewMoonEntry(
-      this.year, this.month, this.day, this.lunarMonth, this.isLeapMonth);
-}
-
 /// 日本の暦計算ユーティリティ
 class JapaneseCalendarUtils {
   static const double _deg2rad = pi / 180.0;
@@ -423,29 +411,348 @@ class JapaneseCalendarUtils {
     ('九紫火星', 'きゅうしかせい'),
   ];
 
-  /// 太陽黄経を計算（度）
-  static double calculateSolarLongitude(DateTime date) {
-    // ユリウス日を計算
+  // ============================================================
+  // 水路部式高精度略算式（VSOP87/ELP2000-82B ベース）
+  // 出典: https://nue2004.info/column/misc001/calculation.htm
+  // ============================================================
+
+  /// ユリウス年数 JY(t) を計算
+  /// J2000.0 (2000年1月1日12時TT) からのユリウス年数
+  static double _toJulianYear(DateTime date) {
     final jd = _toJulianDate(date);
-    final t = (jd - 2451545.0) / 36525.0; // J2000.0からのユリウス世紀
+    // J2000.0 = JD 2451545.0
+    return (jd - 2451545.0) / 365.25;
+  }
 
-    // 太陽の平均黄経
-    final l0 = (280.46646 + 36000.76983 * t + 0.0003032 * t * t) % 360;
+  /// 太陽の真黄経を計算（水路部式高精度版）
+  /// 戻り値: 0-360度
+  static double calculateSolarLongitudeHighPrecision(DateTime date) {
+    final u = _toJulianYear(date);
 
-    // 太陽の平均近点角
-    final m = (357.52911 + 35999.05029 * t - 0.0001537 * t * t) % 360;
-    final mRad = m * _deg2rad;
+    // 周期項（小さい順に加算して情報落ちを軽減）
+    double lambda = 0.0;
 
-    // 中心差
-    final c = (1.914602 - 0.004817 * t - 0.000014 * t * t) * sin(mRad) +
-        (0.019993 - 0.000101 * t) * sin(2 * mRad) +
-        0.000289 * sin(3 * mRad);
+    lambda += 0.0000025 * u * sin(_deg2rad * (240.97024 + 719.9874571 * u));
+    lambda += 0.0001181 * u * sin(_deg2rad * (243.44584 + 359.9937286 * u));
+    lambda += 0.00006 * sin(_deg2rad * (129.01901 + 8.9049329 * u));
+    lambda += 0.00006 * sin(_deg2rad * (85.80080 + 122.9662205 * u));
+    lambda -= 0.00006 * sin(_deg2rad * (109.92923 + 38.6827252 * u));
+    lambda += 0.00006 * sin(_deg2rad * (334.46952 + 0.4075762 * u));
+    lambda += 0.00006 * sin(_deg2rad * (145.88880 + 900.7377128 * u));
+    lambda += 0.00006 * sin(_deg2rad * (126.43578 + 268.9465583 * u));
+    lambda -= 0.00006 * sin(_deg2rad * (76.40919 + 9625.3576239 * u));
+    lambda += 0.00007 * sin(_deg2rad * (126.98151 + 0.0561683 * u));
+    lambda += 0.00007 * sin(_deg2rad * (152.05282 + 1.1903425 * u));
+    lambda += 0.00008 * sin(_deg2rad * (285.44371 + 168.5907355 * u));
+    lambda += 0.00009 * sin(_deg2rad * (137.73067 + 12.2211379 * u));
+    lambda += 0.00012 * sin(_deg2rad * (230.80908 + 347.7725906 * u));
+    lambda += 0.00012 * sin(_deg2rad * (197.10816 + 319.3175611 * u));
+    lambda += 0.00012 * sin(_deg2rad * (5.38791 + 145.7784780 * u));
+    lambda += 0.00014 * sin(_deg2rad * (109.75127 + 314.3692135 * u));
+    lambda += 0.00016 * sin(_deg2rad * (108.03170 + 628.9402869 * u));
+    lambda += 0.00016 * sin(_deg2rad * (198.78622 + 45.6245150 * u));
+    lambda += 0.00018 * sin(_deg2rad * (65.11345 + 675.5532846 * u));
+    lambda += 0.00020 * sin(_deg2rad * (257.27739 + 0.0038566 * u));
+    lambda += 0.00028 * sin(_deg2rad * (209.06815 - 44.4341725 * u));
+    lambda += 0.00029 * sin(_deg2rad * (352.56522 + 1079.9811857 * u));
+    lambda -= 0.00037 * sin(_deg2rad * (200.99619 + 720.0153950 * u));
+    lambda += 0.00043 * sin(_deg2rad * (235.14760 + 315.5595560 * u));
+    lambda += 0.00045 * sin(_deg2rad * (157.53705 + 299.2956151 * u));
+    lambda += 0.00049 * sin(_deg2rad * (248.97860 - 22.8122575 * u));
+    lambda += 0.00052 * sin(_deg2rad * (332.82704 - 1.5067827 * u));
+    lambda += 0.00057 * sin(_deg2rad * (29.80522 + 337.1814711 * u));
+    lambda += 0.00069 * sin(_deg2rad * (153.57565 + 90.3751278 * u));
+    lambda += 0.00073 * sin(_deg2rad * (333.28344 - 30.3490567 * u));
+    lambda += 0.00076 * sin(_deg2rad * (132.52960 + 659.2893436 * u));
+    lambda += 0.00134 * sin(_deg2rad * (81.51535 + 225.1844282 * u));
+    lambda += 0.00153 * sin(_deg2rad * (343.13042 + 450.3688564 * u));
+    lambda += 0.00180 * sin(_deg2rad * (242.22020 - 4452.6711152 * u));
+    lambda += 0.00196 * sin(_deg2rad * (287.91793 - 0.2018598 * u));
+    lambda += 0.00200 * sin(_deg2rad * (247.22117 + 329.6446718 * u));
+    lambda -= 0.00478 * sin(_deg2rad * (125.03373 - 19.3413626 * u));
+    lambda += 0.01999 * sin(_deg2rad * (355.04476 + 719.9874571 * u));
+    lambda += 1.91463 * sin(_deg2rad * (357.52586 + 359.9937286 * u));
 
-    // 太陽の真黄経
-    var sunLong = (l0 + c) % 360;
-    if (sunLong < 0) sunLong += 360;
+    // 定数項と線形項・2次項
+    // 原文の280.46075°を719650.46075°に補正（冬至基準）
+    // ただしここでは春分基準(0°)で計算
+    lambda += 0.000000030 * u * u + 360.0076974 * u + 280.46075;
 
-    return sunLong;
+    // 0-360度に正規化
+    lambda = lambda % 360.0;
+    if (lambda < 0) lambda += 360.0;
+
+    return lambda;
+  }
+
+  /// 月の真黄経を計算（水路部式高精度版）
+  /// 戻り値: 0-360度
+  static double calculateLunarLongitude(DateTime date) {
+    final u = _toJulianYear(date);
+
+    // 周期項（小さい順に加算）
+    double lambda = 0.0;
+
+    lambda += 0.0000047 * u * sin(_deg2rad * (357.52909 + 359.9905029 * u));
+    lambda += 0.00029 * sin(_deg2rad * (280.58970 + 23221.3082593 * u));
+    lambda += 0.00030 * sin(_deg2rad * (19.58410 - 40.6729418 * u));
+    lambda += 0.00032 * sin(_deg2rad * (53.08650 + 4792.6428976 * u));
+    lambda += 0.00032 * sin(_deg2rad * (310.02141 + 5491.9696821 * u));
+    lambda += 0.00033 * sin(_deg2rad * (148.09739 + 18089.3290801 * u));
+    lambda += 0.00033 * sin(_deg2rad * (113.48956 - 3494.7184317 * u));
+    lambda += 0.00034 * sin(_deg2rad * (96.37637 - 3814.0359929 * u));
+    lambda += 0.00035 * sin(_deg2rad * (70.34233 + 9584.6502944 * u));
+    lambda += 0.00037 * sin(_deg2rad * (21.00755 + 720.0153950 * u));
+    lambda += 0.00038 * sin(_deg2rad * (263.38263 - 120.0629979 * u));
+    lambda += 0.00040 * sin(_deg2rad * (226.68534 - 398.7076173 * u));
+    lambda += 0.00049 * sin(_deg2rad * (332.07641 + 5091.3062375 * u));
+    lambda += 0.00052 * sin(_deg2rad * (66.12900 - 17450.6939578 * u));
+    lambda += 0.00054 * sin(_deg2rad * (179.85287 + 19087.9547053 * u));
+    lambda += 0.00055 * sin(_deg2rad * (246.36331 + 22582.6731370 * u));
+    lambda += 0.00060 * sin(_deg2rad * (128.37285 + 1118.6886231 * u));
+    lambda += 0.00069 * sin(_deg2rad * (216.69729 + 278.6446194 * u));
+    lambda += 0.00070 * sin(_deg2rad * (264.20498 - 4853.3345598 * u));
+    lambda += 0.00071 * sin(_deg2rad * (139.90503 + 4052.0076705 * u));
+    lambda += 0.00076 * sin(_deg2rad * (336.05544 - 7906.7166051 * u));
+    lambda += 0.00081 * sin(_deg2rad * (188.19236 + 14037.3214096 * u));
+    lambda += 0.00089 * sin(_deg2rad * (321.41315 - 8586.0246692 * u));
+    lambda += 0.00111 * sin(_deg2rad * (276.47024 + 19208.0177032 * u));
+    lambda += 0.00122 * sin(_deg2rad * (201.09222 - 12678.7052814 * u));
+    lambda += 0.00159 * sin(_deg2rad * (242.24385 + 18569.3825809 * u));
+    lambda += 0.00177 * sin(_deg2rad * (4.11946 + 4013.2905561 * u));
+    lambda += 0.00196 * sin(_deg2rad * (125.04550 - 19.3413618 * u));
+    lambda += 0.00205 * sin(_deg2rad * (74.32136 - 3413.3725482 * u));
+    lambda += 0.00207 * sin(_deg2rad * (175.05819 + 719.9810058 * u));
+    lambda += 0.00212 * sin(_deg2rad * (87.45553 + 9903.9678555 * u));
+    lambda += 0.00224 * sin(_deg2rad * (299.35814 - 8185.3612245 * u));
+    lambda += 0.00235 * sin(_deg2rad * (252.81324 + 9224.6597915 * u));
+    lambda += 0.00239 * sin(_deg2rad * (211.75548 + 998.6256252 * u));
+    lambda += 0.00260 * sin(_deg2rad * (72.71937 - 13797.3939046 * u));
+    lambda += 0.00269 * sin(_deg2rad * (272.39734 + 9183.9868497 * u));
+    lambda += 0.00367 * sin(_deg2rad * (349.18961 + 5410.6237986 * u));
+    lambda += 0.00386 * sin(_deg2rad * (111.40009 + 17810.6844607 * u));
+    lambda += 0.00396 * sin(_deg2rad * (60.24759 - 1.3184887 * u));
+    lambda += 0.00399 * sin(_deg2rad * (145.62648 + 18449.3195830 * u));
+    lambda += 0.00404 * sin(_deg2rad * (13.13417 + 13317.3404037 * u));
+    lambda += 0.00478 * sin(_deg2rad * (305.03343 - 19.3413626 * u));
+    lambda += 0.00499 * sin(_deg2rad * (295.37912 + 4812.6616181 * u));
+    lambda += 0.00516 * sin(_deg2rad * (197.11319 + 319.3175611 * u));
+    lambda += 0.00677 * sin(_deg2rad * (53.22914 + 9265.3327332 * u));
+    lambda += 0.00789 * sin(_deg2rad * (261.73408 - 4493.3440569 * u));
+    lambda += 0.00855 * sin(_deg2rad * (338.52634 - 8266.7071080 * u));
+    lambda += 0.01003 * sin(_deg2rad * (44.88965 + 14315.9660289 * u));
+    lambda += 0.01067 * sin(_deg2rad * (203.56313 - 13038.6957844 * u));
+    lambda += 0.01098 * sin(_deg2rad * (308.41941 - 4892.0516742 * u));
+    lambda += 0.01253 * sin(_deg2rad * (141.50702 + 14436.0290269 * u));
+    lambda += 0.01533 * sin(_deg2rad * (130.84376 + 758.6981202 * u));
+    lambda += 0.03038 * sin(_deg2rad * (312.49231 + 5131.9791792 * u));
+    lambda += 0.03472 * sin(_deg2rad * (117.85002 + 4452.6711152 * u));
+    lambda += 0.04092 * sin(_deg2rad * (137.43412 + 4411.9981734 * u));
+    lambda += 0.04576 * sin(_deg2rad * (301.82905 - 8545.3517274 * u));
+    lambda += 0.05332 * sin(_deg2rad * (10.66326 + 13677.3309066 * u));
+    lambda += 0.05707 * sin(_deg2rad * (76.79227 - 3773.3630511 * u));
+    lambda += 0.05879 * sin(_deg2rad * (214.22639 + 638.6351223 * u));
+    lambda += 0.11433 * sin(_deg2rad * (6.54381 + 9664.0403505 * u));
+    lambda += 0.18512 * sin(_deg2rad * (177.52909 + 359.9905029 * u));
+    lambda += 0.21362 * sin(_deg2rad * (269.92643 + 9543.9773526 * u));
+    lambda += 0.65831 * sin(_deg2rad * (235.70005 + 8905.3422303 * u));
+    lambda += 1.27401 * sin(_deg2rad * (79.26317 - 4133.3535540 * u));
+    lambda += 6.28877 * sin(_deg2rad * (134.96312 + 4771.9886763 * u));
+
+    // 定数項と線形項・2次項
+    lambda += -0.000000133 * u * u + 4812.6788118 * u + 218.31645;
+
+    // 0-360度に正規化
+    lambda = lambda % 360.0;
+    if (lambda < 0) lambda += 360.0;
+
+    return lambda;
+  }
+
+  /// 月と太陽の黄経差を計算
+  /// 戻り値: 0-360度（0度が朔、180度が望）
+  static double calculateLunarPhaseAngle(DateTime date) {
+    final sunLong = calculateSolarLongitudeHighPrecision(date);
+    final moonLong = calculateLunarLongitude(date);
+
+    var diff = moonLong - sunLong;
+    if (diff < 0) diff += 360.0;
+
+    return diff;
+  }
+
+  /// 指定日を含む朔（新月）の日時を求める
+  /// ニュートン法で λ☽︎(t) - λ☉(t) = 0° となる時刻を探索
+  static DateTime findNewMoon(DateTime nearDate) {
+    // 初期推定: 現在の月齢から朔の日を推定
+    final phaseAngle = calculateLunarPhaseAngle(nearDate);
+    // 月は1日約12度進む（太陽との相対）
+    final daysToNewMoon = -phaseAngle / 12.19;
+    var estimate = nearDate.add(Duration(hours: (daysToNewMoon * 24).round()));
+
+    // ニュートン法で収束
+    for (var i = 0; i < 20; i++) {
+      final angle = calculateLunarPhaseAngle(estimate);
+
+      // 0度付近での処理（360度をまたぐ場合）
+      var delta = angle;
+      if (delta > 180) delta -= 360;
+
+      // 収束判定（0.0001度 ≈ 数秒の精度）
+      if (delta.abs() < 0.0001) break;
+
+      // 補正（月は1日約12.19度進む）
+      final correction = -delta / 12.19;
+      estimate = estimate.add(Duration(minutes: (correction * 24 * 60).round()));
+    }
+
+    return estimate;
+  }
+
+  /// 指定日の直前の朔（新月）を求める
+  static DateTime findPreviousNewMoon(DateTime date) {
+    var searchDate = date;
+    final currentAngle = calculateLunarPhaseAngle(date);
+
+    // 現在の位相から直前の朔を推定
+    final daysBack = currentAngle / 12.19;
+    searchDate = date.subtract(Duration(hours: (daysBack * 24).round()));
+
+    return findNewMoon(searchDate);
+  }
+
+  /// 指定日の直後の朔（新月）を求める
+  static DateTime findNextNewMoon(DateTime date) {
+    var searchDate = date;
+    final currentAngle = calculateLunarPhaseAngle(date);
+
+    // 現在の位相から次の朔を推定
+    final daysForward = (360 - currentAngle) / 12.19;
+    searchDate = date.add(Duration(hours: (daysForward * 24).round()));
+
+    return findNewMoon(searchDate);
+  }
+
+  /// 指定した太陽黄経に達する日時を求める（二十四節気用）
+  /// targetLongitude: 目標の太陽黄経（0-360度）
+  static DateTime findSolarLongitudeDate(double targetLongitude, DateTime nearDate) {
+    var estimate = nearDate;
+
+    for (var i = 0; i < 20; i++) {
+      final currentLong = calculateSolarLongitudeHighPrecision(estimate);
+
+      var delta = targetLongitude - currentLong;
+      // 0度をまたぐ場合の処理
+      if (delta > 180) delta -= 360;
+      if (delta < -180) delta += 360;
+
+      // 収束判定
+      if (delta.abs() < 0.0001) break;
+
+      // 補正（太陽は1日約0.9856度進む）
+      final correction = delta / 0.9856;
+      estimate = estimate.add(Duration(minutes: (correction * 24 * 60).round()));
+    }
+
+    return estimate;
+  }
+
+  /// 旧暦を高精度計算で求める
+  static (int month, int day, bool isLeapMonth) calculateLunarDatePrecise(DateTime date) {
+    // JSTで計算
+    final jstDate = DateTime(date.year, date.month, date.day, 12);
+
+    // 直前の朔を求める
+    final prevNewMoon = findPreviousNewMoon(jstDate);
+
+    // 朔からの日数 = 旧暦の日
+    final daysDiff = jstDate.difference(prevNewMoon).inDays;
+    final lunarDay = daysDiff + 1;
+
+    // 旧暦月の決定（中気による）
+    // 冬至を含む月を11月とする規則に基づく
+    final lunarMonth = _determineLunarMonth(prevNewMoon);
+
+    // 閏月判定
+    final isLeapMonth = _isLeapMonthPrecise(prevNewMoon);
+
+    return (lunarMonth, lunarDay > 30 ? 30 : lunarDay, isLeapMonth);
+  }
+
+  /// 朔が属する旧暦月を決定（中気による）
+  static int _determineLunarMonth(DateTime newMoonDate) {
+    // この朔から次の朔までの期間に含まれる中気を調べる
+    final nextNewMoon = findNextNewMoon(newMoonDate.add(const Duration(days: 1)));
+
+    // 中気（雨水、春分、穀雨...）の黄経: 330, 0, 30, 60, ...
+    // 各中気に対応する月: 1月=雨水(330°), 2月=春分(0°), 3月=穀雨(30°)...
+    // 実際には: 11月=冬至(270°), 12月=大寒(300°), 1月=雨水(330°), 2月=春分(0°)...
+    final zhongqiToMonth = {
+      270: 11, // 冬至
+      300: 12, // 大寒
+      330: 1,  // 雨水
+      0: 2,    // 春分
+      30: 3,   // 穀雨
+      60: 4,   // 小満
+      90: 5,   // 夏至
+      120: 6,  // 大暑
+      150: 7,  // 処暑
+      180: 8,  // 秋分
+      210: 9,  // 霜降
+      240: 10, // 小雪
+    };
+
+    // 朔の時点での太陽黄経
+    final sunLongAtNewMoon = calculateSolarLongitudeHighPrecision(newMoonDate);
+
+    // この朔から次の朔までに含まれる中気を探す
+    for (final entry in zhongqiToMonth.entries) {
+      final zhongqiLong = entry.key.toDouble();
+      final month = entry.value;
+
+      // 中気の日を求める
+      final zhongqiDate = findSolarLongitudeDate(zhongqiLong, newMoonDate);
+
+      // この朔から次の朔の間に中気があるか
+      if (zhongqiDate.isAfter(newMoonDate) &&
+          zhongqiDate.isBefore(nextNewMoon)) {
+        return month;
+      }
+    }
+
+    // 中気がない場合は閏月（前月と同じ月番号）
+    // 直前の朔の月を返す
+    final prevNewMoon = findPreviousNewMoon(newMoonDate.subtract(const Duration(days: 1)));
+    return _determineLunarMonth(prevNewMoon);
+  }
+
+  /// 閏月判定（中気を含まない月が閏月）
+  static bool _isLeapMonthPrecise(DateTime newMoonDate) {
+    final nextNewMoon = findNextNewMoon(newMoonDate.add(const Duration(days: 1)));
+
+    // 中気の黄経リスト
+    final zhongqiLongitudes = [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330];
+
+    // この朔から次の朔までに中気があるかチェック
+    for (final zhongqiLong in zhongqiLongitudes) {
+      final zhongqiDate = findSolarLongitudeDate(zhongqiLong.toDouble(), newMoonDate);
+
+      if (zhongqiDate.isAfter(newMoonDate) &&
+          zhongqiDate.isBefore(nextNewMoon)) {
+        return false; // 中気があるので閏月ではない
+      }
+    }
+
+    return true; // 中気がないので閏月
+  }
+
+  // ============================================================
+  // 既存の互換メソッド（高精度版を使用）
+  // ============================================================
+
+  /// 太陽黄経を計算（度）- 高精度版を使用
+  static double calculateSolarLongitude(DateTime date) {
+    return calculateSolarLongitudeHighPrecision(date);
   }
 
   /// ユリウス日を計算
@@ -617,177 +924,12 @@ class JapaneseCalendarUtils {
   }
 
   /// 旧暦の計算（月と日を返す）
-  /// Jean Meeus のアルゴリズムを使用した精密計算 + 事前計算テーブルで補正
+  /// 水路部式高精度略算式を使用
   static (int, int) _approximateLunarDate(DateTime date) {
-    // 事前計算された朔日テーブルから検索
-    final lunarData = _getLunarDateFromTable(date);
-    if (lunarData != null) {
-      return lunarData;
-    }
-
-    // テーブルにない場合は計算で求める
-    return _calculateLunarDate(date);
+    // 高精度計算を使用
+    final result = calculateLunarDatePrecise(date);
+    return (result.$1, result.$2);
   }
-
-  /// 事前計算テーブルから旧暦を取得
-  static (int, int)? _getLunarDateFromTable(DateTime date) {
-    // 対象日のJST正午で計算
-    final targetDate = DateTime(date.year, date.month, date.day, 12);
-
-    // テーブルから該当する朔日を探す
-    for (var i = 0; i < _newMoonTable.length - 1; i++) {
-      final entry = _newMoonTable[i];
-      final nextEntry = _newMoonTable[i + 1];
-
-      final newMoonDate = DateTime(entry.year, entry.month, entry.day);
-      final nextNewMoonDate =
-          DateTime(nextEntry.year, nextEntry.month, nextEntry.day);
-
-      if (targetDate.isAfter(newMoonDate.subtract(const Duration(hours: 12))) &&
-          targetDate
-              .isBefore(nextNewMoonDate.subtract(const Duration(hours: 12)))) {
-        // この朔日から数えて何日目か
-        final daysDiff = targetDate.difference(newMoonDate).inDays;
-        final lunarDay = daysDiff + 1;
-
-        return (entry.lunarMonth, lunarDay > 30 ? 30 : lunarDay);
-      }
-    }
-
-    return null;
-  }
-
-  /// Jean Meeus アルゴリズムによる旧暦計算（フォールバック）
-  static (int, int) _calculateLunarDate(DateTime date) {
-    // 基準: 2000年1月6日 18:14 UTC = 新月 (Lunation 0)
-    final j2000NewMoon = DateTime.utc(2000, 1, 6, 18, 14);
-    const synodicMonth = 29.530588853;
-
-    // JST に変換
-    final jstDate = date.toUtc().add(const Duration(hours: 9));
-    final daysDiff =
-        jstDate.difference(j2000NewMoon).inHours / 24.0;
-
-    // 何回目の朔望月か
-    final lunationsSinceJ2000 = (daysDiff / synodicMonth).floor();
-
-    // この朔日からの日数
-    final daysIntoLunation =
-        daysDiff - (lunationsSinceJ2000 * synodicMonth);
-    var lunarDay = daysIntoLunation.floor() + 1;
-    if (lunarDay > 30) lunarDay = 30;
-    if (lunarDay < 1) lunarDay = 1;
-
-    // 旧暦月の計算（中気による月名決定）
-    // 2000年1月は旧暦11月（小寒〜立春の間）
-    // 春分(0°)が1月、清明(15°)が2月...として計算
-    final solarLong = calculateSolarLongitude(date);
-    // 中気は30°ごと: 春分(0°)=1月の中気, 穀雨(30°)=2月の中気...
-    // 旧暦月は中気の番号から決定
-    var lunarMonth = ((solarLong / 30).floor() + 2) % 12;
-    if (lunarMonth == 0) lunarMonth = 12;
-
-    return (lunarMonth, lunarDay);
-  }
-
-  /// 新月（朔）テーブル: 新暦日付 → 旧暦月
-  /// データは天文計算に基づく（JST）
-  static const List<_NewMoonEntry> _newMoonTable = [
-    // 2024年
-    _NewMoonEntry(2024, 1, 11, 12, false), // 旧暦12月1日
-    _NewMoonEntry(2024, 2, 10, 1, false), // 旧暦1月1日（旧正月）
-    _NewMoonEntry(2024, 3, 10, 2, false), // 旧暦2月1日
-    _NewMoonEntry(2024, 4, 9, 3, false), // 旧暦3月1日
-    _NewMoonEntry(2024, 5, 8, 4, false), // 旧暦4月1日
-    _NewMoonEntry(2024, 6, 6, 5, false), // 旧暦5月1日
-    _NewMoonEntry(2024, 7, 6, 6, false), // 旧暦6月1日
-    _NewMoonEntry(2024, 8, 4, 7, false), // 旧暦7月1日
-    _NewMoonEntry(2024, 9, 3, 8, false), // 旧暦8月1日
-    _NewMoonEntry(2024, 10, 3, 9, false), // 旧暦9月1日
-    _NewMoonEntry(2024, 11, 1, 10, false), // 旧暦10月1日
-    _NewMoonEntry(2024, 12, 1, 11, false), // 旧暦11月1日
-    _NewMoonEntry(2024, 12, 31, 12, false), // 旧暦12月1日
-    // 2025年
-    _NewMoonEntry(2025, 1, 29, 1, false), // 旧暦1月1日（旧正月）
-    _NewMoonEntry(2025, 2, 28, 2, false), // 旧暦2月1日
-    _NewMoonEntry(2025, 3, 29, 3, false), // 旧暦3月1日
-    _NewMoonEntry(2025, 4, 28, 4, false), // 旧暦4月1日
-    _NewMoonEntry(2025, 5, 27, 5, false), // 旧暦5月1日
-    _NewMoonEntry(2025, 6, 25, 6, false), // 旧暦閏6月1日（閏月）
-    _NewMoonEntry(2025, 7, 25, 6, true), // 旧暦6月1日
-    _NewMoonEntry(2025, 8, 23, 7, false), // 旧暦7月1日
-    _NewMoonEntry(2025, 9, 22, 8, false), // 旧暦8月1日
-    _NewMoonEntry(2025, 10, 21, 9, false), // 旧暦9月1日
-    _NewMoonEntry(2025, 11, 20, 10, false), // 旧暦10月1日
-    _NewMoonEntry(2025, 12, 20, 11, false), // 旧暦11月1日
-    // 2026年
-    _NewMoonEntry(2026, 1, 18, 12, false), // 旧暦12月1日
-    _NewMoonEntry(2026, 2, 17, 1, false), // 旧暦1月1日（旧正月）
-    _NewMoonEntry(2026, 3, 19, 2, false), // 旧暦2月1日
-    _NewMoonEntry(2026, 4, 17, 3, false), // 旧暦3月1日
-    _NewMoonEntry(2026, 5, 17, 4, false), // 旧暦4月1日
-    _NewMoonEntry(2026, 6, 15, 5, false), // 旧暦5月1日
-    _NewMoonEntry(2026, 7, 14, 6, false), // 旧暦6月1日
-    _NewMoonEntry(2026, 8, 13, 7, false), // 旧暦7月1日
-    _NewMoonEntry(2026, 9, 11, 8, false), // 旧暦8月1日
-    _NewMoonEntry(2026, 10, 10, 9, false), // 旧暦9月1日
-    _NewMoonEntry(2026, 11, 9, 10, false), // 旧暦10月1日
-    _NewMoonEntry(2026, 12, 9, 11, false), // 旧暦11月1日
-    // 2027年
-    _NewMoonEntry(2027, 1, 7, 12, false), // 旧暦12月1日
-    _NewMoonEntry(2027, 2, 6, 1, false), // 旧暦1月1日（旧正月）
-    _NewMoonEntry(2027, 3, 8, 2, false), // 旧暦2月1日
-    _NewMoonEntry(2027, 4, 6, 3, false), // 旧暦3月1日
-    _NewMoonEntry(2027, 5, 6, 4, false), // 旧暦4月1日
-    _NewMoonEntry(2027, 6, 4, 5, false), // 旧暦5月1日
-    _NewMoonEntry(2027, 7, 4, 6, false), // 旧暦6月1日
-    _NewMoonEntry(2027, 8, 2, 7, false), // 旧暦7月1日
-    _NewMoonEntry(2027, 9, 1, 8, false), // 旧暦8月1日
-    _NewMoonEntry(2027, 9, 30, 9, false), // 旧暦9月1日
-    _NewMoonEntry(2027, 10, 30, 10, false), // 旧暦10月1日
-    _NewMoonEntry(2027, 11, 28, 11, false), // 旧暦11月1日
-    _NewMoonEntry(2027, 12, 28, 12, false), // 旧暦12月1日
-    // 2028年
-    _NewMoonEntry(2028, 1, 26, 1, false), // 旧暦1月1日（旧正月）
-    _NewMoonEntry(2028, 2, 25, 2, false), // 旧暦2月1日
-    _NewMoonEntry(2028, 3, 26, 3, false), // 旧暦3月1日
-    _NewMoonEntry(2028, 4, 24, 4, false), // 旧暦4月1日
-    _NewMoonEntry(2028, 5, 24, 5, false), // 旧暦5月1日
-    _NewMoonEntry(2028, 6, 22, 6, false), // 旧暦6月1日
-    _NewMoonEntry(2028, 7, 22, 7, false), // 旧暦7月1日
-    _NewMoonEntry(2028, 8, 20, 8, false), // 旧暦8月1日
-    _NewMoonEntry(2028, 9, 19, 9, false), // 旧暦9月1日
-    _NewMoonEntry(2028, 10, 18, 10, false), // 旧暦10月1日
-    _NewMoonEntry(2028, 11, 17, 11, false), // 旧暦11月1日
-    _NewMoonEntry(2028, 12, 16, 12, false), // 旧暦12月1日
-    // 2029年
-    _NewMoonEntry(2029, 1, 14, 1, false), // 旧暦1月1日（旧正月）
-    _NewMoonEntry(2029, 2, 13, 2, false), // 旧暦2月1日
-    _NewMoonEntry(2029, 3, 15, 3, false), // 旧暦3月1日
-    _NewMoonEntry(2029, 4, 13, 4, false), // 旧暦4月1日
-    _NewMoonEntry(2029, 5, 13, 5, false), // 旧暦5月1日
-    _NewMoonEntry(2029, 6, 12, 6, false), // 旧暦6月1日
-    _NewMoonEntry(2029, 7, 11, 7, false), // 旧暦7月1日
-    _NewMoonEntry(2029, 8, 10, 8, false), // 旧暦8月1日
-    _NewMoonEntry(2029, 9, 8, 9, false), // 旧暦9月1日
-    _NewMoonEntry(2029, 10, 8, 10, false), // 旧暦10月1日
-    _NewMoonEntry(2029, 11, 6, 11, false), // 旧暦11月1日
-    _NewMoonEntry(2029, 12, 6, 12, false), // 旧暦12月1日
-    // 2030年
-    _NewMoonEntry(2030, 1, 4, 1, false), // 旧暦1月1日（旧正月）
-    _NewMoonEntry(2030, 2, 3, 2, false), // 旧暦2月1日
-    _NewMoonEntry(2030, 3, 4, 3, false), // 旧暦3月1日
-    _NewMoonEntry(2030, 4, 3, 4, false), // 旧暦4月1日
-    _NewMoonEntry(2030, 5, 2, 5, false), // 旧暦5月1日
-    _NewMoonEntry(2030, 6, 1, 6, false), // 旧暦6月1日
-    _NewMoonEntry(2030, 6, 30, 7, false), // 旧暦7月1日
-    _NewMoonEntry(2030, 7, 30, 8, false), // 旧暦8月1日
-    _NewMoonEntry(2030, 8, 28, 9, false), // 旧暦9月1日
-    _NewMoonEntry(2030, 9, 27, 10, false), // 旧暦10月1日
-    _NewMoonEntry(2030, 10, 26, 11, false), // 旧暦11月1日
-    _NewMoonEntry(2030, 11, 25, 12, false), // 旧暦12月1日
-    _NewMoonEntry(2030, 12, 24, 1, false), // 旧暦1月1日
-  ];
 
   /// 今後の二十四節気リストを取得
   static List<(SolarTermData, DateTime)> getUpcomingSolarTerms(
@@ -1181,23 +1323,11 @@ class JapaneseCalendarUtils {
 
   /// 旧暦の日付文字列を取得（例: "十一月十三日"）
   static String getLunarDateString(DateTime date) {
-    final lunarDate = _approximateLunarDate(date);
-    final month = lunarDate.$1;
-    final day = lunarDate.$2;
-
-    // 閏月かどうかをチェック
-    bool isLeapMonth = false;
-    for (final entry in _newMoonTable) {
-      if (entry.year == date.year || entry.year == date.year - 1) {
-        final newMoonDate = DateTime(entry.year, entry.month, entry.day);
-        if (date.isAfter(newMoonDate.subtract(const Duration(hours: 12))) &&
-            entry.lunarMonth == month &&
-            entry.isLeapMonth) {
-          isLeapMonth = true;
-          break;
-        }
-      }
-    }
+    // 高精度計算を使用
+    final result = calculateLunarDatePrecise(date);
+    final month = result.$1;
+    final day = result.$2;
+    final isLeapMonth = result.$3;
 
     final monthNames = [
       '', '正月', '二月', '三月', '四月', '五月', '六月',
@@ -1216,36 +1346,13 @@ class JapaneseCalendarUtils {
 
   /// 旧暦の詳細情報を取得
   static LunarDateInfo getLunarDateInfo(DateTime date) {
-    final lunarDate = _approximateLunarDate(date);
-    final month = lunarDate.$1;
-    final day = lunarDate.$2;
-
-    // 閏月かどうかをチェック
-    bool isLeapMonth = false;
-    for (final entry in _newMoonTable) {
-      if (entry.year == date.year || entry.year == date.year - 1) {
-        final newMoonDate = DateTime(entry.year, entry.month, entry.day);
-        final nextIndex = _newMoonTable.indexOf(entry) + 1;
-        if (nextIndex < _newMoonTable.length) {
-          final nextEntry = _newMoonTable[nextIndex];
-          final nextNewMoonDate =
-              DateTime(nextEntry.year, nextEntry.month, nextEntry.day);
-          if (date.isAfter(
-                  newMoonDate.subtract(const Duration(hours: 12))) &&
-              date.isBefore(
-                  nextNewMoonDate.subtract(const Duration(hours: 12))) &&
-              entry.isLeapMonth) {
-            isLeapMonth = true;
-            break;
-          }
-        }
-      }
-    }
+    // 高精度計算を使用
+    final result = calculateLunarDatePrecise(date);
 
     return LunarDateInfo(
-      month: month,
-      day: day,
-      isLeapMonth: isLeapMonth,
+      month: result.$1,
+      day: result.$2,
+      isLeapMonth: result.$3,
       displayString: getLunarDateString(date),
     );
   }
