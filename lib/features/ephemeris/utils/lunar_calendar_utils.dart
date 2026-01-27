@@ -37,43 +37,35 @@ class LunarCalendarUtils {
     final jstNoon = tz.TZDateTime(_jst, year, month, day, 12);
     final tm = _toJulianDate(jstNoon);
 
-    // JSTのオフセット（9時間 = 0.375日）
-    final tzOffset = jstNoon.timeZoneOffset.inHours / 24.0;
-
     // 直前の冬至を求める（旧暦の基準点）
-    final nibun = _findWinterSolstice(tm, tzOffset);
+    final nibun = _findWinterSolstice(tm);
 
     // 中気を4つ求める
     final chuki = <double>[0, 0, 0, 0];
-    chuki[0] = _chukiFromJD(nibun, tzOffset);
+    chuki[0] = _chukiFromJD(nibun);
     for (var i = 1; i < 4; i++) {
-      chuki[i] = _chukiFromJD(chuki[i - 1] + 32, tzOffset);
+      chuki[i] = _chukiFromJD(chuki[i - 1] + 32);
     }
 
     // 朔を5つ求める
     final saku = <double>[0, 0, 0, 0, 0];
-    saku[0] = _sakuFromJD(nibun, tzOffset);
+    saku[0] = _sakuFromJD(nibun);
 
     // 最初の朔が冬至より後なら、もう1つ前の朔を探す
     if (saku[0] > nibun) {
-      saku[0] = _sakuFromJD(saku[0] - 30, tzOffset);
+      saku[0] = _sakuFromJD(saku[0] - 30);
     }
 
     for (var i = 1; i < 5; i++) {
-      saku[i] = _sakuFromJD(saku[i - 1] + 30, tzOffset);
+      saku[i] = _sakuFromJD(saku[i - 1] + 30);
       // 間隔が26日以内なら再計算
       if ((saku[i] - saku[i - 1]).abs() <= 26) {
-        saku[i] = _sakuFromJD(saku[i - 1] + 35, tzOffset);
+        saku[i] = _sakuFromJD(saku[i - 1] + 35);
       }
     }
 
-    // 閏月判定
-    final hasLeapMonth = saku[4].floor() <= chuki[3].floor();
-
-    // JDをJST日付の通日に変換
-    int jdToJstDay(double jdWithTz) {
-      return (jdWithTz - 0.5).floor();
-    }
+    // 閏月判定（JST日付で比較）
+    final hasLeapMonth = _jdToJstDay(saku[4]) <= _jdToJstDay(chuki[3]);
 
     // 月名を設定
     final monthData = <List<dynamic>>[];
@@ -82,7 +74,7 @@ class LunarCalendarUtils {
       var monthNum = 11;
 
       for (var i = 0; i < 5; i++) {
-        final sakuJstDay = jdToJstDay(saku[i]);
+        final sakuJstDay = _jdToJstDay(saku[i]);
 
         if (i == 0) {
           monthData.add([monthNum, 0, sakuJstDay]);
@@ -92,8 +84,8 @@ class LunarCalendarUtils {
 
         int? chukiIdx;
         for (var j = 0; j < 4; j++) {
-          if (jdToJstDay(chuki[j]) > sakuJstDay) {
-            if (i < 4 && jdToJstDay(chuki[j]) < jdToJstDay(saku[i + 1])) {
+          if (_jdToJstDay(chuki[j]) > sakuJstDay) {
+            if (i < 4 && _jdToJstDay(chuki[j]) < _jdToJstDay(saku[i + 1])) {
               chukiIdx = j;
             }
             break;
@@ -111,13 +103,13 @@ class LunarCalendarUtils {
     } else {
       var monthNum = 11;
       for (var i = 0; i < 5; i++) {
-        monthData.add([monthNum, 0, jdToJstDay(saku[i])]);
+        monthData.add([monthNum, 0, _jdToJstDay(saku[i])]);
         monthNum = (monthNum % 12) + 1;
       }
     }
 
     // 対象日がどの月に属するか
-    final targetDay = jdToJstDay(tm + tzOffset);
+    final targetDay = _jdToJstDay(tm);
     var lunarMonth = 1;
     var lunarDay = 1;
     var isLeapMonth = false;
@@ -135,6 +127,14 @@ class LunarCalendarUtils {
     if (lunarDay > 30) lunarDay = 30;
 
     return (lunarMonth, lunarDay, isLeapMonth);
+  }
+
+  /// ユリウス日（UT）をJST日付の通日に変換
+  /// JST = UT + 9時間、JDは正午で日が変わる
+  static int _jdToJstDay(double jd) {
+    // JST midnight = UT 15:00 前日 = JD - 0.375 + 0.5 = JD + 0.125
+    // なので JST day = (jd + 0.375 - 0.5).floor() = (jd - 0.125).floor()
+    return (jd - 0.125).floor();
   }
 
   // ============================================================
@@ -286,11 +286,10 @@ class LunarCalendarUtils {
     return th;
   }
 
-  /// 朔（新月）を求める
-  static double _sakuFromJD(double tm, double tz) {
+  /// 朔（新月）を求める（UTで計算）
+  static double _sakuFromJD(double tm) {
     double tm1 = (tm - 2451545.0).floorToDouble();
     double tm2 = tm - 2451545.0 - tm1;
-    tm2 -= tz;
 
     for (var i = 0; i < 30; i++) {
       final t = (tm2 + 0.5) / 36525.0 + tm1 / 36525.0;
@@ -319,18 +318,17 @@ class LunarCalendarUtils {
 
       if (i == 15) {
         tm1 = (tm - 2451545.0 - 26).floorToDouble();
-        tm2 = tm - 2451545.0 - tm1 - tz;
+        tm2 = tm - 2451545.0 - tm1;
       }
     }
 
-    return tm1 + tm2 + 2451545.0 + tz;
+    return tm1 + tm2 + 2451545.0;
   }
 
-  /// 中気を求める
-  static double _chukiFromJD(double tm, double tz) {
+  /// 中気を求める（UTで計算）
+  static double _chukiFromJD(double tm) {
     double tm1 = (tm - 2451545.0).floorToDouble();
     double tm2 = tm - 2451545.0 - tm1;
-    tm2 -= tz;
 
     final t = (tm2 + 0.5) / 36525.0 + tm1 / 36525.0;
     var sunLong = _longitudeOfSun(t);
@@ -363,14 +361,13 @@ class LunarCalendarUtils {
       }
     }
 
-    return tm1 + tm2 + 2451545.0 + tz;
+    return tm1 + tm2 + 2451545.0;
   }
 
-  /// 冬至を求める
-  static double _findWinterSolstice(double tm, double tz) {
+  /// 冬至を求める（UTで計算）
+  static double _findWinterSolstice(double tm) {
     double tm1 = (tm - 2451545.0).floorToDouble();
     double tm2 = tm - 2451545.0 - tm1;
-    tm2 -= tz;
 
     final t = (tm2 + 0.5) / 36525.0 + tm1 / 36525.0;
     var sunLong = _longitudeOfSun(t);
@@ -419,7 +416,7 @@ class LunarCalendarUtils {
       }
     }
 
-    return tm1 + tm2 + 2451545.0 + tz;
+    return tm1 + tm2 + 2451545.0;
   }
 }
 
