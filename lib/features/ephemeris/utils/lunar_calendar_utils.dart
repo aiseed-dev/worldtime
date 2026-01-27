@@ -1,18 +1,20 @@
 // lib/features/ephemeris/utils/lunar_calendar_utils.dart
 import 'dart:math';
+import 'package:timezone/timezone.dart' as tz;
 
 /// 旧暦計算ユーティリティ
 ///
 /// 旧暦（和暦）を計算する。
 /// 入力は年月日（グレゴリオ暦）で、タイムゾーンは関係しない。
+/// 天文計算は日本標準時（JST）を基準に行う。
 ///
 /// 原典: 高野英明氏の QREKI.AWK
 /// 参考: qreki_dart (https://github.com/Anishishi/qreki-dart)
 class LunarCalendarUtils {
   static const double _deg2rad = pi / 180.0;
 
-  /// タイムゾーンオフセット（日本時間: 9時間）
-  static const double _jstOffset = 9.0 / 24.0;
+  /// JST タイムゾーン
+  static final _jst = tz.getLocation('Asia/Tokyo');
 
   /// 旧暦日付情報を計算
   ///
@@ -32,10 +34,11 @@ class LunarCalendarUtils {
   static (int month, int day, bool isLeapMonth) _calculateLunarDatePrecise(
       int year, int month, int day) {
     // 指定日の正午（JST）のユリウス日を計算
-    // JST正午 = UTC 03:00
-    final jstNoonUtc = DateTime.utc(year, month, day, 3);
-    final tm = _toJulianDate(jstNoonUtc);
-    const tzOffset = _jstOffset;
+    final jstNoon = tz.TZDateTime(_jst, year, month, day, 12);
+    final tm = _toJulianDate(jstNoon.toUtc());
+
+    // JSTのオフセット（9時間 = 0.375日）
+    final tzOffset = jstNoon.timeZoneOffset.inHours / 24.0;
 
     // 直前の冬至を求める（旧暦の基準点）
     final nibun = _findWinterSolstice(tm, tzOffset);
