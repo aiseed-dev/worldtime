@@ -705,9 +705,9 @@ class JapaneseCalendarUtils {
     return tm1 + tm2 + 2451545.0 + tz;
   }
 
-  /// ユリウス日から直前の二分二至を求める
-  static double _beforeNibunFromJD(double tm, double tz) {
-    // 二分二至を含む日の正午
+  /// ユリウス日から直前の冬至を求める（旧暦計算用）
+  /// 冬至は太陽黄経270°
+  static double _findWinterSolstice(double tm, double tz) {
     double tm1 = (tm - 2451545.0).floorToDouble();
     double tm2 = tm - 2451545.0 - tm1;
     tm2 -= tz;
@@ -716,32 +716,56 @@ class JapaneseCalendarUtils {
     final t = (tm2 + 0.5) / 36525.0 + tm1 / 36525.0;
     var sunLong = _longitudeOfSun(t);
 
-    // 直前の二分二至の黄経（90度刻み）
-    var targetLong = 90.0 * (sunLong / 90.0).floor();
+    // 冬至の黄経は270°
+    const targetLong = 270.0;
 
-    // 反復計算で二分二至を求める
+    // 現在の太陽黄経から冬至までの日数を推定
+    double daysBack;
+    if (sunLong >= 270) {
+      // 冬至後: 270°から現在の黄経までの差分
+      daysBack = (sunLong - 270) / 0.9856;
+    } else {
+      // 冬至前: 前年の冬至まで戻る
+      daysBack = (sunLong + 90) / 0.9856; // sunLong + (360 - 270) = sunLong + 90
+    }
+
+    // 冬至付近に移動
+    tm2 -= daysBack;
+    while (tm2 < 0) {
+      tm2 += 1;
+      tm1 -= 1;
+    }
+    while (tm2 > 1) {
+      tm2 -= 1;
+      tm1 += 1;
+    }
+
+    // 反復計算で冬至を求める
     for (var i = 0; i < 30; i++) {
       final t2 = (tm2 + 0.5) / 36525.0 + tm1 / 36525.0;
       sunLong = _longitudeOfSun(t2);
 
       var delta = sunLong - targetLong;
 
-      // 0度をまたぐ場合の補正
-      if (targetLong == 0 && sunLong > 340) {
-        delta = sunLong - 360;
-      }
+      // 270°をまたぐ場合の補正
+      if (delta > 180) delta -= 360;
+      if (delta < -180) delta += 360;
 
       // 収束判定
       if (delta.abs() <= 0.00001) {
         break;
       }
 
-      // 時刻補正
-      tm2 -= delta;
+      // 時刻補正（太陽は1日約0.9856度進む）
+      tm2 -= delta / 0.9856;
 
-      if (tm2 < 0) {
+      while (tm2 < 0) {
         tm2 += 1;
         tm1 -= 1;
+      }
+      while (tm2 > 1) {
+        tm2 -= 1;
+        tm1 += 1;
       }
     }
 
@@ -838,13 +862,14 @@ class JapaneseCalendarUtils {
 
   /// 旧暦を計算（qreki_dart アルゴリズム）
   static (int month, int day, bool isLeapMonth) calculateLunarDatePrecise(DateTime date) {
-    // ユリウス日（JST正午ベース）
-    final jd = _toOrdinal(date) + 0.5;
-    final tm = jd;
+    // JST正午のユリウス日を使用
+    final jstNoon = DateTime(date.year, date.month, date.day, 12);
+    final tm = _toJulianDate(jstNoon);
     const tz = _jstOffset;
 
-    // 直前の二分二至（冬至）を求める
-    final nibun = _beforeNibunFromJD(tm, tz);
+    // 直前の冬至を求める（旧暦の基準点）
+    // 冬至は太陽黄経270°
+    final nibun = _findWinterSolstice(tm, tz);
 
     // 中気を4つ求める
     final chuki = <double>[0, 0, 0, 0];
