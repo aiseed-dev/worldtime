@@ -375,6 +375,7 @@ class _ReminderScreenState extends State<ReminderScreen>
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     // 暦データを取得
+    final lunarDateInfo = JapaneseCalendarUtils.getLunarDateInfo(date);
     final rokuyo = JapaneseCalendarUtils.calculateRokuyo(date);
     final eto = JapaneseCalendarUtils.calculateEto(date);
     final junichoku = JapaneseCalendarUtils.calculateJunichoku(date);
@@ -390,6 +391,43 @@ class _ReminderScreenState extends State<ReminderScreen>
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        // 旧暦
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  '旧暦',
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
+                ),
+                const Divider(),
+                Row(
+                  children: [
+                    Text(
+                      lunarDateInfo.displayString,
+                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                            fontWeight: FontWeight.bold,
+                          ),
+                    ),
+                    const SizedBox(width: 8),
+                    Text(
+                      '(${lunarDateInfo.month}月${lunarDateInfo.day}日)',
+                      style: TextStyle(
+                        fontSize: 14,
+                        color: Colors.grey.shade600,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 12),
         // 主要な暦注
         Card(
           child: Padding(

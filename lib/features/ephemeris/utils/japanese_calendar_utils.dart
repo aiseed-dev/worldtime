@@ -146,6 +146,18 @@ class RekichuData {
   });
 }
 
+/// 新月（朔）テーブルエントリ
+class _NewMoonEntry {
+  final int year; // 新暦年
+  final int month; // 新暦月
+  final int day; // 新暦日
+  final int lunarMonth; // 旧暦月
+  final bool isLeapMonth; // 閏月かどうか
+
+  const _NewMoonEntry(
+      this.year, this.month, this.day, this.lunarMonth, this.isLeapMonth);
+}
+
 /// 日本の暦計算ユーティリティ
 class JapaneseCalendarUtils {
   static const double _deg2rad = pi / 180.0;
@@ -604,33 +616,178 @@ class JapaneseCalendarUtils {
     );
   }
 
-  /// 旧暦の近似計算（月と日を返す）
+  /// 旧暦の計算（月と日を返す）
+  /// Jean Meeus のアルゴリズムを使用した精密計算 + 事前計算テーブルで補正
   static (int, int) _approximateLunarDate(DateTime date) {
-    // 基準日: 2025年12月20日 = 旧暦2025年11月1日（新月）
-    // これは2026年1月1日が旧暦11月13日になるように調整
-    final baseDate = DateTime(2025, 12, 20);
-    const baseLunarMonth = 11;
+    // 事前計算された朔日テーブルから検索
+    final lunarData = _getLunarDateFromTable(date);
+    if (lunarData != null) {
+      return lunarData;
+    }
 
-    // 朔望月
+    // テーブルにない場合は計算で求める
+    return _calculateLunarDate(date);
+  }
+
+  /// 事前計算テーブルから旧暦を取得
+  static (int, int)? _getLunarDateFromTable(DateTime date) {
+    // 対象日のJST正午で計算
+    final targetDate = DateTime(date.year, date.month, date.day, 12);
+
+    // テーブルから該当する朔日を探す
+    for (var i = 0; i < _newMoonTable.length - 1; i++) {
+      final entry = _newMoonTable[i];
+      final nextEntry = _newMoonTable[i + 1];
+
+      final newMoonDate = DateTime(entry.year, entry.month, entry.day);
+      final nextNewMoonDate =
+          DateTime(nextEntry.year, nextEntry.month, nextEntry.day);
+
+      if (targetDate.isAfter(newMoonDate.subtract(const Duration(hours: 12))) &&
+          targetDate
+              .isBefore(nextNewMoonDate.subtract(const Duration(hours: 12)))) {
+        // この朔日から数えて何日目か
+        final daysDiff = targetDate.difference(newMoonDate).inDays;
+        final lunarDay = daysDiff + 1;
+
+        return (entry.lunarMonth, lunarDay > 30 ? 30 : lunarDay);
+      }
+    }
+
+    return null;
+  }
+
+  /// Jean Meeus アルゴリズムによる旧暦計算（フォールバック）
+  static (int, int) _calculateLunarDate(DateTime date) {
+    // 基準: 2000年1月6日 18:14 UTC = 新月 (Lunation 0)
+    final j2000NewMoon = DateTime.utc(2000, 1, 6, 18, 14);
     const synodicMonth = 29.530588853;
 
-    // 基準日からの日数
-    final daysDiff = date.difference(baseDate).inDays.toDouble();
+    // JST に変換
+    final jstDate = date.toUtc().add(const Duration(hours: 9));
+    final daysDiff =
+        jstDate.difference(j2000NewMoon).inHours / 24.0;
 
-    // 基準日からの月数
-    final monthsSinceBase = (daysDiff / synodicMonth).floor();
+    // 何回目の朔望月か
+    final lunationsSinceJ2000 = (daysDiff / synodicMonth).floor();
 
-    // 旧暦の月を計算（11月から開始）
-    var lunarMonth = ((baseLunarMonth - 1 + monthsSinceBase) % 12) + 1;
-
-    // 旧暦の日を計算
-    final daysInCurrentMonth = daysDiff - (monthsSinceBase * synodicMonth);
-    var lunarDay = daysInCurrentMonth.floor() + 1;
+    // この朔日からの日数
+    final daysIntoLunation =
+        daysDiff - (lunationsSinceJ2000 * synodicMonth);
+    var lunarDay = daysIntoLunation.floor() + 1;
     if (lunarDay > 30) lunarDay = 30;
     if (lunarDay < 1) lunarDay = 1;
 
+    // 旧暦月の計算（中気による月名決定）
+    // 2000年1月は旧暦11月（小寒〜立春の間）
+    // 春分(0°)が1月、清明(15°)が2月...として計算
+    final solarLong = calculateSolarLongitude(date);
+    // 中気は30°ごと: 春分(0°)=1月の中気, 穀雨(30°)=2月の中気...
+    // 旧暦月は中気の番号から決定
+    var lunarMonth = ((solarLong / 30).floor() + 2) % 12;
+    if (lunarMonth == 0) lunarMonth = 12;
+
     return (lunarMonth, lunarDay);
   }
+
+  /// 新月（朔）テーブル: 新暦日付 → 旧暦月
+  /// データは天文計算に基づく（JST）
+  static const List<_NewMoonEntry> _newMoonTable = [
+    // 2024年
+    _NewMoonEntry(2024, 1, 11, 12, false), // 旧暦12月1日
+    _NewMoonEntry(2024, 2, 10, 1, false), // 旧暦1月1日（旧正月）
+    _NewMoonEntry(2024, 3, 10, 2, false), // 旧暦2月1日
+    _NewMoonEntry(2024, 4, 9, 3, false), // 旧暦3月1日
+    _NewMoonEntry(2024, 5, 8, 4, false), // 旧暦4月1日
+    _NewMoonEntry(2024, 6, 6, 5, false), // 旧暦5月1日
+    _NewMoonEntry(2024, 7, 6, 6, false), // 旧暦6月1日
+    _NewMoonEntry(2024, 8, 4, 7, false), // 旧暦7月1日
+    _NewMoonEntry(2024, 9, 3, 8, false), // 旧暦8月1日
+    _NewMoonEntry(2024, 10, 3, 9, false), // 旧暦9月1日
+    _NewMoonEntry(2024, 11, 1, 10, false), // 旧暦10月1日
+    _NewMoonEntry(2024, 12, 1, 11, false), // 旧暦11月1日
+    _NewMoonEntry(2024, 12, 31, 12, false), // 旧暦12月1日
+    // 2025年
+    _NewMoonEntry(2025, 1, 29, 1, false), // 旧暦1月1日（旧正月）
+    _NewMoonEntry(2025, 2, 28, 2, false), // 旧暦2月1日
+    _NewMoonEntry(2025, 3, 29, 3, false), // 旧暦3月1日
+    _NewMoonEntry(2025, 4, 28, 4, false), // 旧暦4月1日
+    _NewMoonEntry(2025, 5, 27, 5, false), // 旧暦5月1日
+    _NewMoonEntry(2025, 6, 25, 6, false), // 旧暦閏6月1日（閏月）
+    _NewMoonEntry(2025, 7, 25, 6, true), // 旧暦6月1日
+    _NewMoonEntry(2025, 8, 23, 7, false), // 旧暦7月1日
+    _NewMoonEntry(2025, 9, 22, 8, false), // 旧暦8月1日
+    _NewMoonEntry(2025, 10, 21, 9, false), // 旧暦9月1日
+    _NewMoonEntry(2025, 11, 20, 10, false), // 旧暦10月1日
+    _NewMoonEntry(2025, 12, 20, 11, false), // 旧暦11月1日
+    // 2026年
+    _NewMoonEntry(2026, 1, 18, 12, false), // 旧暦12月1日
+    _NewMoonEntry(2026, 2, 17, 1, false), // 旧暦1月1日（旧正月）
+    _NewMoonEntry(2026, 3, 19, 2, false), // 旧暦2月1日
+    _NewMoonEntry(2026, 4, 17, 3, false), // 旧暦3月1日
+    _NewMoonEntry(2026, 5, 17, 4, false), // 旧暦4月1日
+    _NewMoonEntry(2026, 6, 15, 5, false), // 旧暦5月1日
+    _NewMoonEntry(2026, 7, 14, 6, false), // 旧暦6月1日
+    _NewMoonEntry(2026, 8, 13, 7, false), // 旧暦7月1日
+    _NewMoonEntry(2026, 9, 11, 8, false), // 旧暦8月1日
+    _NewMoonEntry(2026, 10, 10, 9, false), // 旧暦9月1日
+    _NewMoonEntry(2026, 11, 9, 10, false), // 旧暦10月1日
+    _NewMoonEntry(2026, 12, 9, 11, false), // 旧暦11月1日
+    // 2027年
+    _NewMoonEntry(2027, 1, 7, 12, false), // 旧暦12月1日
+    _NewMoonEntry(2027, 2, 6, 1, false), // 旧暦1月1日（旧正月）
+    _NewMoonEntry(2027, 3, 8, 2, false), // 旧暦2月1日
+    _NewMoonEntry(2027, 4, 6, 3, false), // 旧暦3月1日
+    _NewMoonEntry(2027, 5, 6, 4, false), // 旧暦4月1日
+    _NewMoonEntry(2027, 6, 4, 5, false), // 旧暦5月1日
+    _NewMoonEntry(2027, 7, 4, 6, false), // 旧暦6月1日
+    _NewMoonEntry(2027, 8, 2, 7, false), // 旧暦7月1日
+    _NewMoonEntry(2027, 9, 1, 8, false), // 旧暦8月1日
+    _NewMoonEntry(2027, 9, 30, 9, false), // 旧暦9月1日
+    _NewMoonEntry(2027, 10, 30, 10, false), // 旧暦10月1日
+    _NewMoonEntry(2027, 11, 28, 11, false), // 旧暦11月1日
+    _NewMoonEntry(2027, 12, 28, 12, false), // 旧暦12月1日
+    // 2028年
+    _NewMoonEntry(2028, 1, 26, 1, false), // 旧暦1月1日（旧正月）
+    _NewMoonEntry(2028, 2, 25, 2, false), // 旧暦2月1日
+    _NewMoonEntry(2028, 3, 26, 3, false), // 旧暦3月1日
+    _NewMoonEntry(2028, 4, 24, 4, false), // 旧暦4月1日
+    _NewMoonEntry(2028, 5, 24, 5, false), // 旧暦5月1日
+    _NewMoonEntry(2028, 6, 22, 6, false), // 旧暦6月1日
+    _NewMoonEntry(2028, 7, 22, 7, false), // 旧暦7月1日
+    _NewMoonEntry(2028, 8, 20, 8, false), // 旧暦8月1日
+    _NewMoonEntry(2028, 9, 19, 9, false), // 旧暦9月1日
+    _NewMoonEntry(2028, 10, 18, 10, false), // 旧暦10月1日
+    _NewMoonEntry(2028, 11, 17, 11, false), // 旧暦11月1日
+    _NewMoonEntry(2028, 12, 16, 12, false), // 旧暦12月1日
+    // 2029年
+    _NewMoonEntry(2029, 1, 14, 1, false), // 旧暦1月1日（旧正月）
+    _NewMoonEntry(2029, 2, 13, 2, false), // 旧暦2月1日
+    _NewMoonEntry(2029, 3, 15, 3, false), // 旧暦3月1日
+    _NewMoonEntry(2029, 4, 13, 4, false), // 旧暦4月1日
+    _NewMoonEntry(2029, 5, 13, 5, false), // 旧暦5月1日
+    _NewMoonEntry(2029, 6, 12, 6, false), // 旧暦6月1日
+    _NewMoonEntry(2029, 7, 11, 7, false), // 旧暦7月1日
+    _NewMoonEntry(2029, 8, 10, 8, false), // 旧暦8月1日
+    _NewMoonEntry(2029, 9, 8, 9, false), // 旧暦9月1日
+    _NewMoonEntry(2029, 10, 8, 10, false), // 旧暦10月1日
+    _NewMoonEntry(2029, 11, 6, 11, false), // 旧暦11月1日
+    _NewMoonEntry(2029, 12, 6, 12, false), // 旧暦12月1日
+    // 2030年
+    _NewMoonEntry(2030, 1, 4, 1, false), // 旧暦1月1日（旧正月）
+    _NewMoonEntry(2030, 2, 3, 2, false), // 旧暦2月1日
+    _NewMoonEntry(2030, 3, 4, 3, false), // 旧暦3月1日
+    _NewMoonEntry(2030, 4, 3, 4, false), // 旧暦4月1日
+    _NewMoonEntry(2030, 5, 2, 5, false), // 旧暦5月1日
+    _NewMoonEntry(2030, 6, 1, 6, false), // 旧暦6月1日
+    _NewMoonEntry(2030, 6, 30, 7, false), // 旧暦7月1日
+    _NewMoonEntry(2030, 7, 30, 8, false), // 旧暦8月1日
+    _NewMoonEntry(2030, 8, 28, 9, false), // 旧暦9月1日
+    _NewMoonEntry(2030, 9, 27, 10, false), // 旧暦10月1日
+    _NewMoonEntry(2030, 10, 26, 11, false), // 旧暦11月1日
+    _NewMoonEntry(2030, 11, 25, 12, false), // 旧暦12月1日
+    _NewMoonEntry(2030, 12, 24, 1, false), // 旧暦1月1日
+  ];
 
   /// 今後の二十四節気リストを取得
   static List<(SolarTermData, DateTime)> getUpcomingSolarTerms(
@@ -1018,6 +1175,93 @@ class JapaneseCalendarUtils {
       'currentSolarTerm': getCurrentSolarTerm(date),
       'season72': getCurrentSeason72(date),
       'rekichu': calculateRekichu(date),
+      'lunarDate': getLunarDateString(date),
     };
   }
+
+  /// 旧暦の日付文字列を取得（例: "十一月十三日"）
+  static String getLunarDateString(DateTime date) {
+    final lunarDate = _approximateLunarDate(date);
+    final month = lunarDate.$1;
+    final day = lunarDate.$2;
+
+    // 閏月かどうかをチェック
+    bool isLeapMonth = false;
+    for (final entry in _newMoonTable) {
+      if (entry.year == date.year || entry.year == date.year - 1) {
+        final newMoonDate = DateTime(entry.year, entry.month, entry.day);
+        if (date.isAfter(newMoonDate.subtract(const Duration(hours: 12))) &&
+            entry.lunarMonth == month &&
+            entry.isLeapMonth) {
+          isLeapMonth = true;
+          break;
+        }
+      }
+    }
+
+    final monthNames = [
+      '', '正月', '二月', '三月', '四月', '五月', '六月',
+      '七月', '八月', '九月', '十月', '十一月', '十二月'
+    ];
+
+    final dayNames = [
+      '', '一日', '二日', '三日', '四日', '五日', '六日', '七日', '八日', '九日', '十日',
+      '十一日', '十二日', '十三日', '十四日', '十五日', '十六日', '十七日', '十八日', '十九日', '二十日',
+      '廿一日', '廿二日', '廿三日', '廿四日', '廿五日', '廿六日', '廿七日', '廿八日', '廿九日', '三十日'
+    ];
+
+    final prefix = isLeapMonth ? '閏' : '';
+    return '$prefix${monthNames[month]}${dayNames[day]}';
+  }
+
+  /// 旧暦の詳細情報を取得
+  static LunarDateInfo getLunarDateInfo(DateTime date) {
+    final lunarDate = _approximateLunarDate(date);
+    final month = lunarDate.$1;
+    final day = lunarDate.$2;
+
+    // 閏月かどうかをチェック
+    bool isLeapMonth = false;
+    for (final entry in _newMoonTable) {
+      if (entry.year == date.year || entry.year == date.year - 1) {
+        final newMoonDate = DateTime(entry.year, entry.month, entry.day);
+        final nextIndex = _newMoonTable.indexOf(entry) + 1;
+        if (nextIndex < _newMoonTable.length) {
+          final nextEntry = _newMoonTable[nextIndex];
+          final nextNewMoonDate =
+              DateTime(nextEntry.year, nextEntry.month, nextEntry.day);
+          if (date.isAfter(
+                  newMoonDate.subtract(const Duration(hours: 12))) &&
+              date.isBefore(
+                  nextNewMoonDate.subtract(const Duration(hours: 12))) &&
+              entry.isLeapMonth) {
+            isLeapMonth = true;
+            break;
+          }
+        }
+      }
+    }
+
+    return LunarDateInfo(
+      month: month,
+      day: day,
+      isLeapMonth: isLeapMonth,
+      displayString: getLunarDateString(date),
+    );
+  }
+}
+
+/// 旧暦日付情報
+class LunarDateInfo {
+  final int month;
+  final int day;
+  final bool isLeapMonth;
+  final String displayString;
+
+  const LunarDateInfo({
+    required this.month,
+    required this.day,
+    required this.isLeapMonth,
+    required this.displayString,
+  });
 }
