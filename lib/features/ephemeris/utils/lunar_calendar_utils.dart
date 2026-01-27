@@ -35,7 +35,7 @@ class LunarCalendarUtils {
       int year, int month, int day) {
     // 指定日の正午（JST）のユリウス日を計算
     final jstNoon = tz.TZDateTime(_jst, year, month, day, 12);
-    final tm = _toJulianDate(jstNoon.toUtc());
+    final tm = _toJulianDate(jstNoon);
 
     // JSTのオフセット（9時間 = 0.375日）
     final tzOffset = jstNoon.timeZoneOffset.inHours / 24.0;
@@ -143,8 +143,8 @@ class LunarCalendarUtils {
 
   /// ユリウス日を計算（Unix時間から）
   /// Unix epoch (1970-01-01 00:00:00 UTC) の JD は 2440587.5
-  static double _toJulianDate(DateTime date) {
-    return 2440587.5 + date.toUtc().millisecondsSinceEpoch / 86400000.0;
+  static double _toJulianDate(tz.TZDateTime date) {
+    return 2440587.5 + date.millisecondsSinceEpoch / 86400000.0;
   }
 
   /// ユリウス世紀数を計算
