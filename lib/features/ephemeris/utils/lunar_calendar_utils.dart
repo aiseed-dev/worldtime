@@ -141,25 +141,10 @@ class LunarCalendarUtils {
   // 天文計算（内部用）
   // ============================================================
 
-  /// ユリウス日を計算
+  /// ユリウス日を計算（Unix時間から）
+  /// Unix epoch (1970-01-01 00:00:00 UTC) の JD は 2440587.5
   static double _toJulianDate(DateTime date) {
-    final utc = date.toUtc();
-    final y = utc.year;
-    final m = utc.month;
-    final d = utc.day +
-        (utc.hour + utc.minute / 60.0 + utc.second / 3600.0) / 24.0;
-
-    final a = (14 - m) ~/ 12;
-    final yy = y + 4800 - a;
-    final mm = m + 12 * a - 3;
-
-    return d +
-        ((153 * mm + 2) ~/ 5) +
-        365 * yy +
-        (yy ~/ 4) -
-        (yy ~/ 100) +
-        (yy ~/ 400) -
-        32045;
+    return 2440587.5 + date.toUtc().millisecondsSinceEpoch / 86400000.0;
   }
 
   /// ユリウス世紀数を計算
