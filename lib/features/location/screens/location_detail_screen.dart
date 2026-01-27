@@ -164,7 +164,7 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
         timezones: timezones,
         locations: locations,
       ),
-      // タブ4: 暦（日の出/日の入り、月齢）
+      // タブ4: 太陽と月（日の出/日の入り、月齢）
       EphemerisTabWidget(location: widget.location),
     ];
 
@@ -232,7 +232,7 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
           NavigationDestination(
             icon: Icon(Icons.wb_twilight_outlined),
             selectedIcon: Icon(Icons.wb_twilight),
-            label: '暦',
+            label: '太陽と月',
           ),
         ],
       ),
