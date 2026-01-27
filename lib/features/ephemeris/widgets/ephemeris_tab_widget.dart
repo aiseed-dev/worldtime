@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:timezone/timezone.dart' as tz;
 import 'package:worldtime/features/favorites/models/favorite_data.dart';
 import 'package:worldtime/features/ephemeris/utils/ephemeris_utils.dart';
+import 'package:worldtime/features/ephemeris/utils/japanese_calendar_utils.dart';
 
 /// 暦タブウィジェット
 class EphemerisTabWidget extends StatefulWidget {
@@ -128,20 +129,181 @@ class _EphemerisTabWidgetState extends State<EphemerisTabWidget> {
     // 月齢計算
     final moonPhase = EphemerisUtils.calculateMoonPhase(localDate);
 
+    // 日本の暦
+    final rokuyo = JapaneseCalendarUtils.calculateRokuyo(localDate);
+    final solarTerm = JapaneseCalendarUtils.getSolarTermForDate(localDate);
+    final currentSolarTerm = JapaneseCalendarUtils.getCurrentSolarTerm(localDate);
+    final season72 = JapaneseCalendarUtils.getCurrentSeason72(localDate);
+
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          // 日本の暦カード
+          _buildJapaneseCalendarCard(rokuyo, solarTerm, currentSolarTerm, season72),
+          const SizedBox(height: 16),
           // 太陽情報
           _buildSunCard(sunTimes, tzLocation),
           const SizedBox(height: 16),
           // 月情報
           _buildMoonCard(moonPhase),
           const SizedBox(height: 16),
+          // 次の二十四節気
+          _buildUpcomingSolarTerms(),
+          const SizedBox(height: 16),
           // 次の月相イベント
           _buildUpcomingMoonPhases(),
         ],
+      ),
+    );
+  }
+
+  Widget _buildJapaneseCalendarCard(
+    RokuyoData rokuyo,
+    SolarTermData? solarTermToday,
+    SolarTermData currentSolarTerm,
+    SeasonData season72,
+  ) {
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                const Icon(Icons.auto_stories, color: Colors.purple),
+                const SizedBox(width: 8),
+                Text(
+                  '暦',
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
+                ),
+              ],
+            ),
+            const Divider(),
+            // 六曜
+            _buildInfoRow('六曜', '${rokuyo.name}（${rokuyo.nameReading}）'),
+            Padding(
+              padding: const EdgeInsets.only(left: 8, bottom: 8),
+              child: Text(
+                rokuyo.fortune,
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: Colors.grey[600],
+                    ),
+              ),
+            ),
+            // 二十四節気（当日なら強調表示）
+            if (solarTermToday != null) ...[
+              Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: Colors.orange.withOpacity(0.1),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        const Icon(Icons.celebration, color: Colors.orange, size: 20),
+                        const SizedBox(width: 4),
+                        Text(
+                          '本日は ${solarTermToday.name}（${solarTermToday.nameReading}）',
+                          style: const TextStyle(
+                            fontWeight: FontWeight.bold,
+                            color: Colors.orange,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      solarTermToday.description,
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 8),
+            ] else ...[
+              _buildInfoRow('節気', '${currentSolarTerm.name}（${currentSolarTerm.nameReading}）'),
+            ],
+            // 七十二候
+            _buildInfoRow('七十二候', season72.name),
+            Padding(
+              padding: const EdgeInsets.only(left: 8),
+              child: Text(
+                '${season72.nameReading}｜${season72.description}',
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: Colors.grey[600],
+                    ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildUpcomingSolarTerms() {
+    final upcomingTerms =
+        JapaneseCalendarUtils.getUpcomingSolarTerms(_selectedDate, 4);
+    final dateFormat = DateFormat('M/d(E)', 'ja');
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                const Icon(Icons.wb_sunny_outlined, color: Colors.orange),
+                const SizedBox(width: 8),
+                Text(
+                  '今後の二十四節気',
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
+                ),
+              ],
+            ),
+            const Divider(),
+            ...upcomingTerms.map((item) {
+              final (term, date) = item;
+              return Padding(
+                padding: const EdgeInsets.symmetric(vertical: 4),
+                child: Row(
+                  children: [
+                    Text(
+                      term.name,
+                      style: const TextStyle(fontWeight: FontWeight.bold),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        term.nameReading,
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                              color: Colors.grey[600],
+                            ),
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                    Text(
+                      dateFormat.format(date),
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                            color: Colors.grey[600],
+                          ),
+                    ),
+                  ],
+                ),
+              );
+            }),
+          ],
+        ),
       ),
     );
   }
@@ -347,17 +509,18 @@ class _EphemerisTabWidgetState extends State<EphemerisTabWidget> {
         // ヘッダー
         Container(
           color: Theme.of(context).colorScheme.surfaceContainerHighest,
-          padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+          padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
           child: const Row(
             children: [
               SizedBox(
-                  width: 40, child: Text('日', textAlign: TextAlign.center)),
-              SizedBox(width: 8),
+                  width: 32, child: Text('日', textAlign: TextAlign.center)),
+              SizedBox(width: 4),
+              SizedBox(
+                  width: 36, child: Text('六曜', textAlign: TextAlign.center)),
               Expanded(child: Text('日の出', textAlign: TextAlign.center)),
               Expanded(child: Text('日の入', textAlign: TextAlign.center)),
-              Expanded(child: Text('昼時間', textAlign: TextAlign.center)),
               SizedBox(
-                  width: 50, child: Text('月', textAlign: TextAlign.center)),
+                  width: 36, child: Text('月', textAlign: TextAlign.center)),
             ],
           ),
         ),
@@ -405,49 +568,89 @@ class _EphemerisTabWidgetState extends State<EphemerisTabWidget> {
               // 月齢
               final moonPhase = EphemerisUtils.calculateMoonPhase(date);
 
+              // 六曜
+              final rokuyo = JapaneseCalendarUtils.calculateRokuyo(date);
+
+              // 二十四節気（当日かどうか）
+              final solarTermToday = JapaneseCalendarUtils.getSolarTermForDate(date);
+
               // 曜日で色分け
               final isSaturday = localDate.weekday == DateTime.saturday;
               final isSunday = localDate.weekday == DateTime.sunday;
 
+              // 六曜の色
+              Color? rokuyoColor;
+              if (rokuyo.name == '大安') {
+                rokuyoColor = Colors.red;
+              } else if (rokuyo.name == '仏滅') {
+                rokuyoColor = Colors.grey;
+              }
+
               return Container(
                 padding:
-                    const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+                    const EdgeInsets.symmetric(vertical: 6, horizontal: 12),
                 decoration: BoxDecoration(
+                  color: solarTermToday != null
+                      ? Colors.orange.withOpacity(0.1)
+                      : null,
                   border: Border(
                     bottom: BorderSide(
-                      color: Colors.grey.withValues(alpha: 0.2),
+                      color: Colors.grey.withOpacity(0.2),
                     ),
                   ),
                 ),
                 child: Row(
                   children: [
                     SizedBox(
-                      width: 40,
+                      width: 32,
+                      child: Column(
+                        children: [
+                          Text(
+                            '$day',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              color: isSunday
+                                  ? Colors.red
+                                  : isSaturday
+                                      ? Colors.blue
+                                      : null,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          if (solarTermToday != null)
+                            Text(
+                              solarTermToday.name,
+                              style: const TextStyle(
+                                fontSize: 8,
+                                color: Colors.orange,
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: 4),
+                    SizedBox(
+                      width: 36,
                       child: Text(
-                        '$day',
+                        rokuyo.name,
                         textAlign: TextAlign.center,
                         style: TextStyle(
-                          color: isSunday
-                              ? Colors.red
-                              : isSaturday
-                                  ? Colors.blue
-                                  : null,
-                          fontWeight: FontWeight.bold,
+                          fontSize: 11,
+                          color: rokuyoColor,
+                          fontWeight: rokuyoColor != null ? FontWeight.bold : null,
                         ),
                       ),
                     ),
-                    const SizedBox(width: 8),
                     Expanded(
-                      child: Text(sunriseStr, textAlign: TextAlign.center),
+                      child: Text(sunriseStr, textAlign: TextAlign.center,
+                          style: const TextStyle(fontSize: 12)),
                     ),
                     Expanded(
-                      child: Text(sunsetStr, textAlign: TextAlign.center),
-                    ),
-                    Expanded(
-                      child: Text(dayLengthStr, textAlign: TextAlign.center),
+                      child: Text(sunsetStr, textAlign: TextAlign.center,
+                          style: const TextStyle(fontSize: 12)),
                     ),
                     SizedBox(
-                      width: 50,
+                      width: 36,
                       child: Text(
                         moonPhase.emoji,
                         textAlign: TextAlign.center,
