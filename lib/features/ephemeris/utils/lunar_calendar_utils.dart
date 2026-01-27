@@ -81,6 +81,7 @@ class LunarCalendarUtils {
     final hasLeapMonth = jdToLocalDay(saku[4]) <= jdToLocalDay(chuki[3]);
 
     // 月名を設定
+    // 注: 朔（新月）の日は前月の最終日。翌日が新月の1日。
     final monthData = <List<dynamic>>[];
     if (hasLeapMonth) {
       var leapFound = false;
@@ -88,9 +89,10 @@ class LunarCalendarUtils {
 
       for (var i = 0; i < 5; i++) {
         final sakuLocalDay = jdToLocalDay(saku[i]);
+        final monthStartDay = sakuLocalDay + 1; // 朔の翌日が月初
 
         if (i == 0) {
-          monthData.add([monthNum, 0, sakuLocalDay]);
+          monthData.add([monthNum, 0, monthStartDay]);
           monthNum = (monthNum % 12) + 1;
           continue;
         }
@@ -106,17 +108,17 @@ class LunarCalendarUtils {
         }
 
         if (!leapFound && chukiIdx == null) {
-          monthData.add([monthNum, 1, sakuLocalDay]);
+          monthData.add([monthNum, 1, monthStartDay]);
           leapFound = true;
         } else {
-          monthData.add([monthNum, 0, sakuLocalDay]);
+          monthData.add([monthNum, 0, monthStartDay]);
           monthNum = (monthNum % 12) + 1;
         }
       }
     } else {
       var monthNum = 11;
       for (var i = 0; i < 5; i++) {
-        monthData.add([monthNum, 0, jdToLocalDay(saku[i])]);
+        monthData.add([monthNum, 0, jdToLocalDay(saku[i]) + 1]); // 朔の翌日が月初
         monthNum = (monthNum % 12) + 1;
       }
     }
@@ -145,7 +147,7 @@ class LunarCalendarUtils {
   /// ユリウス日（UT）をローカル日付の通日に変換
   /// [tzOffset] タイムゾーンオフセット（日単位、例: JST=9/24=0.375）
   static int _jdToLocalDay(double jd, double tzOffset) {
-    // JDは正午で日が変わるため、-0.5 のオフセットが必要
+    // JDは正午で日が変わる
     // ローカル時間 = UT + tzOffset
     return (jd + tzOffset - 0.5).floor();
   }
