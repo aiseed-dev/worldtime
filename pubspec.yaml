@@ -52,6 +52,7 @@ dependencies:
   speech_to_text: ^7.3.0
   flutter_tts: ^4.2.0
   app_links: ^6.3.3
+  solar_calculator: ^1.0.2  # 日の出/日の入り計算
   device_calendar_plus: ^0.3.3
 dev_dependencies:
   flutter_test:

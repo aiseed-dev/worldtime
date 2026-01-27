@@ -14,6 +14,7 @@ import 'package:worldtime/features/clock/widgets/dst_schedule_widget.dart';
 import 'package:worldtime/features/clock/widgets/time_table_widget.dart';
 import 'package:worldtime/features/clock/widgets/time_converter_widget.dart';
 import 'package:worldtime/features/favorites/widgets/favorite_button_widget.dart';
+import 'package:worldtime/features/ephemeris/widgets/ephemeris_tab_widget.dart';
 
 class LocationDetailScreen extends StatefulWidget {
   final FavoriteData location;
@@ -163,6 +164,8 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
         timezones: timezones,
         locations: locations,
       ),
+      // タブ4: 暦（日の出/日の入り、月齢）
+      EphemerisTabWidget(location: widget.location),
     ];
 
     return Scaffold(
@@ -225,6 +228,11 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
             icon: Icon(Icons.schedule_outlined),
             selectedIcon: Icon(Icons.schedule),
             label: '時差計算',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.wb_twilight_outlined),
+            selectedIcon: Icon(Icons.wb_twilight),
+            label: '暦',
           ),
         ],
       ),
