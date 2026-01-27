@@ -958,8 +958,9 @@ class JapaneseCalendarUtils {
     }
 
     // 対象日がどの月に属するか
-    // saku値にはtzOffsetが含まれているので、tmにも加算して比較
-    final targetDay = (tm + tzOffset).floor();
+    // tmは既にJST正午(UTC 03:00)のJD、sakuもtzOffset込みで返される
+    // 両方をfloorして比較する（tzOffsetの追加は不要）
+    final targetDay = tm.floor();
     var lunarMonth = 1;
     var lunarDay = 1;
     var isLeapMonth = false;
