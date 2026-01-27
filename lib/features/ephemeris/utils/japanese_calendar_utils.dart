@@ -907,7 +907,20 @@ class JapaneseCalendarUtils {
 
     // 閏月判定
     // 4番目の朔が4番目の中気より前なら閏月がある
+    // sakuとchukiはtzOffset込みで返されるので、比較時はそのまま使用
     final hasLeapMonth = saku[4].floor() <= chuki[3].floor();
+
+    // JDをJST日付の通日に変換するヘルパー
+    // JDはtzOffset込みで返されるので、それを考慮してJST日付を取得
+    // JST午前0時 = UT 15:00 = JD integer + 0.125
+    // JD(with tz) を JST日付に変換: (jd - 0.5).floor()
+    int jdToJstDay(double jdWithTz) {
+      // tzOffset込みのJDから0.5を引いてfloorすると、JST日付が得られる
+      // 例: JD 2461059.0 (noon UT) + tz(0.375) = 2461059.375 (21:00 JST)
+      //     -> (2461059.375 - 0.5).floor() = 2461058
+      // これは正しいJST日付の「通日」を表す
+      return (jdWithTz - 0.5).floor();
+    }
 
     // 月名を設定
     final monthData = <List<dynamic>>[];
@@ -918,11 +931,11 @@ class JapaneseCalendarUtils {
       var monthNum = 11; // 冬至を含む月は11月
 
       for (var i = 0; i < 5; i++) {
-        final sakuDay = saku[i].floor();
+        final sakuJstDay = jdToJstDay(saku[i]);
 
         // 最初の月（i=0）は冬至を含むので絶対に閏月ではない
         if (i == 0) {
-          monthData.add([monthNum, 0, sakuDay]);
+          monthData.add([monthNum, 0, sakuJstDay]);
           monthNum = (monthNum % 12) + 1;
           continue;
         }
@@ -930,9 +943,9 @@ class JapaneseCalendarUtils {
         // この朔の次の中気を探す
         int? chukiIdx;
         for (var j = 0; j < 4; j++) {
-          if (chuki[j].floor() > sakuDay) {
+          if (jdToJstDay(chuki[j]) > sakuJstDay) {
             // 次の朔より前に中気があるか
-            if (i < 4 && chuki[j].floor() < saku[i + 1].floor()) {
+            if (i < 4 && jdToJstDay(chuki[j]) < jdToJstDay(saku[i + 1])) {
               chukiIdx = j;
             }
             break;
@@ -941,10 +954,10 @@ class JapaneseCalendarUtils {
 
         if (!leapFound && chukiIdx == null) {
           // 中気がない月 = 閏月
-          monthData.add([monthNum, 1, sakuDay]); // [月, 閏フラグ, 朔日]
+          monthData.add([monthNum, 1, sakuJstDay]); // [月, 閏フラグ, 朔日]
           leapFound = true;
         } else {
-          monthData.add([monthNum, 0, sakuDay]);
+          monthData.add([monthNum, 0, sakuJstDay]);
           monthNum = (monthNum % 12) + 1;
         }
       }
@@ -952,15 +965,14 @@ class JapaneseCalendarUtils {
       // 閏月がない場合
       var monthNum = 11;
       for (var i = 0; i < 5; i++) {
-        monthData.add([monthNum, 0, saku[i].floor()]);
+        monthData.add([monthNum, 0, jdToJstDay(saku[i])]);
         monthNum = (monthNum % 12) + 1;
       }
     }
 
     // 対象日がどの月に属するか
-    // tmは既にJST正午(UTC 03:00)のJD、sakuもtzOffset込みで返される
-    // 両方をfloorして比較する（tzOffsetの追加は不要）
-    final targetDay = tm.floor();
+    // tmにtzOffsetを加えてJST JDにし、同じjdToJstDayで変換
+    final targetDay = jdToJstDay(tm + tzOffset);
     var lunarMonth = 1;
     var lunarDay = 1;
     var isLeapMonth = false;
