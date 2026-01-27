@@ -1,109 +1,133 @@
 // test/japanese_calendar_test.dart
+import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:qreki_dart/qreki_dart.dart';
+import 'package:timezone/data/latest_all.dart' as tz;
 import 'package:worldtime/features/ephemeris/utils/japanese_calendar_utils.dart';
 
 void main() {
-  group('JapaneseCalendarUtils vs qreki_dart comparison', () {
-    // 2026年1月のテスト（koyomi8.comデータ）
-    test('2026年1月1日', () {
-      final date = DateTime(2026, 1, 1);
+  setUpAll(() {
+    tz.initializeTimeZones();
+  });
 
-      // qreki_dart の結果
-      final qreki = Kyureki.fromDate(date);
-      print('qreki_dart: ${qreki.year}年${qreki.month}月${qreki.day}日 (閏月=${qreki.uruu})');
-      print('六曜: ${qreki.rokuyouValue}');
+  group('JapaneseCalendarUtils 旧暦計算テスト', () {
+    test('2026年1月27日は12月9日', () {
+      final date = DateTime.utc(2026, 1, 27, 3); // JST noon
+      final result = JapaneseCalendarUtils.calculateLunarDatePrecise(date);
 
-      // 我々の実装の結果
-      final our = JapaneseCalendarUtils.calculateLunarDatePrecise(date);
-      print('Our impl: ${date.year}年${our.$1}月${our.$2}日 (閏月=${our.$3})');
-
-      final ourRokuyo = JapaneseCalendarUtils.calculateRokuyo(date);
-      print('六曜: ${ourRokuyo.name}');
-
-      // koyomi8.com によると 2026/1/1 は 旧暦11月12日 先勝
-      print('Expected (koyomi8.com): 11月12日 先勝');
-
-      expect(our.$1, qreki.month, reason: '月が一致しない');
-      expect(our.$2, qreki.day, reason: '日が一致しない');
+      expect(result.$1, 12, reason: '月が一致しない');
+      expect(result.$2, 9, reason: '日が一致しない');
+      expect(result.$3, false, reason: '閏月ではないはず');
     });
 
-    test('2026年1月の各日を比較', () {
-      print('\n=== 2026年1月の旧暦比較 ===');
-      print('日付\t\tqreki_dart\t\t我々の実装\t\t一致');
+    test('ゴールデンデータとの比較（2026年1月）', () {
+      final file = File('test/qreki_golden_2020_2100.csv');
+      final lines = file.readAsLinesSync();
 
-      for (var day = 1; day <= 31; day++) {
-        final date = DateTime(2026, 1, day);
+      var errorCount = 0;
+      final errors = <String>[];
 
-        final qreki = Kyureki.fromDate(date);
-        final our = JapaneseCalendarUtils.calculateLunarDatePrecise(date);
+      for (final line in lines) {
+        final parts = line.split(',');
+        final dateParts = parts[0].split('-');
+        final year = int.parse(dateParts[0]);
+        final month = int.parse(dateParts[1]);
+        final day = int.parse(dateParts[2]);
 
-        final qrekiStr = '${qreki.month}月${qreki.day}日';
-        final ourStr = '${our.$1}月${our.$2}日';
-        final match = qreki.month == our.$1 && qreki.day == our.$2;
+        // 2026年1月のみテスト
+        if (year != 2026 || month != 1) continue;
 
-        print('1/${day.toString().padLeft(2)}\t\t$qrekiStr\t\t$ourStr\t\t${match ? "○" : "×"}');
+        final expectedMonth = int.parse(parts[2]);
+        final expectedDay = int.parse(parts[3]);
+        final expectedRokuyo = parts[4];
+
+        // JST noon としてテスト
+        final date = DateTime.utc(year, month, day, 3);
+        final result = JapaneseCalendarUtils.calculateLunarDatePrecise(date);
+        final rokuyo = JapaneseCalendarUtils.calculateRokuyo(date);
+
+        if (result.$1 != expectedMonth || result.$2 != expectedDay) {
+          errorCount++;
+          errors.add(
+            '$year-$month-$day: 期待=${expectedMonth}月${expectedDay}日, '
+            '結果=${result.$1}月${result.$2}日'
+          );
+        }
+
+        if (rokuyo.name != expectedRokuyo) {
+          errors.add(
+            '$year-$month-$day: 六曜期待=$expectedRokuyo, 結果=${rokuyo.name}'
+          );
+        }
       }
-    });
 
-    test('2026年1月の六曜比較', () {
-      print('\n=== 2026年1月の六曜比較 ===');
-      print('日付\t\tqreki_dart\t我々の実装\t一致');
-
-      for (var day = 1; day <= 31; day++) {
-        final date = DateTime(2026, 1, day);
-
-        final qreki = Kyureki.fromDate(date);
-        final ourRokuyo = JapaneseCalendarUtils.calculateRokuyo(date);
-
-        final match = qreki.rokuyouValue == ourRokuyo.name;
-
-        print('1/${day.toString().padLeft(2)}\t\t${qreki.rokuyouValue}\t\t${ourRokuyo.name}\t\t${match ? "○" : "×"}');
+      if (errors.isNotEmpty) {
+        print('\n=== エラー一覧 ===');
+        for (final error in errors) {
+          print(error);
+        }
       }
+
+      expect(errorCount, 0, reason: '$errorCount 件の日付が不一致');
     });
 
-    test('朔日の計算', () {
-      print('\n=== 朔日の計算テスト ===');
+    test('ゴールデンデータとの比較（2020-2030年サンプル）', () {
+      final file = File('test/qreki_golden_2020_2100.csv');
+      final lines = file.readAsLinesSync();
 
-      // 2026年1月の朔日を計算
-      final testDate = DateTime(2026, 1, 15);
-      final prevNewMoon = JapaneseCalendarUtils.findPreviousNewMoon(testDate);
-      final nextNewMoon = JapaneseCalendarUtils.findNextNewMoon(testDate);
+      var totalTests = 0;
+      var errorCount = 0;
+      final errors = <String>[];
 
-      print('基準日: $testDate');
-      print('直前の朔: $prevNewMoon');
-      print('直後の朔: $nextNewMoon');
+      for (final line in lines) {
+        final parts = line.split(',');
+        final dateParts = parts[0].split('-');
+        final year = int.parse(dateParts[0]);
+        final month = int.parse(dateParts[1]);
+        final day = int.parse(dateParts[2]);
 
-      // 太陽黄経
-      final sunLong = JapaneseCalendarUtils.calculateSolarLongitudeHighPrecision(testDate);
-      print('太陽黄経: $sunLong°');
+        // 2020-2030年の毎月1日と15日のみテスト（サンプリング）
+        if (year < 2020 || year > 2030) continue;
+        if (day != 1 && day != 15) continue;
 
-      // 月黄経
-      final moonLong = JapaneseCalendarUtils.calculateLunarLongitude(testDate);
-      print('月黄経: $moonLong°');
+        final expectedMonth = int.parse(parts[2]);
+        final expectedDay = int.parse(parts[3]);
 
-      // 月齢（位相角）
-      final phaseAngle = JapaneseCalendarUtils.calculateLunarPhaseAngle(testDate);
-      print('位相角: $phaseAngle°');
+        final date = DateTime.utc(year, month, day, 3);
+        final result = JapaneseCalendarUtils.calculateLunarDatePrecise(date);
+
+        totalTests++;
+
+        if (result.$1 != expectedMonth || result.$2 != expectedDay) {
+          errorCount++;
+          errors.add(
+            '$year-$month-$day: 期待=${expectedMonth}月${expectedDay}日, '
+            '結果=${result.$1}月${result.$2}日 (閏=${result.$3})'
+          );
+        }
+      }
+
+      print('\n=== テスト結果 ===');
+      print('総テスト数: $totalTests');
+      print('エラー数: $errorCount');
+      print('成功率: ${((totalTests - errorCount) / totalTests * 100).toStringAsFixed(1)}%');
+
+      if (errors.isNotEmpty) {
+        print('\n=== エラー一覧（最大20件） ===');
+        for (final error in errors.take(20)) {
+          print(error);
+        }
+      }
+
+      // 90%以上の精度を期待
+      expect(errorCount / totalTests, lessThan(0.1),
+          reason: 'エラー率が10%を超えています');
     });
 
-    test('太陽黄経の検証', () {
-      print('\n=== 太陽黄経の検証 ===');
-
-      // 2026年の春分（3月20日頃、太陽黄経0°）
-      final springEquinox = DateTime(2026, 3, 20, 12);
-      final sunLongSpring = JapaneseCalendarUtils.calculateSolarLongitudeHighPrecision(springEquinox);
-      print('2026/3/20 12:00 太陽黄経: $sunLongSpring° (期待値: 0°付近)');
-
-      // 2026年の夏至（6月21日頃、太陽黄経90°）
-      final summerSolstice = DateTime(2026, 6, 21, 12);
-      final sunLongSummer = JapaneseCalendarUtils.calculateSolarLongitudeHighPrecision(summerSolstice);
-      print('2026/6/21 12:00 太陽黄経: $sunLongSummer° (期待値: 90°付近)');
-
-      // 2026年の冬至（12月22日頃、太陽黄経270°）
-      final winterSolstice = DateTime(2026, 12, 22, 12);
-      final sunLongWinter = JapaneseCalendarUtils.calculateSolarLongitudeHighPrecision(winterSolstice);
-      print('2026/12/22 12:00 太陽黄経: $sunLongWinter° (期待値: 270°付近)');
+    test('六曜の計算検証', () {
+      // 2026年1月27日は友引
+      final date = DateTime.utc(2026, 1, 27, 3);
+      final rokuyo = JapaneseCalendarUtils.calculateRokuyo(date);
+      expect(rokuyo.name, '友引');
     });
   });
 }
