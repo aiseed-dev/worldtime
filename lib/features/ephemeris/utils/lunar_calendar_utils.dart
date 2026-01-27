@@ -13,8 +13,8 @@ import 'package:timezone/timezone.dart' as tz;
 class LunarCalendarUtils {
   static const double _deg2rad = pi / 180.0;
 
-  /// デフォルトタイムゾーン（日本）
-  static final _defaultLocation = tz.getLocation('Asia/Tokyo');
+  /// デフォルトタイムゾーン（日本）- 遅延初期化
+  static tz.Location get _defaultLocation => tz.getLocation('Asia/Tokyo');
 
   /// 旧暦日付情報を計算
   ///
