@@ -1,4 +1,6 @@
 // lib/services/tts_service.dart
+import 'dart:io';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -22,46 +24,63 @@ class TtsService extends ChangeNotifier {
   bool _isEnabled = false;
   bool _isInitialized = false;
   bool _isSpeaking = false;
+  bool _isSupported = false;
 
   // ゲッター
   bool get isEnabled => _isEnabled;
   bool get isSpeaking => _isSpeaking;
+  bool get isSupported => _isSupported;
 
   /// 初期化（アプリ起動時に一度だけ呼ぶ）
   Future<void> initialize() async {
     if (_isInitialized) return;
 
+    // Linux desktopはTTS未サポート
+    if (Platform.isLinux) {
+      debugPrint('TTS: Linux desktop is not supported');
+      _isSupported = false;
+      _isInitialized = true;
+      return;
+    }
+
     // 設定を読み込み
     final prefs = await SharedPreferences.getInstance();
     _isEnabled = prefs.getBool(_ttsEnabledKey) ?? false;
 
-    // TTS エンジンの設定
-    await _flutterTts.setLanguage('ja-JP');
-    await _flutterTts.setSpeechRate(0.5); // 読み上げ速度（0.0〜1.0）
-    await _flutterTts.setVolume(1.0); // 音量（0.0〜1.0）
-    await _flutterTts.setPitch(1.0); // ピッチ（0.5〜2.0）
+    try {
+      // TTS エンジンの設定
+      await _flutterTts.setLanguage('ja-JP');
+      await _flutterTts.setSpeechRate(0.5); // 読み上げ速度（0.0〜1.0）
+      await _flutterTts.setVolume(1.0); // 音量（0.0〜1.0）
+      await _flutterTts.setPitch(1.0); // ピッチ（0.5〜2.0）
 
-    // コールバック設定
-    _flutterTts.setStartHandler(() {
-      _isSpeaking = true;
-      notifyListeners();
-    });
+      // コールバック設定
+      _flutterTts.setStartHandler(() {
+        _isSpeaking = true;
+        notifyListeners();
+      });
 
-    _flutterTts.setCompletionHandler(() {
-      _isSpeaking = false;
-      notifyListeners();
-    });
+      _flutterTts.setCompletionHandler(() {
+        _isSpeaking = false;
+        notifyListeners();
+      });
 
-    _flutterTts.setCancelHandler(() {
-      _isSpeaking = false;
-      notifyListeners();
-    });
+      _flutterTts.setCancelHandler(() {
+        _isSpeaking = false;
+        notifyListeners();
+      });
 
-    _flutterTts.setErrorHandler((msg) {
-      debugPrint('TTS Error: $msg');
-      _isSpeaking = false;
-      notifyListeners();
-    });
+      _flutterTts.setErrorHandler((msg) {
+        debugPrint('TTS Error: $msg');
+        _isSpeaking = false;
+        notifyListeners();
+      });
+
+      _isSupported = true;
+    } catch (e) {
+      debugPrint('TTS initialization failed: $e');
+      _isSupported = false;
+    }
 
     _isInitialized = true;
     notifyListeners();
@@ -77,7 +96,7 @@ class TtsService extends ChangeNotifier {
 
   /// テキストを読み上げ
   Future<void> speak(String text) async {
-    if (!_isEnabled) return;
+    if (!_isEnabled || !_isSupported) return;
     if (!_isInitialized) await initialize();
 
     // 現在読み上げ中なら停止
@@ -90,7 +109,7 @@ class TtsService extends ChangeNotifier {
 
   /// 複数のテキストを順番に読み上げ（各項目の間に少し間を置く）
   Future<void> speakList(List<String> texts) async {
-    if (!_isEnabled) return;
+    if (!_isEnabled || !_isSupported) return;
     if (!_isInitialized) await initialize();
 
     // 現在読み上げ中なら停止
@@ -105,6 +124,7 @@ class TtsService extends ChangeNotifier {
 
   /// 読み上げを停止
   Future<void> stop() async {
+    if (!_isSupported) return;
     await _flutterTts.stop();
     _isSpeaking = false;
     notifyListeners();

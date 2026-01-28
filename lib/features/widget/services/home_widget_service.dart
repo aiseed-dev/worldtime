@@ -1,5 +1,6 @@
 // lib/features/widget/services/home_widget_service.dart
 import 'dart:convert';
+import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:home_widget/home_widget.dart';
 import 'package:worldtime/features/favorites/services/favorite_service.dart';
@@ -19,8 +20,18 @@ class HomeWidgetService {
   // iOSグループID（将来用）
   static const String _iOSAppGroupId = 'group.net.timej.worldtime';
 
+  // Linux/Windowsなど未サポートプラットフォーム
+  bool _isSupported = true;
+
   /// 初期化
   Future<void> initialize() async {
+    // Linux/Windowsはhome_widget未サポート
+    if (Platform.isLinux || Platform.isWindows) {
+      debugPrint('HomeWidget: ${Platform.operatingSystem} is not supported');
+      _isSupported = false;
+      return;
+    }
+
     // home_widgetの初期化
     await HomeWidget.setAppGroupId(_iOSAppGroupId);
 
@@ -30,6 +41,8 @@ class HomeWidgetService {
 
   /// ウィジェットを更新（タイムゾーン情報を保存）
   Future<void> updateWidget() async {
+    if (!_isSupported) return;
+
     try {
       final favoriteService = FavoriteService.instance;
       final favorites = favoriteService.favorites;
@@ -94,6 +107,8 @@ class HomeWidgetService {
 
   /// ウィジェットデータをクリア
   Future<void> _clearWidgetData() async {
+    if (!_isSupported) return;
+
     await HomeWidget.saveWidgetData<String>('widget_cities', '[]');
     await HomeWidget.updateWidget(
       androidName: _androidWidgetName,

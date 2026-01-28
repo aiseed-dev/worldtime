@@ -1,7 +1,7 @@
 // lib/features/ephemeris/utils/japanese_calendar_utils.dart
 import 'dart:math';
 import 'package:timezone/timezone.dart' as tz;
-import 'lunar_calendar_utils.dart';
+import 'lunar_calendar_utils.dart' as lunar;
 
 /// 二十四節気データ
 class SolarTermData {
@@ -435,35 +435,46 @@ class JapaneseCalendarUtils {
   ];
 
   // ============================================================
-  // 旧暦関連（LunarCalendarUtilsへの委譲）
+  // 旧暦関連（calculateLunarDatePreciseへの委譲）
   // ============================================================
+
+  /// デフォルトタイムゾーン（日本）- 遅延初期化
+  static tz.Location get _defaultLocation => tz.getLocation('Asia/Tokyo');
 
   /// 旧暦を計算
   static (int month, int day, bool isLeapMonth) calculateLunarDatePrecise(
-      int year, int month, int day) {
-    final lunar = LunarCalendarUtils.calculateLunarDate(year, month, day);
+      int year, int month, int day, {tz.Location? location}) {
+    final loc = location ?? _defaultLocation;
+    final dateTime = tz.TZDateTime(loc, year, month, day, 12);
+    final lunar = calculateLunarDatePreciseFromTz(dateTime);
     return (lunar.month, lunar.day, lunar.isLeapMonth);
   }
 
   /// 旧暦の日付文字列を取得
   static String getLunarDateString(int year, int month, int day,
       {tz.Location? location}) {
-    return LunarCalendarUtils.calculateLunarDate(year, month, day,
-            location: location)
-        .displayString;
+    final loc = location ?? _defaultLocation;
+    final dateTime = tz.TZDateTime(loc, year, month, day, 12);
+    return calculateLunarDatePreciseFromTz(dateTime).displayString;
   }
 
   /// 旧暦の詳細情報を取得
   static LunarDateInfo getLunarDateInfo(int year, int month, int day,
       {tz.Location? location}) {
-    final lunar = LunarCalendarUtils.calculateLunarDate(year, month, day,
-        location: location);
+    final loc = location ?? _defaultLocation;
+    final dateTime = tz.TZDateTime(loc, year, month, day, 12);
+    final lunar = calculateLunarDatePreciseFromTz(dateTime);
     return LunarDateInfo(
       month: lunar.month,
       day: lunar.day,
       isLeapMonth: lunar.isLeapMonth,
       displayString: lunar.displayString,
     );
+  }
+
+  /// tz.TZDateTimeから旧暦を計算（新しいAPI）
+  static lunar.LunarDate calculateLunarDatePreciseFromTz(tz.TZDateTime dateTime) {
+    return lunar.calculateLunarDatePrecise(dateTime);
   }
 
   // ============================================================
@@ -473,9 +484,10 @@ class JapaneseCalendarUtils {
   /// 六曜を計算（旧暦の月日から算出）
   static RokuyoData calculateRokuyo(int year, int month, int day,
       {tz.Location? location}) {
-    final lunar = LunarCalendarUtils.calculateLunarDate(year, month, day,
-        location: location);
-    final index = (lunar.month + lunar.day - 2) % 6;
+    final loc = location ?? _defaultLocation;
+    final dateTime = tz.TZDateTime(loc, year, month, day, 12);
+    final lunarDate = lunar.calculateLunarDatePrecise(dateTime);
+    final index = (lunarDate.month + lunarDate.day - 2) % 6;
     final rokuyo = _rokuyo[index];
 
     return RokuyoData(
@@ -533,9 +545,12 @@ class JapaneseCalendarUtils {
   }
 
   /// 二十七宿を計算
-  static NijushichiShukuData calculateNijushichiShuku(int year, int month, int day) {
-    final lunar = LunarCalendarUtils.calculateLunarDate(year, month, day);
-    var index = (lunar.day - 1) % 27;
+  static NijushichiShukuData calculateNijushichiShuku(int year, int month, int day,
+      {tz.Location? location}) {
+    final loc = location ?? _defaultLocation;
+    final dateTime = tz.TZDateTime(loc, year, month, day, 12);
+    final lunarDate = lunar.calculateLunarDatePrecise(dateTime);
+    var index = (lunarDate.day - 1) % 27;
     if (index < 0) index += 27;
 
     final shuku = _nijushichiShuku[index];

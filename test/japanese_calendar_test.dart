@@ -26,18 +26,25 @@ void main() {
       final errors = <String>[];
 
       for (final line in lines) {
+        if (line.trim().isEmpty) continue;
         final parts = line.split(',');
+        if (parts.length < 5) continue;
+
         final dateParts = parts[0].split('-');
-        final year = int.parse(dateParts[0]);
-        final month = int.parse(dateParts[1]);
-        final day = int.parse(dateParts[2]);
+        if (dateParts.length < 3) continue;
+
+        final year = int.tryParse(dateParts[0]);
+        final month = int.tryParse(dateParts[1]);
+        final day = int.tryParse(dateParts[2]);
+        if (year == null || month == null || day == null) continue;
 
         // 2026年1月のみテスト
         if (year != 2026 || month != 1) continue;
 
-        final expectedMonth = int.parse(parts[2]);
-        final expectedDay = int.parse(parts[3]);
-        final expectedRokuyo = parts[4];
+        final expectedMonth = int.tryParse(parts[2]);
+        final expectedDay = int.tryParse(parts[3]);
+        if (expectedMonth == null || expectedDay == null) continue;
+        final expectedRokuyo = parts[4].trim();
 
         final result = JapaneseCalendarUtils.calculateLunarDatePrecise(year, month, day);
         final rokuyo = JapaneseCalendarUtils.calculateRokuyo(year, month, day);
@@ -76,18 +83,25 @@ void main() {
       final errors = <String>[];
 
       for (final line in lines) {
+        if (line.trim().isEmpty) continue;
         final parts = line.split(',');
+        if (parts.length < 5) continue;
+
         final dateParts = parts[0].split('-');
-        final year = int.parse(dateParts[0]);
-        final month = int.parse(dateParts[1]);
-        final day = int.parse(dateParts[2]);
+        if (dateParts.length < 3) continue;
+
+        final year = int.tryParse(dateParts[0]);
+        final month = int.tryParse(dateParts[1]);
+        final day = int.tryParse(dateParts[2]);
+        if (year == null || month == null || day == null) continue;
 
         // 2020-2030年の毎月1日と15日のみテスト（サンプリング）
         if (year < 2020 || year > 2030) continue;
         if (day != 1 && day != 15) continue;
 
-        final expectedMonth = int.parse(parts[2]);
-        final expectedDay = int.parse(parts[3]);
+        final expectedMonth = int.tryParse(parts[2]);
+        final expectedDay = int.tryParse(parts[3]);
+        if (expectedMonth == null || expectedDay == null) continue;
 
         final result = JapaneseCalendarUtils.calculateLunarDatePrecise(year, month, day);
 
