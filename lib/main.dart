@@ -1,15 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:timezone/data/latest_all.dart' as tz;
-import 'package:worldtime/screens/main_screen.dart';
-import 'services/favorite_service.dart';
 import 'package:intl/date_symbol_data_local.dart';
-import 'theme/app_theme.dart';
-import 'services/database_helper.dart';
-import 'services/settings_service.dart';
-import 'services/reminder_service.dart';
-import 'services/tts_service.dart';
-import 'services/deep_link_service.dart';
+import 'package:worldtime/navigation/main_screen.dart';
+import 'package:worldtime/core/theme/app_theme.dart';
+import 'package:worldtime/core/services/database_helper.dart';
+import 'package:worldtime/core/services/settings_service.dart';
+import 'package:worldtime/core/services/deep_link_service.dart';
+import 'package:worldtime/features/favorites/services/favorite_service.dart';
+import 'package:worldtime/features/reminder/services/reminder_service.dart';
+import 'package:worldtime/shared/services/tts_service.dart';
+import 'package:worldtime/features/widget/services/home_widget_service.dart';
 
 final RouteObserver<PageRoute> routeObserver = RouteObserver<PageRoute>();
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
@@ -39,6 +41,9 @@ void main() async {
   DeepLinkService.instance.navigatorKey = navigatorKey;
   await DeepLinkService.instance.initialize();
 
+  // ホーム画面ウィジェットサービスの初期化
+  await HomeWidgetService.instance.initialize();
+
   runApp(const MyApp());
 }
 
@@ -49,25 +54,42 @@ class MyApp extends StatefulWidget {
   State<MyApp> createState() => _MyAppState();
 }
 
-class _MyAppState extends State<MyApp> {
+class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
   final _settingsService = SettingsService.instance;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     // テーマ変更時にアプリ全体を再構築
     _settingsService.onThemeChanged = () {
       if (mounted) {
         setState(() {});
       }
     };
+    // お気に入り変更時にウィジェットを更新
+    FavoriteService.instance.onFavoritesChanged = () {
+      HomeWidgetService.instance.updateWidget();
+    };
   }
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _settingsService.onThemeChanged = null;
+    FavoriteService.instance.onFavoritesChanged = null;
     DeepLinkService.instance.dispose();
     super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    super.didChangeAppLifecycleState(state);
+    // アプリがバックグラウンドに行く時やフォアグラウンドに戻る時にウィジェットを更新
+    if (state == AppLifecycleState.paused ||
+        state == AppLifecycleState.resumed) {
+      HomeWidgetService.instance.updateWidget();
+    }
   }
 
 
@@ -78,6 +100,18 @@ class _MyAppState extends State<MyApp> {
       debugShowCheckedModeBanner: false,
       navigatorKey: navigatorKey,
       navigatorObservers: [routeObserver],
+
+      // ローカライゼーション設定
+      localizationsDelegates: const [
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: const [
+        Locale('ja', 'JP'),
+        Locale('en', 'US'),
+      ],
+      locale: const Locale('ja', 'JP'),
 
       // テーマ設定
       themeMode: _settingsService.themeMode,
