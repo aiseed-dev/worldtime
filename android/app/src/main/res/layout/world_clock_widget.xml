@@ -11,7 +11,7 @@
     android:gravity="center_vertical"
     android:background="@drawable/widget_background">
 
-    <!-- 単一都市表示 -->
+    <!-- 単一都市表示（2行：都市名＋時刻） -->
     <LinearLayout
         android:id="@+id/city1_container"
         android:layout_width="match_parent"
@@ -22,30 +22,36 @@
 
         <TextView
             android:id="@+id/city1_flag"
-            android:layout_width="24dp"
+            android:layout_width="28dp"
             android:layout_height="wrap_content"
-            android:textSize="16sp"
+            android:textSize="18sp"
             android:gravity="center" />
 
-        <TextView
-            android:id="@+id/city1_name"
+        <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:layout_marginStart="6dp"
-            android:textSize="13sp"
-            android:textColor="@android:color/white"
-            android:ellipsize="end"
-            android:maxLines="1" />
+            android:orientation="vertical"
+            android:layout_marginStart="6dp">
 
-        <TextView
-            android:id="@+id/city1_time"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="4dp"
-            android:textSize="18sp"
-            android:textColor="@android:color/white"
-            android:textStyle="bold" />
+            <TextView
+                android:id="@+id/city1_name"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="12sp"
+                android:textColor="#CCFFFFFF"
+                android:ellipsize="end"
+                android:maxLines="1" />
+
+            <TextView
+                android:id="@+id/city1_time"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="20sp"
+                android:textColor="@android:color/white"
+                android:textStyle="bold" />
+
+        </LinearLayout>
     </LinearLayout>
 
     <!-- 未設定時の表示 -->
