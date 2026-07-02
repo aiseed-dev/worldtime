@@ -293,7 +293,26 @@ class ReminderDetailWidget extends StatelessWidget {
                     final nameJa = reminder.locationNamesJa[index];
                     final nameEn = reminder.locationNamesEn[index];
 
-                    final tzLocation = tz.getLocation(timezone);
+                    // 保存されたタイムゾーンIDがtzデータベースに無い場合に備える
+                    final tz.Location tzLocation;
+                    try {
+                      tzLocation = tz.getLocation(timezone);
+                    } catch (e) {
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          if (index > 0) const Divider(height: 16),
+                          Text(nameJa, style: const TextStyle(fontSize: 16)),
+                          Text(
+                            '$nameEn  ($timezone: 不明なタイムゾーン)',
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: Colors.grey.shade600,
+                            ),
+                          ),
+                        ],
+                      );
+                    }
                     final tzTime = tz.TZDateTime.fromMillisecondsSinceEpoch(
                       tzLocation,
                       reminder.eventTimeMillis,

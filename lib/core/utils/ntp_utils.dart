@@ -46,6 +46,9 @@ Future<NtpCheckResult> checkTimeAccuracy({
   // タイムゾーンに応じてNTPサーバーを選択
   final servers = _getServersForTimezone(timezone);
 
+  // RTTが大きいものの応答は得られた結果（ベストエフォート用に保持）
+  NtpCheckResult? bestResult;
+
   for (int retry = 0; retry < maxRetries; retry++) {
     for (final server in servers) {
       try {
@@ -54,6 +57,12 @@ Future<NtpCheckResult> checkTimeAccuracy({
         // RTTが許容範囲内なら結果を返す
         if (result.success && result.rttMs <= maxAcceptableRttMs) {
           return result;
+        }
+
+        // 応答自体はあったので、最もRTTの小さい結果を記録しておく
+        if (result.success &&
+            (bestResult == null || result.rttMs < bestResult.rttMs)) {
+          bestResult = result;
         }
 
         // RTTが大きい場合は次のサーバーまたはリトライ
@@ -65,6 +74,12 @@ Future<NtpCheckResult> checkTimeAccuracy({
         continue;
       }
     }
+  }
+
+  // 高精度な結果は得られなかったが応答はあった場合、ベストエフォートで返す
+  // （回線が遅いだけで「接続できない」と誤報しない）
+  if (bestResult != null) {
+    return bestResult;
   }
 
   // すべて失敗した場合

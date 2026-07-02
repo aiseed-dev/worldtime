@@ -54,6 +54,17 @@ class _AnalogClockWidgetState extends State<AnalogClockWidget>
     }
   }
 
+  @override
+  void didUpdateWidget(AnalogClockWidget oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // タイムゾーンが変わったら即座に時刻を再計算
+    // （略称の比較だけだと同一略称の別ゾーン間で更新されない）
+    if (widget.timezone != oldWidget.timezone) {
+      _abbr = '';
+      _updateTime();
+    }
+  }
+
   /// タイマーを開始
   void _startTimer() {
     _stopTimer(); // 既存のタイマーを停止
@@ -104,10 +115,14 @@ class _AnalogClockWidgetState extends State<AnalogClockWidget>
   @override
   void onAppResumed() {
     // アプリが再開されたらタイマーを再開し、時刻を更新
-    final location = tz.getLocation(widget.timezone);
-    setState(() {
-      _currentTime = tz.TZDateTime.now(location);
-    });
+    try {
+      final location = tz.getLocation(widget.timezone);
+      setState(() {
+        _currentTime = tz.TZDateTime.now(location);
+      });
+    } catch (e) {
+      debugPrint('Error updating time for ${widget.timezone}: $e');
+    }
     _startTimer();
   }
 

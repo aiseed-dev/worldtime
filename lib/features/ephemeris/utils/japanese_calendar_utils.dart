@@ -501,9 +501,11 @@ class JapaneseCalendarUtils {
 
   /// 日干支を計算
   static EtoData calculateEto(int year, int month, int day) {
-    // 基準日: 1984年1月1日 = 甲子（きのえね）
-    final baseDate = DateTime(1984, 1, 1);
-    final targetDate = DateTime(year, month, day);
+    // 基準日: 2024年1月1日 = 甲子（きのえね）の日
+    // ※1984年は甲子の「年」であって1984-01-01の日干支は甲午。日の基準には使えない
+    // UTCで日付を構築することで、DSTのある地域でも日数差が正しく整数日になる
+    final baseDate = DateTime.utc(2024, 1, 1);
+    final targetDate = DateTime.utc(year, month, day);
     final daysDiff = targetDate.difference(baseDate).inDays;
 
     var index = daysDiff % 60;
@@ -527,8 +529,9 @@ class JapaneseCalendarUtils {
   /// 二十八宿を計算
   static NijuhashiShukuData calculateNijuhashiShuku(int year, int month, int day) {
     // 基準日: 2026年1月1日 = 井宿（21番目）
-    final baseDate = DateTime(2026, 1, 1);
-    final targetDate = DateTime(year, month, day);
+    // UTCで日付を構築することで、DSTのある地域でも日数差が正しく整数日になる
+    final baseDate = DateTime.utc(2026, 1, 1);
+    final targetDate = DateTime.utc(year, month, day);
     final daysDiff = targetDate.difference(baseDate).inDays;
 
     var index = (daysDiff + 21) % 28;
@@ -566,8 +569,9 @@ class JapaneseCalendarUtils {
   /// 日家九星を計算
   static KyuseiData calculateKyusei(int year, int month, int day) {
     // 基準日: 2026年1月1日 = 三碧木星（index 2）
-    final baseDate = DateTime(2026, 1, 1);
-    final targetDate = DateTime(year, month, day);
+    // UTCで日付を構築することで、DSTのある地域でも日数差が正しく整数日になる
+    final baseDate = DateTime.utc(2026, 1, 1);
+    final targetDate = DateTime.utc(year, month, day);
     final daysDiff = targetDate.difference(baseDate).inDays;
 
     var index = (2 + daysDiff % 9 + 9) % 9;
@@ -680,7 +684,9 @@ class JapaneseCalendarUtils {
 
       bool crossed;
       if (nextLong == 0) {
-        crossed = solarLong > 345 || searchLong >= 0 && searchLong < 15;
+        // 春分（0°）越えは、黄経が345°以上から15°未満へ折り返したかで判定
+        // （出発日の黄経がすでに345°超であることを理由に判定しない）
+        crossed = searchLong >= 0 && searchLong < 15;
       } else {
         crossed = searchLong >= nextLong;
       }

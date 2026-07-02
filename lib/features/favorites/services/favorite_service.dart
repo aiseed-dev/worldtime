@@ -74,7 +74,9 @@ class FavoriteService {
         final favoriteData = FavoriteData.fromLocationDataObject(locationData);
 
         _favorites[favoriteData.id] = favoriteData;
-        _favoriteIds.add(favoriteData.id);
+        if (!_favoriteIds.contains(favoriteData.id)) {
+          _favoriteIds.add(favoriteData.id);
+        }
       } catch (e) {
         debugPrint('Error loading default favorite $locationId: $e');
       }
@@ -99,22 +101,26 @@ class FavoriteService {
   }
 
   /// SharedPreferencesに保存
-  void _save() {
+  Future<void> _save() async {
     _hasChanges = true;
-    SharedPreferences.getInstance().then((prefs) {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+
       // お気に入りを保存
       final map = _favorites.map((key, value) => MapEntry(key, value.toJson()));
-      prefs.setString(_favoritesKey, jsonEncode(map));
+      await prefs.setString(_favoritesKey, jsonEncode(map));
 
       // 順序を保存
-      prefs.setStringList(_favoriteIdsKey, _favoriteIds);
+      await prefs.setStringList(_favoriteIdsKey, List.of(_favoriteIds));
+    } catch (e) {
+      debugPrint('Error saving favorites: $e');
+    }
 
-      // コールバックを呼び出し
-      onFavoritesChanged?.call();
-    });
+    // コールバックを呼び出し
+    onFavoritesChanged?.call();
   }
 
-  List<String> get favoriteIds => _favoriteIds;
+  List<String> get favoriteIds => List.unmodifiable(_favoriteIds);
 
   /// お気に入り一覧（ユーザーが設定した順序）
   List<FavoriteData> get favorites {
@@ -160,8 +166,10 @@ class FavoriteService {
 
   /// 表示順序を更新
   void reorderFavorites(List<String> orderedIds) {
+    // 引数が内部リスト自身（またはそのビュー）でも安全なようにコピーしてから入れ替える
+    final newOrder = List.of(orderedIds);
     _favoriteIds.clear();
-    _favoriteIds.addAll(orderedIds);
+    _favoriteIds.addAll(newOrder);
     _save();
   }
 

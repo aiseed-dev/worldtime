@@ -81,14 +81,18 @@ class _AboutScreenState extends State<AboutScreen> {
     const url = 'https://app.timej.net/privacy';
 
     final uri = Uri.parse(url);
-    if (await canLaunchUrl(uri)) {
-      await launchUrl(uri, mode: LaunchMode.externalApplication);
-    } else {
-      if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('プライバシーポリシーを開けませんでした')));
-      }
+    // Android 11以降はパッケージ可視性の制限で canLaunchUrl が https に対して
+    // false を返すことがあるため、直接 launchUrl を呼んで結果で判定する
+    var launched = false;
+    try {
+      launched = await launchUrl(uri, mode: LaunchMode.externalApplication);
+    } catch (e) {
+      debugPrint('Error launching privacy policy URL: $e');
+    }
+    if (!launched && mounted) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('プライバシーポリシーを開けませんでした')));
     }
   }
 

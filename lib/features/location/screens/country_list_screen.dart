@@ -32,7 +32,7 @@ class _CountryListScreenState extends State<CountryListScreen> {
   bool _isListening = false;
 
   // ステータスストリームのサブスクリプション
-  late final StreamSubscription<String> _statusSubscription;
+  StreamSubscription<String>? _statusSubscription;
 
   // オーバーレイ表示用の状態
   String? _currentSection;
@@ -135,6 +135,9 @@ class _CountryListScreenState extends State<CountryListScreen> {
   Future<void> _initSpeech() async {
     await _speechService.initialize();
 
+    // 初期化完了前に画面が閉じられた場合は購読しない
+    if (!mounted) return;
+
     // ステータス変更を購読
     _statusSubscription = _speechService.statusStream.listen((status) {
       debugPrint('CountryListScreen Speech status: $status');
@@ -156,6 +159,7 @@ class _CountryListScreenState extends State<CountryListScreen> {
   void _toggleListening() async {
     if (_isListening) {
       await _speechService.stop();
+      if (!mounted) return;
       setState(() {
         _isListening = false;
       });
@@ -170,6 +174,7 @@ class _CountryListScreenState extends State<CountryListScreen> {
             : 'en_US';
         await _speechService.listen(
           onResult: (result) {
+            if (!mounted) return;
             final words = result.recognizedWords;
             setState(() {
               _searchController.text = words;
@@ -203,7 +208,10 @@ class _CountryListScreenState extends State<CountryListScreen> {
 
   @override
   void dispose() {
-    _statusSubscription.cancel();
+    _statusSubscription?.cancel();
+    if (_isListening) {
+      _speechService.stop();
+    }
     _searchController.dispose();
     _scrollController.dispose();
     super.dispose();

@@ -30,7 +30,6 @@ class _TimezoneHeaderWidgetState extends State<TimezoneHeaderWidget>
     with LifecycleObserverMixin {
   Timer? _timer;
   int _millisecondsSinceEpoch = 0;
-  bool _needsTimer = false;
 
   // 表示する文字列（変更検知用）
   String _dateString = '';
@@ -43,11 +42,9 @@ class _TimezoneHeaderWidgetState extends State<TimezoneHeaderWidget>
   @override
   void initState() {
     super.initState();
-    _needsTimer = hasTimeChange(widget.location.timezone);
+    // 日付は日替わりで必ず変化するため、DST遷移の有無に関わらずタイマーで更新する
     _updateStrings();
-    if (_needsTimer) {
-      _startTimer();
-    }
+    _startTimer();
   }
 
   @override
@@ -109,17 +106,13 @@ class _TimezoneHeaderWidgetState extends State<TimezoneHeaderWidget>
 
   @override
   void onAppResumed() {
-    if (_needsTimer) {
-      _updateStrings();
-      _startTimer();
-    }
+    _updateStrings();
+    _startTimer();
   }
 
   @override
   void onAppPaused() {
-    if (_needsTimer) {
-      _timer?.cancel();
-    }
+    _timer?.cancel();
   }
 
   @override

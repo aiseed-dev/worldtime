@@ -155,8 +155,8 @@ class DstScheduleWidget extends StatelessWidget {
       // クリップボードにコピー
       await Clipboard.setData(ClipboardData(text: tsvData));
 
-      // データ行数をカウント（ヘッダー除く）
-      final lineCount = '\n'.allMatches(tsvData).length;
+      // データ行数をカウント（ヘッダー行の分を除く）
+      final lineCount = '\n'.allMatches(tsvData).length - 1;
 
       // 成功メッセージを表示
       if (context.mounted) {

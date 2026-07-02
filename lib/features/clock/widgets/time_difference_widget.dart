@@ -126,7 +126,11 @@ class _TimeDifferenceWidgetState extends State<TimeDifferenceWidget>
     final baseLoc = tz.getLocation(_baseTimezone);
     final baseTime = tz.TZDateTime.now(baseLoc);
     final diff = (localTime.timeZoneOffset - baseTime.timeZoneOffset);
-    final dayDiff = localTime.day - baseTime.day;
+    // 月・年境界でも正しく比較できるよう、日付同士の差を取る
+    // （day同士の引き算だと 6/30 と 7/1 が「29日差」になる）
+    final localDate = DateTime.utc(localTime.year, localTime.month, localTime.day);
+    final baseDate = DateTime.utc(baseTime.year, baseTime.month, baseTime.day);
+    final dayDiff = localDate.difference(baseDate).inDays;
     return '${getDayDiffText(dayDiff)} ${formatOffsetJA(diff)}';
   }
 

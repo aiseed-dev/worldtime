@@ -9,9 +9,12 @@ class DeepLinkService {
 
   final _appLinks = AppLinks();
   StreamSubscription<Uri>? _linkSubscription;
-  
+
   /// ナビゲーターキー（main.dartから設定）
   GlobalKey<NavigatorState>? navigatorKey;
+
+  /// Navigator準備前に届いたリンク（起動後に処理する）
+  Uri? _pendingUri;
 
   /// 初期化
   Future<void> initialize() async {
@@ -34,15 +37,32 @@ class DeepLinkService {
     );
   }
 
+  /// Navigator準備後に保留中のリンクを処理（初回フレーム後に呼ぶ）
+  void processPendingLink() {
+    final pending = _pendingUri;
+    if (pending != null) {
+      _pendingUri = null;
+      _handleDeepLink(pending);
+    }
+  }
+
   /// リンクを処理
   void _handleDeepLink(Uri uri) {
     debugPrint('Deep link received: $uri');
-    
-    final path = uri.path;
+
+    // カスタムスキーム（worldtime://WorldTime/...）では最初のセグメントが
+    // ホストになるため、パスに戻して https リンクと同じ形式に揃える
+    var path = uri.path;
+    if (uri.scheme == 'worldtime' && uri.host.isNotEmpty) {
+      path = '/${uri.host}$path';
+    }
+
     final navigator = navigatorKey?.currentState;
-    
+
     if (navigator == null) {
-      debugPrint('Navigator not available');
+      // 起動直後などNavigator構築前はリンクを保留し、構築後に処理する
+      debugPrint('Navigator not available - queueing link');
+      _pendingUri = uri;
       return;
     }
 

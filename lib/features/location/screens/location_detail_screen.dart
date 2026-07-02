@@ -95,14 +95,12 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
         final diffMinutes =
             localTime.timeZoneOffset.inMinutes -
             baseTime.timeZoneOffset.inMinutes;
-        final diffHours = diffMinutes ~/ 60;
-        final diffMins = diffMinutes.abs() % 60;
 
         if (diffMinutes == 0) {
           timeDiffText = '、${favorites[0].name}と同じ時刻';
         } else {
           timeDiffText =
-              '、${favorites[0].name}との時差${TtsService.formatTimeDifferenceForSpeech(diffHours, diffMins)}';
+              '、${favorites[0].name}との時差${TtsService.formatTimeDifferenceForSpeech(diffMinutes)}';
         }
       }
 
@@ -712,13 +710,17 @@ class _ReminderCreateScreenState extends State<_ReminderCreateScreen> {
     // カレンダーに保存する場合、権限を確認
     if (saveToCalendar && !calendarService.hasPermission) {
       final granted = await calendarService.initialize();
-      if (!granted && mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('カレンダーへのアクセスが許可されませんでした')));
+      if (!granted) {
+        if (mounted) {
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(const SnackBar(content: Text('カレンダーへのアクセスが許可されませんでした')));
+        }
         return;
       }
     }
+
+    if (!mounted) return;
 
     // アプリに保存する場合、通知権限を確認
     if (saveToApp && (_notifyOnEvent || _notifyBeforeMillis != null)) {
@@ -727,6 +729,7 @@ class _ReminderCreateScreenState extends State<_ReminderCreateScreen> {
         context,
       );
       if (!hasPermission) {
+        if (!mounted) return;
         final saveWithoutNotification = await showDialog<bool>(
           context: context,
           builder: (context) => AlertDialog(

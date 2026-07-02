@@ -224,14 +224,10 @@ class EphemerisUtils {
 
   /// 分からDateTimeに変換（日付跨ぎ対応）
   static DateTime _minutesToDateTime(DateTime baseDate, double minutes) {
-    // 分を0-1440の範囲に正規化
-    var normalizedMinutes = minutes % 1440;
-    if (normalizedMinutes < 0) normalizedMinutes += 1440;
-
-    return baseDate.add(Duration(
-      hours: (normalizedMinutes / 60).floor(),
-      minutes: (normalizedMinutes % 60).round(),
-    ));
+    // 経度によっては負や1440超になる（UTC基準で前日/翌日にかかる）ため、
+    // 折り返さずにそのまま加算して正しい絶対時刻を返す。
+    // 0-1440に正規化すると東経の日の出が同日UTC夜に化けて昼の長さが負になる
+    return baseDate.add(Duration(minutes: minutes.round()));
   }
 
   /// ユリウス日を計算
@@ -349,7 +345,11 @@ class EphemerisUtils {
         }
       }
       searchDate = searchDate.add(const Duration(days: 30));
-      currentAge = 0;
+      // 新しい探索起点での実際の月齢を再計算する（0扱いにすると位相がずれる）
+      final newDaysSinceBase =
+          searchDate.toUtc().difference(baseNewMoon).inSeconds / 86400.0;
+      currentAge = newDaysSinceBase % synodicMonth;
+      if (currentAge < 0) currentAge += synodicMonth;
     }
 
     phases.sort((a, b) => a.$1.compareTo(b.$1));
