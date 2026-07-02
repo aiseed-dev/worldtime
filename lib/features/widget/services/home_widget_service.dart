@@ -20,23 +20,28 @@ class HomeWidgetService {
   // iOSグループID（将来用）
   static const String _iOSAppGroupId = 'group.net.timej.worldtime';
 
-  // Linux/Windowsなど未サポートプラットフォーム
+  // home_widgetがサポートするのはAndroid/iOSのみ
   bool _isSupported = true;
 
   /// 初期化
   Future<void> initialize() async {
-    // Linux/Windowsはhome_widget未サポート
-    if (Platform.isLinux || Platform.isWindows) {
-      debugPrint('HomeWidget: ${Platform.operatingSystem} is not supported');
+    // Android/iOS以外はhome_widget未サポート
+    if (kIsWeb || !(Platform.isAndroid || Platform.isIOS)) {
+      debugPrint('HomeWidget: ${kIsWeb ? 'web' : Platform.operatingSystem} is not supported');
       _isSupported = false;
       return;
     }
 
-    // home_widgetの初期化
-    await HomeWidget.setAppGroupId(_iOSAppGroupId);
+    try {
+      // home_widgetの初期化
+      await HomeWidget.setAppGroupId(_iOSAppGroupId);
 
-    // 初回更新
-    await updateWidget();
+      // 初回更新
+      await updateWidget();
+    } catch (e) {
+      debugPrint('Error initializing HomeWidget: $e');
+      _isSupported = false;
+    }
   }
 
   /// ウィジェットを更新（タイムゾーン情報を保存）

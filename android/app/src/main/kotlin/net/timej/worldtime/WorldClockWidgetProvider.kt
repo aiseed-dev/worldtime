@@ -110,9 +110,17 @@ class WorldClockWidgetProvider : HomeWidgetProvider() {
             val timezoneId = city.optString("timezone", "")
             val timeStr = if (timezoneId.isNotEmpty()) {
                 try {
+                    // getTimeZoneは未知のIDでも例外を投げずGMTを返すため、
+                    // 端末が知らないIDはエラー表示にする（GMT自体のIDは許可）
                     val tz = TimeZone.getTimeZone(timezoneId)
-                    timeFormat.timeZone = tz
-                    timeFormat.format(Date())
+                    if (tz.id == "GMT" && timezoneId != "GMT" &&
+                        timezoneId != "Etc/GMT" && timezoneId != "UTC"
+                    ) {
+                        "--:--"
+                    } else {
+                        timeFormat.timeZone = tz
+                        timeFormat.format(Date())
+                    }
                 } catch (e: Exception) {
                     "--:--"
                 }

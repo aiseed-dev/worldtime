@@ -148,6 +148,9 @@ class _ReminderFormWidgetState extends State<ReminderFormWidget> {
   @override
   void dispose() {
     _statusSubscription?.cancel();
+    if (_isListeningName || _isListeningMemo) {
+      _speechService.stop();
+    }
     _nameController.dispose();
     _memoController.dispose();
     super.dispose();
@@ -160,6 +163,7 @@ class _ReminderFormWidgetState extends State<ReminderFormWidget> {
 
     if (isListening) {
       await _speechService.stop();
+      if (!mounted) return;
       setState(() {
         if (isName) {
           _isListeningName = false;
@@ -176,6 +180,7 @@ class _ReminderFormWidgetState extends State<ReminderFormWidget> {
         });
         await _speechService.listen(
           onResult: (result) {
+            if (!mounted) return;
             final words = result.recognizedWords;
             setState(() {
               controller.text = words;
@@ -231,13 +236,17 @@ class _ReminderFormWidgetState extends State<ReminderFormWidget> {
     // カレンダーに保存する場合、権限を確認
     if (saveToCalendar && !_calendarService.hasPermission) {
       final granted = await _calendarService.initialize();
-      if (!granted && mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('カレンダーへのアクセスが許可されませんでした')));
+      if (!granted) {
+        if (mounted) {
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(const SnackBar(content: Text('カレンダーへのアクセスが許可されませんでした')));
+        }
         return;
       }
     }
+
+    if (!mounted) return;
 
     // アプリに保存する場合、通知権限を確認
     if (saveToApp && (_notifyOnEvent || _notifyBeforeMillis != null)) {
@@ -245,6 +254,7 @@ class _ReminderFormWidgetState extends State<ReminderFormWidget> {
         context,
       );
       if (!hasPermission) {
+        if (!mounted) return;
         final saveWithoutNotification = await showDialog<bool>(
           context: context,
           builder: (context) => AlertDialog(
@@ -269,6 +279,7 @@ class _ReminderFormWidgetState extends State<ReminderFormWidget> {
         if (saveWithoutNotification != true) return;
         _notifyOnEvent = false;
         _notifyBeforeMillis = null;
+        _notifyBeforeMillis2 = null;
       }
     }
 

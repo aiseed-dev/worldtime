@@ -24,6 +24,7 @@ class _CountryDetailScreenState extends State<CountryDetailScreen> {
   Map<String, dynamic>? _countryData;
   final Map<String, Map<String, dynamic>> _locationDataCache = {};
   bool _isLoading = true;
+  bool _loadError = false;
   final TtsService _ttsService = TtsService.instance;
 
   @override
@@ -179,28 +180,38 @@ class _CountryDetailScreenState extends State<CountryDetailScreen> {
   }
 
   Future<void> _loadCountryData() async {
-    final String jsonString = await rootBundle.loadString(
-      'assets/country/${widget.countryCode}.json',
-    );
-    final Map<String, dynamic> data = json.decode(jsonString);
+    try {
+      final String jsonString = await rootBundle.loadString(
+        'assets/country/${widget.countryCode}.json',
+      );
+      final Map<String, dynamic> data = json.decode(jsonString);
 
-    // 全てのタイムゾーンの地点データを事前に読み込み
-    final timezones = data['timezones'] as List;
-    for (final group in timezones) {
-      final tzList = group['timezones'] as List;
-      for (final tz in tzList) {
-        final timezoneName = tz['name'] as String;
-        final locationData = await _loadLocationName(timezoneName);
-        if (locationData != null) {
-          _locationDataCache[timezoneName] = locationData;
+      // 全てのタイムゾーンの地点データを事前に読み込み
+      final timezones = data['timezones'] as List;
+      for (final group in timezones) {
+        final tzList = group['timezones'] as List;
+        for (final tz in tzList) {
+          final timezoneName = tz['name'] as String;
+          final locationData = await _loadLocationName(timezoneName);
+          if (locationData != null) {
+            _locationDataCache[timezoneName] = locationData;
+          }
         }
       }
-    }
 
-    setState(() {
-      _countryData = data;
-      _isLoading = false;
-    });
+      if (!mounted) return;
+      setState(() {
+        _countryData = data;
+        _isLoading = false;
+      });
+    } catch (e) {
+      debugPrint('Error loading country data for ${widget.countryCode}: $e');
+      if (!mounted) return;
+      setState(() {
+        _isLoading = false;
+        _loadError = true;
+      });
+    }
   }
 
   @override
@@ -209,6 +220,13 @@ class _CountryDetailScreenState extends State<CountryDetailScreen> {
       return Scaffold(
         appBar: AppBar(title: Text(widget.countryCode)),
         body: const Center(child: CircularProgressIndicator()),
+      );
+    }
+
+    if (_loadError || _countryData == null) {
+      return Scaffold(
+        appBar: AppBar(title: Text(widget.countryCode)),
+        body: const Center(child: Text('国データの読み込みに失敗しました')),
       );
     }
 

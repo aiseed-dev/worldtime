@@ -135,15 +135,16 @@ class TtsService extends ChangeNotifier {
     return '$hour時$minute分';
   }
 
-  /// 時差を読み上げ用テキストに変換
-  static String formatTimeDifferenceForSpeech(int hoursDiff, int minutesDiff) {
-    if (hoursDiff == 0 && minutesDiff == 0) {
+  /// 時差を読み上げ用テキストに変換（totalMinutesDiff: 時差の合計分数）
+  static String formatTimeDifferenceForSpeech(int totalMinutesDiff) {
+    if (totalMinutesDiff == 0) {
       return '時差なし';
     }
 
-    final sign = hoursDiff >= 0 ? 'プラス' : 'マイナス';
-    final absHours = hoursDiff.abs();
-    final absMinutes = minutesDiff.abs();
+    // -60分未満の負の時差でも符号が正しく出るよう、合計分数から判定する
+    final sign = totalMinutesDiff >= 0 ? 'プラス' : 'マイナス';
+    final absHours = totalMinutesDiff.abs() ~/ 60;
+    final absMinutes = totalMinutesDiff.abs() % 60;
 
     if (absMinutes == 0) {
       return '$sign$absHours時間';

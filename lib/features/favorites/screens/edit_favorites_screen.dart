@@ -58,7 +58,7 @@ class _EditFavoritesScreenState extends State<EditFavoritesScreen> {
             setState(() {
               FavoriteService.instance.addToFavorites(favorite);
               // 元の位置に戻すために順序を再構築
-              final ids = FavoriteService.instance.favoriteIds;
+              final ids = List.of(FavoriteService.instance.favoriteIds);
               if (deletedIndex < ids.length) {
                 ids.remove(favorite.id);
                 ids.insert(deletedIndex, favorite.id);

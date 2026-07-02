@@ -37,9 +37,7 @@ class _TimezoneInfoWidgetState extends State<TimezoneInfoWidget>
 
   @override
   void dispose() {
-    if (_hasTimeChange) {
-      _stopTimer();
-    }
+    _stopTimer();
     super.dispose();
   }
 
@@ -105,6 +103,12 @@ class _TimezoneInfoWidgetState extends State<TimezoneInfoWidget>
       _timezone = widget.timezone;
       _hasTimeChange = hasTimeChange(_timezone);
       _updateTime();
+      // 新しいタイムゾーンに合わせてタイマーを開始/停止する
+      if (_hasTimeChange) {
+        _startTimer();
+      } else {
+        _stopTimer();
+      }
     }
   }
 

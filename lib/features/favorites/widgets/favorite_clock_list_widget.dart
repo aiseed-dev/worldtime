@@ -63,6 +63,8 @@ class FavoriteClockListWidgetState extends State<FavoriteClockListWidget>
       itemBuilder: (context, index) {
         final location = favorites[index];
         return _ClockListItem(
+          // 並べ替え時にStateが別都市に使い回されないようキーを付与
+          key: ValueKey(location.id),
           location: location,
           baseLocation: baseLocation,
           onReturn: () => setState(() {}),
@@ -79,6 +81,7 @@ class _ClockListItem extends StatelessWidget {
   final VoidCallback? onReturn;
 
   const _ClockListItem({
+    super.key,
     required this.location,
     required this.baseLocation,
     this.onReturn,

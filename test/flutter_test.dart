@@ -1,3 +1,4 @@
+import 'package:timezone/data/latest_all.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
 import 'package:flutter_test/flutter_test.dart';
 
@@ -9,9 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   // テスト前にタイムゾーンデータを初期化
   setUpAll(() {
-    // main.dartで既に初期化されている想定
-    // もし未初期化なら、以下をコメント解除
-    // tz.initializeTimeZones();
+    tz_data.initializeTimeZones();
   });
 
   group('Timezone パフォーマンステスト', () {

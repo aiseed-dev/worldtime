@@ -208,10 +208,13 @@ class NotificationService {
     }
   }
 
-  /// リマインダーの通知をキャンセル
+  /// リマインダーの通知をキャンセル（事前通知・予備通知も含む）
   Future<void> cancelReminderNotifications(int reminderId) async {
     await _notifications.cancel(reminderId);
-    debugPrint('Cancelled notification for reminder $reminderId');
+    // 事前通知（+1000000）と予備通知（+2000000）もキャンセル
+    await _notifications.cancel(reminderId + 1000000);
+    await _notifications.cancel(reminderId + 2000000);
+    debugPrint('Cancelled notifications for reminder $reminderId');
   }
 
   /// すべての通知をキャンセル

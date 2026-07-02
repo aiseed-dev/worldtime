@@ -41,6 +41,8 @@ class ReminderService {
       return true;
     }
 
+    if (!context.mounted) return false;
+
     final shouldRequest = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
@@ -437,6 +439,7 @@ class ReminderService {
         int requiredSlots = 0;
         if (reminder.notifyOnEvent) requiredSlots++;
         if (reminder.hasPreNotification) requiredSlots++;
+        if (reminder.hasPreNotification2) requiredSlots++;
 
         // 制限チェック
         if (scheduledCount + requiredSlots > maxNotifications) {

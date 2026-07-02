@@ -33,7 +33,12 @@ void main() async {
   // お気に入りサービスの初期化（SharedPreferences読み込み）
   await FavoriteService.instance.initialize();
   DatabaseHelper.initializeFfi();
-  ReminderService.instance.initialize();
+  try {
+    await ReminderService.instance.initialize();
+  } catch (e) {
+    // 通知やDBの初期化失敗でアプリ全体を落とさない
+    debugPrint('ReminderService initialization failed: $e');
+  }
   // TTS サービスの初期化
   await TtsService.instance.initialize();
   
@@ -71,6 +76,10 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
     FavoriteService.instance.onFavoritesChanged = () {
       HomeWidgetService.instance.updateWidget();
     };
+    // Navigator構築後に、起動時に届いたディープリンクを処理
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      DeepLinkService.instance.processPendingLink();
+    });
   }
 
   @override

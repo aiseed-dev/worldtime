@@ -123,7 +123,7 @@ class _LocationSearchScreenState extends State<LocationSearchScreen> {
   ];
 
   // ステータスストリームのサブスクリプション
-  late final StreamSubscription<String> _statusSubscription;
+  StreamSubscription<String>? _statusSubscription;
 
   @override
   void initState() {
@@ -137,6 +137,9 @@ class _LocationSearchScreenState extends State<LocationSearchScreen> {
   /// 音声認識の初期化
   Future<void> _initSpeech() async {
     await _speechService.initialize();
+
+    // 初期化完了前に画面が閉じられた場合は購読しない
+    if (!mounted) return;
 
     // ステータス変更を購読
     _statusSubscription = _speechService.statusStream.listen((status) {
@@ -159,6 +162,7 @@ class _LocationSearchScreenState extends State<LocationSearchScreen> {
   void _toggleListening() async {
     if (_isListening) {
       await _speechService.stop();
+      if (!mounted) return;
       setState(() {
         _isListening = false;
       });
@@ -173,6 +177,7 @@ class _LocationSearchScreenState extends State<LocationSearchScreen> {
             : 'en_US';
         await _speechService.listen(
           onResult: (result) {
+            if (!mounted) return;
             final words = result.recognizedWords;
             setState(() {
               _searchController.text = words;
@@ -201,7 +206,10 @@ class _LocationSearchScreenState extends State<LocationSearchScreen> {
 
   @override
   void dispose() {
-    _statusSubscription.cancel();
+    _statusSubscription?.cancel();
+    if (_isListening) {
+      _speechService.stop();
+    }
     _searchController.dispose();
     _scrollController.dispose();
     super.dispose();
@@ -638,13 +646,30 @@ class _LocationSearchScreenState extends State<LocationSearchScreen> {
                                     ),
                                   ),
                                   onTap: () async {
-                                    final locationData = await LocationService
-                                        .instance
-                                        .getLocationData(location.id);
-                                    final favoriteData =
-                                        FavoriteData.fromLocationDataObject(
-                                          locationData,
+                                    final FavoriteData favoriteData;
+                                    try {
+                                      final locationData =
+                                          await LocationService.instance
+                                              .getLocationData(location.id);
+                                      favoriteData =
+                                          FavoriteData.fromLocationDataObject(
+                                            locationData,
+                                          );
+                                    } catch (e) {
+                                      debugPrint(
+                                        'Error loading location ${location.id}: $e',
+                                      );
+                                      if (context.mounted) {
+                                        ScaffoldMessenger.of(context)
+                                            .showSnackBar(
+                                          const SnackBar(
+                                            content:
+                                                Text('地点データの読み込みに失敗しました'),
+                                          ),
                                         );
+                                      }
+                                      return;
+                                    }
                                     if (!context.mounted) return;
                                     Navigator.push(
                                       context,
