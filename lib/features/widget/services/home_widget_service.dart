@@ -52,11 +52,10 @@ class HomeWidgetService {
         return;
       }
 
-      // 最大3都市分のタイムゾーン情報を作成
+      // 全てのお気に入り都市のタイムゾーン情報を作成（ウィジェット設定画面で選択肢として使用）
       final cities = <Map<String, String>>[];
-      final displayCount = favorites.length.clamp(0, 3);
 
-      for (var i = 0; i < displayCount; i++) {
+      for (var i = 0; i < favorites.length; i++) {
         final favorite = favorites[i];
         final cityData = _buildCityData(favorite: favorite);
         cities.add(cityData);

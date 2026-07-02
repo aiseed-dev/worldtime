@@ -11,7 +11,7 @@ import android.os.Build
 import android.view.View
 import android.widget.RemoteViews
 import es.antonborri.home_widget.HomeWidgetProvider
-import org.json.JSONArray
+import org.json.JSONObject
 import java.text.SimpleDateFormat
 import java.util.*
 
@@ -19,7 +19,7 @@ class WorldClockWidgetProvider : HomeWidgetProvider() {
 
     companion object {
         private const val ACTION_UPDATE_TIME = "net.timej.worldtime.UPDATE_TIME"
-        private const val UPDATE_INTERVAL_MS = 60000L // 1分
+        private const val PREFS_NAME = "HomeWidgetPreferences"
 
         fun scheduleUpdate(context: Context) {
             val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
@@ -39,7 +39,6 @@ class WorldClockWidgetProvider : HomeWidgetProvider() {
             calendar.set(Calendar.MILLISECOND, 0)
             calendar.add(Calendar.MINUTE, 1)
 
-            // setRepeatingの代わりにsetExactを使用し、受信時に次のアラームを設定
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                 alarmManager.setExactAndAllowWhileIdle(
                     AlarmManager.RTC,
@@ -68,60 +67,26 @@ class WorldClockWidgetProvider : HomeWidgetProvider() {
             )
             alarmManager.cancel(pendingIntent)
         }
-    }
 
-    override fun onReceive(context: Context, intent: Intent) {
-        super.onReceive(context, intent)
-
-        if (intent.action == ACTION_UPDATE_TIME) {
-            // ウィジェットを更新
-            val appWidgetManager = AppWidgetManager.getInstance(context)
-            val widgetIds = appWidgetManager.getAppWidgetIds(
-                ComponentName(context, WorldClockWidgetProvider::class.java)
-            )
-
-            if (widgetIds.isNotEmpty()) {
-                // ウィジェットが存在する場合のみ更新
-                onUpdate(context, appWidgetManager, widgetIds)
-                // 次のアラームをスケジュール
-                scheduleUpdate(context)
-            }
-        }
-    }
-
-    override fun onEnabled(context: Context) {
-        super.onEnabled(context)
-        // 最初のウィジェットが追加されたときにアラームを開始
-        scheduleUpdate(context)
-    }
-
-    override fun onDisabled(context: Context) {
-        super.onDisabled(context)
-        // 最後のウィジェットが削除されたときにアラームをキャンセル
-        cancelUpdate(context)
-    }
-
-    override fun onUpdate(
-        context: Context,
-        appWidgetManager: AppWidgetManager,
-        appWidgetIds: IntArray,
-        widgetData: SharedPreferences
-    ) {
-        appWidgetIds.forEach { widgetId ->
+        /**
+         * 単一ウィジェットを更新（設定画面からも呼び出し可能）
+         */
+        fun updateSingleWidget(context: Context, appWidgetManager: AppWidgetManager, widgetId: Int) {
+            val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
             val views = RemoteViews(context.packageName, R.layout.world_clock_widget)
 
-            // Flutterから保存されたタイムゾーン情報を取得
-            val citiesJson = widgetData.getString("widget_cities", null)
+            // このウィジェット用の都市データを取得
+            val cityJson = prefs.getString("widget_${widgetId}_city", null)
 
-            if (citiesJson != null) {
+            if (cityJson != null) {
                 try {
-                    val cities = JSONArray(citiesJson)
-                    updateCityViews(views, cities)
+                    val city = JSONObject(cityJson)
+                    updateCityView(views, city)
                 } catch (e: Exception) {
-                    hideAllCities(views)
+                    showNoCityState(views)
                 }
             } else {
-                hideAllCities(views)
+                showNoCityState(views)
             }
 
             // ウィジェットタップでアプリを起動
@@ -139,29 +104,8 @@ class WorldClockWidgetProvider : HomeWidgetProvider() {
             appWidgetManager.updateAppWidget(widgetId, views)
         }
 
-        // アラームが設定されていない場合は設定
-        scheduleUpdate(context)
-    }
-
-    private fun updateCityViews(views: RemoteViews, cities: JSONArray) {
-        val cityContainers = listOf(
-            Triple(R.id.city1_container, R.id.city1_flag, Pair(R.id.city1_name, R.id.city1_time)),
-            Triple(R.id.city2_container, R.id.city2_flag, Pair(R.id.city2_name, R.id.city2_time)),
-            Triple(R.id.city3_container, R.id.city3_flag, Pair(R.id.city3_name, R.id.city3_time))
-        )
-
-        // まず全て非表示
-        cityContainers.forEach { (containerId, _, _) ->
-            views.setViewVisibility(containerId, View.GONE)
-        }
-
-        val timeFormat = SimpleDateFormat("HH:mm", Locale.getDefault())
-
-        // 都市データを表示
-        for (i in 0 until minOf(cities.length(), 3)) {
-            val city = cities.getJSONObject(i)
-            val (containerId, flagId, ids) = cityContainers[i]
-            val (nameId, timeId) = ids
+        private fun updateCityView(views: RemoteViews, city: JSONObject) {
+            val timeFormat = SimpleDateFormat("HH:mm", Locale.getDefault())
 
             val timezoneId = city.optString("timezone", "")
             val timeStr = if (timezoneId.isNotEmpty()) {
@@ -176,16 +120,67 @@ class WorldClockWidgetProvider : HomeWidgetProvider() {
                 "--:--"
             }
 
-            views.setViewVisibility(containerId, View.VISIBLE)
-            views.setTextViewText(flagId, city.optString("flag", ""))
-            views.setTextViewText(nameId, city.optString("name", ""))
-            views.setTextViewText(timeId, timeStr)
+            views.setViewVisibility(R.id.city1_container, View.VISIBLE)
+            views.setViewVisibility(R.id.no_city_text, View.GONE)
+            views.setTextViewText(R.id.city1_flag, city.optString("flag", ""))
+            views.setTextViewText(R.id.city1_name, city.optString("name", ""))
+            views.setTextViewText(R.id.city1_time, timeStr)
+        }
+
+        private fun showNoCityState(views: RemoteViews) {
+            views.setViewVisibility(R.id.city1_container, View.GONE)
+            views.setViewVisibility(R.id.no_city_text, View.VISIBLE)
         }
     }
 
-    private fun hideAllCities(views: RemoteViews) {
-        views.setViewVisibility(R.id.city1_container, View.GONE)
-        views.setViewVisibility(R.id.city2_container, View.GONE)
-        views.setViewVisibility(R.id.city3_container, View.GONE)
+    override fun onReceive(context: Context, intent: Intent) {
+        super.onReceive(context, intent)
+
+        if (intent.action == ACTION_UPDATE_TIME) {
+            val appWidgetManager = AppWidgetManager.getInstance(context)
+            val widgetIds = appWidgetManager.getAppWidgetIds(
+                ComponentName(context, WorldClockWidgetProvider::class.java)
+            )
+
+            if (widgetIds.isNotEmpty()) {
+                widgetIds.forEach { widgetId ->
+                    updateSingleWidget(context, appWidgetManager, widgetId)
+                }
+                scheduleUpdate(context)
+            }
+        }
+    }
+
+    override fun onEnabled(context: Context) {
+        super.onEnabled(context)
+        scheduleUpdate(context)
+    }
+
+    override fun onDisabled(context: Context) {
+        super.onDisabled(context)
+        cancelUpdate(context)
+    }
+
+    override fun onDeleted(context: Context, appWidgetIds: IntArray) {
+        super.onDeleted(context, appWidgetIds)
+        // 削除されたウィジェットの都市データをクリーンアップ
+        val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        val editor = prefs.edit()
+        appWidgetIds.forEach { widgetId ->
+            editor.remove("widget_${widgetId}_city")
+        }
+        editor.apply()
+    }
+
+    override fun onUpdate(
+        context: Context,
+        appWidgetManager: AppWidgetManager,
+        appWidgetIds: IntArray,
+        widgetData: SharedPreferences
+    ) {
+        appWidgetIds.forEach { widgetId ->
+            updateSingleWidget(context, appWidgetManager, widgetId)
+        }
+        scheduleUpdate(context)
     }
 }

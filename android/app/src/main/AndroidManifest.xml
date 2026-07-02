@@ -52,6 +52,12 @@
                 <data android:scheme="https" android:host="www.time-j.net"/>
             </intent-filter>
         </activity>
+        <!-- Widget Configuration Activity -->
+        <activity
+            android:name=".WidgetConfigActivity"
+            android:exported="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
         <!-- World Clock Widget -->
         <receiver
             android:name=".WorldClockWidgetProvider"

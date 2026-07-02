@@ -38,37 +38,38 @@ class _EditFavoritesScreenState extends State<EditFavoritesScreen> {
       return;
     }
 
-    final confirm = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('確認'),
-        content: Text('${favorite.name} をお気に入りから削除しますか？'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: const Text('キャンセル'),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: const Text('削除', style: TextStyle(color: Colors.red)),
-          ),
-        ],
+    final deletedIndex = _favorites.indexOf(favorite);
+
+    setState(() {
+      FavoriteService.instance.deleteFavorite(favorite.id);
+      _loadFavorites();
+    });
+
+    if (!mounted) return;
+
+    ScaffoldMessenger.of(context).clearSnackBars();
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text('${favorite.name} を削除しました'),
+        duration: const Duration(seconds: 4),
+        action: SnackBarAction(
+          label: '元に戻す',
+          onPressed: () {
+            setState(() {
+              FavoriteService.instance.addToFavorites(favorite);
+              // 元の位置に戻すために順序を再構築
+              final ids = FavoriteService.instance.favoriteIds;
+              if (deletedIndex < ids.length) {
+                ids.remove(favorite.id);
+                ids.insert(deletedIndex, favorite.id);
+                FavoriteService.instance.reorderFavorites(ids);
+              }
+              _loadFavorites();
+            });
+          },
+        ),
       ),
     );
-
-    if (confirm == true && mounted) {
-      setState(() {
-        FavoriteService.instance.deleteFavorite(favorite.id);
-        _loadFavorites();
-      });
-
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('${favorite.name} を削除しました'),
-          duration: const Duration(seconds: 2),
-        ),
-      );
-    }
   }
   void _reorderFavorites(int oldIndex, int newIndex) {
     setState(() {
@@ -110,9 +111,9 @@ class _EditFavoritesScreenState extends State<EditFavoritesScreen> {
         onReorder: _reorderFavorites,
         itemBuilder: (context, index) {
           final favorite = _favorites[index];
+          final isBase = FavoriteService.instance.isBaseFavorite(favorite.id);
 
-          return Card(
-            key: ValueKey(favorite.id),
+          final card = Card(
             margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
             child: ListTile(
               contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
@@ -155,15 +156,29 @@ class _EditFavoritesScreenState extends State<EditFavoritesScreen> {
                   ],
                 ),
               ),
-              trailing:
-                // ピン留めアイコン// 削除ボタン
-                IconButton(
-                  icon: const Icon(Icons.delete, color: Colors.red),
-                  onPressed: () => _deleteFavorite(favorite),
-                  tooltip: '削除',
-                ),
-
             ),
+          );
+
+          // 基準地点はスワイプ削除不可
+          if (isBase) {
+            return Container(key: ValueKey(favorite.id), child: card);
+          }
+
+          return Dismissible(
+            key: ValueKey(favorite.id),
+            direction: DismissDirection.endToStart,
+            background: Container(
+              alignment: Alignment.centerRight,
+              padding: const EdgeInsets.only(right: 24),
+              margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+              decoration: BoxDecoration(
+                color: Colors.red,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: const Icon(Icons.delete, color: Colors.white, size: 28),
+            ),
+            onDismissed: (_) => _deleteFavorite(favorite),
+            child: card,
           );
         },
       ),
