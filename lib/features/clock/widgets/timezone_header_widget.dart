@@ -153,15 +153,20 @@ class _TimezoneHeaderWidgetState extends State<TimezoneHeaderWidget>
                           ),
                         ),
                         const SizedBox(height: 4),
-                        // 時刻（DigitalClockWidget - 32px）
-                        DigitalClockWidget(
-                          timezone: widget.location.timezone,
-                          textStyle: const TextStyle(
-                            fontSize: 28,
-                            fontWeight: FontWeight.bold,
+                        // 時刻（メイン一覧と同じ40px。狭い画面でアナログ時計と
+                        // 並べたときだけFittedBoxで自動縮小してはみ出しを防ぐ）
+                        FittedBox(
+                          fit: BoxFit.scaleDown,
+                          alignment: Alignment.centerLeft,
+                          child: DigitalClockWidget(
+                            timezone: widget.location.timezone,
+                            textStyle: const TextStyle(
+                              fontSize: 40,
+                              fontWeight: FontWeight.bold,
+                            ),
+                            dateFormat: DateFormat('HH:mm:ss'),
+                            forceShowSeconds: true,
                           ),
-                          dateFormat: DateFormat('HH:mm:ss'),
-                          forceShowSeconds: true,
                         ),
                         const SizedBox(height: 8),
                         // DSTインジケーター
