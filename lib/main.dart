@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -21,10 +22,14 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   // 画面の向きを固定（必要に応じて）
-  await SystemChrome.setPreferredOrientations([
-    DeviceOrientation.portraitUp,
-    DeviceOrientation.portraitDown,
-  ]);
+  // Webでは screen.orientation.lock() が未対応のブラウザで
+  // 完了しないことがあるためスキップする（Webに向き固定は不要）
+  if (!kIsWeb) {
+    await SystemChrome.setPreferredOrientations([
+      DeviceOrientation.portraitUp,
+      DeviceOrientation.portraitDown,
+    ]);
+  }
 
   // タイムゾーンデータベースの初期化
   tz.initializeTimeZones();
