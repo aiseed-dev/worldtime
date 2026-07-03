@@ -7,8 +7,11 @@
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:timezone/data/latest_all.dart' as tz_data;
+import 'package:timezone/timezone.dart' as tz;
 import 'package:worldtime/features/ephemeris/utils/ephemeris_utils.dart';
 import 'package:worldtime/features/ephemeris/utils/japanese_calendar_utils.dart';
+import 'package:worldtime/features/ephemeris/utils/lunar_calendar_utils.dart'
+    as lunar;
 
 void main() {
   setUpAll(() {
@@ -81,6 +84,95 @@ void main() {
 
       expect(sunTimes.dayLength, isNotNull);
       expect(sunTimes.dayLength!.inMinutes, inInclusiveRange(9 * 60, 10 * 60));
+    });
+  });
+
+  group('二十七宿（calculateNijushichiShuku）', () {
+    // 宿曜経の規則: 旧暦の各月1日は決まった宿から始まり、1日に1宿進む
+    // （正月=室, 2月=奎, ..., 8月=角, ..., 12月=虚）
+    test('旧暦1月1日（旧正月）は室宿', () {
+      // 2026年の旧正月は2月17日
+      final shuku = JapaneseCalendarUtils.calculateNijushichiShuku(2026, 2, 17);
+      expect(shuku.name, '室');
+    });
+
+    test('旧暦1月2日は壁宿（室の翌日）', () {
+      final shuku = JapaneseCalendarUtils.calculateNijushichiShuku(2026, 2, 18);
+      expect(shuku.name, '壁');
+    });
+
+    test('2025年の旧正月（1月29日）も室宿', () {
+      final shuku = JapaneseCalendarUtils.calculateNijushichiShuku(2025, 1, 29);
+      expect(shuku.name, '室');
+    });
+
+    test('2024年の旧正月（2月10日）も室宿', () {
+      final shuku = JapaneseCalendarUtils.calculateNijushichiShuku(2024, 2, 10);
+      expect(shuku.name, '室');
+    });
+
+    test('月ごとの開始宿の規則と一致する（1年分の自己整合性）', () {
+      // 27宿の並び（角=0）に対する各月1日の開始宿index
+      const monthStart = {
+        1: 11, 2: 13, 3: 15, 4: 17, 5: 19, 6: 21,
+        7: 24, 8: 0, 9: 2, 10: 4, 11: 7, 12: 9,
+      };
+      final tokyo = tz.getLocation('Asia/Tokyo');
+      var date = DateTime.utc(2026, 1, 1);
+      for (var i = 0; i < 365; i++) {
+        final lunarDate = lunar.calculateLunarDatePrecise(
+          tz.TZDateTime(tokyo, date.year, date.month, date.day, 12),
+        );
+        final expectedIndex =
+            (monthStart[lunarDate.month]! + lunarDate.day - 1) % 27;
+        final shuku = JapaneseCalendarUtils.calculateNijushichiShuku(
+          date.year,
+          date.month,
+          date.day,
+        );
+        expect(shuku.index, expectedIndex,
+            reason: '$date (旧暦${lunarDate.month}月${lunarDate.day}日)');
+        date = date.add(const Duration(days: 1));
+      }
+    });
+  });
+
+  group('日家九星（calculateKyusei）', () {
+    test('2026年1月1日は三碧木星（陽遁11日目）', () {
+      // 2025年冬至(12/22)に最も近い甲子日 = 2025-12-21 が陽遁始め（一白）
+      final kyusei = JapaneseCalendarUtils.calculateKyusei(2026, 1, 1);
+      expect(kyusei.name, '三碧木星');
+    });
+
+    test('2025年12月21日は陽遁始めの一白水星', () {
+      final kyusei = JapaneseCalendarUtils.calculateKyusei(2025, 12, 21);
+      expect(kyusei.name, '一白水星');
+    });
+
+    test('2024年1月1日は陽遁始めの一白水星', () {
+      // 2023年冬至(12/22)に最も近い甲子日 = 2024-01-01
+      final kyusei = JapaneseCalendarUtils.calculateKyusei(2024, 1, 1);
+      expect(kyusei.name, '一白水星');
+    });
+
+    test('2024年6月29日は陰遁始めの九紫火星', () {
+      // 2024年夏至(6/21)に最も近い甲子日 = 2024-06-29
+      final kyusei = JapaneseCalendarUtils.calculateKyusei(2024, 6, 29);
+      expect(kyusei.name, '九紫火星');
+    });
+
+    test('陽遁は昇順に進む（一白→二黒）', () {
+      final d1 = JapaneseCalendarUtils.calculateKyusei(2025, 12, 21);
+      final d2 = JapaneseCalendarUtils.calculateKyusei(2025, 12, 22);
+      expect(d1.name, '一白水星');
+      expect(d2.name, '二黒土星');
+    });
+
+    test('陰遁は降順に進む（九紫→八白）', () {
+      final d1 = JapaneseCalendarUtils.calculateKyusei(2024, 6, 29);
+      final d2 = JapaneseCalendarUtils.calculateKyusei(2024, 6, 30);
+      expect(d1.name, '九紫火星');
+      expect(d2.name, '八白土星');
     });
   });
 

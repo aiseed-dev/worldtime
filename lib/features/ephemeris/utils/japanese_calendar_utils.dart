@@ -547,13 +547,35 @@ class JapaneseCalendarUtils {
     );
   }
 
+  /// 旧暦月ごとの二十七宿の開始宿（宿曜経による）
+  /// 正月=室, 2月=奎, 3月=胃, 4月=畢, 5月=参, 6月=鬼,
+  /// 7月=張, 8月=角, 9月=氐, 10月=心, 11月=斗, 12月=虚
+  static const List<int> _nijushichiShukuMonthStart = [
+    11, // 1月: 室
+    13, // 2月: 奎
+    15, // 3月: 胃
+    17, // 4月: 畢
+    19, // 5月: 参
+    21, // 6月: 鬼
+    24, // 7月: 張
+    0, // 8月: 角
+    2, // 9月: 氐
+    4, // 10月: 心
+    7, // 11月: 斗
+    9, // 12月: 虚
+  ];
+
   /// 二十七宿を計算
+  ///
+  /// 旧暦の各月1日に決まった宿から始まり、1日に1宿ずつ進む。
+  /// 閏月は同じ月番号の平月と同じ開始宿を用いる。
   static NijushichiShukuData calculateNijushichiShuku(int year, int month, int day,
       {tz.Location? location}) {
     final loc = location ?? _defaultLocation;
     final dateTime = tz.TZDateTime(loc, year, month, day, 12);
     final lunarDate = lunar.calculateLunarDatePrecise(dateTime);
-    var index = (lunarDate.day - 1) % 27;
+    final start = _nijushichiShukuMonthStart[(lunarDate.month - 1) % 12];
+    var index = (start + lunarDate.day - 1) % 27;
     if (index < 0) index += 27;
 
     final shuku = _nijushichiShuku[index];
@@ -566,15 +588,66 @@ class JapaneseCalendarUtils {
     );
   }
 
-  /// 日家九星を計算
-  static KyuseiData calculateKyusei(int year, int month, int day) {
-    // 基準日: 2026年1月1日 = 三碧木星（index 2）
-    // UTCで日付を構築することで、DSTのある地域でも日数差が正しく整数日になる
-    final baseDate = DateTime.utc(2026, 1, 1);
-    final targetDate = DateTime.utc(year, month, day);
-    final daysDiff = targetDate.difference(baseDate).inDays;
+  /// 指定年の冬至（黄経270°）または夏至（黄経90°）の日付を探す
+  static DateTime _findSolsticeDate(int year, {required bool winter}) {
+    final startDay =
+        winter ? DateTime.utc(year, 12, 17) : DateTime.utc(year, 6, 17);
+    for (var i = 0; i < 10; i++) {
+      final d = startDay.add(Duration(days: i));
+      final long = calculateSolarLongitude(d.year, d.month, d.day);
+      final crossed = winter
+          ? (long >= 270 || long < 90) // 270°を越えた（年末は345°未満に収まる）
+          : (long >= 90 && long < 270);
+      if (crossed) return d;
+    }
+    // 見つからない場合は概算日（通常到達しない）
+    return winter ? DateTime.utc(year, 12, 22) : DateTime.utc(year, 6, 21);
+  }
 
-    var index = (2 + daysDiff % 9 + 9) % 9;
+  /// 指定日（UTC日付）に最も近い甲子の日を返す
+  /// ちょうど30日で等距離の場合は前の甲子日を採用する
+  static DateTime _nearestKoshiDay(DateTime dateUtc) {
+    // 2024年1月1日 = 甲子（calculateEtoと同じ基準日）
+    final base = DateTime.utc(2024, 1, 1);
+    var diff = dateUtc.difference(base).inDays % 60;
+    if (diff < 0) diff += 60;
+    return diff <= 30
+        ? dateUtc.subtract(Duration(days: diff))
+        : dateUtc.add(Duration(days: 60 - diff));
+  }
+
+  /// 日家九星を計算
+  ///
+  /// 冬至に最も近い甲子日から陽遁（一白から昇順）、
+  /// 夏至に最も近い甲子日から陰遁（九紫から降順）で切り替わる。
+  /// ※ 遁始めが等距離になる年の閏遁の扱いは流派により異なるため、
+  ///   ここでは「前の甲子日」を採用する簡便法とする
+  static KyuseiData calculateKyusei(int year, int month, int day) {
+    final targetDate = DateTime.utc(year, month, day);
+
+    // 対象日以前で最新の遁始め（冬至/夏至に最も近い甲子日）を探す
+    // 遁始めの間隔は最長でも約210日のため、前年までの候補で必ず見つかる
+    DateTime? tonStart;
+    var isYoton = true;
+    for (final (y, winter) in [
+      (year, true),
+      (year, false),
+      (year - 1, true),
+      (year - 1, false),
+    ]) {
+      final solstice = _findSolsticeDate(y, winter: winter);
+      final start = _nearestKoshiDay(solstice);
+      if (!start.isAfter(targetDate) &&
+          (tonStart == null || start.isAfter(tonStart))) {
+        tonStart = start;
+        isYoton = winter;
+      }
+    }
+
+    final daysSince = targetDate.difference(tonStart!).inDays;
+    final index = isYoton
+        ? daysSince % 9 // 陽遁: 一白(0)から昇順
+        : ((8 - daysSince) % 9 + 9) % 9; // 陰遁: 九紫(8)から降順
 
     final kyusei = _kyusei[index];
 

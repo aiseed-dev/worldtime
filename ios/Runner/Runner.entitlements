@@ -7,5 +7,9 @@
 		<string>applinks:time-j.net</string>
 		<string>applinks:www.time-j.net</string>
 	</array>
+	<key>com.apple.developer.application-groups</key>
+	<array>
+		<string>group.net.timej.worldtime</string>
+	</array>
 </dict>
 </plist>
