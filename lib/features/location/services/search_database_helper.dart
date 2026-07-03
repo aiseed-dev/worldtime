@@ -1,10 +1,10 @@
-import 'dart:io';
+import 'dart:typed_data';
 import 'package:flutter/services.dart';
 import 'package:sqflite/sqflite.dart';
-import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:path/path.dart';
 import 'package:flutter/foundation.dart';
 import 'package:worldtime/features/location/models/searched_location.dart';
+import 'package:worldtime/core/services/database_provider.dart';
 
 /// 検索用データベースヘルパー（読み取り専用）
 class SearchDatabaseHelper {
@@ -48,19 +48,14 @@ class SearchDatabaseHelper {
     try {
       // assetsからデータベースファイルを読み込み
       final ByteData data = await rootBundle.load(_assetPath);
-      final List<int> bytes = data.buffer.asUint8List(
+      final Uint8List bytes = data.buffer.asUint8List(
         data.offsetInBytes,
         data.lengthInBytes,
       );
 
-      // ディレクトリが存在しない場合は作成
-      final directory = Directory(dirname(path));
-      if (!await directory.exists()) {
-        await directory.create(recursive: true);
-      }
-
-      // ファイルに書き込み
-      await File(path).writeAsBytes(bytes, flush: true);
+      // プラットフォーム別にデータベースファイルを書き出す
+      // （ネイティブ: ファイルシステム / Web: IndexedDB）
+      await writeDatabaseFile(path, bytes);
       debugPrint('Search database copied successfully');
     } catch (e) {
       debugPrint('Error copying search database: $e');
@@ -149,7 +144,8 @@ class SearchDatabaseHelper {
 
     if (await databaseExists(path)) {
       await close();
-      await File(path).delete();
+      // sqfliteのグローバル関数を使用（全プラットフォーム対応）
+      await databaseFactory.deleteDatabase(path);
       debugPrint('Search database deleted');
     }
   }

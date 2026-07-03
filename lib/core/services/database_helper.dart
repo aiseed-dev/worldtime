@@ -1,10 +1,9 @@
 // lib/services/database_helper.dart
-import 'dart:io';
 import 'package:sqflite/sqflite.dart';
-import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:path/path.dart';
 import 'package:flutter/foundation.dart';
 import 'package:worldtime/features/reminder/models/reminder.dart';
+import 'package:worldtime/core/services/database_provider.dart';
 
 /// データベースヘルパー（SQLiteの操作を担当）
 class DatabaseHelper {
@@ -25,12 +24,11 @@ class DatabaseHelper {
     return _database!;
   }
 
-  /// デスクトップ用のFFI初期化（main.dartから呼び出す）
-  static void initializeFfi() {
-    if (Platform.isWindows || Platform.isLinux || Platform.isMacOS) {
-      sqfliteFfiInit();
-      databaseFactory = databaseFactoryFfi;
-    }
+  /// データベースファクトリの初期化（main.dartから呼び出す）
+  ///
+  /// プラットフォーム別の実装は database_provider.dart に委譲する。
+  static Future<void> initializeFfi() async {
+    await initDatabaseFactory();
   }
 
   /// データベースを初期化

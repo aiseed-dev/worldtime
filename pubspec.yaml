@@ -56,6 +56,7 @@ dependencies:
   app_links: ^6.3.3
   device_calendar_plus: ^0.3.3
   home_widget: ^0.7.0
+  sqflite_common_ffi_web: ^1.0.2
 dev_dependencies:
   flutter_test:
     sdk: flutter

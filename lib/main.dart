@@ -28,11 +28,13 @@ void main() async {
 
   // タイムゾーンデータベースの初期化
   tz.initializeTimeZones();
+  // データベースファクトリを初期化（プラットフォーム別、Web含む）
+  // 他のDBアクセスより先に実行する必要がある
+  await DatabaseHelper.initializeFfi();
   await SettingsService.instance.initialize();
   await initializeDateFormatting('ja_JP', null);
   // お気に入りサービスの初期化（SharedPreferences読み込み）
   await FavoriteService.instance.initialize();
-  DatabaseHelper.initializeFfi();
   try {
     await ReminderService.instance.initialize();
   } catch (e) {
