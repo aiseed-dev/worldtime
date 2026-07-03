@@ -35,8 +35,8 @@ class TtsService extends ChangeNotifier {
   Future<void> initialize() async {
     if (_isInitialized) return;
 
-    // Linux desktopはTTS未サポート
-    if (Platform.isLinux) {
+    // Linux desktopはTTS未サポート（WebではPlatformが使えないため先にkIsWebを確認）
+    if (!kIsWeb && Platform.isLinux) {
       debugPrint('TTS: Linux desktop is not supported');
       _isSupported = false;
       _isInitialized = true;

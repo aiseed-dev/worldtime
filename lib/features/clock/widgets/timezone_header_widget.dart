@@ -2,6 +2,7 @@
 import 'dart:async';
 import 'dart:io' show Platform;
 import 'package:intl/intl.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:worldtime/features/favorites/models/favorite_data.dart';
 import 'package:worldtime/core/mixins/lifecycle_observer_mixin.dart';
@@ -254,6 +255,7 @@ class _TimezoneHeaderWidgetState extends State<TimezoneHeaderWidget>
                   ),
                 ],
                 if (widget.location.timezone == widget.baseLocation?.timezone &&
+                    !kIsWeb &&
                     (Platform.isWindows ||
                         Platform.isMacOS ||
                         Platform.isLinux)) ...[

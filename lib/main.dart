@@ -42,7 +42,12 @@ void main() async {
     debugPrint('ReminderService initialization failed: $e');
   }
   // TTS サービスの初期化
-  await TtsService.instance.initialize();
+  try {
+    await TtsService.instance.initialize();
+  } catch (e) {
+    // TTSが使えない環境でもアプリ全体を落とさない
+    debugPrint('TtsService initialization failed: $e');
+  }
   
   // ディープリンクサービスの初期化
   DeepLinkService.instance.navigatorKey = navigatorKey;
