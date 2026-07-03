@@ -249,71 +249,116 @@ class _InfoTab extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
-    return SingleChildScrollView(
-      child: Column(
-        children: [
-          // ヘッダー（時計と基本情報）
-          TimezoneHeaderWidget(location: location, baseLocation: baseLocation),
-          // 詳細情報カード
-          Card(
-            margin: const EdgeInsets.all(16),
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const SizedBox(height: 8),
-                  _buildInfoRow(
-                    context: context,
-                    icon: '📍',
-                    label: '国/住所',
-                    value: location.address ?? '',
-                    isDark: isDark,
-                  ),
-                  const Divider(height: 1),
-                  _buildInfoRow(
-                    context: context,
-                    icon: '🌐',
-                    label: 'Address (English)',
-                    value: location.addressEn ?? '',
-                    isDark: isDark,
-                  ),
-                  const Divider(height: 1),
-                  _buildInfoRow(
-                    context: context,
-                    icon: '🌍',
-                    label: 'IANA タイムゾーン',
-                    value: location.timezone,
-                    isDark: isDark,
-                  ),
-                  const Divider(height: 1),
-                  _buildInfoRow(
-                    context: context,
-                    icon: '🗺️',
-                    label: '緯度/経度',
-                    value:
-                        '${location.latitude.toStringAsFixed(4)}°${location.latitude >= 0 ? 'N' : 'S'}, ${location.longitude.abs().toStringAsFixed(4)}°${location.longitude >= 0 ? 'E' : 'W'}',
-                    isDark: isDark,
-                  ),
-                  // メモは null または空文字の場合は非表示
-                  if (location.memo != null && location.memo!.isNotEmpty) ...[
-                    const Divider(height: 1),
-                    _buildInfoRow(
-                      context: context,
-                      icon: '📝',
-                      label: 'メモ',
-                      value: location.memo!,
-                      isDark: isDark,
-                    ),
-                  ],
-                ],
-              ),
+    // カード3枚（時計ヘッダー / 地点情報 / サマータイム）
+    final header = TimezoneHeaderWidget(
+      location: location,
+      baseLocation: baseLocation,
+    );
+    final infoCard = _buildInfoCard(context, isDark);
+    final dstCard = DstScheduleWidget(timezone: location.timezone);
+
+    // 幅クラスに応じてカラム数を切り替える（ui-design-rules参照）
+    // compact/medium: 1カラム / expanded: 2カラム / 1000px以上: 3カラム
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final width = constraints.maxWidth;
+
+        if (width >= 1000) {
+          // 3カラム: 時計 | 地点情報 | サマータイム
+          return SingleChildScrollView(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(child: header),
+                Expanded(child: infoCard),
+                Expanded(child: dstCard),
+              ],
             ),
+          );
+        }
+
+        if (width >= 600) {
+          // 2カラム: 時計 | 地点情報+サマータイム
+          return SingleChildScrollView(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(child: header),
+                Expanded(
+                  child: Column(
+                    children: [infoCard, dstCard, const SizedBox(height: 24)],
+                  ),
+                ),
+              ],
+            ),
+          );
+        }
+
+        // 1カラム（スマホ）
+        return SingleChildScrollView(
+          child: Column(
+            children: [header, infoCard, dstCard, const SizedBox(height: 24)],
           ),
-          // サマータイムスケジュール
-          DstScheduleWidget(timezone: location.timezone),
-          const SizedBox(height: 24),
-        ],
+        );
+      },
+    );
+  }
+
+  /// 地点情報カードを構築
+  Widget _buildInfoCard(BuildContext context, bool isDark) {
+    return Card(
+      margin: const EdgeInsets.all(16),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const SizedBox(height: 8),
+            _buildInfoRow(
+              context: context,
+              icon: '📍',
+              label: '国/住所',
+              value: location.address ?? '',
+              isDark: isDark,
+            ),
+            const Divider(height: 1),
+            _buildInfoRow(
+              context: context,
+              icon: '🌐',
+              label: 'Address (English)',
+              value: location.addressEn ?? '',
+              isDark: isDark,
+            ),
+            const Divider(height: 1),
+            _buildInfoRow(
+              context: context,
+              icon: '🌍',
+              label: 'IANA タイムゾーン',
+              value: location.timezone,
+              isDark: isDark,
+            ),
+            const Divider(height: 1),
+            _buildInfoRow(
+              context: context,
+              icon: '🗺️',
+              label: '緯度/経度',
+              value:
+                  '${location.latitude.toStringAsFixed(4)}°${location.latitude >= 0 ? 'N' : 'S'}, ${location.longitude.abs().toStringAsFixed(4)}°${location.longitude >= 0 ? 'E' : 'W'}',
+              isDark: isDark,
+            ),
+            // メモは null または空文字の場合は非表示
+            if (location.memo != null && location.memo!.isNotEmpty) ...[
+              const Divider(height: 1),
+              _buildInfoRow(
+                context: context,
+                icon: '📝',
+                label: 'メモ',
+                value: location.memo!,
+                isDark: isDark,
+              ),
+            ],
+          ],
+        ),
       ),
     );
   }
