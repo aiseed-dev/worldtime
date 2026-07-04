@@ -1,4 +1,6 @@
 import 'dart:io';
+import 'package:worldtime/core/constants/layout_breakpoints.dart';
+import 'package:worldtime/shared/widgets/ad_slot_widget.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:timezone/timezone.dart' as tz;
@@ -258,27 +260,31 @@ class _InfoTab extends StatelessWidget {
     final dstCard = DstScheduleWidget(timezone: location.timezone);
 
     // 幅クラスに応じてカラム数を切り替える（ui-design-rules参照）
-    // compact/medium: 1カラム / expanded: 2カラム / 1000px以上: 3カラム
+    // compact/medium: 1カラム / expanded: 2カラム / wide以上: 3カラム
     return LayoutBuilder(
       builder: (context, constraints) {
         final width = constraints.maxWidth;
 
-        if (width >= 1000) {
-          // 3カラム: 時計 | 地点情報 | サマータイム
+        if (width >= kBreakpointWide) {
+          // 3カラム: 時計 | 地点情報 | サマータイム+広告
           return SingleChildScrollView(
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Expanded(child: header),
                 Expanded(child: infoCard),
-                Expanded(child: dstCard),
+                Expanded(
+                  child: Column(
+                    children: [dstCard, const AdSlotWidget()],
+                  ),
+                ),
               ],
             ),
           );
         }
 
-        if (width >= 600) {
-          // 2カラム: 時計 | 地点情報+サマータイム
+        if (width >= kBreakpointExpanded) {
+          // 2カラム: 時計 | 地点情報+サマータイム+広告
           return SingleChildScrollView(
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -286,7 +292,12 @@ class _InfoTab extends StatelessWidget {
                 Expanded(child: header),
                 Expanded(
                   child: Column(
-                    children: [infoCard, dstCard, const SizedBox(height: 24)],
+                    children: [
+                      infoCard,
+                      dstCard,
+                      const AdSlotWidget(),
+                      const SizedBox(height: 24),
+                    ],
                   ),
                 ),
               ],
@@ -415,14 +426,30 @@ class _TimeTableTab extends StatelessWidget {
     final namesPlusUTC = [...names, 'UTC'];
     final timezonesPlusUTC = [...timezones, 'UTC'];
 
-    return SingleChildScrollView(
-      child: Column(
-        children: [
-          const SizedBox(height: 8),
-          TimeTableWidget(names: namesPlusUTC, timezones: timezonesPlusUTC),
-          const SizedBox(height: 24),
-        ],
-      ),
+    // 広い画面では最大幅で中央寄せし、間延びを防ぐ（ui-design-rules参照）
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final width = constraints.maxWidth < kContentMaxWidth
+            ? constraints.maxWidth
+            : kContentMaxWidth;
+        return SingleChildScrollView(
+          child: Center(
+            child: SizedBox(
+              width: width,
+              child: Column(
+                children: [
+                  const SizedBox(height: 8),
+                  TimeTableWidget(
+                    names: namesPlusUTC,
+                    timezones: timezonesPlusUTC,
+                  ),
+                  const SizedBox(height: 24),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
     );
   }
 }
@@ -500,35 +527,53 @@ class _TimeCalculatorTabState extends State<_TimeCalculatorTab> {
     final names = _editableLocations.map((loc) => loc.name).toList();
     final timezones = _editableLocations.map((loc) => loc.timezone).toList();
 
-    return SingleChildScrollView(
-      child: Column(
-        children: [
-          const SizedBox(height: 8),
-          TimeConverterWidget(
-            key: ValueKey(_editableLocations.map((l) => l.id).join(',')),
-            names: names,
-            timezones: timezones,
-            title: "時差計算",
-            onTimeChanged: _onTimeChanged,
-          ),
-          // リマインダー作成ボタン
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+    // 広い画面では最大幅で中央寄せし、間延びを防ぐ（ui-design-rules参照）
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final width = constraints.maxWidth < kContentMaxWidth
+            ? constraints.maxWidth
+            : kContentMaxWidth;
+        return SingleChildScrollView(
+          child: Center(
             child: SizedBox(
-              width: double.infinity,
-              child: ElevatedButton.icon(
-                onPressed: _showCreateReminderDialog,
-                icon: const Icon(Icons.add_alert),
-                label: const Text('この時刻でリマインダーを作成'),
-                style: ElevatedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(vertical: 16),
-                ),
+              width: width,
+              child: Column(
+                children: [
+                  const SizedBox(height: 8),
+                  TimeConverterWidget(
+                    key: ValueKey(
+                      _editableLocations.map((l) => l.id).join(','),
+                    ),
+                    names: names,
+                    timezones: timezones,
+                    title: "時差計算",
+                    onTimeChanged: _onTimeChanged,
+                  ),
+                  // リマインダー作成ボタン
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 8,
+                    ),
+                    child: SizedBox(
+                      width: double.infinity,
+                      child: ElevatedButton.icon(
+                        onPressed: _showCreateReminderDialog,
+                        icon: const Icon(Icons.add_alert),
+                        label: const Text('この時刻でリマインダーを作成'),
+                        style: ElevatedButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(vertical: 16),
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 24),
+                ],
               ),
             ),
           ),
-          const SizedBox(height: 24),
-        ],
-      ),
+        );
+      },
     );
   }
 
