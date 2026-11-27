@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -21,18 +22,24 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   // 画面の向きを固定（必要に応じて）
-  await SystemChrome.setPreferredOrientations([
-    DeviceOrientation.portraitUp,
-    DeviceOrientation.portraitDown,
-  ]);
+  // Webでは screen.orientation.lock() が未対応のブラウザで
+  // 完了しないことがあるためスキップする（Webに向き固定は不要）
+  if (!kIsWeb) {
+    await SystemChrome.setPreferredOrientations([
+      DeviceOrientation.portraitUp,
+      DeviceOrientation.portraitDown,
+    ]);
+  }
 
   // タイムゾーンデータベースの初期化
   tz.initializeTimeZones();
+  // データベースファクトリを初期化（プラットフォーム別、Web含む）
+  // 他のDBアクセスより先に実行する必要がある
+  await DatabaseHelper.initializeFfi();
   await SettingsService.instance.initialize();
   await initializeDateFormatting('ja_JP', null);
   // お気に入りサービスの初期化（SharedPreferences読み込み）
   await FavoriteService.instance.initialize();
-  DatabaseHelper.initializeFfi();
   try {
     await ReminderService.instance.initialize();
   } catch (e) {
@@ -40,7 +47,12 @@ void main() async {
     debugPrint('ReminderService initialization failed: $e');
   }
   // TTS サービスの初期化
-  await TtsService.instance.initialize();
+  try {
+    await TtsService.instance.initialize();
+  } catch (e) {
+    // TTSが使えない環境でもアプリ全体を落とさない
+    debugPrint('TtsService initialization failed: $e');
+  }
   
   // ディープリンクサービスの初期化
   DeepLinkService.instance.navigatorKey = navigatorKey;

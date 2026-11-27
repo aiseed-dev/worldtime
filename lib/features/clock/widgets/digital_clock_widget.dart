@@ -133,23 +133,23 @@ class _DigitalClockWidgetState extends State<DigitalClockWidget>
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final textColor = isDark ? Colors.white : Colors.black;
-    
+
+    // デフォルトスタイルに呼び出し側のtextStyleをマージする。
+    // （?? で置き換えると色がテーマのグレーを継承して時刻が薄くなり、
+    //  等幅数字指定も失われて秒の更新で表示幅がガタつくため）
+    final style = TextStyle(
+      color: textColor,
+      fontSize: 40,
+      fontFamily: 'Roboto',
+      fontWeight: FontWeight.w300, // Light
+      // 等幅フォントにするためにtabularFiguresを指定
+      fontFeatures: const [FontFeature.tabularFigures()],
+    ).merge(widget.textStyle);
+
     if (_currentTime == null) {
       // Androidのテキストサイズ設定を無視してオーバーフローを防ぐ
       return TextScaleUtils.noScaling(
-        child: Text(
-          '--:--',
-          style:
-              widget.textStyle ??
-              TextStyle(
-                color: textColor,
-                fontSize: 40,
-                fontFamily: 'Roboto',
-                fontWeight: FontWeight.w300, // Light
-                // 等幅フォントにするためにtabularFiguresを指定
-                fontFeatures: const [FontFeature.tabularFigures()],
-              ),
-        ),
+        child: Text('--:--', style: style),
       );
     }
 
@@ -164,19 +164,7 @@ class _DigitalClockWidgetState extends State<DigitalClockWidget>
 
     // Androidのテキストサイズ設定を無視してオーバーフローを防ぐ
     return TextScaleUtils.noScaling(
-      child: Text(
-        format.format(_currentTime!),
-        style:
-            widget.textStyle ??
-            TextStyle(
-              color: textColor,
-              fontSize: 40,
-              fontFamily: 'Roboto',
-              fontWeight: FontWeight.w300, // Light
-              // 等幅フォントにするためにtabularFiguresを指定
-              fontFeatures: const [FontFeature.tabularFigures()],
-            ),
-      ),
+      child: Text(format.format(_currentTime!), style: style),
     );
   }
 }

@@ -1,4 +1,6 @@
 import 'dart:io';
+import 'package:worldtime/core/constants/layout_breakpoints.dart';
+import 'package:worldtime/shared/widgets/ad_slot_widget.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:timezone/timezone.dart' as tz;
@@ -249,71 +251,125 @@ class _InfoTab extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
-    return SingleChildScrollView(
-      child: Column(
-        children: [
-          // ヘッダー（時計と基本情報）
-          TimezoneHeaderWidget(location: location, baseLocation: baseLocation),
-          // 詳細情報カード
-          Card(
-            margin: const EdgeInsets.all(16),
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const SizedBox(height: 8),
-                  _buildInfoRow(
-                    context: context,
-                    icon: '📍',
-                    label: '国/住所',
-                    value: location.address ?? '',
-                    isDark: isDark,
+    // カード3枚（時計ヘッダー / 地点情報 / サマータイム）
+    final header = TimezoneHeaderWidget(
+      location: location,
+      baseLocation: baseLocation,
+    );
+    final infoCard = _buildInfoCard(context, isDark);
+    final dstCard = DstScheduleWidget(timezone: location.timezone);
+
+    // 幅クラスに応じてカラム数を切り替える（ui-design-rules参照）
+    // compact/medium: 1カラム / expanded: 2カラム / wide以上: 3カラム
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final width = constraints.maxWidth;
+
+        if (width >= kBreakpointWide) {
+          // 3カラム: 時計 | 地点情報 | サマータイム+広告
+          return SingleChildScrollView(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(child: header),
+                Expanded(child: infoCard),
+                Expanded(
+                  child: Column(
+                    children: [dstCard, const AdSlotWidget()],
                   ),
-                  const Divider(height: 1),
-                  _buildInfoRow(
-                    context: context,
-                    icon: '🌐',
-                    label: 'Address (English)',
-                    value: location.addressEn ?? '',
-                    isDark: isDark,
-                  ),
-                  const Divider(height: 1),
-                  _buildInfoRow(
-                    context: context,
-                    icon: '🌍',
-                    label: 'IANA タイムゾーン',
-                    value: location.timezone,
-                    isDark: isDark,
-                  ),
-                  const Divider(height: 1),
-                  _buildInfoRow(
-                    context: context,
-                    icon: '🗺️',
-                    label: '緯度/経度',
-                    value:
-                        '${location.latitude.toStringAsFixed(4)}°${location.latitude >= 0 ? 'N' : 'S'}, ${location.longitude.abs().toStringAsFixed(4)}°${location.longitude >= 0 ? 'E' : 'W'}',
-                    isDark: isDark,
-                  ),
-                  // メモは null または空文字の場合は非表示
-                  if (location.memo != null && location.memo!.isNotEmpty) ...[
-                    const Divider(height: 1),
-                    _buildInfoRow(
-                      context: context,
-                      icon: '📝',
-                      label: 'メモ',
-                      value: location.memo!,
-                      isDark: isDark,
-                    ),
-                  ],
-                ],
-              ),
+                ),
+              ],
             ),
+          );
+        }
+
+        if (width >= kBreakpointExpanded) {
+          // 2カラム: 時計 | 地点情報+サマータイム+広告
+          return SingleChildScrollView(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(child: header),
+                Expanded(
+                  child: Column(
+                    children: [
+                      infoCard,
+                      dstCard,
+                      const AdSlotWidget(),
+                      const SizedBox(height: 24),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          );
+        }
+
+        // 1カラム（スマホ）
+        return SingleChildScrollView(
+          child: Column(
+            children: [header, infoCard, dstCard, const SizedBox(height: 24)],
           ),
-          // サマータイムスケジュール
-          DstScheduleWidget(timezone: location.timezone),
-          const SizedBox(height: 24),
-        ],
+        );
+      },
+    );
+  }
+
+  /// 地点情報カードを構築
+  Widget _buildInfoCard(BuildContext context, bool isDark) {
+    return Card(
+      margin: const EdgeInsets.all(16),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const SizedBox(height: 8),
+            _buildInfoRow(
+              context: context,
+              icon: '📍',
+              label: '国/住所',
+              value: location.address ?? '',
+              isDark: isDark,
+            ),
+            const Divider(height: 1),
+            _buildInfoRow(
+              context: context,
+              icon: '🌐',
+              label: 'Address (English)',
+              value: location.addressEn ?? '',
+              isDark: isDark,
+            ),
+            const Divider(height: 1),
+            _buildInfoRow(
+              context: context,
+              icon: '🌍',
+              label: 'IANA タイムゾーン',
+              value: location.timezone,
+              isDark: isDark,
+            ),
+            const Divider(height: 1),
+            _buildInfoRow(
+              context: context,
+              icon: '🗺️',
+              label: '緯度/経度',
+              value:
+                  '${location.latitude.toStringAsFixed(4)}°${location.latitude >= 0 ? 'N' : 'S'}, ${location.longitude.abs().toStringAsFixed(4)}°${location.longitude >= 0 ? 'E' : 'W'}',
+              isDark: isDark,
+            ),
+            // メモは null または空文字の場合は非表示
+            if (location.memo != null && location.memo!.isNotEmpty) ...[
+              const Divider(height: 1),
+              _buildInfoRow(
+                context: context,
+                icon: '📝',
+                label: 'メモ',
+                value: location.memo!,
+                isDark: isDark,
+              ),
+            ],
+          ],
+        ),
       ),
     );
   }
@@ -370,14 +426,30 @@ class _TimeTableTab extends StatelessWidget {
     final namesPlusUTC = [...names, 'UTC'];
     final timezonesPlusUTC = [...timezones, 'UTC'];
 
-    return SingleChildScrollView(
-      child: Column(
-        children: [
-          const SizedBox(height: 8),
-          TimeTableWidget(names: namesPlusUTC, timezones: timezonesPlusUTC),
-          const SizedBox(height: 24),
-        ],
-      ),
+    // 広い画面では最大幅で中央寄せし、間延びを防ぐ（ui-design-rules参照）
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final width = constraints.maxWidth < kContentMaxWidth
+            ? constraints.maxWidth
+            : kContentMaxWidth;
+        return SingleChildScrollView(
+          child: Center(
+            child: SizedBox(
+              width: width,
+              child: Column(
+                children: [
+                  const SizedBox(height: 8),
+                  TimeTableWidget(
+                    names: namesPlusUTC,
+                    timezones: timezonesPlusUTC,
+                  ),
+                  const SizedBox(height: 24),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
     );
   }
 }
@@ -455,35 +527,53 @@ class _TimeCalculatorTabState extends State<_TimeCalculatorTab> {
     final names = _editableLocations.map((loc) => loc.name).toList();
     final timezones = _editableLocations.map((loc) => loc.timezone).toList();
 
-    return SingleChildScrollView(
-      child: Column(
-        children: [
-          const SizedBox(height: 8),
-          TimeConverterWidget(
-            key: ValueKey(_editableLocations.map((l) => l.id).join(',')),
-            names: names,
-            timezones: timezones,
-            title: "時差計算",
-            onTimeChanged: _onTimeChanged,
-          ),
-          // リマインダー作成ボタン
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+    // 広い画面では最大幅で中央寄せし、間延びを防ぐ（ui-design-rules参照）
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final width = constraints.maxWidth < kContentMaxWidth
+            ? constraints.maxWidth
+            : kContentMaxWidth;
+        return SingleChildScrollView(
+          child: Center(
             child: SizedBox(
-              width: double.infinity,
-              child: ElevatedButton.icon(
-                onPressed: _showCreateReminderDialog,
-                icon: const Icon(Icons.add_alert),
-                label: const Text('この時刻でリマインダーを作成'),
-                style: ElevatedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(vertical: 16),
-                ),
+              width: width,
+              child: Column(
+                children: [
+                  const SizedBox(height: 8),
+                  TimeConverterWidget(
+                    key: ValueKey(
+                      _editableLocations.map((l) => l.id).join(','),
+                    ),
+                    names: names,
+                    timezones: timezones,
+                    title: "時差計算",
+                    onTimeChanged: _onTimeChanged,
+                  ),
+                  // リマインダー作成ボタン
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 8,
+                    ),
+                    child: SizedBox(
+                      width: double.infinity,
+                      child: ElevatedButton.icon(
+                        onPressed: _showCreateReminderDialog,
+                        icon: const Icon(Icons.add_alert),
+                        label: const Text('この時刻でリマインダーを作成'),
+                        style: ElevatedButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(vertical: 16),
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 24),
+                ],
               ),
             ),
           ),
-          const SizedBox(height: 24),
-        ],
-      ),
+        );
+      },
     );
   }
 

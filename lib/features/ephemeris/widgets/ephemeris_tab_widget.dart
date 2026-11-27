@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:timezone/timezone.dart' as tz;
+import 'package:worldtime/core/constants/layout_breakpoints.dart';
 import 'package:worldtime/features/favorites/models/favorite_data.dart';
 import 'package:worldtime/features/ephemeris/utils/ephemeris_utils.dart';
 
@@ -128,21 +129,71 @@ class _EphemerisTabWidgetState extends State<EphemerisTabWidget> {
     // 月齢計算
     final moonPhase = EphemerisUtils.calculateMoonPhase(localDate);
 
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          // 太陽情報
-          _buildSunCard(sunTimes, tzLocation),
-          const SizedBox(height: 16),
-          // 月情報
-          _buildMoonCard(moonPhase),
-          const SizedBox(height: 16),
-          // 次の月相イベント
-          _buildUpcomingMoonPhases(),
-        ],
-      ),
+    final sunCard = _buildSunCard(sunTimes, tzLocation);
+    final moonCard = _buildMoonCard(moonPhase);
+    final upcomingCard = _buildUpcomingMoonPhases();
+
+    // 幅クラスに応じてカラム数を切り替える（ui-design-rules参照）
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final width = constraints.maxWidth;
+
+        if (width >= kBreakpointWide) {
+          // 3カラム: 太陽 | 月 | 次の月相
+          return SingleChildScrollView(
+            padding: const EdgeInsets.all(16),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(child: sunCard),
+                const SizedBox(width: 16),
+                Expanded(child: moonCard),
+                const SizedBox(width: 16),
+                Expanded(child: upcomingCard),
+              ],
+            ),
+          );
+        }
+
+        if (width >= kBreakpointExpanded) {
+          // 2カラム: 太陽+月 | 次の月相
+          return SingleChildScrollView(
+            padding: const EdgeInsets.all(16),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      sunCard,
+                      const SizedBox(height: 16),
+                      moonCard,
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 16),
+                Expanded(child: upcomingCard),
+              ],
+            ),
+          );
+        }
+
+        // 1カラム（スマホ）
+        return SingleChildScrollView(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              sunCard,
+              const SizedBox(height: 16),
+              moonCard,
+              const SizedBox(height: 16),
+              upcomingCard,
+            ],
+          ),
+        );
+      },
     );
   }
 
@@ -304,6 +355,20 @@ class _EphemerisTabWidgetState extends State<EphemerisTabWidget> {
   }
 
   Widget _buildMonthlyView() {
+    // 広い画面ではテーブルを最大幅で中央寄せし、間延びを防ぐ
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final width = constraints.maxWidth < kContentMaxWidth
+            ? constraints.maxWidth
+            : kContentMaxWidth;
+        return Center(
+          child: SizedBox(width: width, child: _buildMonthlyColumn()),
+        );
+      },
+    );
+  }
+
+  Widget _buildMonthlyColumn() {
     final lat = widget.location.latitude;
     final lon = widget.location.longitude;
     final elevation = widget.location.elevation;
