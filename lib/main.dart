@@ -2,11 +2,11 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:timezone/data/latest_all.dart' as tz;
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:worldtime/navigation/main_screen.dart';
 import 'package:worldtime/core/theme/app_theme.dart';
 import 'package:worldtime/core/services/database_helper.dart';
+import 'package:worldtime/core/services/timezone_database.dart';
 import 'package:worldtime/core/services/settings_service.dart';
 import 'package:worldtime/core/services/deep_link_service.dart';
 import 'package:worldtime/features/favorites/services/favorite_service.dart';
@@ -32,7 +32,7 @@ void main() async {
   }
 
   // タイムゾーンデータベースの初期化
-  tz.initializeTimeZones();
+  await TimezoneDatabase.initialize();
   // データベースファクトリを初期化（プラットフォーム別、Web含む）
   // 他のDBアクセスより先に実行する必要がある
   await DatabaseHelper.initializeFfi();

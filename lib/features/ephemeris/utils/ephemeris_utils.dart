@@ -69,10 +69,12 @@ class EphemerisUtils {
 
       // 標高による天頂角の補正
       // 俯角 = 0.0353 × √(標高m) 度
+      // 観測者が高いほど地平線が下がり、太陽はより低い位置（天頂角が大きい位置）で
+      // 見え始める/見えなくなるため、天頂角に俯角を加える。
       double adjustedZenith = zenith;
       if (elevation != null && elevation > 0) {
         final dipAngle = 0.0353 * sqrt(elevation);
-        adjustedZenith = zenith - dipAngle;
+        adjustedZenith = zenith + dipAngle;
       }
 
       // ユリウス日を計算

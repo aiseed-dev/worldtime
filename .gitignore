@@ -52,3 +52,6 @@ app.*.map.json
 # sqflite_common_ffi_web の生成物（dart run sqflite_common_ffi_web:setup で生成）
 /web/sqflite_sw.js
 /web/sqlite3.wasm
+
+# Python 仮想環境
+.venv/

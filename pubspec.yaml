@@ -134,6 +134,7 @@ flutter:
     - assets/country/maps/
     - assets/country/timezone_maps/
     - assets/databases/
+    - assets/timezone/
     - assets/images/flags/
     - assets/locations/
     - assets/locations/Africa/
