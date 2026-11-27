@@ -85,6 +85,24 @@ void main() {
       expect(sunTimes.dayLength, isNotNull);
       expect(sunTimes.dayLength!.inMinutes, inInclusiveRange(9 * 60, 10 * 60));
     });
+
+    test('標高が高いと日の出が早く、日の入りが遅くなる（俯角補正の符号）', () {
+      // ラパス（標高約3,700m）: 俯角 ≈ 0.0353×√3767 ≈ 2.17°
+      SunTimesData calc(double? elevation) => EphemerisUtils.calculateSunTimes(
+        date: DateTime.utc(2026, 7, 2),
+        latitude: -16.5,
+        longitude: -68.15,
+        elevation: elevation,
+      );
+      final sea = calc(null);
+      final high = calc(3767);
+
+      expect(high.sunrise!.isBefore(sea.sunrise!), isTrue);
+      expect(high.sunset!.isAfter(sea.sunset!), isTrue);
+      // 低緯度で俯角2°強 → 片側おおよそ8〜11分
+      final diff = sea.sunrise!.difference(high.sunrise!).inMinutes;
+      expect(diff, inInclusiveRange(8, 11));
+    });
   });
 
   group('二十七宿（calculateNijushichiShuku）', () {
