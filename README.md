@@ -80,7 +80,7 @@ iOS風の縦型セクションインデックスにより、大量の都市や�
 
 ## 📄 ライセンス
 
-Copyright © 2025 timej.net. All Rights Reserved.
+Copyright © 2025 Yasuhiro Niji. All Rights Reserved.
 
 本ソフトウェアの著作権は作者が保持しています。
 将来的にGPLベースのデュアルライセンスでの公開を予定しています。

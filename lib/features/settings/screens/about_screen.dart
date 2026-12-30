@@ -77,9 +77,7 @@ class _AboutScreenState extends State<AboutScreen> {
   }
 
   Future<void> _openPrivacyPolicy() async {
-    // プライバシーポリシーのURLを指定
-    // 公開時に実際のURLに変更してください
-    const url = 'https://app.timej.net/privacy';
+    const url = 'https://time-j.net/app/privacy/';
 
     final uri = Uri.parse(url);
     // Android 11以降はパッケージ可視性の制限で canLaunchUrl が https に対して
@@ -225,7 +223,7 @@ class _AboutScreenState extends State<AboutScreen> {
             child: Column(
               children: [
                 Text(
-                  '© 2025 timej.net',
+                  '© 2025 Yasuhiro Niji',
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     color: Colors.grey,
                     fontWeight: FontWeight.w600,
