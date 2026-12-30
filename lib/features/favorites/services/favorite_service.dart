@@ -109,7 +109,9 @@ class FavoriteService {
         debugPrint('Error loading default favorite $locationId: $e');
       }
     }
-    _save();
+    await _save();
+    // 初期設定の保存は「ユーザーの変更」ではないのでフラグを戻す
+    _hasChanges = false;
   }
 
   // 変更フラグ

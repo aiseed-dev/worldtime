@@ -233,10 +233,14 @@ class EphemerisUtils {
   }
 
   /// ユリウス日を計算
+  ///
+  /// 下の式の整数部は、その日の正午（UTC）のユリウス通日になる。
+  /// そのため時刻は UTC で、正午からの差（hour - 12）を加える。
   static double _toJulianDate(DateTime date) {
-    final y = date.year;
-    final m = date.month;
-    final d = date.day + (date.hour + date.minute / 60.0) / 24.0;
+    final utc = date.toUtc();
+    final y = utc.year;
+    final m = utc.month;
+    final d = utc.day + (utc.hour - 12 + utc.minute / 60.0) / 24.0;
 
     final a = (14 - m) ~/ 12;
     final yy = y + 4800 - a;

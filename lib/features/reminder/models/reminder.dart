@@ -72,14 +72,17 @@ class Reminder {
   }
 
   /// 更新用のコピー
+  ///
+  /// [memo]・[notifyBeforeMillis]・[notifyBeforeMillis2] は null を渡すと
+  /// 値を消す。省略した場合は元の値を引き継ぐ。
   Reminder copyWith({
     int? id,
     int? eventTimeMillis,
     String? name,
-    String? memo,
+    Object? memo = _unset,
     bool? notifyOnEvent,
-    int? notifyBeforeMillis,
-    int? notifyBeforeMillis2,
+    Object? notifyBeforeMillis = _unset,
+    Object? notifyBeforeMillis2 = _unset,
     List<String>? locationIds,
     List<String>? locationNamesJa,
     List<String>? locationNamesEn,
@@ -91,10 +94,14 @@ class Reminder {
       id: id ?? this.id,
       eventTimeMillis: eventTimeMillis ?? this.eventTimeMillis,
       name: name ?? this.name,
-      memo: memo ?? this.memo,
+      memo: identical(memo, _unset) ? this.memo : memo as String?,
       notifyOnEvent: notifyOnEvent ?? this.notifyOnEvent,
-      notifyBeforeMillis: notifyBeforeMillis ?? this.notifyBeforeMillis,
-      notifyBeforeMillis2: notifyBeforeMillis2 ?? this.notifyBeforeMillis2,
+      notifyBeforeMillis: identical(notifyBeforeMillis, _unset)
+          ? this.notifyBeforeMillis
+          : notifyBeforeMillis as int?,
+      notifyBeforeMillis2: identical(notifyBeforeMillis2, _unset)
+          ? this.notifyBeforeMillis2
+          : notifyBeforeMillis2 as int?,
       locationIds: locationIds ?? this.locationIds,
       locationNamesJa: locationNamesJa ?? this.locationNamesJa,
       locationNamesEn: locationNamesEn ?? this.locationNamesEn,
@@ -103,6 +110,9 @@ class Reminder {
       updatedAt: updatedAt ?? DateTime.now().millisecondsSinceEpoch,
     );
   }
+
+  /// copyWith の「引数省略」を表す番兵
+  static const Object _unset = Object();
 
   /// イベントが過去かどうか
   bool get isPast => eventTimeMillis < DateTime.now().millisecondsSinceEpoch;
@@ -136,6 +146,19 @@ class Reminder {
   int? get preNotificationTimeMillis2 {
     if (notifyBeforeMillis2 == null) return null;
     return eventTimeMillis - notifyBeforeMillis2!;
+  }
+
+  /// [nowMillis] より後に届く通知が 1 つでもあるか。
+  /// ReminderService の予約条件（過ぎた時刻は予約しない）と同じ判定をする
+  bool hasUpcomingNotification(int nowMillis) {
+    if (notifyOnEvent && eventTimeMillis > nowMillis) return true;
+    final pre = notifyBeforeMillis;
+    if (pre != null && pre > 0 && eventTimeMillis - pre > nowMillis) {
+      return true;
+    }
+    final pre2 = notifyBeforeMillis2;
+    if (pre2 != null && eventTimeMillis - pre2 > nowMillis) return true;
+    return false;
   }
 
   @override

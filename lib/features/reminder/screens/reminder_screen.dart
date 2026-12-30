@@ -66,8 +66,7 @@ class _ReminderScreenState extends State<ReminderScreen> {
   /// リマインダーを読み込み
   Future<void> _loadReminders() async {
     try {
-      final reminders =
-          await _reminderService.getAllReminders(ascending: true);
+      final reminders = await _reminderService.getAllReminders(ascending: true);
       if (mounted) {
         setState(() {
           _reminders = reminders;
@@ -187,8 +186,7 @@ class _ReminderScreenState extends State<ReminderScreen> {
     Clipboard.setData(ClipboardData(text: text));
 
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-          content: Text('コピーしました'), duration: Duration(seconds: 2)),
+      const SnackBar(content: Text('コピーしました'), duration: Duration(seconds: 2)),
     );
   }
 
@@ -228,7 +226,7 @@ class _ReminderScreenState extends State<ReminderScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('リマインダ'),
+        title: const Text('リマインダー'),
         actions: [
           IconButton(
             icon: const Icon(Icons.add),
@@ -253,7 +251,9 @@ class _ReminderScreenState extends State<ReminderScreen> {
 
   /// イベントタブを構築
   Widget _buildEventsTab() {
-    return _reminders.isEmpty ? _buildEmptyState() : _buildReminderList(_reminders);
+    return _reminders.isEmpty
+        ? _buildEmptyState()
+        : _buildReminderList(_reminders);
   }
 
   /// 空の状態
@@ -283,18 +283,36 @@ class _ReminderScreenState extends State<ReminderScreen> {
     );
   }
 
-  /// リマインダーリスト
+  /// リマインダーリスト（これからの予定を近い順に先頭へ、終わった予定は見出しの下に新しい順）
   Widget _buildReminderList(List<Reminder> reminders) {
-    return ListView.builder(
-      padding: const EdgeInsets.all(16),
-      itemCount: reminders.length,
-      itemBuilder: (context, index) => _buildReminderCard(reminders[index]),
+    final (:upcoming, :past) = splitReminders(
+      reminders,
+      DateTime.now().millisecondsSinceEpoch,
+    );
+    final items = <Widget>[
+      ...upcoming.map(_buildReminderCard),
+      if (past.isNotEmpty) _buildSectionHeader('終了したイベント'),
+      ...past.map(_buildReminderCard),
+    ];
+    return ListView(padding: const EdgeInsets.all(16), children: items);
+  }
+
+  /// 一覧の区切り見出し
+  Widget _buildSectionHeader(String title) {
+    return Padding(
+      padding: const EdgeInsets.only(top: 8, bottom: 8),
+      child: Text(
+        title,
+        style: Theme.of(context).textTheme.titleSmall?.copyWith(
+          color: Theme.of(context).colorScheme.onSurfaceVariant,
+        ),
+      ),
     );
   }
 
   /// リマインダーカード
   Widget _buildReminderCard(Reminder reminder) {
-    final dateFormat = DateFormat('MM/dd (E) HH:mm', 'ja');
+    final now = DateTime.now();
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return TextScaleUtils.clampedScaling(
@@ -319,11 +337,11 @@ class _ReminderScreenState extends State<ReminderScreen> {
                       decoration: BoxDecoration(
                         color: reminder.isPast
                             ? (isDark
-                                ? Colors.grey.shade800
-                                : Colors.grey.withOpacity(0.1))
+                                  ? Colors.grey.shade800
+                                  : Colors.grey.withOpacity(0.1))
                             : (isDark
-                                ? Colors.blue.shade900
-                                : Colors.blue.shade50),
+                                  ? Colors.blue.shade900
+                                  : Colors.blue.shade50),
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Icon(
@@ -332,11 +350,11 @@ class _ReminderScreenState extends State<ReminderScreen> {
                             : Icons.event_available,
                         color: reminder.isPast
                             ? (isDark
-                                ? Colors.grey.shade500
-                                : Colors.grey.shade600)
+                                  ? Colors.grey.shade500
+                                  : Colors.grey.shade600)
                             : (isDark
-                                ? Colors.blue.shade300
-                                : Colors.blue.shade700),
+                                  ? Colors.blue.shade300
+                                  : Colors.blue.shade700),
                         size: 24,
                       ),
                     ),
@@ -345,12 +363,13 @@ class _ReminderScreenState extends State<ReminderScreen> {
                     Expanded(
                       child: Text(
                         reminder.name,
-                        style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        style: Theme.of(context).textTheme.titleMedium
+                            ?.copyWith(
                               fontWeight: FontWeight.bold,
                               color: reminder.isPast
                                   ? (isDark
-                                      ? Colors.grey.shade500
-                                      : Colors.grey.shade600)
+                                        ? Colors.grey.shade500
+                                        : Colors.grey.shade600)
                                   : null,
                             ),
                       ),
@@ -431,17 +450,16 @@ class _ReminderScreenState extends State<ReminderScreen> {
                                     : FontWeight.normal,
                                 color: isFirst
                                     ? (isDark
-                                        ? Colors.blue.shade300
-                                        : Colors.blue.shade700)
-                                    : Theme.of(context)
-                                        .textTheme
-                                        .bodyMedium
-                                        ?.color,
+                                          ? Colors.blue.shade300
+                                          : Colors.blue.shade700)
+                                    : Theme.of(
+                                        context,
+                                      ).textTheme.bodyMedium?.color,
                               ),
                             ),
                           ),
                           Text(
-                            dateFormat.format(tzTime),
+                            formatReminderListTime(tzTime, now),
                             style: TextStyle(
                               fontSize: 14,
                               fontWeight: isFirst
@@ -449,12 +467,11 @@ class _ReminderScreenState extends State<ReminderScreen> {
                                   : FontWeight.normal,
                               color: isFirst
                                   ? (isDark
-                                      ? Colors.blue.shade300
-                                      : Colors.blue.shade700)
-                                  : Theme.of(context)
-                                      .textTheme
-                                      .bodyMedium
-                                      ?.color,
+                                        ? Colors.blue.shade300
+                                        : Colors.blue.shade700)
+                                  : Theme.of(
+                                      context,
+                                    ).textTheme.bodyMedium?.color,
                             ),
                           ),
                         ],
@@ -471,4 +488,27 @@ class _ReminderScreenState extends State<ReminderScreen> {
       ),
     );
   }
+}
+
+/// リマインダーを「これからの予定（近い順）」と「終わった予定（新しい順）」に分ける
+@visibleForTesting
+({List<Reminder> upcoming, List<Reminder> past}) splitReminders(
+  List<Reminder> reminders,
+  int nowMillis,
+) {
+  final upcoming =
+      reminders.where((r) => r.eventTimeMillis >= nowMillis).toList()
+        ..sort((a, b) => a.eventTimeMillis.compareTo(b.eventTimeMillis));
+  final past = reminders.where((r) => r.eventTimeMillis < nowMillis).toList()
+    ..sort((a, b) => b.eventTimeMillis.compareTo(a.eventTimeMillis));
+  return (upcoming: upcoming, past: past);
+}
+
+/// 一覧の日時表示。今年以外の日付には年を付ける
+@visibleForTesting
+String formatReminderListTime(DateTime time, DateTime now) {
+  final pattern = time.year == now.year
+      ? 'MM/dd (E) HH:mm'
+      : 'yyyy/MM/dd (E) HH:mm';
+  return DateFormat(pattern, 'ja').format(time);
 }

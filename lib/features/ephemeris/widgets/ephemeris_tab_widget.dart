@@ -17,13 +17,34 @@ class EphemerisTabWidget extends StatefulWidget {
 }
 
 class _EphemerisTabWidgetState extends State<EphemerisTabWidget> {
+  /// 選択中の日付（地点での暦日。年月日だけを使う）
+  ///
+  /// 端末のタイムゾーンの時刻として扱うと、地点との時差で日付がずれるため、
+  /// 年月日だけを持ち、計算時に地点のタイムゾーンで日時を組み立てる。
   late DateTime _selectedDate;
   bool _showMonthlyView = false;
+
+  tz.Location get _tzLocation => tz.getLocation(widget.location.timezone);
 
   @override
   void initState() {
     super.initState();
-    _selectedDate = DateTime.now();
+    final now = tz.TZDateTime.now(_tzLocation);
+    _selectedDate = DateTime(now.year, now.month, now.day);
+  }
+
+  /// 地点のタイムゾーンでの、その日の正午
+  tz.TZDateTime _localNoon(int year, int month, int day) =>
+      tz.TZDateTime(_tzLocation, year, month, day, 12);
+
+  void _moveDays(int days) {
+    setState(() {
+      _selectedDate = DateTime(
+        _selectedDate.year,
+        _selectedDate.month,
+        _selectedDate.day + days,
+      );
+    });
   }
 
   @override
@@ -43,8 +64,6 @@ class _EphemerisTabWidgetState extends State<EphemerisTabWidget> {
   }
 
   Widget _buildDateSelector() {
-    final tzLocation = tz.getLocation(widget.location.timezone);
-    final localDate = tz.TZDateTime.from(_selectedDate, tzLocation);
     final dateFormat = DateFormat('yyyy年M月d日(E)', 'ja');
 
     return Container(
@@ -54,31 +73,23 @@ class _EphemerisTabWidgetState extends State<EphemerisTabWidget> {
         children: [
           IconButton(
             icon: const Icon(Icons.chevron_left),
-            onPressed: () {
-              setState(() {
-                _selectedDate = _selectedDate.subtract(const Duration(days: 1));
-              });
-            },
+            onPressed: () => _moveDays(-1),
           ),
           Flexible(
             child: GestureDetector(
               onTap: () => _selectDate(context),
               child: Text(
-                dateFormat.format(localDate),
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.bold,
-                    ),
+                dateFormat.format(_selectedDate),
+                style: Theme.of(
+                  context,
+                ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
                 overflow: TextOverflow.ellipsis,
               ),
             ),
           ),
           IconButton(
             icon: const Icon(Icons.chevron_right),
-            onPressed: () {
-              setState(() {
-                _selectedDate = _selectedDate.add(const Duration(days: 1));
-              });
-            },
+            onPressed: () => _moveDays(1),
           ),
         ],
       ),
@@ -115,8 +126,12 @@ class _EphemerisTabWidgetState extends State<EphemerisTabWidget> {
     final lat = widget.location.latitude;
     final lon = widget.location.longitude;
     final elevation = widget.location.elevation;
-    final tzLocation = tz.getLocation(widget.location.timezone);
-    final localDate = tz.TZDateTime.from(_selectedDate, tzLocation);
+    final tzLocation = _tzLocation;
+    final localDate = _localNoon(
+      _selectedDate.year,
+      _selectedDate.month,
+      _selectedDate.day,
+    );
 
     // 日の出/日の入り計算（自前のNOAAアルゴリズム）
     final sunTimes = EphemerisUtils.calculateSunTimes(
@@ -131,7 +146,7 @@ class _EphemerisTabWidgetState extends State<EphemerisTabWidget> {
 
     final sunCard = _buildSunCard(sunTimes, tzLocation);
     final moonCard = _buildMoonCard(moonPhase);
-    final upcomingCard = _buildUpcomingMoonPhases();
+    final upcomingCard = _buildUpcomingMoonPhases(tzLocation);
 
     // 幅クラスに応じてカラム数を切り替える（ui-design-rules参照）
     return LayoutBuilder(
@@ -165,11 +180,7 @@ class _EphemerisTabWidgetState extends State<EphemerisTabWidget> {
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      sunCard,
-                      const SizedBox(height: 16),
-                      moonCard,
-                    ],
+                    children: [sunCard, const SizedBox(height: 16), moonCard],
                   ),
                 ),
                 const SizedBox(width: 16),
@@ -241,8 +252,8 @@ class _EphemerisTabWidgetState extends State<EphemerisTabWidget> {
                 Text(
                   '太陽',
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ],
             ),
@@ -286,8 +297,8 @@ class _EphemerisTabWidgetState extends State<EphemerisTabWidget> {
                 Text(
                   '月',
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ],
             ),
@@ -304,9 +315,15 @@ class _EphemerisTabWidgetState extends State<EphemerisTabWidget> {
     );
   }
 
-  Widget _buildUpcomingMoonPhases() {
-    final upcomingPhases =
-        EphemerisUtils.getUpcomingMoonPhases(_selectedDate, 4);
+  Widget _buildUpcomingMoonPhases(tz.Location tzLocation) {
+    // 選択日の地点での 0 時から探す
+    final from = tz.TZDateTime(
+      tzLocation,
+      _selectedDate.year,
+      _selectedDate.month,
+      _selectedDate.day,
+    );
+    final upcomingPhases = EphemerisUtils.getUpcomingMoonPhases(from, 4);
     final dateFormat = DateFormat('M/d(E)', 'ja');
 
     return Card(
@@ -322,8 +339,8 @@ class _EphemerisTabWidgetState extends State<EphemerisTabWidget> {
                 Text(
                   '今後の月相',
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ],
             ),
@@ -339,10 +356,11 @@ class _EphemerisTabWidgetState extends State<EphemerisTabWidget> {
                     Text(name),
                     const Spacer(),
                     Text(
-                      dateFormat.format(date),
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                            color: Colors.grey[600],
-                          ),
+                      // 地点のタイムゾーンでの日付
+                      dateFormat.format(tz.TZDateTime.from(date, tzLocation)),
+                      style: Theme.of(
+                        context,
+                      ).textTheme.bodyMedium?.copyWith(color: Colors.grey[600]),
                     ),
                   ],
                 ),
@@ -372,7 +390,7 @@ class _EphemerisTabWidgetState extends State<EphemerisTabWidget> {
     final lat = widget.location.latitude;
     final lon = widget.location.longitude;
     final elevation = widget.location.elevation;
-    final tzLocation = tz.getLocation(widget.location.timezone);
+    final tzLocation = _tzLocation;
     final year = _selectedDate.year;
     final month = _selectedDate.month;
     final daysInMonth = DateTime(year, month + 1, 0).day;
@@ -416,12 +434,16 @@ class _EphemerisTabWidgetState extends State<EphemerisTabWidget> {
           child: const Row(
             children: [
               SizedBox(
-                  width: 36, child: Text('日', textAlign: TextAlign.center)),
+                width: 36,
+                child: Text('日', textAlign: TextAlign.center),
+              ),
               Expanded(child: Text('日の出', textAlign: TextAlign.center)),
               Expanded(child: Text('日の入', textAlign: TextAlign.center)),
               Expanded(child: Text('昼時間', textAlign: TextAlign.center)),
               SizedBox(
-                  width: 40, child: Text('月', textAlign: TextAlign.center)),
+                width: 40,
+                child: Text('月', textAlign: TextAlign.center),
+              ),
             ],
           ),
         ),
@@ -431,12 +453,12 @@ class _EphemerisTabWidgetState extends State<EphemerisTabWidget> {
             itemCount: daysInMonth,
             itemBuilder: (context, index) {
               final day = index + 1;
-              final date = DateTime(year, month, day);
-              final localDate = tz.TZDateTime.from(date, tzLocation);
+              // 地点での暦日（曜日もこの年月日から決まる）
+              final localDate = _localNoon(year, month, day);
 
               // 日の出/日の入り
               final sunTimes = EphemerisUtils.calculateSunTimes(
-                date: date,
+                date: localDate,
                 latitude: lat,
                 longitude: lon,
                 elevation: elevation,
@@ -447,15 +469,19 @@ class _EphemerisTabWidgetState extends State<EphemerisTabWidget> {
               String dayLengthStr = '--:--';
 
               if (sunTimes.sunrise != null) {
-                final sunriseLocal =
-                    tz.TZDateTime.from(sunTimes.sunrise!, tzLocation);
+                final sunriseLocal = tz.TZDateTime.from(
+                  sunTimes.sunrise!,
+                  tzLocation,
+                );
                 sunriseStr =
                     '${sunriseLocal.hour.toString().padLeft(2, '0')}:${sunriseLocal.minute.toString().padLeft(2, '0')}';
               }
 
               if (sunTimes.sunset != null) {
-                final sunsetLocal =
-                    tz.TZDateTime.from(sunTimes.sunset!, tzLocation);
+                final sunsetLocal = tz.TZDateTime.from(
+                  sunTimes.sunset!,
+                  tzLocation,
+                );
                 sunsetStr =
                     '${sunsetLocal.hour.toString().padLeft(2, '0')}:${sunsetLocal.minute.toString().padLeft(2, '0')}';
               }
@@ -467,20 +493,20 @@ class _EphemerisTabWidgetState extends State<EphemerisTabWidget> {
               }
 
               // 月齢
-              final moonPhase = EphemerisUtils.calculateMoonPhase(date);
+              final moonPhase = EphemerisUtils.calculateMoonPhase(localDate);
 
               // 曜日で色分け
               final isSaturday = localDate.weekday == DateTime.saturday;
               final isSunday = localDate.weekday == DateTime.sunday;
 
               return Container(
-                padding:
-                    const EdgeInsets.symmetric(vertical: 6, horizontal: 12),
+                padding: const EdgeInsets.symmetric(
+                  vertical: 6,
+                  horizontal: 12,
+                ),
                 decoration: BoxDecoration(
                   border: Border(
-                    bottom: BorderSide(
-                      color: Colors.grey.withOpacity(0.2),
-                    ),
+                    bottom: BorderSide(color: Colors.grey.withOpacity(0.2)),
                   ),
                 ),
                 child: Row(
@@ -494,23 +520,32 @@ class _EphemerisTabWidgetState extends State<EphemerisTabWidget> {
                           color: isSunday
                               ? Colors.red
                               : isSaturday
-                                  ? Colors.blue
-                                  : null,
+                              ? Colors.blue
+                              : null,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
                     ),
                     Expanded(
-                      child: Text(sunriseStr, textAlign: TextAlign.center,
-                          style: const TextStyle(fontSize: 12)),
+                      child: Text(
+                        sunriseStr,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(fontSize: 12),
+                      ),
                     ),
                     Expanded(
-                      child: Text(sunsetStr, textAlign: TextAlign.center,
-                          style: const TextStyle(fontSize: 12)),
+                      child: Text(
+                        sunsetStr,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(fontSize: 12),
+                      ),
                     ),
                     Expanded(
-                      child: Text(dayLengthStr, textAlign: TextAlign.center,
-                          style: const TextStyle(fontSize: 12)),
+                      child: Text(
+                        dayLengthStr,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(fontSize: 12),
+                      ),
                     ),
                     SizedBox(
                       width: 40,
@@ -536,12 +571,7 @@ class _EphemerisTabWidgetState extends State<EphemerisTabWidget> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Flexible(
-            child: Text(
-              label,
-              overflow: TextOverflow.ellipsis,
-            ),
-          ),
+          Flexible(child: Text(label, overflow: TextOverflow.ellipsis)),
           const SizedBox(width: 8),
           Flexible(
             child: Text(
@@ -566,7 +596,8 @@ class _EphemerisTabWidgetState extends State<EphemerisTabWidget> {
     );
     if (picked != null) {
       setState(() {
-        _selectedDate = picked;
+        // 日付ピッカーの値は年月日だけを使う
+        _selectedDate = DateTime(picked.year, picked.month, picked.day);
       });
     }
   }

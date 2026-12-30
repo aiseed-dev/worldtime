@@ -238,15 +238,57 @@ class _ReminderFormWidgetState extends State<ReminderFormWidget> {
       final granted = await _calendarService.initialize();
       if (!granted) {
         if (mounted) {
-          ScaffoldMessenger.of(
-            context,
-          ).showSnackBar(const SnackBar(content: Text('カレンダーへのアクセスが許可されませんでした')));
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('カレンダーへのアクセスが許可されませんでした')),
+          );
         }
         return;
       }
     }
 
     if (!mounted) return;
+
+    // これからの予定なのに、設定した通知の時刻がすべて過ぎている場合は知らせる
+    // （過ぎた時刻の通知は予約されないため、黙っていると通知が一度も来ない）
+    if (saveToApp && (_notifyOnEvent || _notifyBeforeMillis != null)) {
+      final nowMillis = DateTime.now().millisecondsSinceEpoch;
+      final draft = Reminder(
+        eventTimeMillis: _selectedMillisFromEpoch,
+        name: name,
+        notifyOnEvent: _notifyOnEvent,
+        notifyBeforeMillis: _notifyBeforeMillis,
+        notifyBeforeMillis2: _notifyBeforeMillis2,
+        locationIds: const [],
+        locationNamesJa: const [],
+        locationNamesEn: const [],
+        timezones: const [],
+      );
+      if (_selectedMillisFromEpoch > nowMillis &&
+          !draft.hasUpcomingNotification(nowMillis)) {
+        final saveAnyway = await showDialog<bool>(
+          context: context,
+          builder: (context) => AlertDialog(
+            title: const Text('通知の時刻を過ぎています'),
+            content: const Text(
+              '設定した通知の時刻はもう過ぎているため、このままでは通知が届きません。\n\n'
+              '通知を「予定の時刻」などに変えるには「戻る」を押してください。',
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(context, false),
+                child: const Text('戻る'),
+              ),
+              TextButton(
+                onPressed: () => Navigator.pop(context, true),
+                child: const Text('このまま保存'),
+              ),
+            ],
+          ),
+        );
+        if (saveAnyway != true) return;
+        if (!mounted) return;
+      }
+    }
 
     // アプリに保存する場合、通知権限を確認
     if (saveToApp && (_notifyOnEvent || _notifyBeforeMillis != null)) {

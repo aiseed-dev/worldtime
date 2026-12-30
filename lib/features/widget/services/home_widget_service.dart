@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:home_widget/home_widget.dart';
+import 'package:timezone/timezone.dart' as tz;
 import 'package:worldtime/features/favorites/services/favorite_service.dart';
 import 'package:worldtime/features/favorites/models/favorite_data.dart';
 
@@ -15,7 +16,7 @@ class HomeWidgetService {
   factory HomeWidgetService() => instance;
 
   // Android Widget Provider名
-  static const String _androidWidgetName = 'WorldClockWidgetProvider';
+  static const String _androidWidgetName = 'net.timej.worldtime.WorldClockWidgetProvider';
 
   // iOSグループID（将来用）
   static const String _iOSAppGroupId = 'group.net.timej.worldtime';
@@ -27,7 +28,9 @@ class HomeWidgetService {
   Future<void> initialize() async {
     // Android/iOS以外はhome_widget未サポート
     if (kIsWeb || !(Platform.isAndroid || Platform.isIOS)) {
-      debugPrint('HomeWidget: ${kIsWeb ? 'web' : Platform.operatingSystem} is not supported');
+      debugPrint(
+        'HomeWidget: ${kIsWeb ? 'web' : Platform.operatingSystem} is not supported',
+      );
       _isSupported = false;
       return;
     }
@@ -58,11 +61,15 @@ class HomeWidgetService {
       }
 
       // 全てのお気に入り都市のタイムゾーン情報を作成（ウィジェット設定画面で選択肢として使用）
-      final cities = <Map<String, String>>[];
+      final cities = <Map<String, Object>>[];
+      final nowMillis = DateTime.now().millisecondsSinceEpoch;
 
       for (var i = 0; i < favorites.length; i++) {
         final favorite = favorites[i];
-        final cityData = _buildCityData(favorite: favorite);
+        final cityData = _buildCityData(
+          favorite: favorite,
+          nowMillis: nowMillis,
+        );
         cities.add(cityData);
       }
 
@@ -72,7 +79,7 @@ class HomeWidgetService {
 
       // ウィジェットを更新
       await HomeWidget.updateWidget(
-        androidName: _androidWidgetName,
+        qualifiedAndroidName: _androidWidgetName,
         iOSName: 'WorldClockWidget', // 将来のiOS用
       );
 
@@ -82,18 +89,51 @@ class HomeWidgetService {
     }
   }
 
-  /// 都市データを構築（タイムゾーン情報のみ）
-  Map<String, String> _buildCityData({
+  /// 都市データを構築
+  ///
+  /// ウィジェット（Android ネイティブ）は端末 OS の tzdata で時刻を計算するため、
+  /// OS が古いとアプリ内の表示とずれる。アプリの tzdata で計算した
+  /// UTC オフセットの表（[_offsetTableYears] 年分）も渡し、ウィジェットは
+  /// 表の期間内ならそれを使う。
+  Map<String, Object> _buildCityData({
     required FavoriteData favorite,
+    required int nowMillis,
   }) {
     // 国旗絵文字を取得
     final flag = _countryCodeToEmoji(favorite.countryCode ?? '');
 
-    return {
+    final data = <String, Object>{
       'name': favorite.name,
       'timezone': favorite.timezone,
       'flag': flag,
     };
+
+    try {
+      data['offsets'] = _offsetTable(favorite.timezone, nowMillis);
+      data['offsetsUntil'] =
+          nowMillis + _offsetTableYears * 365 * 24 * 60 * 60 * 1000;
+    } catch (e) {
+      debugPrint('Error building offset table for ${favorite.timezone}: $e');
+    }
+    return data;
+  }
+
+  static const int _offsetTableYears = 10;
+
+  /// [[開始ミリ秒, UTCオフセット秒], ...]。現在の区間から
+  /// [_offsetTableYears] 年先までの切り替えを含む
+  List<List<int>> _offsetTable(String timezone, int nowMillis) {
+    final location = tz.getLocation(timezone);
+    final until = nowMillis + _offsetTableYears * 365 * 24 * 60 * 60 * 1000;
+    var instant = location.lookupTimeZone(nowMillis);
+    final table = <List<int>>[
+      [instant.start, instant.timeZone.offset.inSeconds],
+    ];
+    while (instant.end < until) {
+      instant = location.lookupTimeZone(instant.end);
+      table.add([instant.start, instant.timeZone.offset.inSeconds]);
+    }
+    return table;
   }
 
   /// 国コードを国旗絵文字に変換
@@ -115,7 +155,7 @@ class HomeWidgetService {
 
     await HomeWidget.saveWidgetData<String>('widget_cities', '[]');
     await HomeWidget.updateWidget(
-      androidName: _androidWidgetName,
+      qualifiedAndroidName: _androidWidgetName,
       iOSName: 'WorldClockWidget',
     );
   }
