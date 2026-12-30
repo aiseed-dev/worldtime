@@ -1,5 +1,6 @@
 // lib/screens/about_screen.dart
 import 'package:flutter/material.dart';
+import 'package:worldtime/shared/widgets/adaptive_controls.dart';
 import 'package:worldtime/core/constants/app_version.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:worldtime/features/clock/models/clock_type.dart';
@@ -100,7 +101,7 @@ class _AboutScreenState extends State<AboutScreen> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('About & 設定')),
+      appBar: AppBar(title: const Text('設定と情報')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -113,13 +114,15 @@ class _AboutScreenState extends State<AboutScreen> {
                   width: 100,
                   height: 100,
                   decoration: BoxDecoration(
-                    color: isDark ? Colors.blue.shade900 : Colors.blue.shade50,
+                    color: Theme.of(
+                      context,
+                    ).colorScheme.primary.withValues(alpha: 0.12),
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: Icon(
-                    Icons.public,
+                    Icons.schedule,
                     size: 60,
-                    color: isDark ? Colors.blue.shade300 : Colors.blue.shade700,
+                    color: Theme.of(context).colorScheme.primary,
                   ),
                 ),
                 const SizedBox(height: 16),
@@ -171,7 +174,7 @@ class _AboutScreenState extends State<AboutScreen> {
             child: ListTile(
               leading: Icon(
                 Icons.policy,
-                color: isDark ? Colors.blue.shade300 : Colors.blue.shade700,
+                color: Theme.of(context).colorScheme.primary,
               ),
               title: const Text('プライバシーポリシー'),
               subtitle: const Text('データの取り扱いについて'),
@@ -187,7 +190,7 @@ class _AboutScreenState extends State<AboutScreen> {
             child: ListTile(
               leading: Icon(
                 Icons.description,
-                color: isDark ? Colors.blue.shade300 : Colors.blue.shade700,
+                color: Theme.of(context).colorScheme.primary,
               ),
               title: const Text('オープンソースライセンス'),
               subtitle: const Text('使用しているOSSパッケージのライセンス'),
@@ -204,9 +207,7 @@ class _AboutScreenState extends State<AboutScreen> {
                         child: Icon(
                           Icons.public,
                           size: 48,
-                          color: isDark
-                              ? Colors.blue.shade300
-                              : Colors.blue.shade700,
+                          color: Theme.of(context).colorScheme.primary,
                         ),
                       ),
                     ),
@@ -265,7 +266,7 @@ class _AboutScreenState extends State<AboutScreen> {
                 Icon(
                   Icons.settings,
                   size: 24,
-                  color: isDark ? Colors.blue.shade300 : Colors.blue.shade700,
+                  color: Theme.of(context).colorScheme.primary,
                 ),
                 const SizedBox(width: 12),
                 Text(
@@ -310,7 +311,7 @@ class _AboutScreenState extends State<AboutScreen> {
             const Divider(height: 1),
 
             // 秒表示設定
-            SwitchListTile(
+            SwitchListTile.adaptive(
               contentPadding: EdgeInsets.zero,
               secondary: const Icon(Icons.timelapse, size: 20),
               title: const Text('秒を表示'),
@@ -342,7 +343,7 @@ class _AboutScreenState extends State<AboutScreen> {
                 Icon(
                   Icons.notifications_active,
                   size: 24,
-                  color: isDark ? Colors.blue.shade300 : Colors.blue.shade700,
+                  color: Theme.of(context).colorScheme.primary,
                 ),
                 const SizedBox(width: 12),
                 Text(
@@ -381,12 +382,18 @@ class _AboutScreenState extends State<AboutScreen> {
                 children: [
                   Row(
                     children: [
-                      Icon(Icons.error_outline, color: Colors.orange, size: 20),
+                      Icon(
+                        Icons.error_outline,
+                        color: Theme.of(context).colorScheme.error,
+                        size: 20,
+                      ),
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
                           '通知権限が許可されていません',
-                          style: TextStyle(color: Colors.orange),
+                          style: TextStyle(
+                            color: Theme.of(context).colorScheme.error,
+                          ),
                         ),
                       ),
                     ],
@@ -418,7 +425,7 @@ class _AboutScreenState extends State<AboutScreen> {
                 Icon(
                   Icons.volume_up,
                   size: 24,
-                  color: isDark ? Colors.blue.shade300 : Colors.blue.shade700,
+                  color: Theme.of(context).colorScheme.primary,
                 ),
                 const SizedBox(width: 12),
                 Text(
@@ -431,11 +438,11 @@ class _AboutScreenState extends State<AboutScreen> {
             ),
             const SizedBox(height: 12),
             Text(
-              'タイトルをタップすると、お気に入りの都市名と現在時刻を読み上げます。',
+              '有効にすると、画面の右上にスピーカーのボタンが出ます。押すと都市名と現在時刻を読み上げます。',
               style: Theme.of(context).textTheme.bodyMedium,
             ),
             const SizedBox(height: 16),
-            SwitchListTile(
+            SwitchListTile.adaptive(
               contentPadding: EdgeInsets.zero,
               secondary: Icon(
                 _ttsService.isEnabled
@@ -445,7 +452,7 @@ class _AboutScreenState extends State<AboutScreen> {
               ),
               title: const Text('音声読み上げを有効にする'),
               subtitle: Text(
-                _ttsService.isEnabled ? '世界時計のタイトルをタップで読み上げ' : '無効',
+                _ttsService.isEnabled ? '有効' : '無効',
               ),
               value: _ttsService.isEnabled,
               onChanged: (value) async {
@@ -472,7 +479,7 @@ class _AboutScreenState extends State<AboutScreen> {
                 Icon(
                   Icons.info_outline,
                   size: 24,
-                  color: isDark ? Colors.blue.shade300 : Colors.blue.shade700,
+                  color: Theme.of(context).colorScheme.primary,
                 ),
                 const SizedBox(width: 12),
                 Text(
@@ -513,16 +520,10 @@ class _AboutScreenState extends State<AboutScreen> {
     String title,
     String description,
   ) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(
-          icon,
-          size: 20,
-          color: isDark ? Colors.blue.shade300 : Colors.blue.shade700,
-        ),
+        Icon(icon, size: 20, color: Theme.of(context).colorScheme.primary),
         const SizedBox(width: 12),
         Expanded(
           child: Column(
@@ -549,35 +550,15 @@ class _AboutScreenState extends State<AboutScreen> {
 
   /// テーマモード選択ダイアログ
   Future<void> _showThemeModeDialog(BuildContext context) async {
-    final currentMode = _settingsService.themeMode;
-    final result = await showDialog<ThemeMode>(
-      context: context,
-      builder: (context) => SimpleDialog(
-        title: const Text('テーマ'),
-        children: [
-          _buildThemeModeOption(
-            context,
-            title: 'システム設定に従う',
-            subtitle: '端末の設定に合わせて自動切り替え',
-            value: ThemeMode.system,
-            currentValue: currentMode,
-          ),
-          _buildThemeModeOption(
-            context,
-            title: 'ライトモード',
-            subtitle: '常に明るいテーマを使用',
-            value: ThemeMode.light,
-            currentValue: currentMode,
-          ),
-          _buildThemeModeOption(
-            context,
-            title: 'ダークモード',
-            subtitle: '常に暗いテーマを使用',
-            value: ThemeMode.dark,
-            currentValue: currentMode,
-          ),
-        ],
-      ),
+    final result = await showChoices<ThemeMode>(
+      context,
+      title: 'テーマ',
+      selected: _settingsService.themeMode,
+      choices: const [
+        Choice(ThemeMode.system, 'システム設定に従う', description: '端末の設定に合わせて自動切り替え'),
+        Choice(ThemeMode.light, 'ライトモード', description: '常に明るいテーマを使用'),
+        Choice(ThemeMode.dark, 'ダークモード', description: '常に暗いテーマを使用'),
+      ],
     );
 
     if (result != null && mounted) {
@@ -586,113 +567,22 @@ class _AboutScreenState extends State<AboutScreen> {
     }
   }
 
-  Widget _buildThemeModeOption(
-    BuildContext context, {
-    required String title,
-    required String subtitle,
-    required ThemeMode value,
-    required ThemeMode currentValue,
-  }) {
-    final isSelected = value == currentValue;
-    return SimpleDialogOption(
-      onPressed: () => Navigator.pop(context, value),
-      child: Row(
-        children: [
-          Icon(
-            isSelected ? Icons.radio_button_checked : Icons.radio_button_off,
-            color: Theme.of(context).colorScheme.primary,
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(title),
-                Text(
-                  subtitle,
-                  style: Theme.of(
-                    context,
-                  ).textTheme.bodySmall?.copyWith(color: Colors.grey),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
   /// 時計タイプ選択ダイアログ
   Future<void> _showClockTypeDialog(BuildContext context) async {
-    final currentType = _settingsService.clockType;
-    final result = await showDialog<ClockType>(
-      context: context,
-      builder: (context) => SimpleDialog(
-        title: const Text('時計の表示'),
-        children: [
-          _buildClockTypeOption(
-            context,
-            title: 'デジタル時計',
-            subtitle: '数字で時刻を表示',
-            icon: Icons.access_time,
-            value: ClockType.digital,
-            currentValue: currentType,
-          ),
-          _buildClockTypeOption(
-            context,
-            title: 'アナログ時計',
-            subtitle: '針で時刻を表示',
-            icon: Icons.access_time_outlined,
-            value: ClockType.analog,
-            currentValue: currentType,
-          ),
-        ],
-      ),
+    final result = await showChoices<ClockType>(
+      context,
+      title: '時計の表示',
+      selected: _settingsService.clockType,
+      choices: const [
+        Choice(ClockType.digital, 'デジタル時計', description: '数字で時刻を表示'),
+        Choice(ClockType.analog, 'アナログ時計', description: '針で時刻を表示'),
+      ],
     );
 
     if (result != null && mounted) {
       await _settingsService.setClockType(result);
       setState(() {});
     }
-  }
-
-  Widget _buildClockTypeOption(
-    BuildContext context, {
-    required String title,
-    required String subtitle,
-    required IconData icon,
-    required ClockType value,
-    required ClockType currentValue,
-  }) {
-    final isSelected = value == currentValue;
-    return SimpleDialogOption(
-      onPressed: () => Navigator.pop(context, value),
-      child: Row(
-        children: [
-          Icon(
-            isSelected ? Icons.radio_button_checked : Icons.radio_button_off,
-            color: Theme.of(context).colorScheme.primary,
-          ),
-          const SizedBox(width: 12),
-          Icon(icon, size: 24),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(title),
-                Text(
-                  subtitle,
-                  style: Theme.of(
-                    context,
-                  ).textTheme.bodySmall?.copyWith(color: Colors.grey),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
   }
 
   String _getThemeModeLabel(ThemeMode mode) {

@@ -1,40 +1,55 @@
+import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:flutter/material.dart';
 
 class AppTheme {
   // カラーパレット
-  static const Color _primaryGray = Color(0xFF2D3748);
-  static const Color _accentColor = Color(0xFF4A5568);
-  static const Color _lightBg = Color(0xFFF7FAFC);
-  static const Color _darkBg = Color(0xFF1A202C);
+  //
+  // 操作できるものは青 1 色、ほかは無彩色にする。空の色（SkyColors）は、
+  // 都市の時刻を見せる所だけに使う。
+  static const Color _blueLight = Color(0xFF0A66D0);
+  static const Color _blueDark = Color(0xFF64B0FF);
+  static const Color _bgLight = Color(0xFFF2F2F7);
+  static const Color _bgDark = Colors.black;
   static const Color _cardLight = Colors.white;
-  static const Color _cardDark = Color(0xFF2D3748);
-  static const Color _surfaceLight = Color(0xFFEDF2F7);
-  static const Color _surfaceDark = Color(0xFF171923);
+  static const Color _cardDark = Color(0xFF1C1C1E);
+  static const Color _fillLight = Color(0xFFE5E5EA);
+  static const Color _fillDark = Color(0xFF2C2C2E);
+  static const Color _lineLight = Color(0xFFD1D1D6);
+  static const Color _lineDark = Color(0xFF38383A);
+  static const Color _textLight = Color(0xFF1C1C1E);
+  static const Color _textDark = Colors.white;
+  static const Color _subtextLight = Color(0xFF636368);
+  static const Color _subtextDark = Color(0xFFAEAEB2);
 
-  // 詳細画面専用の色（他では使わない）
-  static const Color detailScreenLightBg = Color(0xFFE8E3F5);
-  static const Color detailScreenDarkBg = Color(0xFF2C2540);
+  // サマータイム一覧で、今の期間の行に付ける背景色
+  static const Color currentRowLight = Color(0xFFE3EEFB);
+  static const Color currentRowDark = Color(0xFF14304D);
 
   // 時差早見表専用の色
   // ラベル列（1列目）の背景色
-  static const Color timeTableLabelBgLight = Color(0xFFEDF2F7);
-  static const Color timeTableLabelBgDark = Color(0xFF171923);
+  static const Color timeTableLabelBgLight = Color(0xFFF2F2F7);
+  static const Color timeTableLabelBgDark = Color(0xFF2C2C2E);
 
   // ビジネス時間（isDaytime）の背景色
-  static const Color timeTableDaytimeBgLight = Color(0xFFE6FFFA);  // 薄い青緑
-  static const Color timeTableDaytimeBgDark = Color(0xFF234E52);   // 暗い青緑
+  static const Color timeTableDaytimeBgLight = Color(0xFFFFFFFF);
+  static const Color timeTableDaytimeBgDark = Color(0xFF1C1C1E);
 
-  // 深夜時間（isNighttime）の背景色
-  static const Color timeTableNighttimeBgLight = Color(0xFFE9D8FD);  // 薄い紫
-  static const Color timeTableNighttimeBgDark = Color(0xFF44337A);   // 暗い紫
+  // 深夜時間（isNighttime）の背景色（夜空の紺）
+  static const Color timeTableNighttimeBgLight = Color(0xFFDCE2F3);
+  static const Color timeTableNighttimeBgDark = Color(0xFF1B2658);
 
   // 罫線の色
-  static const Color timeTableBorderLight = Color(0xFFE2E8F0);
-  static const Color timeTableBorderDark = Color(0xFF4A5568);
+  static const Color timeTableBorderLight = Color(0xFFD1D1D6);
+  static const Color timeTableBorderDark = Color(0xFF38383A);
 
   // タイムゾーン遷移マーカーの色
-  static const Color timeTableTransitionLight = Color(0xFFED8936);  // オレンジ
-  static const Color timeTableTransitionDark = Color(0xFFFBD38D);   // 薄いオレンジ
+  static const Color timeTableTransitionLight = Color(0xFFC25700); // オレンジ
+  static const Color timeTableTransitionDark = Color(0xFFFBD38D); // 薄いオレンジ
+
+  static bool get _isIOS => defaultTargetPlatform == TargetPlatform.iOS;
+
+  static InteractiveInkFeatureFactory? get _splashFactory =>
+      _isIOS ? NoSplash.splashFactory : null;
 
   // ライトテーマ
   static ThemeData lightTheme = ThemeData(
@@ -42,21 +57,26 @@ class AppTheme {
     brightness: Brightness.light,
 
     colorScheme: ColorScheme.light(
-      primary: _primaryGray,
-      secondary: _accentColor,
-      surface: _surfaceLight,
+      primary: _blueLight,
+      secondary: _blueLight,
+      surface: _cardLight,
       onPrimary: Colors.white,
       onSecondary: Colors.white,
-      onSurface: Color(0xFF1A202C),
+      onSurface: _textLight,
+      onSurfaceVariant: _subtextLight,
+      outline: _lineLight,
+      outlineVariant: _lineLight,
+      surfaceTint: Colors.transparent,
     ),
 
     appBarTheme: AppBarTheme(
-      backgroundColor: Colors.white,
-      foregroundColor: Color(0xFF1A202C),
+      // iOS は中央、Android は左
+      centerTitle: _isIOS,
+      backgroundColor: _bgLight,
+      foregroundColor: _textLight,
       elevation: 0,
-      centerTitle: false,
       titleTextStyle: TextStyle(
-        color: Color(0xFF1A202C),
+        color: _textLight,
         fontSize: 20,
         fontWeight: FontWeight.w600,
         letterSpacing: -0.3,
@@ -67,77 +87,60 @@ class AppTheme {
       color: _cardLight,
       elevation: 0,
       shadowColor: Colors.transparent,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(8),
-        side: BorderSide(color: Color(0xFFE2E8F0), width: 1),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
     ),
 
     listTileTheme: ListTileThemeData(
       tileColor: _cardLight,
       contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(8),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
     ),
 
     floatingActionButtonTheme: FloatingActionButtonThemeData(
-      backgroundColor: _primaryGray,
+      backgroundColor: _blueLight,
       foregroundColor: Colors.white,
       elevation: 2,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
     ),
 
     chipTheme: ChipThemeData(
-      backgroundColor: Color(0xFFEDF2F7),
-      selectedColor: _primaryGray,
-      labelStyle: TextStyle(color: Color(0xFF1A202C)),
+      backgroundColor: _fillLight,
+      selectedColor: _blueLight,
+      labelStyle: TextStyle(color: _textLight),
       secondaryLabelStyle: TextStyle(color: Colors.white),
       padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(6),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
     ),
 
     textTheme: TextTheme(
       displayLarge: TextStyle(
         fontSize: 32,
         fontWeight: FontWeight.bold,
-        color: Color(0xFF1A202C),
+        color: _textLight,
         letterSpacing: -0.8,
       ),
       displayMedium: TextStyle(
         fontSize: 28,
         fontWeight: FontWeight.w600,
-        color: Color(0xFF1A202C),
+        color: _textLight,
         letterSpacing: -0.5,
       ),
       headlineMedium: TextStyle(
         fontSize: 24,
         fontWeight: FontWeight.w600,
-        color: Color(0xFF1A202C),
+        color: _textLight,
       ),
       titleLarge: TextStyle(
         fontSize: 20,
         fontWeight: FontWeight.w500,
-        color: Color(0xFF1A202C),
+        color: _textLight,
       ),
-      bodyLarge: TextStyle(
-        fontSize: 16,
-        color: Color(0xFF2D3748),
-        height: 1.5,
-      ),
-      bodyMedium: TextStyle(
-        fontSize: 14,
-        color: Color(0xFF718096),
-        height: 1.5,
-      ),
+      bodyLarge: TextStyle(fontSize: 16, color: _textLight, height: 1.5),
+      bodyMedium: TextStyle(fontSize: 14, color: _subtextLight, height: 1.5),
       labelLarge: TextStyle(
         fontSize: 14,
         fontWeight: FontWeight.w500,
-        color: Color(0xFF718096),
+        color: _subtextLight,
       ),
     ),
 
@@ -146,36 +149,60 @@ class AppTheme {
       fillColor: Colors.white,
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(8),
-        borderSide: BorderSide(color: Color(0xFFE2E8F0)),
+        borderSide: BorderSide(color: _lineLight),
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(8),
-        borderSide: BorderSide(color: Color(0xFFE2E8F0)),
+        borderSide: BorderSide(color: _lineLight),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(8),
-        borderSide: BorderSide(color: _primaryGray, width: 2),
+        borderSide: BorderSide(color: _blueLight, width: 2),
       ),
     ),
 
     navigationBarTheme: NavigationBarThemeData(
-      backgroundColor: Colors.white,
-      indicatorColor: Color(0xFFE2E8F0),
+      backgroundColor: _cardLight,
+      indicatorColor: _fillLight,
       iconTheme: WidgetStateProperty.resolveWith((states) {
         if (states.contains(WidgetState.selected)) {
-          return IconThemeData(color: _primaryGray);
+          return IconThemeData(color: _blueLight);
         }
-        return IconThemeData(color: Color(0xFF718096));
+        return IconThemeData(color: _subtextLight);
       }),
       labelTextStyle: WidgetStateProperty.resolveWith((states) {
         if (states.contains(WidgetState.selected)) {
-          return TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: _primaryGray);
+          return TextStyle(
+            fontSize: 12,
+            fontWeight: FontWeight.w600,
+            color: _blueLight,
+          );
         }
-        return TextStyle(fontSize: 12, color: Color(0xFF718096));
+        return TextStyle(fontSize: 12, color: _subtextLight);
       }),
     ),
 
-    scaffoldBackgroundColor: _lightBg,
+    dividerTheme: const DividerThemeData(color: _lineLight, thickness: 0.5),
+    dividerColor: _lineLight,
+
+    snackBarTheme: SnackBarThemeData(
+      behavior: SnackBarBehavior.floating,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+    ),
+
+    elevatedButtonTheme: ElevatedButtonThemeData(
+      style: ElevatedButton.styleFrom(
+        backgroundColor: _blueLight,
+        foregroundColor: Colors.white,
+        elevation: 0,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      ),
+    ),
+
+    // iOS には波紋の表現がない
+    splashFactory: _splashFactory,
+
+    scaffoldBackgroundColor: _bgLight,
   );
 
   // ダークテーマ
@@ -184,21 +211,26 @@ class AppTheme {
     brightness: Brightness.dark,
 
     colorScheme: ColorScheme.dark(
-      primary: Color(0xFF90CDF4),
-      secondary: Color(0xFF63B3ED),
-      surface: _surfaceDark,
-      onPrimary: Color(0xFF1A202C),
-      onSecondary: Color(0xFF1A202C),
-      onSurface: Color(0xFFF7FAFC),
+      primary: _blueDark,
+      secondary: _blueDark,
+      surface: _cardDark,
+      onPrimary: Colors.black,
+      onSecondary: Colors.black,
+      onSurface: _textDark,
+      onSurfaceVariant: _subtextDark,
+      outline: _lineDark,
+      outlineVariant: _lineDark,
+      surfaceTint: Colors.transparent,
     ),
 
     appBarTheme: AppBarTheme(
-      backgroundColor: Color(0xFF171923),
-      foregroundColor: Color(0xFFF7FAFC),
+      // iOS は中央、Android は左
+      centerTitle: _isIOS,
+      backgroundColor: _bgDark,
+      foregroundColor: _textDark,
       elevation: 0,
-      centerTitle: false,
       titleTextStyle: TextStyle(
-        color: Color(0xFFF7FAFC),
+        color: _textDark,
         fontSize: 20,
         fontWeight: FontWeight.w600,
         letterSpacing: -0.3,
@@ -209,78 +241,61 @@ class AppTheme {
       color: _cardDark,
       elevation: 0,
       shadowColor: Colors.transparent,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(8),
-        side: BorderSide(color: Color(0xFF4A5568), width: 1),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
     ),
 
     listTileTheme: ListTileThemeData(
       tileColor: _cardDark,
-      textColor: Color(0xFFF7FAFC),
+      textColor: _textDark,
       contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(8),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
     ),
 
     floatingActionButtonTheme: FloatingActionButtonThemeData(
-      backgroundColor: Color(0xFF90CDF4),
-      foregroundColor: Color(0xFF1A202C),
+      backgroundColor: _blueDark,
+      foregroundColor: Colors.black,
       elevation: 2,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
     ),
 
     chipTheme: ChipThemeData(
       backgroundColor: _cardDark,
-      selectedColor: Color(0xFF90CDF4),
-      labelStyle: TextStyle(color: Color(0xFFF7FAFC)),
-      secondaryLabelStyle: TextStyle(color: Color(0xFF1A202C)),
+      selectedColor: _blueDark,
+      labelStyle: TextStyle(color: _textDark),
+      secondaryLabelStyle: TextStyle(color: Colors.black),
       padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(6),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
     ),
 
     textTheme: TextTheme(
       displayLarge: TextStyle(
         fontSize: 32,
         fontWeight: FontWeight.bold,
-        color: Color(0xFFF7FAFC),
+        color: _textDark,
         letterSpacing: -0.8,
       ),
       displayMedium: TextStyle(
         fontSize: 28,
         fontWeight: FontWeight.w600,
-        color: Color(0xFFF7FAFC),
+        color: _textDark,
         letterSpacing: -0.5,
       ),
       headlineMedium: TextStyle(
         fontSize: 24,
         fontWeight: FontWeight.w600,
-        color: Color(0xFFF7FAFC),
+        color: _textDark,
       ),
       titleLarge: TextStyle(
         fontSize: 20,
         fontWeight: FontWeight.w500,
-        color: Color(0xFFF7FAFC),
+        color: _textDark,
       ),
-      bodyLarge: TextStyle(
-        fontSize: 16,
-        color: Color(0xFFE2E8F0),
-        height: 1.5,
-      ),
-      bodyMedium: TextStyle(
-        fontSize: 14,
-        color: Color(0xFFA0AEC0),
-        height: 1.5,
-      ),
+      bodyLarge: TextStyle(fontSize: 16, color: _textDark, height: 1.5),
+      bodyMedium: TextStyle(fontSize: 14, color: _subtextDark, height: 1.5),
       labelLarge: TextStyle(
         fontSize: 14,
         fontWeight: FontWeight.w500,
-        color: Color(0xFFA0AEC0),
+        color: _subtextDark,
       ),
     ),
 
@@ -289,35 +304,59 @@ class AppTheme {
       fillColor: _cardDark,
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(8),
-        borderSide: BorderSide(color: Color(0xFF4A5568)),
+        borderSide: BorderSide(color: _lineDark),
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(8),
-        borderSide: BorderSide(color: Color(0xFF4A5568)),
+        borderSide: BorderSide(color: _lineDark),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(8),
-        borderSide: BorderSide(color: Color(0xFF90CDF4), width: 2),
+        borderSide: BorderSide(color: _blueDark, width: 2),
       ),
     ),
 
     navigationBarTheme: NavigationBarThemeData(
-      backgroundColor: Color(0xFF171923),
-      indicatorColor: Color(0xFF2D3748),
+      backgroundColor: _cardDark,
+      indicatorColor: _fillDark,
       iconTheme: WidgetStateProperty.resolveWith((states) {
         if (states.contains(WidgetState.selected)) {
-          return IconThemeData(color: Color(0xFF90CDF4));
+          return IconThemeData(color: _blueDark);
         }
-        return IconThemeData(color: Color(0xFFA0AEC0));
+        return IconThemeData(color: _subtextDark);
       }),
       labelTextStyle: WidgetStateProperty.resolveWith((states) {
         if (states.contains(WidgetState.selected)) {
-          return TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Color(0xFF90CDF4));
+          return TextStyle(
+            fontSize: 12,
+            fontWeight: FontWeight.w600,
+            color: _blueDark,
+          );
         }
-        return TextStyle(fontSize: 12, color: Color(0xFFA0AEC0));
+        return TextStyle(fontSize: 12, color: _subtextDark);
       }),
     ),
 
-    scaffoldBackgroundColor: _darkBg,
+    dividerTheme: const DividerThemeData(color: _lineDark, thickness: 0.5),
+    dividerColor: _lineDark,
+
+    snackBarTheme: SnackBarThemeData(
+      behavior: SnackBarBehavior.floating,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+    ),
+
+    elevatedButtonTheme: ElevatedButtonThemeData(
+      style: ElevatedButton.styleFrom(
+        backgroundColor: _blueDark,
+        foregroundColor: Colors.black,
+        elevation: 0,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      ),
+    ),
+
+    // iOS には波紋の表現がない
+    splashFactory: _splashFactory,
+
+    scaffoldBackgroundColor: _bgDark,
   );
 }

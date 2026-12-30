@@ -101,7 +101,7 @@ class _SectionIndexBarState extends State<SectionIndexBar> {
           fontSize: _kFontSize,
           height: 1,
           fontWeight: FontWeight.w600,
-          color: widget.isDark ? Colors.blue[300] : Colors.blue[700],
+          color: Theme.of(context).colorScheme.primary,
         );
 
         return GestureDetector(

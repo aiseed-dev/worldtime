@@ -58,7 +58,7 @@ class _InfiniteSliderWidgetState extends State<InfiniteSliderWidget> {
       onPanEnd: _onPanEnd,
       child: Container(
         height: widget.height,
-        color: isDark ? const Color(0xFF1A1A1A) : const Color(0xFFE8E8E8),
+        color: isDark ? const Color(0xFF2C2C2E) : const Color(0xFFE5E5EA),
         child: Stack(
           children: [
             // 矢印を描画
@@ -73,34 +73,17 @@ class _InfiniteSliderWidgetState extends State<InfiniteSliderWidget> {
               ),
             ),
 
-            // 中央のインジケーター
-            Center(
-              child: Container(
-                width: 3,
-                height: widget.height,
-                decoration: BoxDecoration(
-                  color: const Color(0xFF007AFF),
-                  boxShadow: [
-                    BoxShadow(
-                      color: const Color(0xFF007AFF).withOpacity(0.3),
-                      blurRadius: 4,
-                    ),
-                  ],
-                ),
-              ),
-            ),
-
-            // 下部のハンドル
+            // 中央のインジケーター（上のヒントに重ならない高さにする）
             Positioned(
-              bottom: 0,
+              bottom: 4,
               left: 0,
               right: 0,
               child: Center(
                 child: Container(
-                  width: 40,
-                  height: 4,
+                  width: 4,
+                  height: 28,
                   decoration: BoxDecoration(
-                    color: isDark ? Colors.white70 : Colors.black45,
+                    color: Theme.of(context).colorScheme.primary,
                     borderRadius: BorderRadius.circular(2),
                   ),
                 ),
@@ -116,8 +99,8 @@ class _InfiniteSliderWidgetState extends State<InfiniteSliderWidget> {
                 child: Text(
                   '左右にスライドして時刻を変更',
                   style: TextStyle(
-                    color: isDark ? Colors.white38 : Colors.black38,
-                    fontSize: 10,
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                    fontSize: 12,
                     fontWeight: FontWeight.w400,
                   ),
                 ),
@@ -143,7 +126,7 @@ class _ArrowMarkerPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = isDark ? Colors.white30 : Colors.black26
+      ..color = isDark ? Colors.white54 : Colors.black45
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.2
       ..strokeCap = StrokeCap.round;

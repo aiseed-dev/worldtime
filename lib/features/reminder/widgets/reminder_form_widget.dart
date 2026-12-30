@@ -3,6 +3,7 @@ import 'dart:async';
 import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:worldtime/shared/widgets/adaptive_controls.dart';
 import 'package:worldtime/features/reminder/models/reminder.dart';
 import 'package:worldtime/features/reminder/services/reminder_service.dart';
 import 'package:worldtime/features/favorites/services/favorite_service.dart';
@@ -95,14 +96,11 @@ class _ReminderFormWidgetState extends State<ReminderFormWidget> {
     }
 
     _initializeFavorites();
-    _initSpeech();
+    _listenSpeechStatus();
   }
 
-  /// 音声認識の初期化
-  Future<void> _initSpeech() async {
-    await _speechService.initialize();
-
-    // ステータス変更を購読
+  /// 音声認識のステータス変更を購読（初期化はマイクを押したときに行う）
+  void _listenSpeechStatus() {
     _statusSubscription = _speechService.statusStream.listen((status) {
       debugPrint('ReminderForm Speech status: $status');
       if (status == 'done' || status == 'notListening') {
@@ -172,7 +170,10 @@ class _ReminderFormWidgetState extends State<ReminderFormWidget> {
         }
       });
     } else {
-      if (_speechService.speechEnabled) {
+      // 初回はここで OS の許可の確認が出る。画面を開いただけでは求めない
+      final enabled = await _speechService.initialize();
+      if (!mounted) return;
+      if (enabled) {
         setState(() {
           // 他のフィールドのリスニングを停止
           _isListeningName = isName;
@@ -265,27 +266,16 @@ class _ReminderFormWidgetState extends State<ReminderFormWidget> {
       );
       if (_selectedMillisFromEpoch > nowMillis &&
           !draft.hasUpcomingNotification(nowMillis)) {
-        final saveAnyway = await showDialog<bool>(
-          context: context,
-          builder: (context) => AlertDialog(
-            title: const Text('通知の時刻を過ぎています'),
-            content: const Text(
+        final saveAnyway = await showConfirmDialog(
+          context,
+          title: '通知の時刻を過ぎています',
+          message:
               '設定した通知の時刻はもう過ぎているため、このままでは通知が届きません。\n\n'
               '通知を「予定の時刻」などに変えるには「戻る」を押してください。',
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.pop(context, false),
-                child: const Text('戻る'),
-              ),
-              TextButton(
-                onPressed: () => Navigator.pop(context, true),
-                child: const Text('このまま保存'),
-              ),
-            ],
-          ),
+          cancelLabel: '戻る',
+          confirmLabel: 'このまま保存',
         );
-        if (saveAnyway != true) return;
+        if (!saveAnyway) return;
         if (!mounted) return;
       }
     }
@@ -297,28 +287,16 @@ class _ReminderFormWidgetState extends State<ReminderFormWidget> {
       );
       if (!hasPermission) {
         if (!mounted) return;
-        final saveWithoutNotification = await showDialog<bool>(
-          context: context,
-          builder: (context) => AlertDialog(
-            title: const Text('通知権限がありません'),
-            content: const Text(
+        final saveWithoutNotification = await showConfirmDialog(
+          context,
+          title: '通知権限がありません',
+          message:
               '通知権限が許可されていないため、リマインダーの通知を受け取れません。\n\n'
               '通知なしでリマインダーを保存しますか？',
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.pop(context, false),
-                child: const Text('キャンセル'),
-              ),
-              TextButton(
-                onPressed: () => Navigator.pop(context, true),
-                child: const Text('通知なしで保存'),
-              ),
-            ],
-          ),
+          confirmLabel: '通知なしで保存',
         );
 
-        if (saveWithoutNotification != true) return;
+        if (!saveWithoutNotification) return;
         _notifyOnEvent = false;
         _notifyBeforeMillis = null;
         _notifyBeforeMillis2 = null;
@@ -429,39 +407,18 @@ class _ReminderFormWidgetState extends State<ReminderFormWidget> {
 
     final isEditing = widget.reminder != null;
 
-    return showDialog<String>(
-      context: context,
-      builder: (context) {
-        return SimpleDialog(
-          children: [
-            ListTile(
-              leading: const Icon(Icons.phone_android),
-              title: const Text('アプリ内リマインダーとして保存'),
-              onTap: () => Navigator.pop(context, 'app'),
-            ),
-            ListTile(
-              leading: const Icon(Icons.calendar_month),
-              title: const Text('デバイスカレンダーに保存'),
-              onTap: () => Navigator.pop(context, 'calendar'),
-            ),
-            ListTile(
-              leading: const Icon(Icons.check_circle_outline),
-              title: const Text('アプリとカレンダー両方に保存'),
-              onTap: () => Navigator.pop(context, 'both'),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(24, 8, 24, 0),
-              child: Text(
-                isEditing
-                    ? '※ デバイスカレンダーを選択すると、保存されたイベントは修正されず、このイベントが追加されます。'
-                          'また、デバイスカレンダーの通知については既定の設定が適用され、こちらの設定は反映されません。'
-                    : '※ デバイスカレンダーの通知については既定の設定が適用され、こちらの設定は反映されません。',
-                style: TextStyle(fontSize: 12, color: Colors.amber.shade700),
-              ),
-            ),
-          ],
-        );
-      },
+    return showChoices<String>(
+      context,
+      title: '保存先',
+      message: isEditing
+          ? '※ デバイスカレンダーを選択すると、保存されたイベントは修正されず、このイベントが追加されます。'
+                'また、デバイスカレンダーの通知については既定の設定が適用され、こちらの設定は反映されません。'
+          : '※ デバイスカレンダーの通知については既定の設定が適用され、こちらの設定は反映されません。',
+      choices: const [
+        Choice('app', 'アプリ内リマインダーとして保存', icon: Icons.phone_android),
+        Choice('calendar', 'デバイスカレンダーに保存', icon: Icons.calendar_month),
+        Choice('both', 'アプリとカレンダー両方に保存', icon: Icons.check_circle_outline),
+      ],
     );
   }
 
@@ -660,7 +617,7 @@ class _ReminderFormWidgetState extends State<ReminderFormWidget> {
             Icon(
               Icons.notifications_outlined,
               size: 20,
-              color: isDark ? Colors.blue.shade300 : Colors.blue.shade700,
+              color: Theme.of(context).colorScheme.primary,
             ),
             const SizedBox(width: 8),
             Text(
@@ -741,46 +698,15 @@ class _ReminderFormWidgetState extends State<ReminderFormWidget> {
   Future<void> _showNotificationDialog({required bool isPrimary}) async {
     final currentValue = isPrimary ? _notifyBeforeMillis : _notifyBeforeMillis2;
 
-    final result = await showDialog<int?>(
-      context: context,
-      builder: (context) => SimpleDialog(
-        title: Text(isPrimary ? '通知' : '予備の通知'),
-        children: [
-          SimpleDialogOption(
-            onPressed: () => Navigator.pop(context, -1), // -1 = なし
-            child: Row(
-              children: [
-                Icon(
-                  currentValue == null
-                      ? Icons.radio_button_checked
-                      : Icons.radio_button_off,
-                  color: Theme.of(context).colorScheme.primary,
-                ),
-                const SizedBox(width: 12),
-                const Text('なし'),
-              ],
-            ),
-          ),
-          ..._notificationOptions.entries.map((entry) {
-            final isSelected = currentValue == entry.value;
-            return SimpleDialogOption(
-              onPressed: () => Navigator.pop(context, entry.value),
-              child: Row(
-                children: [
-                  Icon(
-                    isSelected
-                        ? Icons.radio_button_checked
-                        : Icons.radio_button_off,
-                    color: Theme.of(context).colorScheme.primary,
-                  ),
-                  const SizedBox(width: 12),
-                  Text(entry.key),
-                ],
-              ),
-            );
-          }),
-        ],
-      ),
+    final result = await showChoices<int>(
+      context,
+      title: isPrimary ? '通知' : '予備の通知',
+      selected: currentValue ?? -1,
+      choices: [
+        const Choice(-1, 'なし'), // -1 = なし
+        for (final entry in _notificationOptions.entries)
+          Choice(entry.value, entry.key),
+      ],
     );
 
     if (result != null) {

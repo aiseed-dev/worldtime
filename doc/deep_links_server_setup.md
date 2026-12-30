@@ -26,6 +26,8 @@ Android は App Links、iOS は Universal Links を使います。
 
 3 つのホストすべてに、同じものを置きます。Android 11 以前では、1 つのホストでも確認できないと、どのホストのリンクもアプリで開きません。
 
+そのまま置けるファイルが [well-known](well-known/) にあります。サイトの `/.well-known/` に、名前を変えずに置きます。中身を変えるときは、このページとファイルの両方を直します。
+
 どちらも https、ステータス 200、`Content-Type: application/json` で、転送せずに返します。
 
 ### `/.well-known/assetlinks.json`（Android）
@@ -67,12 +69,15 @@ Android は App Links、iOS は Universal Links を使います。
 
 ## 公開の順番
 
-1. `app.time-j.net` の DNS とサイトを用意する
-2. 2 つのファイルを 3 つのホストに置く
-3. アプリの新しい版を公開する
-4. 実機で確かめる
+1. `app.time-j.net` に 2 つのファイルを置く
+2. iPhone の実機で、`app.time-j.net` のリンクからアプリが開くことを確かめる
+3. `time-j.net` と `www.time-j.net` に 2 つのファイルを置く
+4. アプリの新しい版を公開する
+5. 3 つのホストのリンクを、実機で確かめる
 
-2 は、3 の直前にします。1.1.0 以前のアプリは都市の画面を開けず、Android では全ページのリンクを受け取ります。
+1 は、いつ行ってもかまいません。公開済みの版は `app.time-j.net` のリンクを受け取らないためです。
+
+3 は、4 の直前にします。1.1.0 以前のアプリは `time-j.net` のリンクを受け取りますが、都市の画面を開けません。Android では全ページのリンクを受け取ります。
 
 ## 確かめ方（Android）
 
@@ -87,6 +92,18 @@ adb shell pm get-app-links net.timej.worldtime
 ```bash
 adb shell am start -a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d https://time-j.net/WorldTime/Location/Asia/Tokyo
 ```
+
+## 確かめ方（iOS）
+
+ファイルが正しく返ることを見ます。200 と `application/json` が出れば成功です。
+
+```bash
+curl -sI https://app.time-j.net/.well-known/apple-app-site-association
+```
+
+iPhone はこのファイルを Apple のサーバー経由で、アプリを入れたときに取りに行きます。Apple 側に古い結果が残ることがあるので、開かないときは時間をおいてアプリを入れ直します。
+
+メモやメッセージに `https://app.time-j.net/WorldTime/Location/Asia/Tokyo` を書いて押します。Safari のアドレス欄に入力しても、アプリは開きません。
 
 ## iOS で確かめること
 

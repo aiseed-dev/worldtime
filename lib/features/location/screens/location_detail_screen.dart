@@ -1,7 +1,11 @@
 import 'dart:io';
+import 'package:worldtime/shared/widgets/speak_button.dart';
 import 'package:worldtime/core/constants/layout_breakpoints.dart';
+import 'package:worldtime/core/utils/text_scale_utils.dart';
+import 'package:worldtime/shared/widgets/adaptive_controls.dart';
 import 'package:worldtime/shared/widgets/ad_slot_widget.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:timezone/timezone.dart' as tz;
 import 'package:worldtime/features/favorites/models/favorite_data.dart';
@@ -30,24 +34,6 @@ class LocationDetailScreen extends StatefulWidget {
 class _LocationDetailScreenState extends State<LocationDetailScreen> {
   int _currentTabIndex = 0;
   final TtsService _ttsService = TtsService.instance;
-
-  @override
-  void initState() {
-    super.initState();
-    _ttsService.addListener(_onTtsStateChanged);
-  }
-
-  @override
-  void dispose() {
-    _ttsService.removeListener(_onTtsStateChanged);
-    super.dispose();
-  }
-
-  void _onTtsStateChanged() {
-    if (mounted) {
-      setState(() {});
-    }
-  }
 
   /// この地点の情報を読み上げ
   Future<void> _speakLocationInfo() async {
@@ -145,7 +131,6 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
     final data = _prepareData();
     final names = data['names'] as List<String>;
     final timezones = data['timezones'] as List<String>;
@@ -170,34 +155,9 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: GestureDetector(
-          onTap: _speakLocationInfo,
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Flexible(
-                child: Text(
-                  widget.location.name,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ),
-              // TTS 有効時にスピーカーアイコンを表示
-              if (_ttsService.isEnabled) ...[
-                const SizedBox(width: 8),
-                Icon(
-                  _ttsService.isSpeaking
-                      ? Icons.volume_up
-                      : Icons.volume_up_outlined,
-                  size: 20,
-                  color: _ttsService.isSpeaking
-                      ? Colors.blue
-                      : (isDark ? Colors.white70 : Colors.grey[600]),
-                ),
-              ],
-            ],
-          ),
-        ),
+        title: Text(widget.location.name, overflow: TextOverflow.ellipsis),
         actions: [
+          SpeakButton(onPressed: _speakLocationInfo, tooltip: '時刻を読み上げる'),
           // お気に入りボタン（自己完結型Widget）
           FavoriteButtonWidget(
             locationId: widget.location.id,
@@ -206,35 +166,46 @@ class _LocationDetailScreenState extends State<LocationDetailScreen> {
         ],
       ),
       body: tabBodies[_currentTabIndex],
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _currentTabIndex,
-        onDestinationSelected: (index) {
-          setState(() {
-            _currentTabIndex = index;
-          });
-        },
-        destinations: const [
-          NavigationDestination(
-            icon: Icon(Icons.info_outlined),
-            selectedIcon: Icon(Icons.info),
-            label: '情報',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.table_chart_outlined),
-            selectedIcon: Icon(Icons.table_chart),
-            label: '時差早見表',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.schedule_outlined),
-            selectedIcon: Icon(Icons.schedule),
-            label: '時差計算',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.wb_twilight_outlined),
-            selectedIcon: Icon(Icons.wb_twilight),
-            label: '太陽と月',
-          ),
-        ],
+      bottomNavigationBar: TextScaleUtils.clampedScaling(
+        maxScaleFactor: 1.15,
+        child: AdaptiveTabBar(
+          currentIndex: _currentTabIndex,
+          onTap: (index) {
+            setState(() {
+              _currentTabIndex = index;
+            });
+          },
+          items: const [
+            AdaptiveTabItem(
+              label: '情報',
+              icon: Icons.info_outlined,
+              selectedIcon: Icons.info,
+              cupertinoIcon: CupertinoIcons.info_circle,
+              cupertinoSelectedIcon: CupertinoIcons.info_circle_fill,
+            ),
+            AdaptiveTabItem(
+              label: '時差早見表',
+              icon: Icons.table_chart_outlined,
+              selectedIcon: Icons.table_chart,
+              cupertinoIcon: CupertinoIcons.table,
+              cupertinoSelectedIcon: CupertinoIcons.table_fill,
+            ),
+            AdaptiveTabItem(
+              label: '時差計算',
+              icon: Icons.schedule_outlined,
+              selectedIcon: Icons.schedule,
+              cupertinoIcon: CupertinoIcons.arrow_left_right,
+              cupertinoSelectedIcon: CupertinoIcons.arrow_left_right,
+            ),
+            AdaptiveTabItem(
+              label: '太陽と月',
+              icon: Icons.wb_twilight_outlined,
+              selectedIcon: Icons.wb_twilight,
+              cupertinoIcon: CupertinoIcons.moon_stars,
+              cupertinoSelectedIcon: CupertinoIcons.moon_stars_fill,
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -327,7 +298,7 @@ class _InfoTab extends StatelessWidget {
             const SizedBox(height: 8),
             _buildInfoRow(
               context: context,
-              icon: '📍',
+              icon: Icons.place_outlined,
               label: '国/住所',
               value: location.address ?? '',
               isDark: isDark,
@@ -335,7 +306,7 @@ class _InfoTab extends StatelessWidget {
             const Divider(height: 1),
             _buildInfoRow(
               context: context,
-              icon: '🌐',
+              icon: Icons.translate,
               label: 'Address (English)',
               value: location.addressEn ?? '',
               isDark: isDark,
@@ -343,7 +314,7 @@ class _InfoTab extends StatelessWidget {
             const Divider(height: 1),
             _buildInfoRow(
               context: context,
-              icon: '🌍',
+              icon: Icons.public,
               label: 'IANA タイムゾーン',
               value: location.timezone,
               isDark: isDark,
@@ -351,7 +322,7 @@ class _InfoTab extends StatelessWidget {
             const Divider(height: 1),
             _buildInfoRow(
               context: context,
-              icon: '🗺️',
+              icon: Icons.explore_outlined,
               label: '緯度/経度',
               value:
                   '${location.latitude.toStringAsFixed(4)}°${location.latitude >= 0 ? 'N' : 'S'}, ${location.longitude.abs().toStringAsFixed(4)}°${location.longitude >= 0 ? 'E' : 'W'}',
@@ -362,7 +333,7 @@ class _InfoTab extends StatelessWidget {
               const Divider(height: 1),
               _buildInfoRow(
                 context: context,
-                icon: '📝',
+                icon: Icons.notes,
                 label: 'メモ',
                 value: location.memo!,
                 isDark: isDark,
@@ -377,7 +348,7 @@ class _InfoTab extends StatelessWidget {
   /// カード内の情報行を構築
   Widget _buildInfoRow({
     required BuildContext context,
-    required String icon,
+    required IconData icon,
     required String label,
     required String value,
     required bool isDark,
@@ -387,7 +358,11 @@ class _InfoTab extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(icon, style: const TextStyle(fontSize: 20)),
+          Icon(
+            icon,
+            size: 22,
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
+          ),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -397,13 +372,11 @@ class _InfoTab extends StatelessWidget {
                   label,
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     fontWeight: FontWeight.w600,
-                    color: isDark
-                        ? const Color(0xFFB8B0CC)
-                        : const Color(0xFF6B5B95),
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
                   ),
                 ),
                 const SizedBox(height: 4),
-                Text(value, style: Theme.of(context).textTheme.bodyMedium),
+                Text(value, style: Theme.of(context).textTheme.bodyLarge),
               ],
             ),
           ),
@@ -664,46 +637,15 @@ class _ReminderCreateScreenState extends State<_ReminderCreateScreen> {
   Future<void> _showNotificationDialog({required bool isPrimary}) async {
     final currentValue = isPrimary ? _notifyBeforeMillis : _notifyBeforeMillis2;
 
-    final result = await showDialog<int?>(
-      context: context,
-      builder: (context) => SimpleDialog(
-        title: Text(isPrimary ? '通知' : '予備の通知'),
-        children: [
-          SimpleDialogOption(
-            onPressed: () => Navigator.pop(context, -1), // -1 = なし
-            child: Row(
-              children: [
-                Icon(
-                  currentValue == null
-                      ? Icons.radio_button_checked
-                      : Icons.radio_button_off,
-                  color: Theme.of(context).colorScheme.primary,
-                ),
-                const SizedBox(width: 12),
-                const Text('なし'),
-              ],
-            ),
-          ),
-          ..._notificationOptions.entries.map((entry) {
-            final isSelected = currentValue == entry.value;
-            return SimpleDialogOption(
-              onPressed: () => Navigator.pop(context, entry.value),
-              child: Row(
-                children: [
-                  Icon(
-                    isSelected
-                        ? Icons.radio_button_checked
-                        : Icons.radio_button_off,
-                    color: Theme.of(context).colorScheme.primary,
-                  ),
-                  const SizedBox(width: 12),
-                  Text(entry.key),
-                ],
-              ),
-            );
-          }),
-        ],
-      ),
+    final result = await showChoices<int>(
+      context,
+      title: isPrimary ? '通知' : '予備の通知',
+      selected: currentValue ?? -1,
+      choices: [
+        const Choice(-1, 'なし'), // -1 = なし
+        for (final entry in _notificationOptions.entries)
+          Choice(entry.value, entry.key),
+      ],
     );
 
     if (result != null) {
@@ -743,36 +685,15 @@ class _ReminderCreateScreenState extends State<_ReminderCreateScreen> {
   Future<String?> _showSaveDestinationDialog() async {
     if (!_isCalendarSupported) return 'app';
 
-    return showDialog<String>(
-      context: context,
-      builder: (context) {
-        return SimpleDialog(
-          children: [
-            ListTile(
-              leading: const Icon(Icons.phone_android),
-              title: const Text('アプリ内リマインダーとして保存'),
-              onTap: () => Navigator.pop(context, 'app'),
-            ),
-            ListTile(
-              leading: const Icon(Icons.calendar_month),
-              title: const Text('デバイスカレンダーに保存'),
-              onTap: () => Navigator.pop(context, 'calendar'),
-            ),
-            ListTile(
-              leading: const Icon(Icons.check_circle_outline),
-              title: const Text('アプリとカレンダー両方に保存'),
-              onTap: () => Navigator.pop(context, 'both'),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(24, 8, 24, 0),
-              child: Text(
-                '※ デバイスカレンダーの通知については既定の設定が適用され、こちらの設定は反映されません。',
-                style: TextStyle(fontSize: 12, color: Colors.amber.shade700),
-              ),
-            ),
-          ],
-        );
-      },
+    return showChoices<String>(
+      context,
+      title: '保存先',
+      message: '※ デバイスカレンダーの通知については既定の設定が適用され、こちらの設定は反映されません。',
+      choices: const [
+        Choice('app', 'アプリ内リマインダーとして保存', icon: Icons.phone_android),
+        Choice('calendar', 'デバイスカレンダーに保存', icon: Icons.calendar_month),
+        Choice('both', 'アプリとカレンダー両方に保存', icon: Icons.check_circle_outline),
+      ],
     );
   }
 
@@ -820,28 +741,16 @@ class _ReminderCreateScreenState extends State<_ReminderCreateScreen> {
       );
       if (!hasPermission) {
         if (!mounted) return;
-        final saveWithoutNotification = await showDialog<bool>(
-          context: context,
-          builder: (context) => AlertDialog(
-            title: const Text('通知権限がありません'),
-            content: const Text(
+        final saveWithoutNotification = await showConfirmDialog(
+          context,
+          title: '通知権限がありません',
+          message:
               '通知権限が許可されていないため、リマインダーの通知を受け取れません。\n\n'
               '通知なしでリマインダーを保存しますか？',
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.pop(context, false),
-                child: const Text('キャンセル'),
-              ),
-              TextButton(
-                onPressed: () => Navigator.pop(context, true),
-                child: const Text('通知なしで保存'),
-              ),
-            ],
-          ),
+          confirmLabel: '通知なしで保存',
         );
 
-        if (saveWithoutNotification != true) return;
+        if (!saveWithoutNotification) return;
         _notifyOnEvent = false;
         _notifyBeforeMillis = null;
       }
@@ -990,9 +899,7 @@ class _ReminderCreateScreenState extends State<_ReminderCreateScreen> {
                     Icon(
                       Icons.place,
                       size: 20,
-                      color: isDark
-                          ? Colors.blue.shade300
-                          : Colors.blue.shade700,
+                      color: Theme.of(context).colorScheme.primary,
                     ),
                     const SizedBox(width: 8),
                     Text(
@@ -1065,9 +972,7 @@ class _ReminderCreateScreenState extends State<_ReminderCreateScreen> {
                         Icon(
                           Icons.notifications_outlined,
                           size: 20,
-                          color: isDark
-                              ? Colors.blue.shade300
-                              : Colors.blue.shade700,
+                          color: Theme.of(context).colorScheme.primary,
                         ),
                         const SizedBox(width: 8),
                         Text(

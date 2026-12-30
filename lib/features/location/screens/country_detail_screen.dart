@@ -5,6 +5,7 @@ import 'dart:convert';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter/material.dart';
 import 'package:timezone/timezone.dart' as tz;
+import 'package:worldtime/shared/widgets/speak_button.dart';
 import 'package:worldtime/features/favorites/models/favorite_data.dart';
 import 'package:worldtime/features/clock/widgets/country_timezone_clock.dart';
 import 'package:worldtime/shared/services/tts_service.dart';
@@ -30,20 +31,7 @@ class _CountryDetailScreenState extends State<CountryDetailScreen> {
   @override
   void initState() {
     super.initState();
-    _ttsService.addListener(_onTtsStateChanged);
     _loadCountryData();
-  }
-
-  @override
-  void dispose() {
-    _ttsService.removeListener(_onTtsStateChanged);
-    super.dispose();
-  }
-
-  void _onTtsStateChanged() {
-    if (mounted) {
-      setState(() {});
-    }
   }
 
   /// 国の情報を読み上げ
@@ -236,32 +224,13 @@ class _CountryDetailScreenState extends State<CountryDetailScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: GestureDetector(
-          onTap: _speakCountryInfo,
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Flexible(
-                child: Text(
-                  '$countryName (${widget.countryCode})',
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ),
-              if (_ttsService.isEnabled) ...[
-                const SizedBox(width: 8),
-                Icon(
-                  _ttsService.isSpeaking
-                      ? Icons.volume_up
-                      : Icons.volume_up_outlined,
-                  size: 20,
-                  color: _ttsService.isSpeaking
-                      ? Colors.blue
-                      : Colors.grey[600],
-                ),
-              ],
-            ],
-          ),
+        title: Text(
+          '$countryName (${widget.countryCode})',
+          overflow: TextOverflow.ellipsis,
         ),
+        actions: [
+          SpeakButton(onPressed: _speakCountryInfo, tooltip: '国の情報を読み上げる'),
+        ],
       ),
       body: ListView(
         children: [
@@ -694,9 +663,9 @@ class _CountryDetailScreenState extends State<CountryDetailScreen> {
                                   children: [
                                     Text(
                                       timezoneName,
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                         fontWeight: FontWeight.w500,
-                                        color: Colors.blue,
+                                        color: Theme.of(context).colorScheme.primary,
                                       ),
                                     ),
                                     if (tzComment.isNotEmpty)
@@ -732,14 +701,13 @@ class _CountryDetailScreenState extends State<CountryDetailScreen> {
 
   Widget _buildOffsetInfo(Map<String, dynamic> group) {
     final offsets = group['offset'] as List;
-    final hasDst = group['hasDst'] as bool;
 
     return Row(
       children: [
         Icon(
-          hasDst ? Icons.wb_sunny : Icons.access_time,
+          Icons.access_time,
           size: 20,
-          color: hasDst ? Colors.orange : Colors.blue,
+          color: Theme.of(context).colorScheme.primary,
         ),
         const SizedBox(width: 8),
         Flexible(

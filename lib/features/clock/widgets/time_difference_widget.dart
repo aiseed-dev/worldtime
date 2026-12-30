@@ -6,7 +6,7 @@ import 'package:worldtime/core/mixins/lifecycle_observer_mixin.dart';
 import 'package:worldtime/shared/utils/timezone_utils.dart';
 import 'package:worldtime/core/utils/text_scale_utils.dart';
 
-/// 基準地点との時差を表示するWidget
+/// 基準地点との時差を表示するWidget（空の色のカードに載せる）
 class TimeDifferenceWidget extends StatefulWidget {
   final String localTimezone;
   final String baseTimezone;
@@ -136,16 +136,12 @@ class _TimeDifferenceWidgetState extends State<TimeDifferenceWidget>
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-
-    // ダークモードに応じた色設定
-    final textColor = isDark ? Colors.white70 : Colors.black87;
-
     return TextScaleUtils.noScaling(
       child: Text(
         _dayDiffText,
-        style: TextStyle(
-          color: textColor,
+        // 空の色のカードに載せるので、テーマによらず白
+        style: const TextStyle(
+          color: Colors.white,
           fontSize: 15,
           fontWeight: FontWeight.w500,
         ),

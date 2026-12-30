@@ -1,7 +1,9 @@
 // lib/widgets/time_converter_widget.dart
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:timezone/timezone.dart' as tz;
+import 'package:worldtime/shared/widgets/adaptive_controls.dart';
 import 'package:worldtime/shared/utils/timezone_utils.dart';
 import 'package:worldtime/core/utils/text_scale_utils.dart';
 import 'infinite_slider_widget.dart';
@@ -73,52 +75,17 @@ class _TimeConverterWidgetState extends State<TimeConverterWidget> {
       millisecondFromEpoch,
     );
 
-    // 日付を選択（テキストスケーリングを制限）
-    final date = await showDatePicker(
-      context: context,
-      initialDate: tzTime,
-      firstDate: tz.TZDateTime(tzLocation, 2000),
-      lastDate: tz.TZDateTime(tzLocation, 2100),
-      builder: (context, child) {
-        return MediaQuery(
-          data: MediaQuery.of(context).copyWith(
-            textScaler: TextScaler.linear(
-              MediaQuery.of(context).textScaler.scale(1.0).clamp(1.0, 1.3),
-            ),
-          ),
-          child: child!,
-        );
-      },
-    );
-
-    if (date == null || !mounted) return;
-
-    // 時刻を選択（テキストスケーリングを制限）
-    final time = await showTimePicker(
-      context: context,
-      initialTime: TimeOfDay.fromDateTime(tzTime),
-      builder: (context, child) {
-        return MediaQuery(
-          data: MediaQuery.of(context).copyWith(
-            textScaler: TextScaler.linear(
-              MediaQuery.of(context).textScaler.scale(1.0).clamp(1.0, 1.3),
-            ),
-          ),
-          child: child!,
-        );
-      },
-    );
-
-    if (time == null || !mounted) return;
+    final picked = await pickDate(context, initial: tzTime, withTime: true);
+    if (picked == null || !mounted) return;
 
     // 選択された時刻をそのタイムゾーンで作成
     final selectedTime = tz.TZDateTime(
       tzLocation,
-      date.year,
-      date.month,
-      date.day,
-      time.hour,
-      time.minute,
+      picked.year,
+      picked.month,
+      picked.day,
+      picked.hour,
+      picked.minute,
     );
 
     _updateTime(selectedTime.millisecondsSinceEpoch);
@@ -295,9 +262,15 @@ class _TimeConverterWidgetState extends State<TimeConverterWidget> {
                                             _millisecondFromEpoch,
                                           ),
                                         ),
-                                        style: const TextStyle(
+                                        style: TextStyle(
                                           fontSize: 17,
                                           fontWeight: FontWeight.bold,
+                                          color: Theme.of(
+                                            context,
+                                          ).colorScheme.onSurface,
+                                          fontFeatures: const [
+                                            FontFeature.tabularFigures(),
+                                          ],
                                         ),
                                         textAlign: TextAlign.center,
                                       ),
@@ -361,6 +334,31 @@ class _EditTimeDialogState extends State<_EditTimeDialog> {
 
   @override
   Widget build(BuildContext context) {
+    if (isCupertino(context)) {
+      return CupertinoAlertDialog(
+        title: const Text('時刻を編集'),
+        content: Padding(
+          padding: const EdgeInsets.only(top: 12),
+          child: CupertinoTextField(
+            controller: _controller,
+            placeholder: '例: 2025-10-15 14:30',
+            keyboardType: TextInputType.datetime,
+            autofocus: true,
+          ),
+        ),
+        actions: [
+          CupertinoDialogAction(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('キャンセル'),
+          ),
+          CupertinoDialogAction(
+            isDefaultAction: true,
+            onPressed: () => Navigator.pop(context, _controller.text),
+            child: const Text('OK'),
+          ),
+        ],
+      );
+    }
     return AlertDialog(
       title: const Text('時刻を編集'),
       content: TextField(

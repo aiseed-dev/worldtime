@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:worldtime/shared/widgets/adaptive_controls.dart';
 import 'package:worldtime/shared/services/speech_service.dart';
 import 'package:worldtime/core/utils/text_scale_utils.dart';
 import 'package:worldtime/features/location/widgets/name_row_extents.dart';
@@ -134,17 +135,11 @@ class _CountryListScreenState extends State<CountryListScreen> {
     super.initState();
     _loadCountries();
     _searchController.addListener(_onSearchChanged);
-    _initSpeech();
+    _listenSpeechStatus();
   }
 
-  /// 音声認識の初期化
-  Future<void> _initSpeech() async {
-    await _speechService.initialize();
-
-    // 初期化完了前に画面が閉じられた場合は購読しない
-    if (!mounted) return;
-
-    // ステータス変更を購読
+  /// 音声認識のステータス変更を購読（初期化はマイクを押したときに行う）
+  void _listenSpeechStatus() {
     _statusSubscription = _speechService.statusStream.listen((status) {
       debugPrint('CountryListScreen Speech status: $status');
       if (status == 'done' || status == 'notListening') {
@@ -155,10 +150,6 @@ class _CountryListScreenState extends State<CountryListScreen> {
         }
       }
     });
-
-    if (mounted) {
-      setState(() {});
-    }
   }
 
   /// 音声入力を開始/停止
@@ -170,7 +161,10 @@ class _CountryListScreenState extends State<CountryListScreen> {
         _isListening = false;
       });
     } else {
-      if (_speechService.speechEnabled) {
+      // 初回はここで OS の許可の確認が出る。起動時には求めない
+      final enabled = await _speechService.initialize();
+      if (!mounted) return;
+      if (enabled) {
         setState(() {
           _isListening = true;
         });
@@ -503,7 +497,7 @@ class _CountryListScreenState extends State<CountryListScreen> {
 
     if (_isLoading) {
       return Scaffold(
-        backgroundColor: isDark ? Colors.black : Colors.grey[100],
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         body: const Center(child: CircularProgressIndicator()),
       );
     }
@@ -511,9 +505,8 @@ class _CountryListScreenState extends State<CountryListScreen> {
     final countries = _sortedCountries;
 
     return Scaffold(
-      backgroundColor: isDark ? Colors.black : Colors.grey[100],
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
-        backgroundColor: isDark ? Colors.black : Colors.white,
         title: TextScaleUtils.clampedScaling(
           maxScaleFactor: 1.3,
           child: TextField(
@@ -531,25 +524,29 @@ class _CountryListScreenState extends State<CountryListScreen> {
         ),
         actions: [
           // 音声入力ボタン
-          GestureDetector(
-            onTap: _toggleListening,
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 200),
-                padding: const EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                  color: _isListening
-                      ? Colors.red.withValues(alpha: 0.2)
-                      : Colors.transparent,
-                  shape: BoxShape.circle,
-                ),
-                child: Icon(
-                  _isListening ? Icons.mic : Icons.mic_none,
-                  color: _isListening
-                      ? Colors.red
-                      : (isDark ? Colors.white70 : Colors.grey[600]),
-                  size: 26,
+          Semantics(
+            button: true,
+            label: _isListening ? '音声入力を止める' : '音声で検索',
+            child: GestureDetector(
+              onTap: _toggleListening,
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 200),
+                  padding: const EdgeInsets.all(8),
+                  decoration: BoxDecoration(
+                    color: _isListening
+                        ? Colors.red.withValues(alpha: 0.2)
+                        : Colors.transparent,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(
+                    _isListening ? Icons.mic : Icons.mic_none,
+                    color: _isListening
+                        ? Colors.red
+                        : (isDark ? Colors.white70 : Colors.grey[600]),
+                    size: 26,
+                  ),
                 ),
               ),
             ),
@@ -561,35 +558,17 @@ class _CountryListScreenState extends State<CountryListScreen> {
           // 言語切り替えボタン
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            color: isDark ? Colors.black : Colors.white,
-            child: Row(
-              children: [
-                Expanded(
-                  child: _LanguageButton(
-                    label: '🇯🇵 日本語',
-                    isSelected: _displayLanguage == DisplayLanguage.japanese,
-                    onTap: () {
-                      setState(() {
-                        _displayLanguage = DisplayLanguage.japanese;
-                      });
-                    },
-                    isDark: isDark,
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: _LanguageButton(
-                    label: '🇺🇸 English',
-                    isSelected: _displayLanguage == DisplayLanguage.english,
-                    onTap: () {
-                      setState(() {
-                        _displayLanguage = DisplayLanguage.english;
-                      });
-                    },
-                    isDark: isDark,
-                  ),
-                ),
-              ],
+            color: Theme.of(context).scaffoldBackgroundColor,
+            child: SizedBox(
+              width: double.infinity,
+              child: AdaptiveSegments<DisplayLanguage>(
+                labels: const {
+                  DisplayLanguage.japanese: '日本語',
+                  DisplayLanguage.english: 'English',
+                },
+                selected: _displayLanguage,
+                onChanged: (value) => setState(() => _displayLanguage = value),
+              ),
             ),
           ),
           // 国リスト + セクションインデックス
@@ -632,6 +611,13 @@ class _CountryListScreenState extends State<CountryListScreen> {
                                   : country['name_ja'];
 
                               return ListTile(
+                                // 角を丸めず、細い線で行を分ける
+                                shape: Border(
+                                  bottom: BorderSide(
+                                    color: Theme.of(context).dividerColor,
+                                    width: 0.5,
+                                  ),
+                                ),
                                 // 右端の五十音バーの下に文字が入らないようにする
                                 contentPadding: const EdgeInsets.only(
                                   left: 16,
@@ -736,9 +722,7 @@ class _CountryListScreenState extends State<CountryListScreen> {
                               width: 80,
                               height: 80,
                               decoration: BoxDecoration(
-                                color: isDark
-                                    ? Colors.blue[700]!.withOpacity(0.9)
-                                    : Colors.blue[600]!.withOpacity(0.9),
+                                color: const Color(0xE60A66D0),
                                 borderRadius: BorderRadius.circular(12),
                                 boxShadow: [
                                   BoxShadow(
@@ -765,48 +749,6 @@ class _CountryListScreenState extends State<CountryListScreen> {
                   ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-/// 言語切り替えボタン
-class _LanguageButton extends StatelessWidget {
-  final String label;
-  final bool isSelected;
-  final VoidCallback onTap;
-  final bool isDark;
-
-  const _LanguageButton({
-    required this.label,
-    required this.isSelected,
-    required this.onTap,
-    required this.isDark,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 8),
-        decoration: BoxDecoration(
-          color: isSelected
-              ? Colors.blue
-              : (isDark ? const Color(0xFF1C1C1E) : Colors.grey[300]),
-          borderRadius: BorderRadius.circular(8),
-        ),
-        child: Center(
-          child: Text(
-            label,
-            style: TextStyle(
-              color: isSelected
-                  ? Colors.white
-                  : (isDark ? Colors.white70 : Colors.black87),
-              fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-            ),
-          ),
-        ),
       ),
     );
   }
