@@ -75,7 +75,7 @@
 （Google Play Consoleで設定済み）
 
 ## プライバシーポリシーURL
-https://time-j.net/app/privacy/
+https://app.timej.net/privacy/
 
 ---
 
