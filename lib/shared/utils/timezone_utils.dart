@@ -37,7 +37,8 @@ String getUtcOffsetString(String timezone, int millisecondsSinceEpoch) {
     final offset = tzLocation
         .lookupTimeZone(millisecondsSinceEpoch)
         .timeZone
-        .offset;
+        .offset
+        .inMilliseconds;
     return formatOffset(offset);
   } catch (e) {
     return 'Error';
@@ -52,7 +53,8 @@ String getUtcOffsetSpeechText(String timezone, int millisecondsSinceEpoch) {
     final offset = tzLocation
         .lookupTimeZone(millisecondsSinceEpoch)
         .timeZone
-        .offset;
+        .offset
+        .inMilliseconds;
     final totalMinutes = offset ~/ (1000 * 60);
     final hours = totalMinutes.abs() ~/ 60;
     final minutes = totalMinutes.abs() % 60;
@@ -96,7 +98,7 @@ String formatOffset(int offset) {
 }
 
 String timezoneText(tz.TimeZone timezone) {
-  return utcOffsetText(timezone.abbreviation, timezone.offset);
+  return utcOffsetText(timezone.abbreviation, timezone.offset.inMilliseconds);
 }
 
 String utcOffsetText(String abbr, int offset) {
@@ -125,7 +127,7 @@ TimezoneDisplayInfo getTimezoneDisplayInfo(String timezone) {
       DateTime.now().millisecondsSinceEpoch,
     );
     final timeZone = tzInstant.timeZone;
-    final offset = timeZone.offset;
+    final offset = timeZone.offset.inMilliseconds;
     final abbr = timeZone.abbreviation;
     final isDst = timeZone.isDst;
     final end = tzInstant.end;
@@ -175,7 +177,7 @@ String? getTimeDifferenceString(
         .lookupTimeZone(millisecondsSinceEpoch)
         .timeZone;
 
-    final differ = timeZone.offset - baseTimeZone.offset;
+    final differ = (timeZone.offset - baseTimeZone.offset).inMilliseconds;
     final isAhead = differ > 0;
     final absDiffer = differ.abs();
     final diffHours = absDiffer ~/ (1000 * 3600);
@@ -249,7 +251,11 @@ String getDayDiffText(int dayDiff) {
   }
 }
 
-/// タイムゾーンの全遷移データをTSV形式で取得（2037年まで）
+/// タイムゾーンデータに遷移が入っている最終年。
+/// scripts/update_tzdata.sh の EXPAND_UNTIL_YEAR と合わせる。
+const int tzDataLastYear = 2100;
+
+/// タイムゾーンの全遷移データをTSV形式で取得（[tzDataLastYear]年まで）
 String getAllTimezoneTransitionsAsTsv(String timezone) {
   try {
     final location = tz.getLocation(timezone);
@@ -258,9 +264,15 @@ String getAllTimezoneTransitionsAsTsv(String timezone) {
     // TSVヘッダー
     buffer.writeln('開始日時\t終了日時\t略称\tUTCオフセット\tサマータイム');
 
-    // 2037年12月31日 23:59:59のミリ秒
-    // Note: timezoneパッケージのデータは2037年頃まで
-    final endOf2037 = DateTime(2037, 12, 31, 23, 59, 59).millisecondsSinceEpoch;
+    // 最終年の12月31日 23:59:59 (UTC) のミリ秒
+    final endOfLastYear = DateTime.utc(
+      tzDataLastYear,
+      12,
+      31,
+      23,
+      59,
+      59,
+    ).millisecondsSinceEpoch;
 
     // 最初の遷移を取得
     var currentInstant = location.lookupTimeZone(
@@ -277,8 +289,8 @@ String getAllTimezoneTransitionsAsTsv(String timezone) {
         break;
       }
 
-      // 2037年を超えたら、そのデータは出力せずに終了
-      if (start > endOf2037) {
+      // 最終年を超えたら、そのデータは出力せずに終了
+      if (start > endOfLastYear) {
         break;
       }
 
@@ -293,20 +305,22 @@ String getAllTimezoneTransitionsAsTsv(String timezone) {
         );
         startStr = _formatDateTimeForTsv(startTime);
       }
-      final endTime = end < endOf2037 + 365 * 24 * 60 * 60 * 1000
+      final endTime = end < endOfLastYear + 365 * 24 * 60 * 60 * 1000
           ? tz.TZDateTime.fromMillisecondsSinceEpoch(location, end - 1000)
           : null;
 
       final endStr = endTime != null ? _formatDateTimeForTsv(endTime) : '';
 
       final abbr = currentInstant.timeZone.abbreviation;
-      final offset = formatOffset(currentInstant.timeZone.offset);
+      final offset = formatOffset(
+        currentInstant.timeZone.offset.inMilliseconds,
+      );
       final isDst = currentInstant.timeZone.isDst ? 'true' : 'false';
 
       buffer.writeln('$startStr\t$endStr\t$abbr\tUTC$offset\t$isDst');
 
       // 次の遷移へ
-      if (end > endOf2037) {
+      if (end > endOfLastYear) {
         break;
       }
 

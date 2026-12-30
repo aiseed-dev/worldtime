@@ -55,3 +55,6 @@ app.*.map.json
 
 # Python 仮想環境
 .venv/
+
+# 取り込んだパッケージのロックファイル（ライブラリなのでコミットしない）
+packages/*/pubspec.lock

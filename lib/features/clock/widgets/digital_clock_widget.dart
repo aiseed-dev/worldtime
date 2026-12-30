@@ -8,6 +8,16 @@ import 'package:worldtime/core/utils/text_scale_utils.dart';
 
 /// デジタル時計Widget（タイマー内蔵）
 class DigitalClockWidget extends StatefulWidget {
+  /// 時刻の基本スタイル（色はテーマに合わせて build で付ける）。
+  /// 一覧カードのレイアウト判定でも、この字形で幅を測る
+  static const TextStyle baseStyle = TextStyle(
+    fontSize: 40,
+    fontFamily: 'Roboto',
+    fontWeight: FontWeight.w300, // Light
+    // 等幅フォントにするためにtabularFiguresを指定
+    fontFeatures: [FontFeature.tabularFigures()],
+  );
+
   final String timezone;
   final DateFormat? dateFormat;
   final TextStyle? textStyle;
@@ -137,20 +147,13 @@ class _DigitalClockWidgetState extends State<DigitalClockWidget>
     // デフォルトスタイルに呼び出し側のtextStyleをマージする。
     // （?? で置き換えると色がテーマのグレーを継承して時刻が薄くなり、
     //  等幅数字指定も失われて秒の更新で表示幅がガタつくため）
-    final style = TextStyle(
-      color: textColor,
-      fontSize: 40,
-      fontFamily: 'Roboto',
-      fontWeight: FontWeight.w300, // Light
-      // 等幅フォントにするためにtabularFiguresを指定
-      fontFeatures: const [FontFeature.tabularFigures()],
-    ).merge(widget.textStyle);
+    final style = DigitalClockWidget.baseStyle
+        .copyWith(color: textColor)
+        .merge(widget.textStyle);
 
     if (_currentTime == null) {
       // Androidのテキストサイズ設定を無視してオーバーフローを防ぐ
-      return TextScaleUtils.noScaling(
-        child: Text('--:--', style: style),
-      );
+      return TextScaleUtils.noScaling(child: Text('--:--', style: style));
     }
 
     // 秒を表示するかどうかを判定

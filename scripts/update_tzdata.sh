@@ -9,6 +9,10 @@
 # 処理はパッケージの tool/refresh.sh と同じ:
 #   tzdata ダウンロード → 署名検証 → make rearguard.zi → zic → tool/encode_tzf.dart
 #
+# エンコーダは packages/timezone（TZif フッター対応版）を使う。zic -b fat は
+# 2037 年までの遷移しか書かないため、フッターの規則から EXPAND_UNTIL_YEAR 年
+# までの遷移を生成して 2038 年以降のサマータイムを保つ。
+#
 # 使い方:
 #   scripts/update_tzdata.sh            # 最新版
 #   scripts/update_tzdata.sh 2026f      # バージョン指定
@@ -21,6 +25,8 @@ OUT_DIR="$ROOT/assets/timezone"
 # IANA tz の署名鍵（Paul Eggert）。https://www.iana.org/time-zones の記載と一致
 TZ_SIGNING_KEY="7E3792A9D8ACF7D633BC1588ED97E90E62AA7E34"
 BASE_URL="https://data.iana.org/time-zones"
+# フッターの規則から遷移を生成する最終年（アプリの日付選択の上限に合わせる）
+EXPAND_UNTIL_YEAR=2100
 
 VERSION="${1:-$(curl -sSf "$BASE_URL/tzdb/version")}"
 echo "tzdata version: $VERSION"
@@ -29,10 +35,9 @@ ZIC="$(command -v zic || true)"
 [[ -z "$ZIC" && -x /usr/sbin/zic ]] && ZIC=/usr/sbin/zic
 [[ -z "$ZIC" ]] && { echo "zic が見つかりません" >&2; exit 1; }
 
-# timezone パッケージのソース（エンコーダ）を pub cache から取得
-TZ_PKG_VERSION="$(awk '/^  timezone:/{f=1} f && /version:/{gsub(/"/,"",$2); print $2; exit}' "$ROOT/pubspec.lock")"
-TZ_PKG_SRC="${PUB_CACHE:-$HOME/.pub-cache}/hosted/pub.dev/timezone-$TZ_PKG_VERSION"
-[[ -d "$TZ_PKG_SRC" ]] || { echo "timezone-$TZ_PKG_VERSION が pub cache にありません（flutter pub get を実行）" >&2; exit 1; }
+# timezone パッケージのソース（エンコーダ）
+TZ_PKG_SRC="$ROOT/packages/timezone"
+[[ -f "$TZ_PKG_SRC/tool/encode_tzf.dart" ]] || { echo "$TZ_PKG_SRC が見つかりません" >&2; exit 1; }
 
 WORK="$(mktemp -d -t tzdata-XXXXXXXXXX)"
 trap 'rm -rf "$WORK"' EXIT
@@ -56,13 +61,12 @@ tar -xzf "$WORK/dl/tzdata.tar.gz" -C "$WORK/src"
 make -s -C "$WORK/src" rearguard.zi
 "$ZIC" -d "$WORK/zoneinfo" -b fat "$WORK/src/rearguard.zi"
 
-echo "Encoding .tzf with timezone-$TZ_PKG_VERSION..."
-cp -r "$TZ_PKG_SRC" "$WORK/pkg"
-chmod -R u+w "$WORK/pkg"
+echo "Encoding .tzf (rules expanded until $EXPAND_UNTIL_YEAR)..."
 (
-  cd "$WORK/pkg"
+  cd "$TZ_PKG_SRC"
   dart pub get >/dev/null
   dart tool/encode_tzf.dart --zoneinfo "$WORK/zoneinfo" \
+    --expand-until-year "$EXPAND_UNTIL_YEAR" \
     --output-all "$WORK/latest_all.tzf" \
     --output-common "$WORK/latest.tzf" \
     --output-10y "$WORK/latest_10y.tzf" >/dev/null

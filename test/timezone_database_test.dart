@@ -62,4 +62,42 @@ void main() {
     expect(offsetAt('America/Havana', DateTime.utc(2026, 11, 27, 12)),
         const Duration(hours: -4));
   });
+
+  // zic -b fat の遷移は 2037 年まで。packages/timezone の footer 展開で
+  // 2038 年以降もサマータイムが続くこと
+  group('2038年以降のサマータイム', () {
+    test('America/New_York は 2040年夏が EDT、冬が EST', () {
+      expect(offsetAt('America/New_York', DateTime.utc(2040, 7, 1)),
+          const Duration(hours: -4));
+      expect(offsetAt('America/New_York', DateTime.utc(2040, 1, 15)),
+          const Duration(hours: -5));
+      // 2040年は 3/11 と 11/4 に切り替え
+      expect(offsetAt('America/New_York', DateTime.utc(2040, 3, 11, 6, 59)),
+          const Duration(hours: -5));
+      expect(offsetAt('America/New_York', DateTime.utc(2040, 3, 11, 7)),
+          const Duration(hours: -4));
+    });
+
+    test('南半球 Australia/Sydney は 2050年1月が AEDT', () {
+      expect(offsetAt('Australia/Sydney', DateTime.utc(2050, 1, 15)),
+          const Duration(hours: 11));
+      expect(offsetAt('Australia/Sydney', DateTime.utc(2050, 7, 15)),
+          const Duration(hours: 10));
+    });
+
+    test('Europe/Dublin は 2045年夏が IST (DST)', () {
+      final zone = tz
+          .getLocation('Europe/Dublin')
+          .timeZone(DateTime.utc(2045, 7, 15).millisecondsSinceEpoch);
+      expect(zone.isDst, isTrue);
+      expect(zone.abbreviation, 'IST');
+    });
+
+    test('2100年まで続く', () {
+      expect(offsetAt('Europe/Berlin', DateTime.utc(2100, 7, 1)),
+          const Duration(hours: 2));
+      expect(offsetAt('Asia/Tokyo', DateTime.utc(2100, 7, 1)),
+          const Duration(hours: 9));
+    });
+  });
 }
