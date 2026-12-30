@@ -6,6 +6,7 @@
 	<array>
 		<string>applinks:time-j.net</string>
 		<string>applinks:www.time-j.net</string>
+		<string>applinks:app.time-j.net</string>
 	</array>
 	<!--
 		App Group は iOS 版ホームウィジェット実装時に下記を有効化する。

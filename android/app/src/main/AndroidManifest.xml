@@ -41,19 +41,21 @@
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
-            <!-- App Links for time-j.net -->
+            <!-- 都市ページのリンク（App Links）。
+                 パスを書かないとサイトの全ページがアプリで開いてしまう。
+                 Android 11 以前は、書いた全ホストで assetlinks.json を確認できないと
+                 どのリンクもアプリで開かない。
+                 パスは deep_link_service.dart と合わせる -->
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW"/>
                 <category android:name="android.intent.category.DEFAULT"/>
                 <category android:name="android.intent.category.BROWSABLE"/>
-                <data android:scheme="https" android:host="time-j.net"/>
-            </intent-filter>
-            <!-- App Links for www.time-j.net -->
-            <intent-filter android:autoVerify="true">
-                <action android:name="android.intent.action.VIEW"/>
-                <category android:name="android.intent.category.DEFAULT"/>
-                <category android:name="android.intent.category.BROWSABLE"/>
-                <data android:scheme="https" android:host="www.time-j.net"/>
+                <data android:scheme="https"/>
+                <data android:host="time-j.net"/>
+                <data android:host="www.time-j.net"/>
+                <data android:host="app.time-j.net"/>
+                <data android:pathPrefix="/WorldTime/Location/"/>
+                <data android:pathPrefix="/WorldTime/Place/"/>
             </intent-filter>
         </activity>
         <!-- Widget Configuration Activity -->
