@@ -17,9 +17,18 @@ class NotificationService {
 
   bool _isInitialized = false;
 
+  /// Webは flutter_local_notifications 未サポート
+  bool get _isSupported => !kIsWeb;
+
   /// 初期化
   Future<void> initialize() async {
     if (_isInitialized) return;
+
+    if (!_isSupported) {
+      debugPrint('NotificationService: web is not supported');
+      _isInitialized = true;
+      return;
+    }
 
     try {
       const androidSettings = AndroidInitializationSettings(
@@ -94,6 +103,7 @@ class NotificationService {
 
   /// 通知権限をリクエスト
   Future<bool> requestPermissions() async {
+    if (!_isSupported) return false;
     try {
       if (Platform.isIOS) {
         final bool? result = await _notifications
@@ -144,6 +154,7 @@ class NotificationService {
     required tz.TZDateTime scheduledTime,
     String? payload,
   }) async {
+    if (!_isSupported) return;
     if (!_isInitialized) {
       await initialize();
     }
@@ -210,6 +221,7 @@ class NotificationService {
 
   /// リマインダーの通知をキャンセル（事前通知・予備通知も含む）
   Future<void> cancelReminderNotifications(int reminderId) async {
+    if (!_isSupported) return;
     await _notifications.cancel(reminderId);
     // 事前通知（+1000000）と予備通知（+2000000）もキャンセル
     await _notifications.cancel(reminderId + 1000000);
@@ -219,12 +231,14 @@ class NotificationService {
 
   /// すべての通知をキャンセル
   Future<void> cancelAllNotifications() async {
+    if (!_isSupported) return;
     await _notifications.cancelAll();
     debugPrint('Cancelled all notifications');
   }
 
   /// 通知権限があるかチェック
   Future<bool> checkPermissions() async {
+    if (!_isSupported) return false;
     if (Platform.isAndroid) {
       final bool? areEnabled = await _notifications
           .resolvePlatformSpecificImplementation<
@@ -258,6 +272,7 @@ class NotificationService {
 
   /// 保留中の通知を取得（デバッグ用）
   Future<List<PendingNotificationRequest>> getPendingNotifications() async {
+    if (!_isSupported) return [];
     return await _notifications.pendingNotificationRequests();
   }
 }

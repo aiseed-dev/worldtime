@@ -38,5 +38,13 @@ end
 post_install do |installer|
   installer.pods_project.targets.each do |target|
     flutter_additional_macos_build_settings(target)
+
+    # 一部のPod（speech_to_textが使うSFTranscription等）はmacOS 10.15以降のAPIに
+    # 依存しているが、podspec側でosx.deployment_targetが未指定/古いままだと
+    # CocoaPodsのデフォルト（10.14）でコンパイルされビルドが失敗する。
+    # platform行(11.0)を全ターゲットに強制することで解決する。
+    target.build_configurations.each do |config|
+      config.build_settings['MACOSX_DEPLOYMENT_TARGET'] = '11.0'
+    end
   end
 end
