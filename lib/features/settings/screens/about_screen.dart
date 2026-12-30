@@ -1,5 +1,6 @@
 // lib/screens/about_screen.dart
 import 'package:flutter/material.dart';
+import 'package:worldtime/core/constants/app_version.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:worldtime/features/clock/models/clock_type.dart';
 import 'package:worldtime/core/services/notification_service.dart';
@@ -136,7 +137,7 @@ class _AboutScreenState extends State<AboutScreen> {
 
                 // バージョン
                 Text(
-                  'Version 1.0.0',
+                  'Version $appVersion',
                   style: Theme.of(
                     context,
                   ).textTheme.bodyMedium?.copyWith(color: Colors.grey),
@@ -199,7 +200,7 @@ class _AboutScreenState extends State<AboutScreen> {
                   MaterialPageRoute(
                     builder: (context) => LicensePage(
                       applicationName: 'World Clock',
-                      applicationVersion: '1.0.0',
+                      applicationVersion: appVersion,
                       applicationIcon: Padding(
                         padding: const EdgeInsets.all(16.0),
                         child: Icon(
