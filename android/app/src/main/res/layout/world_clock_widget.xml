@@ -49,13 +49,16 @@
                 android:includeFontPadding="false"
                 android:textSize="18sp" />
 
-            <TextView
+            <!-- 時刻は端末が進めるので、アプリを毎分起こさなくてよい -->
+            <TextClock
                 android:id="@+id/city1_time"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:layout_marginStart="8dp"
                 android:includeFontPadding="false"
+                android:format12Hour="HH:mm"
+                android:format24Hour="HH:mm"
                 android:maxLines="1"
                 android:textSize="20sp"
                 android:textColor="@android:color/white"

@@ -8,7 +8,7 @@
     android:minResizeHeight="56dp"
     android:maxResizeWidth="300dp"
     android:maxResizeHeight="56dp"
-    android:updatePeriodMillis="60000"
+    android:updatePeriodMillis="1800000"
     android:initialLayout="@layout/world_clock_widget"
     android:configure="net.timej.worldtime.WidgetConfigActivity"
     android:resizeMode="horizontal"

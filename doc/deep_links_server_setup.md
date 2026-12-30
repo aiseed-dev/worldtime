@@ -37,13 +37,13 @@ Android は App Links、iOS は Universal Links を使います。
     "target": {
       "namespace": "android_app",
       "package_name": "net.timej.worldtime",
-      "sha256_cert_fingerprints": ["<アプリ署名鍵の SHA-256>"]
+      "sha256_cert_fingerprints": ["7A:26:AA:9D:89:73:F6:D7:62:60:12:BD:81:3C:EA:3E:63:BC:8F:EE:AD:B6:98:D0:65:CA:B5:87:79:FB:33:00"]
     }
   }
 ]
 ```
 
-指紋は、Google Play Console のアプリ署名のページにある「アプリ署名鍵の証明書」の SHA-256 です。アップロード鍵のものではありません。32 バイト（16 進 2 桁が 32 組）あります。
+指紋は、Google Play Console のアプリ署名のページにある「アプリ署名鍵の証明書」の SHA-256 です。アップロード鍵のものではありません（上の値は 2026-12-30 に確認）。32 バイト（16 進 2 桁が 32 組）あります。
 
 パスは書きません。Android では `AndroidManifest.xml` の `pathPrefix` で絞ります。
 
