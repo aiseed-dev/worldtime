@@ -11,42 +11,55 @@
     android:gravity="center_vertical"
     android:background="@drawable/widget_background">
 
-    <!-- 単一都市表示（2行：都市名＋時刻） -->
+    <!-- 単一都市表示（1行目：都市名、2行目：国旗＋時刻）
+         都市名は幅いっぱいに使い、入らないときは文字を小さくする。
+         autoSize は高さが固定でないと働かない（Android 8 未満では省略表示） -->
     <LinearLayout
         android:id="@+id/city1_container"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
+        android:orientation="vertical"
         android:visibility="gone">
 
         <TextView
-            android:id="@+id/city1_flag"
-            android:layout_width="28dp"
-            android:layout_height="wrap_content"
-            android:textSize="18sp"
-            android:gravity="center" />
+            android:id="@+id/city1_name"
+            android:layout_width="match_parent"
+            android:layout_height="20dp"
+            android:gravity="center_vertical"
+            android:includeFontPadding="false"
+            android:textSize="12sp"
+            android:autoSizeTextType="uniform"
+            android:autoSizeMinTextSize="8dp"
+            android:autoSizeMaxTextSize="12sp"
+            android:autoSizeStepGranularity="0.5dp"
+            android:textColor="#CCFFFFFF"
+            android:ellipsize="end"
+            android:maxLines="1" />
 
         <LinearLayout
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:orientation="vertical"
-            android:layout_marginStart="6dp">
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
 
             <TextView
-                android:id="@+id/city1_name"
-                android:layout_width="match_parent"
+                android:id="@+id/city1_flag"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textSize="12sp"
-                android:textColor="#CCFFFFFF"
-                android:ellipsize="end"
-                android:maxLines="1" />
+                android:includeFontPadding="false"
+                android:textSize="18sp" />
 
-            <TextView
+            <!-- 時刻は端末が進めるので、アプリを毎分起こさなくてよい -->
+            <TextClock
                 android:id="@+id/city1_time"
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"
+                android:includeFontPadding="false"
+                android:format12Hour="HH:mm"
+                android:format24Hour="HH:mm"
+                android:maxLines="1"
                 android:textSize="20sp"
                 android:textColor="@android:color/white"
                 android:textStyle="bold" />

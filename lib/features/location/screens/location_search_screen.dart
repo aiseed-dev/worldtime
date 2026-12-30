@@ -7,6 +7,10 @@ import 'package:worldtime/shared/services/speech_service.dart';
 import 'package:worldtime/features/favorites/models/favorite_data.dart';
 import 'package:worldtime/features/favorites/widgets/favorite_button_widget.dart';
 import 'package:worldtime/core/utils/text_scale_utils.dart';
+import 'package:worldtime/features/location/widgets/name_row_extents.dart';
+import 'package:worldtime/features/location/widgets/search_field_decoration.dart';
+import 'package:worldtime/features/location/widgets/section_index_bar.dart';
+import 'package:worldtime/shared/utils/search_text_utils.dart';
 import 'country_detail_screen.dart';
 import 'location_detail_screen.dart';
 
@@ -37,8 +41,10 @@ class _LocationSearchScreenState extends State<LocationSearchScreen> {
   String? _currentSection;
   bool _isDragging = false;
 
-  // ListTileの固定高さ（スクロール計算とitemExtentで共有）
-  static const double _kItemHeight = 96.0;
+  // 各行の高さ（スクロール計算とitemExtentBuilderで共有）。
+  // 都市名が 1 行なら 96dp で、折り返す分だけ高くする
+  final NameRowExtents _rowExtents = NameRowExtents(baseExtent: 96);
+  List<double> _itemExtents = const [];
 
   // 日本語セクション（50音）
   static const List<String> _japaneseSections = [
@@ -248,12 +254,12 @@ class _LocationSearchScreenState extends State<LocationSearchScreen> {
 
     // 検索クエリでフィルタリング（日本語・英語両対応）
     if (_searchQuery.isNotEmpty) {
-      final query = _searchQuery.toLowerCase();
+      final query = normalizeForSearch(_searchQuery);
       filtered = filtered.where((location) {
-        return location.name.toLowerCase().contains(query) ||
-            location.countryName.toLowerCase().contains(query) ||
-            location.nameEn.toLowerCase().contains(query) ||
-            location.countryNameEn.toLowerCase().contains(query);
+        return normalizeForSearch(location.name).contains(query) ||
+            normalizeForSearch(location.countryName).contains(query) ||
+            normalizeForSearch(location.nameEn).contains(query) ||
+            normalizeForSearch(location.countryNameEn).contains(query);
       }).toList();
     }
 
@@ -390,7 +396,9 @@ class _LocationSearchScreenState extends State<LocationSearchScreen> {
 
     // 該当するセクションが見つかった場合、スクロール
     if (targetIndex >= 0) {
-      final double targetOffset = targetIndex * _kItemHeight;
+      final double targetOffset = _itemExtents
+          .take(targetIndex)
+          .fold(0.0, (sum, extent) => sum + extent);
 
       // スクロール可能な最大位置を超えないように調整
       final double maxScroll = _scrollController.position.maxScrollExtent;
@@ -405,6 +413,35 @@ class _LocationSearchScreenState extends State<LocationSearchScreen> {
       );
     }
   }
+
+  /// 各行の高さを、都市名の折り返しに合わせて求める
+  List<double> _computeItemExtents(
+    BuildContext context,
+    List<SearchedLocation> locations,
+    double listWidth,
+  ) {
+    final isJapanese = _displayLanguage == DisplayLanguage.japanese;
+    // 国旗（40）とお気に入りボタン（48 + 右余白 24）、左右の余白と間隔（16×4）を
+    // 除いた、都市名に使える幅
+    final safeArea = MediaQuery.paddingOf(context);
+    final nameWidth = listWidth - safeArea.horizontal - 40 - (48 + 24) - 16 * 4;
+    return _rowExtents.compute(
+      rows: [
+        for (final location in locations)
+          (title: isJapanese ? location.name : location.nameEn, secondary: ''),
+      ],
+      width: nameWidth,
+      locale: Localizations.maybeLocaleOf(context),
+      boldText: MediaQuery.boldTextOf(context),
+      textScale: _nameTextScale(context),
+      titleStyle: Theme.of(context).textTheme.bodyLarge!,
+    );
+  }
+
+  /// 都市名の拡大率（表示側の clampedScaling と同じ上限）
+  static const double _kNameMaxScale = 1.2;
+  double _nameTextScale(BuildContext context) =>
+      MediaQuery.textScalerOf(context).scale(1.0).clamp(1.0, _kNameMaxScale);
 
   /// セクションインデックスのドラッグ状態を更新
   void _updateDragState(String? section, bool isDragging) {
@@ -446,35 +483,36 @@ class _LocationSearchScreenState extends State<LocationSearchScreen> {
     final sections = _displayLanguage == DisplayLanguage.japanese
         ? _japaneseSections
         : _englishSections;
+    final locations = _sortedLocations;
 
     return Scaffold(
       backgroundColor: isDark ? Colors.black : Colors.grey[100],
       appBar: AppBar(
         backgroundColor: isDark ? Colors.black : Colors.white,
-        title: TextField(
-          controller: _searchController,
-          autofocus: false,
-          decoration: InputDecoration(
-            hintText: '都市を検索...',
-            border: InputBorder.none,
-            hintStyle: TextStyle(
-              color: isDark ? Colors.white70 : Colors.grey[600],
+        title: TextScaleUtils.clampedScaling(
+          maxScaleFactor: 1.3,
+          child: TextField(
+            controller: _searchController,
+            autofocus: false,
+            decoration: searchFieldDecoration(
+              hintText: '都市を検索...',
+              isDark: isDark,
+              suffixIcon: _searchQuery.isNotEmpty
+                  ? IconButton(
+                      icon: Icon(
+                        Icons.clear,
+                        color: isDark ? Colors.white70 : Colors.grey[600],
+                      ),
+                      onPressed: () {
+                        _searchController.clear();
+                      },
+                    )
+                  : null,
             ),
-            suffixIcon: _searchQuery.isNotEmpty
-                ? IconButton(
-                    icon: Icon(
-                      Icons.clear,
-                      color: isDark ? Colors.white70 : Colors.grey[600],
-                    ),
-                    onPressed: () {
-                      _searchController.clear();
-                    },
-                  )
-                : null,
-          ),
-          style: TextStyle(
-            color: isDark ? Colors.white : Colors.black,
-            fontSize: 18,
+            style: TextStyle(
+              color: isDark ? Colors.white : Colors.black,
+              fontSize: 18,
+            ),
           ),
         ),
         actions: [
@@ -549,7 +587,7 @@ class _LocationSearchScreenState extends State<LocationSearchScreen> {
                 ),
                 // 地点リスト + セクションインデックス
                 Expanded(
-                  child: _sortedLocations.isEmpty
+                  child: locations.isEmpty
                       ? Center(
                           child: Text(
                             '該当する都市が見つかりません',
@@ -561,149 +599,178 @@ class _LocationSearchScreenState extends State<LocationSearchScreen> {
                       : Stack(
                           children: [
                             // メインリスト
-                            ListView.builder(
-                              controller: _scrollController,
-                              itemCount: _sortedLocations.length,
-                              itemExtent: _kItemHeight, // 固定高さでパフォーマンス向上
-                              itemBuilder: (context, index) {
-                                final location = _sortedLocations[index];
-                                final displayName =
-                                    _displayLanguage == DisplayLanguage.japanese
-                                    ? location.name
-                                    : location.nameEn;
-                                final displayCountry =
-                                    _displayLanguage == DisplayLanguage.japanese
-                                    ? location.countryName
-                                    : location.countryNameEn;
-                                final secondaryName =
-                                    _displayLanguage == DisplayLanguage.japanese
-                                    ? location.nameEn
-                                    : location.name;
+                            LayoutBuilder(
+                              builder: (context, constraints) {
+                                _itemExtents = _computeItemExtents(
+                                  context,
+                                  locations,
+                                  constraints.maxWidth,
+                                );
+                                return ListView.builder(
+                                  controller: _scrollController,
+                                  itemCount: locations.length,
+                                  itemExtentBuilder: (index, _) =>
+                                      index < _itemExtents.length
+                                      ? _itemExtents[index]
+                                      : null,
+                                  itemBuilder: (context, index) {
+                                    final location = locations[index];
+                                    final displayName =
+                                        _displayLanguage ==
+                                            DisplayLanguage.japanese
+                                        ? location.name
+                                        : location.nameEn;
+                                    final displayCountry =
+                                        _displayLanguage ==
+                                            DisplayLanguage.japanese
+                                        ? location.countryName
+                                        : location.countryNameEn;
+                                    final secondaryName =
+                                        _displayLanguage ==
+                                            DisplayLanguage.japanese
+                                        ? location.nameEn
+                                        : location.name;
 
-                                return ListTile(
-                                  isThreeLine: true,
-                                  contentPadding: const EdgeInsets.symmetric(
-                                    horizontal: 16,
-                                  ),
-                                  leading: GestureDetector(
-                                    onTap: () => _navigateToCountryDetail(
-                                      location.countryCode,
-                                    ),
-                                    child: SizedBox(
-                                      width: 40,
-                                      height: 40,
-                                      child: SvgPicture.asset(
-                                        'assets/images/flags/${location.countryCode}.svg',
-                                        fit: BoxFit.contain,
-                                        placeholderBuilder: (context) =>
-                                            const Icon(Icons.flag),
+                                    return ListTile(
+                                      isThreeLine: true,
+                                      contentPadding:
+                                          const EdgeInsets.symmetric(
+                                            horizontal: 16,
+                                          ),
+                                      leading: GestureDetector(
+                                        onTap: () => _navigateToCountryDetail(
+                                          location.countryCode,
+                                        ),
+                                        child: SizedBox(
+                                          width: 40,
+                                          height: 40,
+                                          child: SvgPicture.asset(
+                                            'assets/images/flags/${location.countryCode}.svg',
+                                            fit: BoxFit.contain,
+                                            placeholderBuilder: (context) =>
+                                                const Icon(Icons.flag),
+                                          ),
+                                        ),
                                       ),
-                                    ),
-                                  ),
-                                  title: TextScaleUtils.clampedScaling(
-                                    maxScaleFactor: 1.2,
-                                    child: Text(
-                                      displayName,
-                                      style: TextStyle(
-                                        color: isDark
-                                            ? Colors.white
-                                            : Colors.black,
-                                      ),
-                                    ),
-                                  ),
-                                  subtitle: TextScaleUtils.clampedScaling(
-                                    maxScaleFactor: 1.0,
-                                    child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          secondaryName,
+                                      title: TextScaleUtils.clampedScaling(
+                                        maxScaleFactor: _kNameMaxScale,
+                                        child: Text(
+                                          displayName,
                                           style: TextStyle(
                                             color: isDark
-                                                ? Colors.white60
-                                                : Colors.grey[500],
-                                            fontSize: 12,
+                                                ? Colors.white
+                                                : Colors.black,
                                           ),
-                                          overflow: TextOverflow.ellipsis,
                                         ),
-                                        Text(
-                                          displayCountry,
-                                          style: TextStyle(
-                                            color: isDark
-                                                ? Colors.white70
-                                                : Colors.grey[600],
-                                          ),
-                                          overflow: TextOverflow.ellipsis,
+                                      ),
+                                      subtitle: TextScaleUtils.clampedScaling(
+                                        maxScaleFactor: 1.0,
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Text(
+                                              secondaryName,
+                                              style: TextStyle(
+                                                color: isDark
+                                                    ? Colors.white60
+                                                    : Colors.grey[500],
+                                                fontSize: 12,
+                                              ),
+                                              overflow: TextOverflow.ellipsis,
+                                            ),
+                                            Text(
+                                              displayCountry,
+                                              style: TextStyle(
+                                                color: isDark
+                                                    ? Colors.white70
+                                                    : Colors.grey[600],
+                                              ),
+                                              overflow: TextOverflow.ellipsis,
+                                            ),
+                                          ],
                                         ),
-                                      ],
-                                    ),
-                                  ),
-                                  trailing: Container(
-                                    margin: const EdgeInsets.only(right: 24),
-                                    child: FavoriteButtonWidget(
-                                      locationId: location.id,
-                                    ),
-                                  ),
-                                  onTap: () async {
-                                    final FavoriteData favoriteData;
-                                    try {
-                                      final locationData =
-                                          await LocationService.instance
-                                              .getLocationData(location.id);
-                                      favoriteData =
-                                          FavoriteData.fromLocationDataObject(
-                                            locationData,
+                                      ),
+                                      trailing: Container(
+                                        margin: const EdgeInsets.only(
+                                          right: 24,
+                                        ),
+                                        child: FavoriteButtonWidget(
+                                          locationId: location.id,
+                                        ),
+                                      ),
+                                      onTap: () async {
+                                        final FavoriteData favoriteData;
+                                        try {
+                                          final locationData =
+                                              await LocationService.instance
+                                                  .getLocationData(location.id);
+                                          favoriteData =
+                                              FavoriteData.fromLocationDataObject(
+                                                locationData,
+                                              );
+                                        } catch (e) {
+                                          debugPrint(
+                                            'Error loading location ${location.id}: $e',
                                           );
-                                    } catch (e) {
-                                      debugPrint(
-                                        'Error loading location ${location.id}: $e',
-                                      );
-                                      if (context.mounted) {
-                                        ScaffoldMessenger.of(context)
-                                            .showSnackBar(
-                                          const SnackBar(
-                                            content:
-                                                Text('地点データの読み込みに失敗しました'),
+                                          if (context.mounted) {
+                                            ScaffoldMessenger.of(
+                                              context,
+                                            ).showSnackBar(
+                                              const SnackBar(
+                                                content: Text(
+                                                  '地点データの読み込みに失敗しました',
+                                                ),
+                                              ),
+                                            );
+                                          }
+                                          return;
+                                        }
+                                        if (!context.mounted) return;
+                                        Navigator.push(
+                                          context,
+                                          PageRouteBuilder(
+                                            pageBuilder:
+                                                (
+                                                  context,
+                                                  animation,
+                                                  secondaryAnimation,
+                                                ) => LocationDetailScreen(
+                                                  location: favoriteData,
+                                                ),
+                                            transitionsBuilder:
+                                                (
+                                                  context,
+                                                  animation,
+                                                  secondaryAnimation,
+                                                  child,
+                                                ) {
+                                                  const begin = Offset(
+                                                    1.0,
+                                                    0.0,
+                                                  );
+                                                  const end = Offset.zero;
+                                                  const curve =
+                                                      Curves.easeInOut;
+                                                  var tween =
+                                                      Tween(
+                                                        begin: begin,
+                                                        end: end,
+                                                      ).chain(
+                                                        CurveTween(
+                                                          curve: curve,
+                                                        ),
+                                                      );
+                                                  return SlideTransition(
+                                                    position: animation.drive(
+                                                      tween,
+                                                    ),
+                                                    child: child,
+                                                  );
+                                                },
                                           ),
                                         );
-                                      }
-                                      return;
-                                    }
-                                    if (!context.mounted) return;
-                                    Navigator.push(
-                                      context,
-                                      PageRouteBuilder(
-                                        pageBuilder:
-                                            (
-                                              context,
-                                              animation,
-                                              secondaryAnimation,
-                                            ) => LocationDetailScreen(
-                                              location: favoriteData,
-                                            ),
-                                        transitionsBuilder:
-                                            (
-                                              context,
-                                              animation,
-                                              secondaryAnimation,
-                                              child,
-                                            ) {
-                                              const begin = Offset(1.0, 0.0);
-                                              const end = Offset.zero;
-                                              const curve = Curves.easeInOut;
-                                              var tween = Tween(
-                                                begin: begin,
-                                                end: end,
-                                              ).chain(CurveTween(curve: curve));
-                                              return SlideTransition(
-                                                position: animation.drive(
-                                                  tween,
-                                                ),
-                                                child: child,
-                                              );
-                                            },
-                                      ),
+                                      },
                                     );
                                   },
                                 );
@@ -714,7 +781,7 @@ class _LocationSearchScreenState extends State<LocationSearchScreen> {
                               right: 0,
                               top: 0,
                               bottom: 0,
-                              child: _SectionIndexBar(
+                              child: SectionIndexBar(
                                 sections: sections,
                                 onSectionTap: _scrollToSection,
                                 onDragUpdate: _updateDragState,
@@ -811,99 +878,6 @@ class _LanguageButton extends StatelessWidget {
           ),
         ),
       ),
-    );
-  }
-}
-
-/// セクションインデックスバー（iOS風・ドラッグ対応）
-class _SectionIndexBar extends StatefulWidget {
-  final List<String> sections;
-  final Function(String) onSectionTap;
-  final Function(String?, bool) onDragUpdate; // ドラッグ状態を親に通知
-  final bool isDark;
-
-  const _SectionIndexBar({
-    required this.sections,
-    required this.onSectionTap,
-    required this.onDragUpdate,
-    required this.isDark,
-  });
-
-  @override
-  State<_SectionIndexBar> createState() => _SectionIndexBarState();
-}
-
-class _SectionIndexBarState extends State<_SectionIndexBar> {
-  void _handleDragUpdate(
-    DragUpdateDetails details,
-    BoxConstraints constraints,
-  ) {
-    final RenderBox box = context.findRenderObject() as RenderBox;
-    final localPosition = box.globalToLocal(details.globalPosition);
-    final sectionHeight = constraints.maxHeight / widget.sections.length;
-    final index = (localPosition.dy / sectionHeight).floor().clamp(
-      0,
-      widget.sections.length - 1,
-    );
-
-    final section = widget.sections[index];
-    widget.onSectionTap(section);
-    widget.onDragUpdate(section, true); // 親に状態を通知
-  }
-
-  void _handleDragEnd() {
-    widget.onDragUpdate(null, false); // ドラッグ終了を通知
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        return GestureDetector(
-          onTapDown: (details) {
-            _handleDragUpdate(
-              DragUpdateDetails(
-                globalPosition: details.globalPosition,
-                localPosition: details.localPosition,
-              ),
-              constraints,
-            );
-          },
-          onVerticalDragUpdate: (details) {
-            _handleDragUpdate(details, constraints);
-          },
-          onVerticalDragEnd: (_) => _handleDragEnd(),
-          onTapUp: (_) => _handleDragEnd(),
-          child: Container(
-            width: 40,
-            padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: widget.sections.map((section) {
-                return Expanded(
-                  child: Container(
-                    color: Colors.transparent,
-                    child: Center(
-                      child: TextScaleUtils.noScaling(
-                        child: Text(
-                          section,
-                          style: TextStyle(
-                            fontSize: 11,
-                            fontWeight: FontWeight.w600,
-                            color: widget.isDark
-                                ? Colors.blue[300]
-                                : Colors.blue[700],
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                );
-              }).toList(),
-            ),
-          ),
-        );
-      },
     );
   }
 }

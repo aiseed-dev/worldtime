@@ -1,19 +1,34 @@
-# ディープリンク サーバー設定ガイド
+# 都市ページのリンクをアプリで開く設定
 
-このドキュメントでは、Android App LinksおよびiOS Universal Linksに必要なサーバー側の設定を説明します。
+time-j.net の都市ページのリンクを、アプリ（`net.timej.worldtime`）で開くための設定です。
+Android は App Links、iOS は Universal Links を使います。
 
-## 必要なファイル
+## 対象
 
-| プラットフォーム | ファイルパス | 
-|------------------|--------------|
-| Android | `https://time-j.net/.well-known/assetlinks.json` |
-| iOS | `https://time-j.net/.well-known/apple-app-site-association` |
+| 項目 | 値 |
+|---|---|
+| ホスト | `time-j.net`、`www.time-j.net`、`app.time-j.net` |
+| パス | `/WorldTime/Location/<ID>`、`/WorldTime/Place/<ID>`（旧サイトの形） |
+| ID | `Asia/Tokyo`、`America/Indiana/Knox` など |
 
----
+- アプリにある都市は、都市の詳細画面を開きます。
+- アプリに無い都市（`America/Nipigon` など）は、`https://time-j.net/WorldTime/Location/<ID>` をアプリの中の WebView で開きます。外部のブラウザーや Custom Tabs で開くと、リンクがアプリに戻って無限に繰り返します。
+- `app.time-j.net` は、都市ページに置く「アプリで開く」ボタンの行き先です。同じドメインの中のリンクは、普通はブラウザーのまま開くためです。
 
-## 1. Android App Links (`assetlinks.json`)
+ホストやパスを変えるときは、次のすべてを合わせます。
 
-### ファイル: `/.well-known/assetlinks.json`
+- `lib/core/services/deep_link_service.dart`
+- `android/app/src/main/AndroidManifest.xml`
+- `ios/Runner/Runner.entitlements`（ホストだけ）
+- サイトに置く下の 2 つのファイル
+
+## サイトに置くファイル
+
+3 つのホストすべてに、同じものを置きます。Android 11 以前では、1 つのホストでも確認できないと、どのホストのリンクもアプリで開きません。
+
+どちらも https、ステータス 200、`Content-Type: application/json` で、転送せずに返します。
+
+### `/.well-known/assetlinks.json`（Android）
 
 ```json
 [
@@ -22,94 +37,27 @@
     "target": {
       "namespace": "android_app",
       "package_name": "net.timej.worldtime",
-      "sha256_cert_fingerprints": [
-        "YOUR_RELEASE_KEY_SHA256_FINGERPRINT"
-      ]
+      "sha256_cert_fingerprints": ["7A:26:AA:9D:89:73:F6:D7:62:60:12:BD:81:3C:EA:3E:63:BC:8F:EE:AD:B6:98:D0:65:CA:B5:87:79:FB:33:00"]
     }
   }
 ]
 ```
 
-### SHA256フィンガープリントの取得方法
+指紋は、Google Play Console のアプリ署名のページにある「アプリ署名鍵の証明書」の SHA-256 です。アップロード鍵のものではありません（上の値は 2026-12-30 に確認）。32 バイト（16 進 2 桁が 32 組）あります。
 
-**Google Play App Signingを使用している場合:**
-1. Google Play Console → アプリを選択
-2. 設定 → アプリの署名
-3. 「アプリ署名キー証明書」のSHA-256をコピー
+パスは書きません。Android では `AndroidManifest.xml` の `pathPrefix` で絞ります。
 
-**ローカルキーストアの場合:**
-```bash
-keytool -list -v -keystore your-release-key.keystore -alias your-alias
-```
-
-### Android 15 Dynamic App Links (オプション)
-
-Android 15以降では、`dynamic_app_link_components`を追加して動的にリンク動作を制御できます：
-
-```json
-[
-  {
-    "relation": ["delegate_permission/common.handle_all_urls"],
-    "target": {
-      "namespace": "android_app",
-      "package_name": "net.timej.worldtime",
-      "sha256_cert_fingerprints": ["YOUR_SHA256_FINGERPRINT"]
-    },
-    "dynamic_app_link_components": [
-      {
-        "comment": "タイムゾーンページはアプリで開く",
-        "path_advanced": {
-          "paths": ["/timezone/*", "/city/*"]
-        }
-      },
-      {
-        "comment": "静的ページはブラウザで開く",
-        "exclude": true,
-        "path_advanced": {
-          "paths": ["/app/privacy.html", "/app/support.html"]
-        }
-      }
-    ]
-  }
-]
-```
-
----
-
-## 2. iOS Universal Links (`apple-app-site-association`)
-
-### ファイル: `/.well-known/apple-app-site-association`
-
-**注意**: このファイルはJSON形式ですが、`.json`拡張子を付けません。
+### `/.well-known/apple-app-site-association`（iOS、拡張子なし）
 
 ```json
 {
   "applinks": {
-    "apps": [],
     "details": [
       {
-        "appID": "TEAM_ID.net.timej.worldtime",
-        "paths": ["*"]
-      }
-    ]
-  }
-}
-```
-
-### より詳細なパス指定
-
-```json
-{
-  "applinks": {
-    "apps": [],
-    "details": [
-      {
-        "appID": "TEAM_ID.net.timej.worldtime",
-        "paths": [
-          "/timezone/*",
-          "/city/*",
-          "NOT /app/privacy.html",
-          "NOT /app/support.html"
+        "appIDs": ["RLBR69HS9S.net.timej.worldtime"],
+        "components": [
+          { "/": "/WorldTime/Location/*" },
+          { "/": "/WorldTime/Place/*" }
         ]
       }
     ]
@@ -117,74 +65,29 @@ Android 15以降では、`dynamic_app_link_components`を追加して動的に�
 }
 ```
 
-### TEAM_IDの確認方法
+## 公開の順番
 
-1. Apple Developer Portalにログイン
-2. Certificates, Identifiers & Profiles → Identifiers
-3. App IDを選択
-4. Prefix（Team ID）をコピー
+1. `app.time-j.net` の DNS とサイトを用意する
+2. 2 つのファイルを 3 つのホストに置く
+3. アプリの新しい版を公開する
+4. 実機で確かめる
 
----
+2 は、3 の直前にします。1.1.0 以前のアプリは都市の画面を開けず、Android では全ページのリンクを受け取ります。
 
-## 3. サーバー設定
+## 確かめ方（Android）
 
-### Content-Type
-
-両ファイルとも `application/json` で配信してください。
-
-### Nginx設定例
-
-```nginx
-location /.well-known/assetlinks.json {
-    default_type application/json;
-}
-
-location /.well-known/apple-app-site-association {
-    default_type application/json;
-}
-```
-
-### Apache設定例 (`.htaccess`)
-
-```apache
-<Files "assetlinks.json">
-    Header set Content-Type "application/json"
-</Files>
-
-<Files "apple-app-site-association">
-    Header set Content-Type "application/json"
-</Files>
-```
-
----
-
-## 4. 検証方法
-
-### Android
+ドメインの確認の状態を見ます。`verified` なら成功です。
 
 ```bash
-# App Linksの検証状態を確認
 adb shell pm get-app-links net.timej.worldtime
-
-# Digital Asset Links検証ツール
-# https://developers.google.com/digital-asset-links/tools/generator
 ```
 
-### iOS
+リンクを開いてみます。
 
 ```bash
-# Apple App Site Association検証ツール
-# https://search.developer.apple.com/appsearch-validation-tool/
+adb shell am start -a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d https://time-j.net/WorldTime/Location/Asia/Tokyo
 ```
 
----
+## iOS で確かめること
 
-## 5. チェックリスト
-
-- [ ] `assetlinks.json`を`/.well-known/`に配置
-- [ ] `apple-app-site-association`を`/.well-known/`に配置
-- [ ] SHA256フィンガープリントを正しく設定
-- [ ] TEAM_IDを正しく設定
-- [ ] HTTPSでアクセス可能なことを確認
-- [ ] Content-Typeが`application/json`であることを確認
-- [ ] 検証ツールで確認
+Safari で `time-j.net` のページから `app.time-j.net` のリンクを押したとき、アプリが開くかを実機で確かめます。サブドメインが別のドメインとして扱われるかは、Apple の文書に書かれていません。

@@ -45,6 +45,28 @@
 		</array>
 		<key>CADisableMinimumFrameDurationOnPhone</key>
 		<true/>
+		<!-- UIScene への対応。iOS 27 の SDK でビルドすると、これが無いアプリは起動しない -->
+		<key>UIApplicationSceneManifest</key>
+		<dict>
+			<key>UIApplicationSupportsMultipleScenes</key>
+			<false/>
+			<key>UISceneConfigurations</key>
+			<dict>
+				<key>UIWindowSceneSessionRoleApplication</key>
+				<array>
+					<dict>
+						<key>UISceneClassName</key>
+						<string>UIWindowScene</string>
+						<key>UISceneConfigurationName</key>
+						<string>flutter</string>
+						<key>UISceneDelegateClassName</key>
+						<string>FlutterSceneDelegate</string>
+						<key>UISceneStoryboardFile</key>
+						<string>Main</string>
+					</dict>
+				</array>
+			</dict>
+		</dict>
 		<key>UIApplicationSupportsIndirectInputEvents</key>
 		<true/>
 		<key>UIStatusBarHidden</key>
@@ -55,8 +77,9 @@
 		<string>都市名を音声で検索するためにマイクを使用します</string>
 		<key>NSCalendarsUsageDescription</key>
 		<string>リマインダーをカレンダーに追加するために使用します</string>
+		<!-- iOS 17 以降はこのキーが無いとカレンダーの許可を求められない -->
 		<key>NSCalendarsFullAccessUsageDescription</key>
-		<string>リマインダーの追加先カレンダーを選び、予定を登録するために使用します</string>
+		<string>保存先のカレンダーを確認し、リマインダーを予定として追加するために使用します。登録済みの予定は読み取りません</string>
 		<key>NSCalendarsWriteOnlyAccessUsageDescription</key>
 		<string>リマインダーをカレンダーに追加するために使用します</string>
 		<!-- Flutter標準のディープリンク処理を無効化（app_linksで処理するため） -->

@@ -5,6 +5,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:worldtime/shared/services/speech_service.dart';
 import 'package:worldtime/core/utils/text_scale_utils.dart';
+import 'package:worldtime/features/location/widgets/name_row_extents.dart';
+import 'package:worldtime/features/location/widgets/search_field_decoration.dart';
+import 'package:worldtime/features/location/widgets/section_index_bar.dart';
+import 'package:worldtime/shared/utils/search_text_utils.dart';
 import 'country_detail_screen.dart';
 
 /// 表示言語
@@ -38,8 +42,10 @@ class _CountryListScreenState extends State<CountryListScreen> {
   String? _currentSection;
   bool _isDragging = false;
 
-  // ListTileの固定高さ
-  static const double _kItemHeight = 72.0;
+  // 各行の高さ（スクロール計算とitemExtentBuilderで共有）。
+  // 国名が 1 行なら 72dp で、折り返す分だけ高くする
+  final NameRowExtents _rowExtents = NameRowExtents(baseExtent: 72);
+  List<double> _itemExtents = const [];
 
   // 英語セクション
   static const List<String> _englishSections = [
@@ -240,11 +246,11 @@ class _CountryListScreenState extends State<CountryListScreen> {
 
   void _filterCountries(String query) {
     setState(() {
-      _searchQuery = query.toLowerCase();
+      _searchQuery = normalizeForSearch(query);
       _filteredCountries = _countries.where((country) {
-        final nameEn = country['name_en'].toString().toLowerCase();
-        final nameJa = country['name_ja'].toString().toLowerCase();
-        final code = country['country_code'].toString().toLowerCase();
+        final nameEn = normalizeForSearch(country['name_en'].toString());
+        final nameJa = normalizeForSearch(country['name_ja'].toString());
+        final code = normalizeForSearch(country['country_code'].toString());
         return nameEn.contains(_searchQuery) ||
             nameJa.contains(_searchQuery) ||
             code.contains(_searchQuery);
@@ -428,7 +434,9 @@ class _CountryListScreenState extends State<CountryListScreen> {
     }
 
     if (targetIndex >= 0) {
-      final double targetOffset = targetIndex * _kItemHeight;
+      final double targetOffset = _itemExtents
+          .take(targetIndex)
+          .fold(0.0, (sum, extent) => sum + extent);
       final double maxScroll = _scrollController.position.maxScrollExtent;
       final double scrollTo = targetOffset < maxScroll
           ? targetOffset
@@ -440,6 +448,42 @@ class _CountryListScreenState extends State<CountryListScreen> {
         curve: Curves.easeInOut,
       );
     }
+  }
+
+  static const double _kRightPadding = SectionIndexBar.width + 4;
+
+  /// 国名の拡大率の上限
+  static const double _kNameMaxScale = 1.2;
+
+  /// 各行の高さを、国名の折り返しに合わせて求める
+  List<double> _computeItemExtents(
+    BuildContext context,
+    List<dynamic> countries,
+    double listWidth,
+  ) {
+    final isJapanese = _displayLanguage == DisplayLanguage.japanese;
+    final textTheme = Theme.of(context).textTheme;
+    // 国旗（40）と左の余白・間隔（16×2）、右の余白を除いた、国名に使える幅
+    final safeArea = MediaQuery.paddingOf(context);
+    final nameWidth =
+        listWidth - safeArea.horizontal - 40 - 16 * 2 - _kRightPadding;
+    return _rowExtents.compute(
+      rows: [
+        for (final country in countries)
+          (
+            title: country[isJapanese ? 'name_ja' : 'name_en'].toString(),
+            secondary: country[isJapanese ? 'name_en' : 'name_ja'].toString(),
+          ),
+      ],
+      width: nameWidth,
+      locale: Localizations.maybeLocaleOf(context),
+      boldText: MediaQuery.boldTextOf(context),
+      textScale: MediaQuery.textScalerOf(
+        context,
+      ).scale(1.0).clamp(1.0, _kNameMaxScale),
+      titleStyle: textTheme.bodyLarge!,
+      secondaryStyle: textTheme.bodyMedium!.copyWith(fontSize: 12),
+    );
   }
 
   /// セクションインデックスのドラッグ状態を更新
@@ -464,23 +508,25 @@ class _CountryListScreenState extends State<CountryListScreen> {
       );
     }
 
+    final countries = _sortedCountries;
+
     return Scaffold(
       backgroundColor: isDark ? Colors.black : Colors.grey[100],
       appBar: AppBar(
         backgroundColor: isDark ? Colors.black : Colors.white,
-        title: TextField(
-          controller: _searchController,
-          autofocus: false,
-          decoration: InputDecoration(
-            hintText: '国名またはコードで検索',
-            border: InputBorder.none,
-            hintStyle: TextStyle(
-              color: isDark ? Colors.white70 : Colors.grey[600],
+        title: TextScaleUtils.clampedScaling(
+          maxScaleFactor: 1.3,
+          child: TextField(
+            controller: _searchController,
+            autofocus: false,
+            decoration: searchFieldDecoration(
+              hintText: '国名・コードで検索',
+              isDark: isDark,
             ),
-          ),
-          style: TextStyle(
-            color: isDark ? Colors.white : Colors.black,
-            fontSize: 18,
+            style: TextStyle(
+              color: isDark ? Colors.white : Colors.black,
+              fontSize: 18,
+            ),
           ),
         ),
         actions: [
@@ -548,7 +594,7 @@ class _CountryListScreenState extends State<CountryListScreen> {
           ),
           // 国リスト + セクションインデックス
           Expanded(
-            child: _sortedCountries.isEmpty
+            child: countries.isEmpty
                 ? Center(
                     child: Text(
                       '該当する国が見つかりません',
@@ -560,87 +606,107 @@ class _CountryListScreenState extends State<CountryListScreen> {
                 : Stack(
                     children: [
                       // メインリスト
-                      ListView.builder(
-                        controller: _scrollController,
-                        itemCount: _sortedCountries.length,
-                        itemExtent: _kItemHeight,
-                        itemBuilder: (context, index) {
-                          final country = _sortedCountries[index];
-                          final displayName =
-                              _displayLanguage == DisplayLanguage.japanese
-                              ? country['name_ja']
-                              : country['name_en'];
-                          final secondaryName =
-                              _displayLanguage == DisplayLanguage.japanese
-                              ? country['name_en']
-                              : country['name_ja'];
-
-                          return ListTile(
-                            leading: SizedBox(
-                              width: 40,
-                              height: 40,
-                              child: SvgPicture.asset(
-                                'assets/images/flags/${country['country_code']}.svg',
-                                fit: BoxFit.contain,
-                                placeholderBuilder: (context) =>
-                                    const Icon(Icons.flag),
-                              ),
-                            ),
-                            title: TextScaleUtils.clampedScaling(
-                              maxScaleFactor: 1.2,
-                              child: Text(
-                                displayName,
-                                style: TextStyle(
-                                  color: isDark ? Colors.white : Colors.black,
-                                ),
-                              ),
-                            ),
-                            subtitle: secondaryName.toString().isNotEmpty
-                                ? TextScaleUtils.clampedScaling(
-                                    maxScaleFactor: 1.2,
-                                    child: Text(
-                                      secondaryName,
-                                      style: TextStyle(
-                                        color: isDark
-                                            ? Colors.white60
-                                            : Colors.grey[500],
-                                        fontSize: 12,
-                                      ),
-                                    ),
-                                  )
+                      LayoutBuilder(
+                        builder: (context, constraints) {
+                          _itemExtents = _computeItemExtents(
+                            context,
+                            countries,
+                            constraints.maxWidth,
+                          );
+                          return ListView.builder(
+                            controller: _scrollController,
+                            itemCount: countries.length,
+                            itemExtentBuilder: (index, _) =>
+                                index < _itemExtents.length
+                                ? _itemExtents[index]
                                 : null,
-                            onTap: () {
-                              Navigator.push(
-                                context,
-                                PageRouteBuilder(
-                                  pageBuilder:
-                                      (
-                                        context,
-                                        animation,
-                                        secondaryAnimation,
-                                      ) => CountryDetailScreen(
-                                        countryCode: country['country_code'],
-                                      ),
-                                  transitionsBuilder:
-                                      (
-                                        context,
-                                        animation,
-                                        secondaryAnimation,
-                                        child,
-                                      ) {
-                                        const begin = Offset(1.0, 0.0);
-                                        const end = Offset.zero;
-                                        const curve = Curves.easeInOut;
-                                        var tween = Tween(
-                                          begin: begin,
-                                          end: end,
-                                        ).chain(CurveTween(curve: curve));
-                                        return SlideTransition(
-                                          position: animation.drive(tween),
-                                          child: child,
-                                        );
-                                      },
+                            itemBuilder: (context, index) {
+                              final country = countries[index];
+                              final displayName =
+                                  _displayLanguage == DisplayLanguage.japanese
+                                  ? country['name_ja']
+                                  : country['name_en'];
+                              final secondaryName =
+                                  _displayLanguage == DisplayLanguage.japanese
+                                  ? country['name_en']
+                                  : country['name_ja'];
+
+                              return ListTile(
+                                // 右端の五十音バーの下に文字が入らないようにする
+                                contentPadding: const EdgeInsets.only(
+                                  left: 16,
+                                  right: _kRightPadding,
                                 ),
+                                leading: SizedBox(
+                                  width: 40,
+                                  height: 40,
+                                  child: SvgPicture.asset(
+                                    'assets/images/flags/${country['country_code']}.svg',
+                                    fit: BoxFit.contain,
+                                    placeholderBuilder: (context) =>
+                                        const Icon(Icons.flag),
+                                  ),
+                                ),
+                                title: TextScaleUtils.clampedScaling(
+                                  maxScaleFactor: _kNameMaxScale,
+                                  child: Text(
+                                    displayName,
+                                    style: TextStyle(
+                                      color: isDark
+                                          ? Colors.white
+                                          : Colors.black,
+                                    ),
+                                  ),
+                                ),
+                                subtitle: secondaryName.toString().isNotEmpty
+                                    ? TextScaleUtils.clampedScaling(
+                                        maxScaleFactor: _kNameMaxScale,
+                                        child: Text(
+                                          secondaryName,
+                                          style: TextStyle(
+                                            color: isDark
+                                                ? Colors.white60
+                                                : Colors.grey[500],
+                                            fontSize: 12,
+                                          ),
+                                        ),
+                                      )
+                                    : null,
+                                onTap: () {
+                                  Navigator.push(
+                                    context,
+                                    PageRouteBuilder(
+                                      pageBuilder:
+                                          (
+                                            context,
+                                            animation,
+                                            secondaryAnimation,
+                                          ) => CountryDetailScreen(
+                                            countryCode:
+                                                country['country_code'],
+                                          ),
+                                      transitionsBuilder:
+                                          (
+                                            context,
+                                            animation,
+                                            secondaryAnimation,
+                                            child,
+                                          ) {
+                                            const begin = Offset(1.0, 0.0);
+                                            const end = Offset.zero;
+                                            const curve = Curves.easeInOut;
+                                            var tween = Tween(
+                                              begin: begin,
+                                              end: end,
+                                            ).chain(CurveTween(curve: curve));
+                                            return SlideTransition(
+                                              position: animation.drive(tween),
+                                              child: child,
+                                            );
+                                          },
+                                    ),
+                                  );
+                                },
                               );
                             },
                           );
@@ -651,7 +717,7 @@ class _CountryListScreenState extends State<CountryListScreen> {
                         right: 0,
                         top: 0,
                         bottom: 0,
-                        child: _SectionIndexBar(
+                        child: SectionIndexBar(
                           sections: sections,
                           onSectionTap: _scrollToSection,
                           onDragUpdate: _updateDragState,
@@ -742,99 +808,6 @@ class _LanguageButton extends StatelessWidget {
           ),
         ),
       ),
-    );
-  }
-}
-
-/// セクションインデックスバー（iOS風・ドラッグ対応）
-class _SectionIndexBar extends StatefulWidget {
-  final List<String> sections;
-  final Function(String) onSectionTap;
-  final Function(String?, bool) onDragUpdate;
-  final bool isDark;
-
-  const _SectionIndexBar({
-    required this.sections,
-    required this.onSectionTap,
-    required this.onDragUpdate,
-    required this.isDark,
-  });
-
-  @override
-  State<_SectionIndexBar> createState() => _SectionIndexBarState();
-}
-
-class _SectionIndexBarState extends State<_SectionIndexBar> {
-  void _handleDragUpdate(
-    DragUpdateDetails details,
-    BoxConstraints constraints,
-  ) {
-    final RenderBox box = context.findRenderObject() as RenderBox;
-    final localPosition = box.globalToLocal(details.globalPosition);
-    final sectionHeight = constraints.maxHeight / widget.sections.length;
-    final index = (localPosition.dy / sectionHeight).floor().clamp(
-      0,
-      widget.sections.length - 1,
-    );
-
-    final section = widget.sections[index];
-    widget.onSectionTap(section);
-    widget.onDragUpdate(section, true);
-  }
-
-  void _handleDragEnd() {
-    widget.onDragUpdate(null, false);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        return GestureDetector(
-          onTapDown: (details) {
-            _handleDragUpdate(
-              DragUpdateDetails(
-                globalPosition: details.globalPosition,
-                localPosition: details.localPosition,
-              ),
-              constraints,
-            );
-          },
-          onVerticalDragUpdate: (details) {
-            _handleDragUpdate(details, constraints);
-          },
-          onVerticalDragEnd: (_) => _handleDragEnd(),
-          onTapUp: (_) => _handleDragEnd(),
-          child: Container(
-            width: 40,
-            padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: widget.sections.map((section) {
-                return Expanded(
-                  child: Container(
-                    color: Colors.transparent,
-                    child: Center(
-                      child: TextScaleUtils.noScaling(
-                        child: Text(
-                          section,
-                          style: TextStyle(
-                            fontSize: 11,
-                            fontWeight: FontWeight.w600,
-                            color: widget.isDark
-                                ? Colors.blue[300]
-                                : Colors.blue[700],
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                );
-              }).toList(),
-            ),
-          ),
-        );
-      },
     );
   }
 }

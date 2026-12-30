@@ -1,5 +1,6 @@
 // lib/screens/about_screen.dart
 import 'package:flutter/material.dart';
+import 'package:worldtime/core/constants/app_version.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:worldtime/features/clock/models/clock_type.dart';
 import 'package:worldtime/core/services/notification_service.dart';
@@ -76,9 +77,7 @@ class _AboutScreenState extends State<AboutScreen> {
   }
 
   Future<void> _openPrivacyPolicy() async {
-    // プライバシーポリシーのURLを指定
-    // 公開時に実際のURLに変更してください
-    const url = 'https://app.timej.net/privacy';
+    const url = 'https://time-j.net/app/privacy/';
 
     final uri = Uri.parse(url);
     // Android 11以降はパッケージ可視性の制限で canLaunchUrl が https に対して
@@ -136,7 +135,7 @@ class _AboutScreenState extends State<AboutScreen> {
 
                 // バージョン
                 Text(
-                  'Version 1.0.0',
+                  'Version $appVersion',
                   style: Theme.of(
                     context,
                   ).textTheme.bodyMedium?.copyWith(color: Colors.grey),
@@ -199,7 +198,7 @@ class _AboutScreenState extends State<AboutScreen> {
                   MaterialPageRoute(
                     builder: (context) => LicensePage(
                       applicationName: 'World Clock',
-                      applicationVersion: '1.0.0',
+                      applicationVersion: appVersion,
                       applicationIcon: Padding(
                         padding: const EdgeInsets.all(16.0),
                         child: Icon(
@@ -224,7 +223,7 @@ class _AboutScreenState extends State<AboutScreen> {
             child: Column(
               children: [
                 Text(
-                  '© 2025 timej.net',
+                  '© 2025 Yasuhiro Niji',
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     color: Colors.grey,
                     fontWeight: FontWeight.w600,

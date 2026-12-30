@@ -58,3 +58,6 @@ app.*.map.json
 
 # 取り込んだパッケージのロックファイル（ライブラリなのでコミットしない）
 packages/*/pubspec.lock
+
+# ストア用の動画（YouTube に上げる）
+/doc/store/*.mp4
