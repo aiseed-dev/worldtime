@@ -41,16 +41,15 @@ class DstScheduleWidget extends StatelessWidget {
                         maxScaleFactor: 1.1,
                         child: Text(
                           'サマータイム&タイムゾーン',
-                          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                            fontWeight: FontWeight.bold,
-                          ),
+                          style: Theme.of(context).textTheme.bodyLarge
+                              ?.copyWith(fontWeight: FontWeight.bold),
                         ),
                       ),
                     ),
                     IconButton(
                       icon: const Icon(Icons.copy),
                       tooltip:
-                          'IANAが管理するtz databaseの過去から2037年までのタイムゾーン遷移をTSV形式でコピー',
+                          'IANAが管理するtz databaseの過去から$tzDataLastYear年までのタイムゾーン遷移をTSV形式でコピー',
                       onPressed: () => _copyAllDataToClipboard(context),
                     ),
                   ],
@@ -98,7 +97,8 @@ class DstScheduleWidget extends StatelessWidget {
                   ),
                   IconButton(
                     icon: const Icon(Icons.copy),
-                    tooltip: 'IANAが管理するtz databaseの過去から2037年までのタイムゾーン遷移をTSV形式でコピー',
+                    tooltip:
+                        'IANAが管理するtz databaseの過去から$tzDataLastYear年までのタイムゾーン遷移をTSV形式でコピー',
                     onPressed: () => _copyAllDataToClipboard(context),
                   ),
                 ],
@@ -138,18 +138,7 @@ class DstScheduleWidget extends StatelessWidget {
   /// 全データをTSV形式でクリップボードにコピー
   Future<void> _copyAllDataToClipboard(BuildContext context) async {
     try {
-      // ローディング表示
-      if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('データを取得中...'),
-            duration: Duration(seconds: 1),
-            behavior: SnackBarBehavior.floating,
-          ),
-        );
-      }
-
-      // 全データを取得（2037年まで）
+      // 全データを取得（tzDataLastYear年まで）
       final tsvData = getAllTimezoneTransitionsAsTsv(timezone);
 
       // クリップボードにコピー
@@ -162,7 +151,7 @@ class DstScheduleWidget extends StatelessWidget {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('$lineCount件のデータをコピーしました（2037年まで）'),
+            content: Text('$lineCount件のデータをコピーしました（$tzDataLastYear年まで）'),
             duration: const Duration(seconds: 2),
             behavior: SnackBarBehavior.floating,
           ),
@@ -205,7 +194,7 @@ class DstScheduleWidget extends StatelessWidget {
     final endStr = endTime != null ? _formatDateTime(endTime) : '∞';
 
     final abbr = instant.timeZone.abbreviation;
-    final offset = _formatOffset(instant.timeZone.offset);
+    final offset = _formatOffset(instant.timeZone.offset.inMilliseconds);
     final isDst = instant.timeZone.isDst;
 
     // サマータイムアイコンの色
@@ -262,7 +251,10 @@ class DstScheduleWidget extends StatelessWidget {
                         if (isDst)
                           Padding(
                             padding: const EdgeInsets.only(left: 2),
-                            child: Text('☀️', style: TextStyle(fontSize: 14, color: sunColor)),
+                            child: Text(
+                              '☀️',
+                              style: TextStyle(fontSize: 14, color: sunColor),
+                            ),
                           ),
                       ],
                     ),

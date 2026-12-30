@@ -53,5 +53,8 @@ app.*.map.json
 /web/sqflite_sw.js
 /web/sqlite3.wasm
 
-# Python仮想環境（環境依存のためコミットしない）
+# Python 仮想環境
 .venv/
+
+# 取り込んだパッケージのロックファイル（ライブラリなのでコミットしない）
+packages/*/pubspec.lock

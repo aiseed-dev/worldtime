@@ -11,6 +11,7 @@ import android.os.Build
 import android.view.View
 import android.widget.RemoteViews
 import es.antonborri.home_widget.HomeWidgetProvider
+import org.json.JSONArray
 import org.json.JSONObject
 import java.text.SimpleDateFormat
 import java.util.*
@@ -80,7 +81,7 @@ class WorldClockWidgetProvider : HomeWidgetProvider() {
 
             if (cityJson != null) {
                 try {
-                    val city = JSONObject(cityJson)
+                    val city = latestCityData(prefs, JSONObject(cityJson))
                     updateCityView(views, city)
                 } catch (e: Exception) {
                     showNoCityState(views)
@@ -104,11 +105,58 @@ class WorldClockWidgetProvider : HomeWidgetProvider() {
             appWidgetManager.updateAppWidget(widgetId, views)
         }
 
+        /**
+         * 設定時に保存した都市データは古くなるので、アプリが最新に更新した
+         * widget_cities から同じタイムゾーンの都市を探して使う
+         */
+        private fun latestCityData(prefs: SharedPreferences, saved: JSONObject): JSONObject {
+            val timezoneId = saved.optString("timezone", "")
+            val citiesJson = prefs.getString("widget_cities", null) ?: return saved
+            return try {
+                val cities = JSONArray(citiesJson)
+                (0 until cities.length())
+                    .map { cities.getJSONObject(it) }
+                    .firstOrNull { it.optString("timezone", "") == timezoneId }
+                    ?: saved
+            } catch (e: Exception) {
+                saved
+            }
+        }
+
+        /**
+         * アプリの tzdata で計算した UTC オフセット（秒）。
+         * offsets は [[開始ミリ秒, オフセット秒], ...]、offsetsUntil まで有効。
+         * 表がない・期限切れのときは null（端末 OS の tzdata を使う）
+         */
+        private fun offsetFromAppData(city: JSONObject, nowMillis: Long): Int? {
+            val offsets = city.optJSONArray("offsets") ?: return null
+            if (nowMillis >= city.optLong("offsetsUntil", 0L)) return null
+            var result: Int? = null
+            for (i in 0 until offsets.length()) {
+                val entry = offsets.getJSONArray(i)
+                if (entry.getLong(0) <= nowMillis) {
+                    result = entry.getInt(1)
+                } else {
+                    break
+                }
+            }
+            return result
+        }
+
         private fun updateCityView(views: RemoteViews, city: JSONObject) {
             val timeFormat = SimpleDateFormat("HH:mm", Locale.getDefault())
+            val now = Date()
 
             val timezoneId = city.optString("timezone", "")
-            val timeStr = if (timezoneId.isNotEmpty()) {
+            val appOffset = try {
+                offsetFromAppData(city, now.time)
+            } catch (e: Exception) {
+                null
+            }
+            val timeStr = if (appOffset != null) {
+                timeFormat.timeZone = SimpleTimeZone(appOffset * 1000, timezoneId)
+                timeFormat.format(now)
+            } else if (timezoneId.isNotEmpty()) {
                 try {
                     // getTimeZoneは未知のIDでも例外を投げずGMTを返すため、
                     // 端末が知らないIDはエラー表示にする（GMT自体のIDは許可）
@@ -119,7 +167,7 @@ class WorldClockWidgetProvider : HomeWidgetProvider() {
                         "--:--"
                     } else {
                         timeFormat.timeZone = tz
-                        timeFormat.format(Date())
+                        timeFormat.format(now)
                     }
                 } catch (e: Exception) {
                     "--:--"

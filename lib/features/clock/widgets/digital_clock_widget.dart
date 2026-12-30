@@ -8,6 +8,16 @@ import 'package:worldtime/core/utils/text_scale_utils.dart';
 
 /// デジタル時計Widget（タイマー内蔵）
 class DigitalClockWidget extends StatefulWidget {
+  /// 時刻の基本スタイル（色はテーマに合わせて build で付ける）。
+  /// 一覧カードのレイアウト判定でも、この字形で幅を測る
+  static const TextStyle baseStyle = TextStyle(
+    fontSize: 40,
+    fontFamily: 'Roboto',
+    fontWeight: FontWeight.w300, // Light
+    // 等幅フォントにするためにtabularFiguresを指定
+    fontFeatures: [FontFeature.tabularFigures()],
+  );
+
   final String timezone;
   final DateFormat? dateFormat;
   final TextStyle? textStyle;
@@ -133,24 +143,17 @@ class _DigitalClockWidgetState extends State<DigitalClockWidget>
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final textColor = isDark ? Colors.white : Colors.black;
-    
+
+    // デフォルトスタイルに呼び出し側のtextStyleをマージする。
+    // （?? で置き換えると色がテーマのグレーを継承して時刻が薄くなり、
+    //  等幅数字指定も失われて秒の更新で表示幅がガタつくため）
+    final style = DigitalClockWidget.baseStyle
+        .copyWith(color: textColor)
+        .merge(widget.textStyle);
+
     if (_currentTime == null) {
       // Androidのテキストサイズ設定を無視してオーバーフローを防ぐ
-      return TextScaleUtils.noScaling(
-        child: Text(
-          '--:--',
-          style:
-              widget.textStyle ??
-              TextStyle(
-                color: textColor,
-                fontSize: 40,
-                fontFamily: 'Roboto',
-                fontWeight: FontWeight.w300, // Light
-                // 等幅フォントにするためにtabularFiguresを指定
-                fontFeatures: const [FontFeature.tabularFigures()],
-              ),
-        ),
-      );
+      return TextScaleUtils.noScaling(child: Text('--:--', style: style));
     }
 
     // 秒を表示するかどうかを判定
@@ -164,19 +167,7 @@ class _DigitalClockWidgetState extends State<DigitalClockWidget>
 
     // Androidのテキストサイズ設定を無視してオーバーフローを防ぐ
     return TextScaleUtils.noScaling(
-      child: Text(
-        format.format(_currentTime!),
-        style:
-            widget.textStyle ??
-            TextStyle(
-              color: textColor,
-              fontSize: 40,
-              fontFamily: 'Roboto',
-              fontWeight: FontWeight.w300, // Light
-              // 等幅フォントにするためにtabularFiguresを指定
-              fontFeatures: const [FontFeature.tabularFigures()],
-            ),
-      ),
+      child: Text(format.format(_currentTime!), style: style),
     );
   }
 }

@@ -111,7 +111,7 @@ class _InfiniteSliderWidgetState extends State<InfiniteSliderWidget> {
               right: 0,
               child: Center(
                 child: Text(
-                  'Slide to change time',
+                  '左右にスライドして時刻を変更',
                   style: TextStyle(
                     color: isDark ? Colors.white38 : Colors.black38,
                     fontSize: 10,

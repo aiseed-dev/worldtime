@@ -96,24 +96,26 @@ Future<NtpCheckResult> checkTimeAccuracy({
 Future<NtpCheckResult> _checkWithServer(String server) async {
   final startTime = DateTime.now();
 
-  // NTP時刻を取得
-  final ntpTime = await NTP.now(lookUpAddress: server);
+  // NTPオフセット（NTP時刻 − デバイス時刻、ミリ秒）を取得。
+  // 往復遅延の補正は NTP の計算（RFC 5905）の中で済んでいるので、
+  // ここで RTT の半分を引くと二重に補正してしまう。
+  // UDP の応答が失われると待ち続けるので、タイムアウトを付けて次のサーバーへ進む。
+  final offset = await NTP.getNtpOffset(
+    lookUpAddress: server,
+    timeout: const Duration(seconds: 3),
+  );
 
-  final endTime = DateTime.now();
   final deviceTime = DateTime.now();
 
-  // RTT（往復遅延時間）を計算
-  final rttMs = endTime.difference(startTime).inMilliseconds;
-
-  // オフセットを計算（RTTの半分を考慮）
-  final rawOffset = deviceTime.difference(ntpTime).inMilliseconds;
-  final adjustedOffset = rawOffset - (rttMs ~/ 2);
+  // RTT（往復遅延時間、DNS解決を含む）。精度の目安として使う
+  final rttMs = deviceTime.difference(startTime).inMilliseconds;
 
   return NtpCheckResult(
     success: true,
-    offsetMs: adjustedOffset,
+    // 正: デバイスが遅れている、負: 進んでいる
+    offsetMs: offset,
     rttMs: rttMs,
-    ntpTime: ntpTime,
+    ntpTime: deviceTime.add(Duration(milliseconds: offset)),
     deviceTime: deviceTime,
     serverUsed: server,
   );
@@ -123,16 +125,12 @@ Future<NtpCheckResult> _checkWithServer(String server) async {
 List<String> _getServersForTimezone(String timezone) {
   if (timezone == 'Asia/Tokyo') {
     return [
-      'ntp.nict.jp',  // 日本の公式NTPサーバー（NICT）
+      'ntp.nict.jp', // 日本の公式NTPサーバー（NICT）
       'time.google.com',
       'pool.ntp.org',
     ];
   }
 
   // その他のタイムゾーンではグローバルサーバーを使用
-  return [
-    'time.google.com',
-    'pool.ntp.org',
-    'time.cloudflare.com',
-  ];
+  return ['time.google.com', 'pool.ntp.org', 'time.cloudflare.com'];
 }

@@ -136,38 +136,22 @@ class _TimeConverterWidgetState extends State<TimeConverterWidget> {
     );
     final currentTimeString = DateFormat('yyyy-MM-dd HH:mm').format(tzTime);
 
-    final controller = TextEditingController(text: currentTimeString);
+    // 開く前にフォーカスを外す。外さないと、閉じたときにフォーカスが
+    // 元の入力欄（リマインダー名など）へ戻り、キーボードがまた出てしまう
+    FocusManager.instance.primaryFocus?.unfocus();
 
+    // コントローラはダイアログ側で持ち、閉じるアニメーションの後に破棄する
     final result = await showDialog<String>(
       context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('時刻を編集'),
-        content: TextField(
-          controller: controller,
-          decoration: const InputDecoration(
-            hintText: '例: 2025-10-15 14:30',
-            border: OutlineInputBorder(),
-          ),
-          autofocus: true,
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('キャンセル'),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(context, controller.text),
-            child: const Text('OK'),
-          ),
-        ],
-      ),
+      builder: (context) => _EditTimeDialog(initialText: currentTimeString),
     );
 
     if (result == null || !mounted) return;
 
     try {
-      // 入力された文字列をパース
-      final parsedTime = DateFormat('yyyy-MM-dd HH:mm').parse(result);
+      // 入力された文字列をパース（日本語キーボードの全角入力も受け付ける）
+      final parsedTime = parseEditedTime(result);
+      if (parsedTime == null) throw const FormatException();
 
       // そのタイムゾーンで時刻を作成
       final selectedTime = tz.TZDateTime(
@@ -251,8 +235,9 @@ class _TimeConverterWidgetState extends State<TimeConverterWidget> {
                                 ? FontWeight.bold
                                 : FontWeight.w500,
                           ),
+                          // 長い都市名は 2 行まで折り返す
+                          maxLines: 2,
                           overflow: TextOverflow.ellipsis,
-                          maxLines: 1,
                         ),
                         subtitle: Text(
                           timezoneText(
@@ -285,34 +270,37 @@ class _TimeConverterWidgetState extends State<TimeConverterWidget> {
                                   child: Column(
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
-                                    // 日付と曜日
-                                    Text(
-                                      DateFormat('yyyy/MM/dd (E)', 'ja').format(
-                                        tz.TZDateTime.fromMillisecondsSinceEpoch(
-                                          tzLocation,
-                                          _millisecondFromEpoch,
+                                      // 日付と曜日
+                                      Text(
+                                        DateFormat(
+                                          'yyyy/MM/dd (E)',
+                                          'ja',
+                                        ).format(
+                                          tz.TZDateTime.fromMillisecondsSinceEpoch(
+                                            tzLocation,
+                                            _millisecondFromEpoch,
+                                          ),
                                         ),
-                                      ),
-                                      style: const TextStyle(
-                                        fontSize: 12,
-                                        fontWeight: FontWeight.w500,
-                                      ),
-                                      textAlign: TextAlign.center,
-                                    ),
-                                    // 時刻
-                                    Text(
-                                      DateFormat('HH:mm').format(
-                                        tz.TZDateTime.fromMillisecondsSinceEpoch(
-                                          tzLocation,
-                                          _millisecondFromEpoch,
+                                        style: const TextStyle(
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.w500,
                                         ),
+                                        textAlign: TextAlign.center,
                                       ),
-                                      style: const TextStyle(
-                                        fontSize: 17,
-                                        fontWeight: FontWeight.bold,
+                                      // 時刻
+                                      Text(
+                                        DateFormat('HH:mm').format(
+                                          tz.TZDateTime.fromMillisecondsSinceEpoch(
+                                            tzLocation,
+                                            _millisecondFromEpoch,
+                                          ),
+                                        ),
+                                        style: const TextStyle(
+                                          fontSize: 17,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                        textAlign: TextAlign.center,
                                       ),
-                                      textAlign: TextAlign.center,
-                                    ),
                                     ],
                                   ),
                                 ),
@@ -348,4 +336,86 @@ class _TimeConverterWidgetState extends State<TimeConverterWidget> {
       ),
     );
   }
+}
+
+/// 時刻を文字列で編集するダイアログ（入力欄のコントローラを所有する）
+class _EditTimeDialog extends StatefulWidget {
+  final String initialText;
+
+  const _EditTimeDialog({required this.initialText});
+
+  @override
+  State<_EditTimeDialog> createState() => _EditTimeDialogState();
+}
+
+class _EditTimeDialogState extends State<_EditTimeDialog> {
+  late final TextEditingController _controller = TextEditingController(
+    text: widget.initialText,
+  );
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: const Text('時刻を編集'),
+      content: TextField(
+        controller: _controller,
+        decoration: const InputDecoration(
+          hintText: '例: 2025-10-15 14:30',
+          border: OutlineInputBorder(),
+        ),
+        keyboardType: TextInputType.datetime,
+        autofocus: true,
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: const Text('キャンセル'),
+        ),
+        TextButton(
+          onPressed: () => Navigator.pop(context, _controller.text),
+          child: const Text('OK'),
+        ),
+      ],
+    );
+  }
+}
+
+/// 時刻編集ダイアログの入力を読む。
+///
+/// 日本語キーボードでは数字や記号が全角になり、空白が抜けることもあるので、
+/// 半角にそろえてから `yyyy-MM-dd HH:mm`（`/` 区切りも可）として読む。
+/// 読めない時や、ありえない日付・時刻の時は null を返す。
+@visibleForTesting
+DateTime? parseEditedTime(String input) {
+  final normalized = String.fromCharCodes(
+    input.runes.map((r) {
+      if (r >= 0xFF01 && r <= 0xFF5E) return r - 0xFEE0; // 全角英数記号
+      if (r == 0x3000) return 0x20; // 全角空白
+      if (r == 0x30FC || r == 0x2212 || r == 0x2010 || r == 0x2013) {
+        return 0x2D; // ー − ‐ – をハイフンに
+      }
+      return r;
+    }),
+  ).trim();
+  final m = RegExp(
+    r'^(\d{4})[-/](\d{1,2})[-/](\d{1,2})\s*(\d{1,2}):(\d{2})$',
+  ).firstMatch(normalized);
+  if (m == null) return null;
+  final v = [for (var i = 1; i <= 5; i++) int.parse(m.group(i)!)];
+  final dt = DateTime(v[0], v[1], v[2], v[3], v[4]);
+  // DateTime は 2月30日などを繰り越すので、元の値と一致するか確かめる
+  if (dt.year != v[0] ||
+      dt.month != v[1] ||
+      dt.day != v[2] ||
+      dt.hour != v[3] ||
+      dt.minute != v[4]) {
+    return null;
+  }
+  return dt;
 }

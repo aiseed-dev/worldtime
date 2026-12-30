@@ -69,10 +69,12 @@ class EphemerisUtils {
 
       // 標高による天頂角の補正
       // 俯角 = 0.0353 × √(標高m) 度
+      // 観測者が高いほど地平線が下がり、太陽はより低い位置（天頂角が大きい位置）で
+      // 見え始める/見えなくなるため、天頂角に俯角を加える。
       double adjustedZenith = zenith;
       if (elevation != null && elevation > 0) {
         final dipAngle = 0.0353 * sqrt(elevation);
-        adjustedZenith = zenith - dipAngle;
+        adjustedZenith = zenith + dipAngle;
       }
 
       // ユリウス日を計算
@@ -231,10 +233,14 @@ class EphemerisUtils {
   }
 
   /// ユリウス日を計算
+  ///
+  /// 下の式の整数部は、その日の正午（UTC）のユリウス通日になる。
+  /// そのため時刻は UTC で、正午からの差（hour - 12）を加える。
   static double _toJulianDate(DateTime date) {
-    final y = date.year;
-    final m = date.month;
-    final d = date.day + (date.hour + date.minute / 60.0) / 24.0;
+    final utc = date.toUtc();
+    final y = utc.year;
+    final m = utc.month;
+    final d = utc.day + (utc.hour - 12 + utc.minute / 60.0) / 24.0;
 
     final a = (14 - m) ~/ 12;
     final yy = y + 4800 - a;

@@ -15,6 +15,10 @@ struct CityEntity: AppEntity, Decodable {
   let name: String
   let timezone: String
   let flag: String
+  /// アプリのtzdataで計算したUTCオフセットの表 [[開始ミリ秒, オフセット秒], ...]
+  var offsets: [[Int64]]?
+  /// offsetsの有効期限（ミリ秒）
+  var offsetsUntil: Int64?
 
   static let typeDisplayRepresentation: TypeDisplayRepresentation = "都市"
   static let defaultQuery = CityQuery()
@@ -24,6 +28,21 @@ struct CityEntity: AppEntity, Decodable {
       title: "\(flag.isEmpty ? name : "\(flag) \(name)")",
       subtitle: "\(timezone)"
     )
+  }
+
+  /// 指定時刻のタイムゾーン。
+  ///
+  /// 端末OSのtzdataが古いとアプリ内の表示とずれるため、表の期間内なら表を使う。
+  /// 表がなく端末も知らないIDの場合はnil（Android版と同じ規則）。
+  func timeZone(at date: Date) -> TimeZone? {
+    let millis = Int64(date.timeIntervalSince1970 * 1000)
+    if let offsets, let offsetsUntil, millis < offsetsUntil,
+      let current = offsets.last(where: { $0.count == 2 && $0[0] <= millis }),
+      let timeZone = TimeZone(secondsFromGMT: Int(current[1]))
+    {
+      return timeZone
+    }
+    return TimeZone(identifier: timezone)
   }
 
   static func loadFavorites() -> [CityEntity] {
@@ -146,7 +165,7 @@ struct WorldClockWidgetView: View {
 
   /// 2都市表示の1都市分
   private func cityRow(_ city: CityEntity) -> some View {
-    let timeZone = TimeZone(identifier: city.timezone)
+    let timeZone = city.timeZone(at: entry.date)
     return VStack(alignment: .leading, spacing: 0) {
       Text(city.flag.isEmpty ? city.name : "\(city.flag) \(city.name)")
         .font(.caption)
@@ -169,8 +188,7 @@ struct WorldClockWidgetView: View {
 
   /// 1都市表示
   private func cityView(_ city: CityEntity) -> some View {
-    // 端末が知らないIDはGMTに置き換えず、時刻を出さない（Android版と同じ）
-    let timeZone = TimeZone(identifier: city.timezone)
+    let timeZone = city.timeZone(at: entry.date)
     return VStack(alignment: .leading, spacing: 2) {
       Text(city.flag)
         .font(.title2)

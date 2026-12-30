@@ -59,9 +59,37 @@ class FavoriteService {
     // データがない場合はデフォルトを設定
     if (!hasData || _favorites.isEmpty) {
       await _setDefaultFavorites();
+    } else {
+      await _backfillElevation();
     }
 
     _isInitialized = true;
+  }
+
+  /// 標高データ導入前に保存されたお気に入りへ、地点データの標高を補完する
+  Future<void> _backfillElevation() async {
+    final locationService = LocationService.instance;
+    var changed = false;
+
+    for (final entry in _favorites.entries.toList()) {
+      final favorite = entry.value;
+      // assets/locations/ 由来の地点のみ（geonames: / manual: などは対象外）
+      if (favorite.elevation != null || favorite.id.contains(':')) continue;
+      try {
+        final locationData = await locationService.getLocationData(favorite.id);
+        if (locationData.elevation == null) continue;
+        _favorites[entry.key] = favorite.withElevation(locationData.elevation);
+        changed = true;
+      } catch (e) {
+        debugPrint('Error backfilling elevation for ${favorite.id}: $e');
+      }
+    }
+
+    if (changed) {
+      await _save();
+      // 起動時の補完は「ユーザーの変更」ではないのでフラグを戻す
+      _hasChanges = false;
+    }
   }
 
   /// デフォルトのお気に入りを設定
@@ -81,7 +109,9 @@ class FavoriteService {
         debugPrint('Error loading default favorite $locationId: $e');
       }
     }
-    _save();
+    await _save();
+    // 初期設定の保存は「ユーザーの変更」ではないのでフラグを戻す
+    _hasChanges = false;
   }
 
   // 変更フラグ

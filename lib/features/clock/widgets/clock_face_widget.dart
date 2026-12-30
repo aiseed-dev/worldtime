@@ -10,6 +10,27 @@ class ClockFaceWidget extends StatefulWidget {
 
   const ClockFaceWidget({super.key, required this.timezone});
 
+  /// アナログ時計の大きさ
+  static const double analogSize = 110;
+
+  /// 今の設定で時計が占める幅（一覧カードのレイアウト判定用）
+  static double layoutWidth() {
+    final settings = SettingsService.instance;
+    if (settings.clockType == ClockType.analog) return analogSize;
+    final painter = TextPainter(
+      text: TextSpan(
+        text: settings.showSeconds ? '00:00:00' : '00:00',
+        style: DigitalClockWidget.baseStyle,
+      ),
+      textDirection: TextDirection.ltr,
+      textScaler: TextScaler.noScaling,
+      maxLines: 1,
+    )..layout();
+    final width = painter.width;
+    painter.dispose();
+    return width;
+  }
+
   @override
   State<ClockFaceWidget> createState() => _ClockFaceWidgetState();
 }
@@ -44,12 +65,10 @@ class _ClockFaceWidgetState extends State<ClockFaceWidget> {
     if (_settingsService.clockType == ClockType.analog) {
       return AnalogClockWidget(
         timezone: widget.timezone,
-        size: 110, // デフォルト120から縮小してオーバーフロー防止
+        size: ClockFaceWidget.analogSize, // デフォルト120から縮小してオーバーフロー防止
       );
     } else {
-      return DigitalClockWidget(
-        timezone: widget.timezone,
-      );
+      return DigitalClockWidget(timezone: widget.timezone);
     }
   }
 }

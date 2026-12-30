@@ -30,6 +30,22 @@ class FavoriteData {
     DateTime? createdAt,
   }) : createdAt = createdAt ?? DateTime.now();
 
+  /// 標高だけを差し替えたコピー
+  FavoriteData withElevation(double? elevation) => FavoriteData(
+    id: id,
+    name: name,
+    nameEn: nameEn,
+    countryCode: countryCode,
+    address: address,
+    addressEn: addressEn,
+    timezone: timezone,
+    latitude: latitude,
+    longitude: longitude,
+    elevation: elevation,
+    memo: memo,
+    createdAt: createdAt,
+  );
+
   Map<String, dynamic> toJson() => {
     'id': id,
     'name': name,

@@ -7,6 +7,7 @@ import 'package:worldtime/features/clock/widgets/clock_face_widget.dart';
 import 'package:worldtime/features/clock/widgets/time_difference_widget.dart';
 import 'package:worldtime/features/clock/widgets/timezone_info_widget.dart';
 import 'package:worldtime/core/utils/text_scale_utils.dart';
+import 'package:worldtime/core/services/settings_service.dart';
 
 class FavoriteClockListWidget extends StatefulWidget {
   const FavoriteClockListWidget({super.key});
@@ -120,51 +121,110 @@ class _ClockListItem extends StatelessWidget {
         ),
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 25),
         margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        child: Column(
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                // 左側: 時計情報
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+        // 設定（時計の種類・秒表示）で時計の幅が変わるので、設定変更でも組み直す
+        child: ListenableBuilder(
+          listenable: SettingsService.instance,
+          builder: (context, _) => LayoutBuilder(
+            builder: (context, constraints) {
+              final timeDifference = TimeDifferenceWidget(
+                localTimezone: location.timezone,
+                baseTimezone: baseLocation.timezone,
+                locationID: location.id,
+                baseLocationID: baseLocation.id,
+              );
+              // 都市名（固定サイズ）
+              final cityName = TextScaleUtils.noScaling(
+                child: Text(
+                  location.name,
+                  style: _cityNameStyle(isDark),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              );
+              // タイムゾーン情報（UTCオフセット、昼夜、DST）
+              final timezoneInfo = TimezoneInfoWidget(
+                timezone: location.timezone,
+              );
+              // 時計表示（スケーリング無効）
+              final clock = TextScaleUtils.noScaling(
+                child: ClockFaceWidget(timezone: location.timezone),
+              );
+
+              if (cityNameFitsBesideClock(
+                name: location.name,
+                maxWidth: constraints.maxWidth,
+                clockWidth: ClockFaceWidget.layoutWidth(),
+              )) {
+                // 横並び: 左に都市情報、右に時計
+                return Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          timeDifference,
+                          const SizedBox(height: 4),
+                          cityName,
+                          const SizedBox(height: 6),
+                          timezoneInfo,
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: _clockGap),
+                    clock,
+                  ],
+                );
+              }
+
+              // 都市名が時計の横に収まらないときは、都市名を 1 行使って全幅で出す
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  timeDifference,
+                  const SizedBox(height: 4),
+                  cityName,
+                  const SizedBox(height: 6),
+                  Row(
                     children: [
-                      // 基準都市との時差
-                      TimeDifferenceWidget(
-                        localTimezone: location.timezone,
-                        baseTimezone: baseLocation.timezone,
-                        locationID: location.id,
-                        baseLocationID: baseLocation.id,
-                      ),
-                      const SizedBox(height: 4),
-                      // 都市名（固定サイズ）
-                      TextScaleUtils.noScaling(
-                        child: Text(
-                          location.name,
-                          style: TextStyle(
-                            color: isDark ? Colors.white : Colors.black,
-                            fontSize: 28,
-                            fontWeight: FontWeight.w500,
-                          ),
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                      const SizedBox(height: 6),
-                      // タイムゾーン情報（UTCオフセット、昼夜、DST）
-                      TimezoneInfoWidget(timezone: location.timezone),
+                      Expanded(child: timezoneInfo),
+                      const SizedBox(width: _clockGap),
+                      clock,
                     ],
                   ),
-                ),
-                // 右側: 時計表示（スケーリング無効）
-                TextScaleUtils.noScaling(
-                  child: ClockFaceWidget(timezone: location.timezone),
-                ),
-              ],
-            ),
-          ],
+                ],
+              );
+            },
+          ),
         ),
       ),
     );
   }
+}
+
+/// 都市名と時計の間の最小の間隔
+const double _clockGap = 12;
+
+/// 一覧カードの都市名のスタイル（デザイン規則: 28px / w500）
+TextStyle _cityNameStyle(bool isDark) => TextStyle(
+  color: isDark ? Colors.white : Colors.black,
+  fontSize: 28,
+  fontWeight: FontWeight.w500,
+);
+
+/// 都市名を省略せずに時計の横へ並べられるか
+@visibleForTesting
+bool cityNameFitsBesideClock({
+  required String name,
+  required double maxWidth,
+  required double clockWidth,
+}) {
+  final painter = TextPainter(
+    text: TextSpan(text: name, style: _cityNameStyle(false)),
+    textDirection: TextDirection.ltr,
+    textScaler: TextScaler.noScaling,
+    maxLines: 1,
+  )..layout();
+  final nameWidth = painter.width;
+  painter.dispose();
+  return nameWidth <= maxWidth - clockWidth - _clockGap;
 }
