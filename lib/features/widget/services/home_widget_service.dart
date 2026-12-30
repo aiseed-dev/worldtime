@@ -111,6 +111,9 @@ class HomeWidgetService {
       'name': favorite.name,
       'timezone': favorite.timezone,
       'flag': flag,
+      // iOSウィジェットの背景（その場所の今の空の色）の計算で使用
+      'latitude': favorite.latitude,
+      'longitude': favorite.longitude,
     };
 
     try {

@@ -106,7 +106,9 @@ class _CountryTimezoneClockState extends State<CountryTimezoneClock> {
                       children: [
                         Flexible(
                           child: Text(
-                            _formatOffset(now),
+                            widget.isDst
+                                ? '${_formatOffset(now)} 夏時間'
+                                : _formatOffset(now),
                             style: TextStyle(
                               fontSize: 12,
                               color: isDark ? Colors.grey[400] : Colors.grey[600],
@@ -115,19 +117,6 @@ class _CountryTimezoneClockState extends State<CountryTimezoneClock> {
                           ),
                         ),
 
-                        // サマータイムアイコン
-                        if (widget.hasDst) ...[
-                          const SizedBox(width: 6),
-                          Icon(
-                            Icons.wb_sunny,
-                            size: 16,
-                            color: widget.isDst
-                                ? (isDark
-                                      ? Colors.amber[300]
-                                      : Colors.orange[700])
-                                : Colors.grey,
-                          ),
-                        ],
                       ],
                     ),
                   ),

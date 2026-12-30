@@ -35,6 +35,9 @@ void main() {
     expect(data['name'], '都市');
     expect(data['timezone'], 'Asia/Tokyo');
     expect(data['flag'], '🇯🇵');
+    // 空の色の計算に使う
+    expect(data['latitude'], isA<double>());
+    expect(data['longitude'], isA<double>());
   });
 
   test('国コードがない場合も国旗キーは空文字で残る', () {

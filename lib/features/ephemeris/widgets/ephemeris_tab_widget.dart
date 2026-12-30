@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:timezone/timezone.dart' as tz;
+import 'package:worldtime/shared/widgets/adaptive_controls.dart';
 import 'package:worldtime/core/constants/layout_breakpoints.dart';
 import 'package:worldtime/features/favorites/models/favorite_data.dart';
 import 'package:worldtime/features/ephemeris/utils/ephemeris_utils.dart';
@@ -99,25 +100,13 @@ class _EphemerisTabWidgetState extends State<EphemerisTabWidget> {
   Widget _buildViewToggle() {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: SegmentedButton<bool>(
-        segments: const [
-          ButtonSegment(
-            value: false,
-            label: Text('今日'),
-            icon: Icon(Icons.today),
-          ),
-          ButtonSegment(
-            value: true,
-            label: Text('1ヶ月'),
-            icon: Icon(Icons.calendar_month),
-          ),
-        ],
-        selected: {_showMonthlyView},
-        onSelectionChanged: (value) {
-          setState(() {
-            _showMonthlyView = value.first;
-          });
-        },
+      child: SizedBox(
+        width: 260,
+        child: AdaptiveSegments<bool>(
+          labels: const {false: '1日', true: '1ヶ月'},
+          selected: _showMonthlyView,
+          onChanged: (monthly) => setState(() => _showMonthlyView = monthly),
+        ),
       ),
     );
   }
@@ -269,12 +258,12 @@ class _EphemerisTabWidgetState extends State<EphemerisTabWidget> {
                   ),
                 ),
               ),
-            _buildInfoRow('🌅 日の出', sunriseStr),
-            _buildInfoRow('🌇 日の入り', sunsetStr),
-            _buildInfoRow('☀️ 昼の長さ', dayLengthStr),
+            _buildInfoRow('日の出', sunriseStr),
+            _buildInfoRow('日の入り', sunsetStr),
+            _buildInfoRow('昼の長さ', dayLengthStr),
             if (sunTimes.noonElevation != null)
               _buildInfoRow(
-                '📐 南中高度',
+                '南中高度',
                 '${sunTimes.noonElevation!.toStringAsFixed(1)}°',
               ),
           ],
@@ -334,7 +323,7 @@ class _EphemerisTabWidgetState extends State<EphemerisTabWidget> {
           children: [
             Row(
               children: [
-                const Icon(Icons.event, color: Colors.blue),
+                Icon(Icons.event, color: Theme.of(context).colorScheme.primary),
                 const SizedBox(width: 8),
                 Text(
                   '今後の月相',
@@ -520,7 +509,7 @@ class _EphemerisTabWidgetState extends State<EphemerisTabWidget> {
                           color: isSunday
                               ? Colors.red
                               : isSaturday
-                              ? Colors.blue
+                              ? Theme.of(context).colorScheme.primary
                               : null,
                           fontWeight: FontWeight.bold,
                         ),
@@ -576,7 +565,10 @@ class _EphemerisTabWidgetState extends State<EphemerisTabWidget> {
           Flexible(
             child: Text(
               value,
-              style: const TextStyle(fontWeight: FontWeight.bold),
+              style: TextStyle(
+                fontWeight: FontWeight.w600,
+                color: Theme.of(context).colorScheme.onSurface,
+              ),
               overflow: TextOverflow.ellipsis,
               textAlign: TextAlign.end,
             ),
@@ -587,13 +579,7 @@ class _EphemerisTabWidgetState extends State<EphemerisTabWidget> {
   }
 
   Future<void> _selectDate(BuildContext context) async {
-    final picked = await showDatePicker(
-      context: context,
-      initialDate: _selectedDate,
-      firstDate: DateTime(2000),
-      lastDate: DateTime(2100),
-      locale: const Locale('ja'),
-    );
+    final picked = await pickDate(context, initial: _selectedDate);
     if (picked != null) {
       setState(() {
         // 日付ピッカーの値は年月日だけを使う

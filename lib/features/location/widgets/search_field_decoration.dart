@@ -9,10 +9,19 @@ InputDecoration searchFieldDecoration({
   required bool isDark,
   Widget? suffixIcon,
 }) {
+  final border = OutlineInputBorder(
+    borderRadius: BorderRadius.circular(11),
+    borderSide: BorderSide.none,
+  );
   return InputDecoration(
+    filled: true,
+    fillColor: isDark ? const Color(0xFF1C1C1E) : const Color(0xFFE5E5EA),
+    border: border,
+    enabledBorder: border,
+    focusedBorder: border,
     hintText: hintText,
     hintMaxLines: 1,
-    hintStyle: TextStyle(color: isDark ? Colors.white70 : Colors.grey[600]),
+    hintStyle: TextStyle(color: isDark ? Colors.white70 : const Color(0xFF636368)),
     isDense: true,
     contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
     constraints: const BoxConstraints(minHeight: 48),

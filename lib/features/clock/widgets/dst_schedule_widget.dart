@@ -197,14 +197,11 @@ class DstScheduleWidget extends StatelessWidget {
     final offset = _formatOffset(instant.timeZone.offset.inMilliseconds);
     final isDst = instant.timeZone.isDst;
 
-    // サマータイムアイコンの色
-    final sunColor = isDark ? Colors.orangeAccent : Colors.orange;
-
     return Container(
       color: isCurrent
           ? (isDark
-                ? AppTheme.detailScreenDarkBg
-                : AppTheme.detailScreenLightBg)
+                ? AppTheme.currentRowDark
+                : AppTheme.currentRowLight)
           : null,
       child: ListTile(
         contentPadding: EdgeInsets.zero,
@@ -231,13 +228,13 @@ class DstScheduleWidget extends StatelessWidget {
                   ],
                 ),
               ),
-              // 第2列：タイムゾーン情報 + サマータイムアイコン
+              // 第2列：タイムゾーン情報 + 夏時間
               Expanded(
                 flex: 2,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // 1行目: 略称 + サマータイムアイコン
+                    // 1行目: 略称 + 夏時間
                     Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
@@ -250,10 +247,10 @@ class DstScheduleWidget extends StatelessWidget {
                         ),
                         if (isDst)
                           Padding(
-                            padding: const EdgeInsets.only(left: 2),
+                            padding: const EdgeInsets.only(left: 4),
                             child: Text(
-                              '☀️',
-                              style: TextStyle(fontSize: 14, color: sunColor),
+                              '夏時間',
+                              style: Theme.of(context).textTheme.bodySmall,
                             ),
                           ),
                       ],

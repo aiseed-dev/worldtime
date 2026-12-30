@@ -10,12 +10,14 @@ class AnalogClockWidget extends StatefulWidget {
   final String timezone;
   final double size; // 時計のサイズ
   final bool forceShowSeconds; // 設定に関わらず秒針を強制表示（詳細画面用）
+  final bool onSky; // 空の色のカードに載せるか（文字盤を透かし、針を白にする）
 
   const AnalogClockWidget({
     super.key,
     required this.timezone,
     this.size = 120,
     this.forceShowSeconds = false,
+    this.onSky = false,
   });
 
   @override
@@ -151,20 +153,33 @@ class _AnalogClockWidgetState extends State<AnalogClockWidget>
     // ダークモード判定
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
-    // ダークモードに応じて色を設定
-    final dialColor = isDark ? Color(0xFF2D3748) : Colors.white;
-    final dialBorderColor = isDark ? Color(0xFF4A5568) : Colors.black87;
-    final markingColor = isDark ? Color(0xFF90CDF4) : Colors.black54;
-    final hourNumberColor = isDark ? Colors.white : Colors.black87;
-    final hourHandColor = isDark ? Color(0xFFE2E8F0) : Colors.black87;
-    final minuteHandColor = isDark ? Color(0xFFE2E8F0) : Colors.black87;
+    // 空の色の上では白い針、それ以外はテーマに応じた色
+    final light = widget.onSky || isDark;
+    final dialColor = widget.onSky
+        ? const Color(0x26000000)
+        : isDark
+        ? const Color(0xFF2C2C2E)
+        : Colors.white;
+    final dialBorderColor = widget.onSky
+        ? Colors.white
+        : isDark
+        ? const Color(0xFF636366)
+        : Colors.black87;
+    final markingColor = light ? Colors.white70 : Colors.black54;
+    final hourNumberColor = light ? Colors.white : Colors.black87;
+    final hourHandColor = light ? Colors.white : Colors.black87;
+    final minuteHandColor = light ? Colors.white : Colors.black87;
     // 秒針の色: forceShowSecondsまたはshowSecondsがtrueの場合に表示
     final shouldShowSeconds =
         widget.forceShowSeconds || _settingsService.showSeconds;
     final secondHandColor = shouldShowSeconds
-        ? (isDark ? Color(0xFFFF7070) : Colors.redAccent)
+        ? (widget.onSky
+              ? const Color(0xFFFFD166)
+              : isDark
+              ? const Color(0xFFFF7070)
+              : Colors.redAccent)
         : Colors.transparent;
-    final centerPointColor = isDark ? Colors.white : Colors.black87;
+    final centerPointColor = light ? Colors.white : Colors.black87;
 
     return SizedBox(
       width: widget.size,

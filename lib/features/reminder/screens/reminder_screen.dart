@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:timezone/timezone.dart' as tz;
+import 'package:worldtime/shared/widgets/adaptive_controls.dart';
 import 'package:worldtime/features/reminder/models/reminder.dart';
 import 'package:worldtime/features/reminder/services/reminder_service.dart';
 import 'package:worldtime/features/reminder/widgets/reminder_form_widget.dart';
@@ -82,6 +83,8 @@ class _ReminderScreenState extends State<ReminderScreen> {
     final result = await showDialog<bool>(
       context: context,
       barrierDismissible: false,
+      // スマホでは全画面で開くので、ステータスバーの下まで画面を敷く
+      useSafeArea: false,
       builder: (context) => const ReminderFormWidget(),
     );
 
@@ -95,6 +98,8 @@ class _ReminderScreenState extends State<ReminderScreen> {
     final result = await showDialog<bool>(
       context: context,
       barrierDismissible: false,
+      // スマホでは全画面で開くので、ステータスバーの下まで画面を敷く
+      useSafeArea: false,
       builder: (context) => ReminderFormWidget(reminder: reminder),
     );
 
@@ -117,25 +122,15 @@ class _ReminderScreenState extends State<ReminderScreen> {
 
   /// リマインダー削除確認
   Future<void> _confirmDelete(Reminder reminder) async {
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('削除確認'),
-        content: Text('「${reminder.name}」を削除しますか?'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: const Text('キャンセル'),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: const Text('削除', style: TextStyle(color: Colors.red)),
-          ),
-        ],
-      ),
+    final confirmed = await showConfirmDialog(
+      context,
+      title: '削除確認',
+      message: '「${reminder.name}」を削除しますか？',
+      confirmLabel: '削除',
+      destructive: true,
     );
 
-    if (confirmed == true && reminder.id != null) {
+    if (confirmed && reminder.id != null) {
       try {
         await _reminderService.deleteReminder(reminder.id!);
         if (mounted) {
@@ -241,7 +236,7 @@ class _ReminderScreenState extends State<ReminderScreen> {
                 MaterialPageRoute(builder: (context) => const AboutScreen()),
               );
             },
-            tooltip: 'About & 設定',
+            tooltip: '設定と情報',
           ),
         ],
       ),
@@ -339,9 +334,7 @@ class _ReminderScreenState extends State<ReminderScreen> {
                             ? (isDark
                                   ? Colors.grey.shade800
                                   : Colors.grey.withOpacity(0.1))
-                            : (isDark
-                                  ? Colors.blue.shade900
-                                  : Colors.blue.shade50),
+                            : Theme.of(context).colorScheme.primary.withValues(alpha: 0.12),
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Icon(
@@ -352,9 +345,7 @@ class _ReminderScreenState extends State<ReminderScreen> {
                             ? (isDark
                                   ? Colors.grey.shade500
                                   : Colors.grey.shade600)
-                            : (isDark
-                                  ? Colors.blue.shade300
-                                  : Colors.blue.shade700),
+                            : Theme.of(context).colorScheme.primary,
                         size: 24,
                       ),
                     ),
@@ -375,7 +366,7 @@ class _ReminderScreenState extends State<ReminderScreen> {
                       ),
                     ),
                     // メニューボタン
-                    PopupMenuButton<String>(
+                    AdaptiveMenuButton<String>(
                       onSelected: (value) {
                         switch (value) {
                           case 'copy':
@@ -389,36 +380,14 @@ class _ReminderScreenState extends State<ReminderScreen> {
                             break;
                         }
                       },
-                      itemBuilder: (context) => [
-                        const PopupMenuItem(
-                          value: 'copy',
-                          child: Row(
-                            children: [
-                              Icon(Icons.copy, size: 20),
-                              SizedBox(width: 8),
-                              Text('コピー'),
-                            ],
-                          ),
-                        ),
-                        const PopupMenuItem(
-                          value: 'edit',
-                          child: Row(
-                            children: [
-                              Icon(Icons.edit, size: 20),
-                              SizedBox(width: 8),
-                              Text('編集'),
-                            ],
-                          ),
-                        ),
-                        const PopupMenuItem(
-                          value: 'delete',
-                          child: Row(
-                            children: [
-                              Icon(Icons.delete, size: 20, color: Colors.red),
-                              SizedBox(width: 8),
-                              Text('削除', style: TextStyle(color: Colors.red)),
-                            ],
-                          ),
+                      choices: const [
+                        Choice('copy', 'コピー', icon: Icons.copy),
+                        Choice('edit', '編集', icon: Icons.edit),
+                        Choice(
+                          'delete',
+                          '削除',
+                          icon: Icons.delete,
+                          destructive: true,
                         ),
                       ],
                     ),
@@ -449,9 +418,7 @@ class _ReminderScreenState extends State<ReminderScreen> {
                                     ? FontWeight.w600
                                     : FontWeight.normal,
                                 color: isFirst
-                                    ? (isDark
-                                          ? Colors.blue.shade300
-                                          : Colors.blue.shade700)
+                                    ? Theme.of(context).colorScheme.primary
                                     : Theme.of(
                                         context,
                                       ).textTheme.bodyMedium?.color,
@@ -466,9 +433,7 @@ class _ReminderScreenState extends State<ReminderScreen> {
                                   ? FontWeight.w600
                                   : FontWeight.normal,
                               color: isFirst
-                                  ? (isDark
-                                        ? Colors.blue.shade300
-                                        : Colors.blue.shade700)
+                                  ? Theme.of(context).colorScheme.primary
                                   : Theme.of(
                                       context,
                                     ).textTheme.bodyMedium?.color,

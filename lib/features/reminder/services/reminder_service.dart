@@ -1,6 +1,7 @@
 // lib/services/reminder_service.dart
 import 'package:timezone/timezone.dart' as tz;
 import 'package:flutter/material.dart';
+import 'package:worldtime/shared/widgets/adaptive_controls.dart';
 import 'package:worldtime/features/reminder/models/reminder.dart';
 import 'package:worldtime/core/services/database_helper.dart';
 import 'package:worldtime/core/services/notification_service.dart';
@@ -43,28 +44,17 @@ class ReminderService {
 
     if (!context.mounted) return false;
 
-    final shouldRequest = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('通知の許可'),
-        content: const Text(
+    final shouldRequest = await showConfirmDialog(
+      context,
+      title: '通知の許可',
+      message:
           'リマインダーの通知を受け取るには、通知権限が必要です。\n'
           '通知を許可しますか？',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: const Text('後で'),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: const Text('許可する'),
-          ),
-        ],
-      ),
+      cancelLabel: '後で',
+      confirmLabel: '許可する',
     );
 
-    if (shouldRequest == true) {
+    if (shouldRequest) {
       final granted = await _notificationService.requestPermissions();
       if (!granted && context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(

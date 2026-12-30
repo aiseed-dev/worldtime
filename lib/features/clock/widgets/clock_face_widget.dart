@@ -4,7 +4,7 @@ import 'package:worldtime/core/services/settings_service.dart';
 import 'analog_clock_widget.dart';
 import 'digital_clock_widget.dart';
 
-/// 時計の表示部分（右側）を表示するWidget（振り分けのみ）
+/// 時計の表示部分（右側）を表示するWidget（振り分けのみ。空の色のカードに載せる）
 class ClockFaceWidget extends StatefulWidget {
   final String timezone;
 
@@ -59,16 +59,18 @@ class _ClockFaceWidgetState extends State<ClockFaceWidget> {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-
     // 設定から時計タイプを取得
     if (_settingsService.clockType == ClockType.analog) {
       return AnalogClockWidget(
         timezone: widget.timezone,
         size: ClockFaceWidget.analogSize, // デフォルト120から縮小してオーバーフロー防止
+        onSky: true,
       );
     } else {
-      return DigitalClockWidget(timezone: widget.timezone);
+      return DigitalClockWidget(
+        timezone: widget.timezone,
+        textStyle: const TextStyle(color: Colors.white),
+      );
     }
   }
 }

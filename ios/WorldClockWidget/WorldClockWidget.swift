@@ -19,6 +19,9 @@ struct CityEntity: AppEntity, Decodable {
   var offsets: [[Int64]]?
   /// offsetsの有効期限（ミリ秒）
   var offsetsUntil: Int64?
+  /// 空の色の計算に使う（古い版のアプリが保存したデータにはない）
+  var latitude: Double?
+  var longitude: Double?
 
   static let typeDisplayRepresentation: TypeDisplayRepresentation = "都市"
   static let defaultQuery = CityQuery()
@@ -43,6 +46,12 @@ struct CityEntity: AppEntity, Decodable {
       return timeZone
     }
     return TimeZone(identifier: timezone)
+  }
+
+  /// 指定時刻の、この都市の空の色。場所がわからなければ夜の色にする
+  func sky(at date: Date) -> SkyColors {
+    guard let latitude, let longitude else { return .night }
+    return SkyColors(date: date, latitude: latitude, longitude: longitude)
   }
 
   static func loadFavorites() -> [CityEntity] {
@@ -107,9 +116,12 @@ struct CityTimeEntry: TimelineEntry {
 
 struct CityTimeProvider: AppIntentTimelineProvider {
   private static let samples = [
-    CityEntity(id: "Asia/Tokyo", name: "東京", timezone: "Asia/Tokyo", flag: "🇯🇵"),
     CityEntity(
-      id: "America/New_York", name: "ニューヨーク", timezone: "America/New_York", flag: "🇺🇸"),
+      id: "Asia/Tokyo", name: "東京", timezone: "Asia/Tokyo", flag: "🇯🇵",
+      latitude: 35.68, longitude: 139.69),
+    CityEntity(
+      id: "America/New_York", name: "ニューヨーク", timezone: "America/New_York", flag: "🇺🇸",
+      latitude: 40.71, longitude: -74.01),
   ]
 
   func placeholder(in context: Context) -> CityTimeEntry {
@@ -145,7 +157,7 @@ struct WorldClockWidgetView: View {
   var body: some View {
     Group {
       if entry.cities.count > 1 {
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: 0) {
           ForEach(entry.cities) { cityRow($0) }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
@@ -154,12 +166,23 @@ struct WorldClockWidgetView: View {
       } else {
         Text("長押しして「ウィジェットを編集」から都市を選択")
           .font(.caption)
-          .foregroundStyle(.white.opacity(0.6))
           .multilineTextAlignment(.center)
       }
     }
-    .containerBackground(for: .widget) {
-      Color(red: 0x1A / 255, green: 0x1A / 255, blue: 0x2E / 255)
+    // 空の色の上で読めるよう、文字は薄くせず白のままにする
+    .foregroundStyle(.white)
+    .containerBackground(for: .widget) { background }
+  }
+
+  /// 都市ごとの空の色。2都市なら上下に分ける。
+  /// 色合いを変える表示やスタンバイでは、iOSが背景を外す。
+  @ViewBuilder private var background: some View {
+    if entry.cities.isEmpty {
+      SkyColors.night.gradient
+    } else {
+      VStack(spacing: 0) {
+        ForEach(entry.cities) { $0.sky(at: entry.date).gradient }
+      }
     }
   }
 
@@ -167,47 +190,43 @@ struct WorldClockWidgetView: View {
   private func cityRow(_ city: CityEntity) -> some View {
     let timeZone = city.timeZone(at: entry.date)
     return VStack(alignment: .leading, spacing: 0) {
-      Text(city.flag.isEmpty ? city.name : "\(city.flag) \(city.name)")
-        .font(.caption)
-        .foregroundStyle(.white.opacity(0.8))
+      Text(city.name)
+        .font(.caption.weight(.medium))
         .lineLimit(1)
         .minimumScaleFactor(0.7)
       HStack(alignment: .firstTextBaseline, spacing: 6) {
         Text(timeZone.map { format("HH:mm", in: $0) } ?? "--:--")
-          .font(.system(size: 30, weight: .bold).monospacedDigit())
-          .foregroundStyle(.white)
+          .font(.system(size: 32, weight: .regular).monospacedDigit())
         Text(timeZone.map { format("M/d(E)", in: $0) } ?? "")
           .font(.caption2)
-          .foregroundStyle(.white.opacity(0.6))
       }
       .lineLimit(1)
       .minimumScaleFactor(0.6)
     }
     .frame(maxHeight: .infinity)
+    .accessibilityElement(children: .combine)
+    .accessibilityValue(city.sky(at: entry.date).label)
   }
 
   /// 1都市表示
   private func cityView(_ city: CityEntity) -> some View {
     let timeZone = city.timeZone(at: entry.date)
     return VStack(alignment: .leading, spacing: 2) {
-      Text(city.flag)
-        .font(.title2)
-      Spacer(minLength: 0)
       Text(city.name)
-        .font(.subheadline)
-        .foregroundStyle(.white.opacity(0.8))
+        .font(.headline)
         .lineLimit(1)
         .minimumScaleFactor(0.7)
+      Spacer(minLength: 0)
       Text(timeZone.map { format("HH:mm", in: $0) } ?? "--:--")
-        .font(.system(size: 40, weight: .bold).monospacedDigit())
-        .foregroundStyle(.white)
+        .font(.system(size: 44, weight: .light).monospacedDigit())
         .lineLimit(1)
         .minimumScaleFactor(0.6)
       Text(timeZone.map { format("M月d日(E)", in: $0) } ?? "")
         .font(.caption)
-        .foregroundStyle(.white.opacity(0.6))
     }
     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+    .accessibilityElement(children: .combine)
+    .accessibilityValue(city.sky(at: entry.date).label)
   }
 
   private func format(_ pattern: String, in timeZone: TimeZone) -> String {

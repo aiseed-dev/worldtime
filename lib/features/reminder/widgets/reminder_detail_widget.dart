@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:timezone/timezone.dart' as tz;
+import 'package:worldtime/shared/widgets/adaptive_controls.dart';
 import 'package:worldtime/features/reminder/models/reminder.dart';
 import 'package:worldtime/features/reminder/services/reminder_service.dart';
 import 'package:worldtime/core/utils/text_scale_utils.dart';
@@ -104,25 +105,15 @@ class ReminderDetailWidget extends StatelessWidget {
 
   /// 削除確認
   Future<void> _confirmDelete(BuildContext context) async {
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('削除確認'),
-        content: Text('「${reminder.name}」を削除しますか?'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: const Text('キャンセル'),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: const Text('削除', style: TextStyle(color: Colors.red)),
-          ),
-        ],
-      ),
+    final confirmed = await showConfirmDialog(
+      context,
+      title: '削除確認',
+      message: '「${reminder.name}」を削除しますか？',
+      confirmLabel: '削除',
+      destructive: true,
     );
 
-    if (confirmed == true && reminder.id != null) {
+    if (confirmed && reminder.id != null) {
       try {
         await ReminderService.instance.deleteReminder(reminder.id!);
         if (context.mounted) {
@@ -161,9 +152,7 @@ class ReminderDetailWidget extends StatelessWidget {
                     reminder.isPast ? Icons.event_busy : Icons.event_available,
                     color: reminder.isPast
                         ? (isDark ? Colors.grey.shade500 : Colors.grey.shade600)
-                        : (isDark
-                              ? Colors.blue.shade300
-                              : Colors.blue.shade700),
+                        : Theme.of(context).colorScheme.primary,
                     size: 32,
                   ),
                   const SizedBox(width: 12),
@@ -205,9 +194,7 @@ class ReminderDetailWidget extends StatelessWidget {
                     color: reminder.isPast
                         ? Colors.grey
                         : (reminder.hasNotification
-                              ? (isDark
-                                    ? Colors.blue.shade300
-                                    : Colors.blue.shade700)
+                              ? Theme.of(context).colorScheme.primary
                               : Colors.grey),
                   ),
                   const SizedBox(width: 8),
@@ -343,9 +330,7 @@ class ReminderDetailWidget extends StatelessWidget {
                                           ? FontWeight.bold
                                           : FontWeight.w500,
                                       color: isFirst
-                                          ? (isDark
-                                                ? Colors.blue.shade300
-                                                : Colors.blue.shade700)
+                                          ? Theme.of(context).colorScheme.primary
                                           : null,
                                     ),
                                   ),
@@ -375,9 +360,7 @@ class ReminderDetailWidget extends StatelessWidget {
                                         ? FontWeight.bold
                                         : FontWeight.w500,
                                     color: isFirst
-                                        ? (isDark
-                                              ? Colors.blue.shade300
-                                              : Colors.blue.shade700)
+                                        ? Theme.of(context).colorScheme.primary
                                         : null,
                                   ),
                                 ),
@@ -389,9 +372,7 @@ class ReminderDetailWidget extends StatelessWidget {
                                         ? FontWeight.bold
                                         : FontWeight.w500,
                                     color: isFirst
-                                        ? (isDark
-                                              ? Colors.blue.shade300
-                                              : Colors.blue.shade700)
+                                        ? Theme.of(context).colorScheme.primary
                                         : null,
                                   ),
                                 ),

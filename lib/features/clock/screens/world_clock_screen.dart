@@ -1,7 +1,11 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:timezone/timezone.dart' as tz;
+import 'package:worldtime/shared/widgets/speak_button.dart';
 import 'package:worldtime/features/favorites/widgets/favorite_clock_list_widget.dart';
 import 'package:worldtime/features/favorites/screens/edit_favorites_screen.dart';
+import 'package:worldtime/features/location/screens/location_search_screen.dart';
+import 'package:worldtime/shared/widgets/adaptive_controls.dart';
 import 'package:worldtime/features/settings/screens/about_screen.dart';
 import 'package:worldtime/core/utils/text_scale_utils.dart';
 import 'package:worldtime/shared/services/tts_service.dart';
@@ -16,24 +20,6 @@ class WorldClockScreen extends StatefulWidget {
 
 class _WorldClockScreenState extends State<WorldClockScreen> {
   final TtsService _ttsService = TtsService.instance;
-
-  @override
-  void initState() {
-    super.initState();
-    _ttsService.addListener(_onTtsStateChanged);
-  }
-
-  @override
-  void dispose() {
-    _ttsService.removeListener(_onTtsStateChanged);
-    super.dispose();
-  }
-
-  void _onTtsStateChanged() {
-    if (mounted) {
-      setState(() {});
-    }
-  }
 
   /// 全てのお気に入りを読み上げ
   Future<void> _speakAllFavorites() async {
@@ -74,68 +60,82 @@ class _WorldClockScreenState extends State<WorldClockScreen> {
     await _ttsService.speakList(speechTexts);
   }
 
+  void _open(Widget screen, {bool modal = false}) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => screen, fullscreenDialog: modal),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    
+    final cupertino = isCupertino(context);
+
+    final actions = [
+      SpeakButton(onPressed: _speakAllFavorites, tooltip: 'すべての時刻を読み上げる'),
+      IconButton(
+        icon: Icon(cupertino ? CupertinoIcons.gear : Icons.settings_outlined),
+        tooltip: '設定と情報',
+        onPressed: () => _open(const AboutScreen()),
+      ),
+      IconButton(
+        icon: Icon(cupertino ? CupertinoIcons.add : Icons.add),
+        tooltip: '都市を追加',
+        onPressed: () => _open(const LocationSearchScreen(), modal: true),
+      ),
+    ];
+
     return Scaffold(
-      appBar: AppBar(
-        title: GestureDetector(
-          onTap: _speakAllFavorites,
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              TextScaleUtils.clampedScaling(
+      body: FavoriteClockListWidget(
+        headerSlivers: [
+          if (cupertino)
+            CupertinoSliverNavigationBar(
+              largeTitle: const Text('世界時計'),
+              transitionBetweenRoutes: false,
+              backgroundColor: Theme.of(
+                context,
+              ).scaffoldBackgroundColor.withValues(alpha: 0.9),
+              border: null,
+              padding: const EdgeInsetsDirectional.symmetric(horizontal: 4),
+              leading: CupertinoButton(
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+                onPressed: () => _open(const EditFavoritesScreen()),
+                child: const Text('編集'),
+              ),
+              trailing: IconButtonTheme(
+                data: IconButtonThemeData(
+                  style: IconButton.styleFrom(
+                    foregroundColor: Theme.of(context).colorScheme.primary,
+                  ),
+                ),
+                // ナビゲーションバーは Material の外なので、押した反応のために敷く
+                child: Material(
+                  type: MaterialType.transparency,
+                  child: Row(mainAxisSize: MainAxisSize.min, children: actions),
+                ),
+              ),
+            )
+          else
+            SliverAppBar(
+              pinned: true,
+              title: TextScaleUtils.clampedScaling(
                 maxScaleFactor: 1.2,
                 child: const Text(
                   '世界時計',
-                  style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold),
+                  style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
                 ),
               ),
-              // TTS 有効時にスピーカーアイコンを表示
-              if (_ttsService.isEnabled) ...[
-                const SizedBox(width: 8),
-                Icon(
-                  _ttsService.isSpeaking ? Icons.volume_up : Icons.volume_up_outlined,
-                  size: 24,
-                  color: _ttsService.isSpeaking
-                      ? Colors.blue
-                      : (isDark ? Colors.white70 : Colors.grey[600]),
+              actions: [
+                IconButton(
+                  icon: const Icon(Icons.edit_outlined),
+                  tooltip: '並べ替えと削除',
+                  onPressed: () => _open(const EditFavoritesScreen()),
                 ),
+                ...actions,
               ],
-            ],
-          ),
-        ),
-        // 左上：編集ボタン
-        leading: IconButton(
-          icon: const Icon(Icons.edit_outlined),
-          onPressed: () async {
-            if (!context.mounted) return;
-
-            await Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (context) => const EditFavoritesScreen(),
-              ),
-            );
-          },
-        ),
-        // 右上：情報ボタン
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.info_outline, size: 28),
-            onPressed: () async {
-              if (!context.mounted) return;
-
-              await Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => const AboutScreen()),
-              );
-            },
-          ),
+            ),
         ],
       ),
-      body: const FavoriteClockListWidget(),
     );
   }
 }
