@@ -17,8 +17,11 @@ class HomeWidgetService {
   // Android Widget Provider名
   static const String _androidWidgetName = 'WorldClockWidgetProvider';
 
-  // iOSグループID（将来用）
+  // iOSのApp Group ID（ios/WorldClockWidget と共有）
   static const String _iOSAppGroupId = 'group.net.timej.worldtime';
+
+  // iOS Widgetのkind名（WorldClockWidget.swift の widgetKind と一致させる）
+  static const String _iOSWidgetName = 'WorldClockWidget';
 
   // home_widgetがサポートするのはAndroid/iOSのみ
   bool _isSupported = true;
@@ -62,7 +65,7 @@ class HomeWidgetService {
 
       for (var i = 0; i < favorites.length; i++) {
         final favorite = favorites[i];
-        final cityData = _buildCityData(favorite: favorite);
+        final cityData = buildCityData(favorite: favorite);
         cities.add(cityData);
       }
 
@@ -73,7 +76,7 @@ class HomeWidgetService {
       // ウィジェットを更新
       await HomeWidget.updateWidget(
         androidName: _androidWidgetName,
-        iOSName: 'WorldClockWidget', // 将来のiOS用
+        iOSName: _iOSWidgetName,
       );
 
       debugPrint('Widget updated with ${cities.length} cities');
@@ -83,13 +86,15 @@ class HomeWidgetService {
   }
 
   /// 都市データを構築（タイムゾーン情報のみ）
-  Map<String, String> _buildCityData({
+  @visibleForTesting
+  Map<String, String> buildCityData({
     required FavoriteData favorite,
   }) {
     // 国旗絵文字を取得
     final flag = _countryCodeToEmoji(favorite.countryCode ?? '');
 
     return {
+      'id': favorite.id, // iOSウィジェットの都市選択で使用
       'name': favorite.name,
       'timezone': favorite.timezone,
       'flag': flag,
@@ -116,7 +121,7 @@ class HomeWidgetService {
     await HomeWidget.saveWidgetData<String>('widget_cities', '[]');
     await HomeWidget.updateWidget(
       androidName: _androidWidgetName,
-      iOSName: 'WorldClockWidget',
+      iOSName: _iOSWidgetName,
     );
   }
 }
