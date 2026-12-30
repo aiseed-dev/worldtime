@@ -56,7 +56,8 @@ dependencies:
   url_launcher: ^6.3.2
   speech_to_text: ^7.3.0
   flutter_tts: ^4.2.0
-  app_links: ^6.3.3
+  # 7.0 から iOS の UIScene に対応。7.1 以降は Android の新しい AGP が要るので 7.0 系で止める
+  app_links: ">=7.0.0 <7.1.0"
   device_calendar_plus: ^0.3.3
   home_widget: ^0.7.0
   sqflite_common_ffi_web: ^1.0.2
@@ -127,6 +128,11 @@ flutter_native_splash:
 
 # The following section is specific to Flutter packages.
 flutter:
+
+  # iOS のプラグインは CocoaPods で入れる。Xcode プロジェクトは Swift Package Manager に
+  # 移していないので、有効のままだと一部のプラグインがどちらでも入らずビルドに失敗する
+  config:
+    enable-swift-package-manager: false
 
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in
