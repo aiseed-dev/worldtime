@@ -6,7 +6,9 @@ import 'package:worldtime/features/favorites/models/favorite_data.dart';
 import 'package:worldtime/features/location/services/location_service.dart';
 
 /// お気に入り管理サービス（メモリベース、同期処理）
-class FavoriteService {
+///
+/// 追加・削除・並べ替えのたびにリスナーへ通知する。
+class FavoriteService extends ChangeNotifier {
   // シングルトンパターン
   static final FavoriteService instance = FavoriteService._internal();
 
@@ -133,6 +135,7 @@ class FavoriteService {
   /// SharedPreferencesに保存
   Future<void> _save() async {
     _hasChanges = true;
+    notifyListeners();
     try {
       final prefs = await SharedPreferences.getInstance();
 

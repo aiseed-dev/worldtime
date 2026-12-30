@@ -7,14 +7,13 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
-import android.os.Build
 import android.view.View
 import android.widget.RemoteViews
 import es.antonborri.home_widget.HomeWidgetProvider
 import org.json.JSONArray
 import org.json.JSONObject
-import java.text.SimpleDateFormat
-import java.util.*
+import java.util.Locale
+import java.util.TimeZone
 
 class WorldClockWidgetProvider : HomeWidgetProvider() {
 
@@ -22,51 +21,68 @@ class WorldClockWidgetProvider : HomeWidgetProvider() {
         private const val ACTION_UPDATE_TIME = "net.timej.worldtime.UPDATE_TIME"
         private const val PREFS_NAME = "HomeWidgetPreferences"
 
-        fun scheduleUpdate(context: Context) {
-            val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
-            val intent = Intent(context, WorldClockWidgetProvider::class.java).apply {
-                action = ACTION_UPDATE_TIME
-            }
-            val pendingIntent = PendingIntent.getBroadcast(
+        private const val TRANSITION_WINDOW_MILLIS = 10 * 60 * 1000L
+
+        private fun widgetIds(context: Context): IntArray =
+            AppWidgetManager.getInstance(context).getAppWidgetIds(
+                ComponentName(context, WorldClockWidgetProvider::class.java)
+            )
+
+        /** 全ウィジェットを描き直し、次の更新を予約する */
+        fun updateAll(context: Context) {
+            val appWidgetManager = AppWidgetManager.getInstance(context)
+            widgetIds(context).forEach { updateSingleWidget(context, appWidgetManager, it) }
+            scheduleNextTransition(context)
+        }
+
+        private fun transitionIntent(context: Context): PendingIntent =
+            PendingIntent.getBroadcast(
                 context,
                 0,
-                intent,
+                Intent(context, WorldClockWidgetProvider::class.java).apply {
+                    action = ACTION_UPDATE_TIME
+                },
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
 
-            // 次の分の0秒にアラームを設定
-            val calendar = Calendar.getInstance()
-            calendar.set(Calendar.SECOND, 0)
-            calendar.set(Calendar.MILLISECOND, 0)
-            calendar.add(Calendar.MINUTE, 1)
+        /**
+         * サマータイムなどで次に UTC オフセットが変わる時刻に、更新を予約する。
+         *
+         * 時刻の表示は TextClock が進めるので、更新が必要なのはこのときだけ。
+         * 正確なアラームの権限は使わないため、10 分ほど遅れることがある。
+         * 予約が消えても、30 分ごとの更新（updatePeriodMillis）で追いつく
+         */
+        fun scheduleNextTransition(context: Context) {
+            val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
+            val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+            val now = System.currentTimeMillis()
+            val next = widgetIds(context).toList()
+                .mapNotNull { id -> cityOf(prefs, id)?.let { nextTransition(it, now) } }
+                .minOrNull()
 
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                alarmManager.setExactAndAllowWhileIdle(
-                    AlarmManager.RTC,
-                    calendar.timeInMillis,
-                    pendingIntent
-                )
+            val pendingIntent = transitionIntent(context)
+            if (next == null) {
+                alarmManager.cancel(pendingIntent)
             } else {
-                alarmManager.setExact(
-                    AlarmManager.RTC,
-                    calendar.timeInMillis,
-                    pendingIntent
+                alarmManager.setWindow(
+                    AlarmManager.RTC, next, TRANSITION_WINDOW_MILLIS, pendingIntent
                 )
             }
         }
 
         fun cancelUpdate(context: Context) {
             val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
-            val intent = Intent(context, WorldClockWidgetProvider::class.java).apply {
-                action = ACTION_UPDATE_TIME
+            alarmManager.cancel(transitionIntent(context))
+        }
+
+        /** ウィジェットに設定した都市の最新データ。未設定・壊れているときは null */
+        private fun cityOf(prefs: SharedPreferences, widgetId: Int): JSONObject? {
+            val cityJson = prefs.getString("widget_${widgetId}_city", null) ?: return null
+            return try {
+                latestCityData(prefs, JSONObject(cityJson))
+            } catch (e: Exception) {
+                null
             }
-            val pendingIntent = PendingIntent.getBroadcast(
-                context,
-                0,
-                intent,
-                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-            )
-            alarmManager.cancel(pendingIntent)
         }
 
         /**
@@ -77,15 +93,9 @@ class WorldClockWidgetProvider : HomeWidgetProvider() {
             val views = RemoteViews(context.packageName, R.layout.world_clock_widget)
 
             // このウィジェット用の都市データを取得
-            val cityJson = prefs.getString("widget_${widgetId}_city", null)
-
-            if (cityJson != null) {
-                try {
-                    val city = latestCityData(prefs, JSONObject(cityJson))
-                    updateCityView(views, city)
-                } catch (e: Exception) {
-                    showNoCityState(views)
-                }
+            val city = cityOf(prefs, widgetId)
+            if (city != null) {
+                updateCityView(views, city)
             } else {
                 showNoCityState(views)
             }
@@ -143,44 +153,57 @@ class WorldClockWidgetProvider : HomeWidgetProvider() {
             return result
         }
 
-        private fun updateCityView(views: RemoteViews, city: JSONObject) {
-            val timeFormat = SimpleDateFormat("HH:mm", Locale.getDefault())
-            val now = Date()
-
-            val timezoneId = city.optString("timezone", "")
-            val appOffset = try {
-                offsetFromAppData(city, now.time)
+        /** アプリの表で、次にオフセットが変わる時刻。表の期限が先ならその時刻 */
+        private fun nextTransition(city: JSONObject, nowMillis: Long): Long? {
+            val until = city.optLong("offsetsUntil", 0L)
+            if (nowMillis >= until) return null
+            val offsets = city.optJSONArray("offsets") ?: return null
+            return try {
+                (0 until offsets.length())
+                    .map { offsets.getJSONArray(it).getLong(0) }
+                    .firstOrNull { it > nowMillis } ?: until
             } catch (e: Exception) {
                 null
             }
-            val timeStr = if (appOffset != null) {
-                timeFormat.timeZone = SimpleTimeZone(appOffset * 1000, timezoneId)
-                timeFormat.format(now)
-            } else if (timezoneId.isNotEmpty()) {
-                try {
-                    // getTimeZoneは未知のIDでも例外を投げずGMTを返すため、
-                    // 端末が知らないIDはエラー表示にする（GMT自体のIDは許可）
-                    val tz = TimeZone.getTimeZone(timezoneId)
-                    if (tz.id == "GMT" && timezoneId != "GMT" &&
-                        timezoneId != "Etc/GMT" && timezoneId != "UTC"
-                    ) {
-                        "--:--"
-                    } else {
-                        timeFormat.timeZone = tz
-                        timeFormat.format(now)
-                    }
-                } catch (e: Exception) {
-                    "--:--"
-                }
-            } else {
-                "--:--"
+        }
+
+        /** TextClock に渡すタイムゾーン ID（GMT+09:00 の形） */
+        private fun gmtId(offsetSeconds: Int): String {
+            val minutes = Math.abs(offsetSeconds) / 60
+            val sign = if (offsetSeconds < 0) '-' else '+'
+            return String.format(Locale.ROOT, "GMT%c%02d:%02d", sign, minutes / 60, minutes % 60)
+        }
+
+        /** 表示に使うタイムゾーン ID。分からないときは null */
+        private fun displayZoneId(city: JSONObject): String? {
+            val appOffset = try {
+                offsetFromAppData(city, System.currentTimeMillis())
+            } catch (e: Exception) {
+                null
             }
+            if (appOffset != null) return gmtId(appOffset)
+
+            val timezoneId = city.optString("timezone", "")
+            if (timezoneId.isEmpty()) return null
+            // getTimeZone は未知の ID でも例外を投げず GMT を返すため、
+            // 端末が知らない ID は表示しない（GMT 自体の ID は許可）
+            val known = TimeZone.getTimeZone(timezoneId).id != "GMT" ||
+                timezoneId == "GMT" || timezoneId == "Etc/GMT" || timezoneId == "UTC"
+            return if (known) timezoneId else null
+        }
+
+        private fun updateCityView(views: RemoteViews, city: JSONObject) {
+            val zoneId = displayZoneId(city)
+            // 端末の 12/24 時間設定によらず同じ形で表示する
+            val format = if (zoneId != null) "HH:mm" else "'--:--'"
 
             views.setViewVisibility(R.id.city1_container, View.VISIBLE)
             views.setViewVisibility(R.id.no_city_text, View.GONE)
             views.setTextViewText(R.id.city1_flag, city.optString("flag", ""))
             views.setTextViewText(R.id.city1_name, city.optString("name", ""))
-            views.setTextViewText(R.id.city1_time, timeStr)
+            views.setCharSequence(R.id.city1_time, "setFormat12Hour", format)
+            views.setCharSequence(R.id.city1_time, "setFormat24Hour", format)
+            views.setString(R.id.city1_time, "setTimeZone", zoneId ?: "GMT")
         }
 
         private fun showNoCityState(views: RemoteViews) {
@@ -193,23 +216,8 @@ class WorldClockWidgetProvider : HomeWidgetProvider() {
         super.onReceive(context, intent)
 
         if (intent.action == ACTION_UPDATE_TIME) {
-            val appWidgetManager = AppWidgetManager.getInstance(context)
-            val widgetIds = appWidgetManager.getAppWidgetIds(
-                ComponentName(context, WorldClockWidgetProvider::class.java)
-            )
-
-            if (widgetIds.isNotEmpty()) {
-                widgetIds.forEach { widgetId ->
-                    updateSingleWidget(context, appWidgetManager, widgetId)
-                }
-                scheduleUpdate(context)
-            }
+            updateAll(context)
         }
-    }
-
-    override fun onEnabled(context: Context) {
-        super.onEnabled(context)
-        scheduleUpdate(context)
     }
 
     override fun onDisabled(context: Context) {
@@ -237,6 +245,6 @@ class WorldClockWidgetProvider : HomeWidgetProvider() {
         appWidgetIds.forEach { widgetId ->
             updateSingleWidget(context, appWidgetManager, widgetId)
         }
-        scheduleUpdate(context)
+        scheduleNextTransition(context)
     }
 }

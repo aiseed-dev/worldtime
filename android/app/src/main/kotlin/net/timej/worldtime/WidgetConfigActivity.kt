@@ -84,8 +84,8 @@ class WidgetConfigActivity : Activity() {
         val appWidgetManager = AppWidgetManager.getInstance(this)
         WorldClockWidgetProvider.updateSingleWidget(this, appWidgetManager, appWidgetId)
 
-        // アラームスケジュールを開始
-        WorldClockWidgetProvider.scheduleUpdate(this)
+        // 次にサマータイムが切り替わる時刻の更新を予約
+        WorldClockWidgetProvider.scheduleNextTransition(this)
 
         // 結果を設定して終了
         val resultValue = Intent().putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, appWidgetId)
