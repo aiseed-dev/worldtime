@@ -18,8 +18,11 @@ class HomeWidgetService {
   // Android Widget Provider名
   static const String _androidWidgetName = 'net.timej.worldtime.WorldClockWidgetProvider';
 
-  // iOSグループID（将来用）
+  // iOSのApp Group ID（ios/WorldClockWidget と共有）
   static const String _iOSAppGroupId = 'group.net.timej.worldtime';
+
+  // iOS Widgetのkind名（WorldClockWidget.swift の widgetKind と一致させる）
+  static const String _iOSWidgetName = 'WorldClockWidget';
 
   // home_widgetがサポートするのはAndroid/iOSのみ
   bool _isSupported = true;
@@ -66,7 +69,7 @@ class HomeWidgetService {
 
       for (var i = 0; i < favorites.length; i++) {
         final favorite = favorites[i];
-        final cityData = _buildCityData(
+        final cityData = buildCityData(
           favorite: favorite,
           nowMillis: nowMillis,
         );
@@ -80,7 +83,7 @@ class HomeWidgetService {
       // ウィジェットを更新
       await HomeWidget.updateWidget(
         qualifiedAndroidName: _androidWidgetName,
-        iOSName: 'WorldClockWidget', // 将来のiOS用
+        iOSName: _iOSWidgetName,
       );
 
       debugPrint('Widget updated with ${cities.length} cities');
@@ -91,11 +94,12 @@ class HomeWidgetService {
 
   /// 都市データを構築
   ///
-  /// ウィジェット（Android ネイティブ）は端末 OS の tzdata で時刻を計算するため、
+  /// ウィジェット（Android / iOS ネイティブ）は端末 OS の tzdata で時刻を計算するため、
   /// OS が古いとアプリ内の表示とずれる。アプリの tzdata で計算した
   /// UTC オフセットの表（[_offsetTableYears] 年分）も渡し、ウィジェットは
   /// 表の期間内ならそれを使う。
-  Map<String, Object> _buildCityData({
+  @visibleForTesting
+  Map<String, Object> buildCityData({
     required FavoriteData favorite,
     required int nowMillis,
   }) {
@@ -103,6 +107,7 @@ class HomeWidgetService {
     final flag = _countryCodeToEmoji(favorite.countryCode ?? '');
 
     final data = <String, Object>{
+      'id': favorite.id, // iOSウィジェットの都市選択で使用
       'name': favorite.name,
       'timezone': favorite.timezone,
       'flag': flag,
@@ -156,7 +161,7 @@ class HomeWidgetService {
     await HomeWidget.saveWidgetData<String>('widget_cities', '[]');
     await HomeWidget.updateWidget(
       qualifiedAndroidName: _androidWidgetName,
-      iOSName: 'WorldClockWidget',
+      iOSName: _iOSWidgetName,
     );
   }
 }

@@ -48,6 +48,15 @@ class TtsService extends ChangeNotifier {
     _isEnabled = prefs.getBool(_ttsEnabledKey) ?? false;
 
     try {
+      // iOSの既定カテゴリは消音モードで無音になるため、再生用カテゴリにする。
+      // 他アプリの音楽は止めずに重ねて読み上げる。
+      if (!kIsWeb && Platform.isIOS) {
+        await _flutterTts.setIosAudioCategory(
+          IosTextToSpeechAudioCategory.playback,
+          [IosTextToSpeechAudioCategoryOptions.mixWithOthers],
+        );
+      }
+
       // TTS エンジンの設定
       await _flutterTts.setLanguage('ja-JP');
       await _flutterTts.setSpeechRate(0.5); // 読み上げ速度（0.0〜1.0）

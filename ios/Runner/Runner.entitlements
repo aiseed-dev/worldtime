@@ -8,15 +8,9 @@
 		<string>applinks:www.time-j.net</string>
 		<string>applinks:app.time-j.net</string>
 	</array>
-	<!--
-		App Group は iOS 版ホームウィジェット実装時に下記を有効化する。
-		Apple Developer 側の登録（App Group ID の作成と App ID への割り当て）は
-		完了済みのため、コメントを外して Xcode の Signing & Capabilities で
-		App Groups にチェックを入れるだけでよい。
-		<key>com.apple.developer.application-groups</key>
-		<array>
-			<string>group.net.timej.worldtime</string>
-		</array>
-	-->
+	<key>com.apple.security.application-groups</key>
+	<array>
+		<string>group.net.timej.worldtime</string>
+	</array>
 </dict>
 </plist>
