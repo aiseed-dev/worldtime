@@ -62,11 +62,14 @@ class _InfiniteSliderWidgetState extends State<InfiniteSliderWidget> {
         child: Stack(
           children: [
             // 矢印を描画
-            CustomPaint(
-              size: Size(double.infinity, widget.height),
-              painter: _ArrowMarkerPainter(
-                offset: _currentOffset,
-                isDark: isDark,
+            // （端の矢印が枠の外へはみ出さないように切り取る）
+            ClipRect(
+              child: CustomPaint(
+                size: Size(double.infinity, widget.height),
+                painter: _ArrowMarkerPainter(
+                  offset: _currentOffset,
+                  isDark: isDark,
+                ),
               ),
             ),
 

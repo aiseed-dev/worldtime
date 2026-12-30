@@ -20,6 +20,18 @@ class FavoriteClockListWidget extends StatefulWidget {
 class FavoriteClockListWidgetState extends State<FavoriteClockListWidget>
     with RouteAware {
   @override
+  void initState() {
+    super.initState();
+    // 別のタブ（主要都市・国別情報）での変更も反映する。
+    // タブは IndexedStack で残るので、切り替えだけでは組み直されない
+    FavoriteService.instance.addListener(_onFavoritesChanged);
+  }
+
+  void _onFavoritesChanged() {
+    if (mounted) setState(() {});
+  }
+
+  @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     // RouteObserverに登録
@@ -28,6 +40,7 @@ class FavoriteClockListWidgetState extends State<FavoriteClockListWidget>
 
   @override
   void dispose() {
+    FavoriteService.instance.removeListener(_onFavoritesChanged);
     routeObserver.unsubscribe(this);
     super.dispose();
   }
