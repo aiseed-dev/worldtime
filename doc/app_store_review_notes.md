@@ -81,5 +81,5 @@
 
 ## お問い合わせ
 
-- ウェブサイト: https://app.timej.net/
-- サポート: https://app.timej.net/（お問い合わせフォームへのリンクあり）
+- ウェブサイト: https://time-j.net/app/
+- サポート: https://time-j.net/app/（お問い合わせフォームへのリンクあり）
