@@ -66,7 +66,7 @@ class NotificationService {
       );
 
       await _notifications.initialize(
-        initSettings,
+        settings: initSettings,
         onDidReceiveNotificationResponse: _onNotificationTapped,
       );
 
@@ -203,11 +203,11 @@ class NotificationService {
       }
 
       await _notifications.zonedSchedule(
-        id,
-        title,
-        body,
-        scheduledTime,
-        notificationDetails,
+        id: id,
+        title: title,
+        body: body,
+        scheduledDate: scheduledTime,
+        notificationDetails: notificationDetails,
         androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
         payload: payload,
       );
@@ -222,10 +222,10 @@ class NotificationService {
   /// リマインダーの通知をキャンセル（事前通知・予備通知も含む）
   Future<void> cancelReminderNotifications(int reminderId) async {
     if (!_isSupported) return;
-    await _notifications.cancel(reminderId);
+    await _notifications.cancel(id: reminderId);
     // 事前通知（+1000000）と予備通知（+2000000）もキャンセル
-    await _notifications.cancel(reminderId + 1000000);
-    await _notifications.cancel(reminderId + 2000000);
+    await _notifications.cancel(id: reminderId + 1000000);
+    await _notifications.cancel(id: reminderId + 2000000);
     debugPrint('Cancelled notifications for reminder $reminderId');
   }
 

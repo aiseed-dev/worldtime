@@ -21,7 +21,7 @@ class ReminderDetailWidget extends StatelessWidget {
 
   /// タイムゾーン情報をテキストで取得（リマインダー用）
   String _formatTimezoneForReminder(tz.TimeZone timeZone) {
-    final offset = timeZone.offset;
+    final offset = timeZone.offset.inMilliseconds;
     final hours = offset ~/ Duration.millisecondsPerHour;
     final minutes =
         (offset.abs() % Duration.millisecondsPerHour) ~/
