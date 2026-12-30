@@ -55,6 +55,8 @@
 		<string>都市名を音声で検索するためにマイクを使用します</string>
 		<key>NSCalendarsUsageDescription</key>
 		<string>リマインダーをカレンダーに追加するために使用します</string>
+		<key>NSCalendarsFullAccessUsageDescription</key>
+		<string>リマインダーの追加先カレンダーを選び、予定を登録するために使用します</string>
 		<key>NSCalendarsWriteOnlyAccessUsageDescription</key>
 		<string>リマインダーをカレンダーに追加するために使用します</string>
 		<!-- Flutter標準のディープリンク処理を無効化（app_linksで処理するため） -->
