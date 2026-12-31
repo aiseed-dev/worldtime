@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:timezone/timezone.dart' as tz;
+import 'package:worldtime/shared/utils/timezone_utils.dart';
+import 'package:worldtime/shared/widgets/timezone_label.dart';
 import 'package:worldtime/shared/widgets/adaptive_controls.dart';
 import 'package:worldtime/features/reminder/models/reminder.dart';
 import 'package:worldtime/features/reminder/services/reminder_service.dart';
@@ -19,23 +21,6 @@ class ReminderDetailWidget extends StatelessWidget {
     this.onEdit,
     this.onDelete,
   });
-
-  /// タイムゾーン情報をテキストで取得（リマインダー用）
-  String _formatTimezoneForReminder(tz.TimeZone timeZone) {
-    final offset = timeZone.offset.inMilliseconds;
-    final hours = offset ~/ Duration.millisecondsPerHour;
-    final minutes =
-        (offset.abs() % Duration.millisecondsPerHour) ~/
-        Duration.millisecondsPerMinute;
-
-    final sign = hours >= 0 ? '+' : '';
-    final minutesPart = minutes > 0
-        ? ':${minutes.toString().padLeft(2, '0')}'
-        : '';
-    final abbreviation = timeZone.abbreviation;
-
-    return 'UTC$sign$hours$minutesPart${abbreviation.isNotEmpty ? ' ($abbreviation)' : ''}';
-  }
 
   /// 通知タイミングを人間が読める形式に変換
   String _formatNotifyBefore(int millis) {
@@ -305,8 +290,9 @@ class ReminderDetailWidget extends StatelessWidget {
                       reminder.eventTimeMillis,
                     );
                     final isFirst = index == 0;
-                    final tzInfo = _formatTimezoneForReminder(
-                      tzLocation.timeZone(reminder.eventTimeMillis),
+                    final zone = getTimezoneDisplayInfo(
+                      timezone,
+                      reminder.eventTimeMillis,
                     );
 
                     return Column(
@@ -330,17 +316,26 @@ class ReminderDetailWidget extends StatelessWidget {
                                           ? FontWeight.bold
                                           : FontWeight.w500,
                                       color: isFirst
-                                          ? Theme.of(context).colorScheme.primary
+                                          ? Theme.of(
+                                              context,
+                                            ).colorScheme.primary
                                           : null,
                                     ),
                                   ),
                                   const SizedBox(height: 2),
                                   Text(
-                                    '$nameEn  $tzInfo',
+                                    nameEn,
                                     style: TextStyle(
                                       fontSize: 12,
-                                      color: Colors.grey.shade600,
+                                      color: Theme.of(
+                                        context,
+                                      ).colorScheme.onSurfaceVariant,
                                     ),
+                                  ),
+                                  TimezoneLabel(
+                                    text: zone.utcOffsetText,
+                                    kind: zone.kind,
+                                    fontSize: 12,
                                   ),
                                 ],
                               ),

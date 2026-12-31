@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:timezone/timezone.dart' as tz;
 import 'package:worldtime/shared/widgets/adaptive_controls.dart';
+import 'package:worldtime/shared/widgets/timezone_label.dart';
 import 'package:worldtime/shared/utils/timezone_utils.dart';
 import 'package:worldtime/core/utils/text_scale_utils.dart';
 import 'infinite_slider_widget.dart';
@@ -193,6 +194,10 @@ class _TimeConverterWidgetState extends State<TimeConverterWidget> {
                     itemBuilder: (context, index) {
                       final name = widget.names[index];
                       final tzLocation = _tzLocations[index];
+                      final zone = getTimezoneDisplayInfo(
+                        widget.timezones[index],
+                        _millisecondFromEpoch,
+                      );
                       return ListTile(
                         contentPadding: EdgeInsets.zero,
                         title: Text(
@@ -206,11 +211,10 @@ class _TimeConverterWidgetState extends State<TimeConverterWidget> {
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                         ),
-                        subtitle: Text(
-                          timezoneText(
-                            tzLocation.timeZone(_millisecondFromEpoch),
-                          ),
-                          style: Theme.of(context).textTheme.bodySmall,
+                        subtitle: TimezoneLabel(
+                          text: zone.utcOffsetText,
+                          kind: zone.kind,
+                          fontSize: 12,
                         ),
                         trailing: Row(
                           mainAxisSize: MainAxisSize.min,

@@ -25,7 +25,9 @@ class AdSlotWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // 広告SDK未接続の間、リリースビルドでは何も表示しない
-    if (!kDebugMode) {
+    // ストア用の画面を撮るときも、公開版と同じく表示しない
+    // （--dart-define=STORE_SHOTS=true）
+    if (!kDebugMode || const bool.fromEnvironment('STORE_SHOTS')) {
       return const SizedBox.shrink();
     }
 

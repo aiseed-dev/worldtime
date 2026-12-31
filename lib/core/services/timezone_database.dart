@@ -13,6 +13,11 @@ class TimezoneDatabase {
   TimezoneDatabase._();
 
   static const String assetPath = 'assets/timezone/latest_all.tzf';
+  static const String versionAssetPath = 'assets/timezone/VERSION';
+
+  /// 使っている tzdata の版（例: 2026f）。同梱データを使っているときは null
+  static String? get version => _version;
+  static String? _version;
 
   static Future<void> initialize() async {
     try {
@@ -21,8 +26,17 @@ class TimezoneDatabase {
         data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
       );
     } catch (e) {
+      _version = null;
       debugPrint('tzdata asset の読み込みに失敗、同梱データを使用: $e');
       tz_bundled.initializeTimeZones();
+      return;
+    }
+
+    try {
+      _version = (await rootBundle.loadString(versionAssetPath)).trim();
+    } catch (e) {
+      _version = null;
+      debugPrint('tzdata の版の読み込みに失敗: $e');
     }
   }
 }

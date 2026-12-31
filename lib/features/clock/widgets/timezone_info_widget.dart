@@ -3,8 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:worldtime/core/mixins/lifecycle_observer_mixin.dart';
 import 'package:worldtime/shared/utils/timezone_utils.dart';
 import 'package:worldtime/core/utils/text_scale_utils.dart';
+import 'package:worldtime/shared/widgets/timezone_label.dart';
 
-/// UTCオフセットと、夏時間中かどうかを表示するWidget（空の色のカードに載せる）
+/// UTCオフセットを、夏時間かどうかで色を変えて表示するWidget（空の色のカードに載せる）
 class TimezoneInfoWidget extends StatefulWidget {
   final String timezone;
 
@@ -19,7 +20,7 @@ class _TimezoneInfoWidgetState extends State<TimezoneInfoWidget>
   Timer? _timer;
   String _utcOffsetText = '';
   bool _hasTimeChange = false;
-  bool _isDst = false;
+  ZoneTimeKind _kind = ZoneTimeKind.standard;
   String _timezone = "";
 
   @override
@@ -66,10 +67,10 @@ class _TimezoneInfoWidgetState extends State<TimezoneInfoWidget>
     final newTimezoneInfo = getTimezoneDisplayInfo(_timezone);
     // 文字列が変わった場合のみsetState
     if (_utcOffsetText != newTimezoneInfo.utcOffsetText ||
-        _isDst != newTimezoneInfo.isDst) {
+        _kind != newTimezoneInfo.kind) {
       setState(() {
         _utcOffsetText = newTimezoneInfo.utcOffsetText;
-        _isDst = newTimezoneInfo.isDst;
+        _kind = newTimezoneInfo.kind;
       });
     }
   }
@@ -110,19 +111,8 @@ class _TimezoneInfoWidgetState extends State<TimezoneInfoWidget>
 
   @override
   Widget build(BuildContext context) {
-    // 夏時間は、昼夜と取り違えないよう印ではなく言葉で出す
     return TextScaleUtils.noScaling(
-      child: Text(
-        _isDst ? '$_utcOffsetText 夏時間' : _utcOffsetText,
-        // 空の色のカードに載せるので、テーマによらず白
-        style: const TextStyle(
-          color: Colors.white,
-          fontSize: 14,
-          fontWeight: FontWeight.w500,
-        ),
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-      ),
+      child: TimezoneLabel(text: _utcOffsetText, kind: _kind, onSky: true),
     );
   }
 }

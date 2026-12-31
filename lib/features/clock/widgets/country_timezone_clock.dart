@@ -3,22 +3,20 @@ import 'package:timezone/timezone.dart' as tz;
 import 'package:intl/intl.dart';
 import 'dart:async';
 import 'package:worldtime/core/utils/text_scale_utils.dart';
+import 'package:worldtime/shared/utils/timezone_utils.dart';
+import 'package:worldtime/shared/widgets/timezone_label.dart';
 
 /// 国別タイムゾーン時計（自己完結型Widget）
 class CountryTimezoneClock extends StatefulWidget {
   final String timezoneName;
   final String displayName;
   final String comment;
-  final bool hasDst;
-  final bool isDst;
 
   const CountryTimezoneClock({
     super.key,
     required this.timezoneName,
     required this.displayName,
     this.comment = '',
-    this.hasDst = false,
-    this.isDst = false,
   });
 
   @override
@@ -62,6 +60,7 @@ class _CountryTimezoneClockState extends State<CountryTimezoneClock> {
     }
 
     final now = tz.TZDateTime.now(_location);
+    final zone = getTimezoneDisplayInfo(widget.timezoneName);
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return TextScaleUtils.clampedScaling(
@@ -86,97 +85,72 @@ class _CountryTimezoneClockState extends State<CountryTimezoneClock> {
                       ),
                     ),
 
-                  // コメント
-                  if (widget.comment.isNotEmpty)
+                    // コメント
+                    if (widget.comment.isNotEmpty)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 4),
+                        child: Text(
+                          widget.comment,
+                          style: TextStyle(
+                            fontSize: 13,
+                            color: isDark ? Colors.grey[400] : Colors.grey[600],
+                          ),
+                        ),
+                      ),
+
+                    // 時間帯（夏時間かどうかは色で見分ける）
                     Padding(
                       padding: const EdgeInsets.only(top: 4),
-                      child: Text(
-                        widget.comment,
-                        style: TextStyle(
-                          fontSize: 13,
-                          color: isDark ? Colors.grey[400] : Colors.grey[600],
-                        ),
+                      child: TimezoneLabel(
+                        text: zone.utcOffsetText,
+                        kind: zone.kind,
+                        fontSize: 12,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+
+              // 右側：時刻表示（テキストスケーリングを無効化）
+              TextScaleUtils.noScaling(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    // 時刻
+                    Text(
+                      DateFormat('HH:mm:ss').format(now),
+                      style: const TextStyle(
+                        fontSize: 28,
+                        fontWeight: FontWeight.bold,
+                        fontFeatures: [FontFeature.tabularFigures()],
                       ),
                     ),
 
-                  // UTCオフセット
-                  Padding(
-                    padding: const EdgeInsets.only(top: 4),
-                    child: Row(
-                      children: [
-                        Flexible(
-                          child: Text(
-                            widget.isDst
-                                ? '${_formatOffset(now)} 夏時間'
-                                : _formatOffset(now),
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: isDark ? Colors.grey[400] : Colors.grey[600],
-                            ),
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
-
-                      ],
+                    // 日付
+                    Text(
+                      DateFormat('yyyy-MM-dd').format(now),
+                      style: TextStyle(
+                        fontSize: 13,
+                        color: isDark ? Colors.grey[400] : Colors.grey[600],
+                      ),
                     ),
-                  ),
-                ],
+
+                    // 曜日
+                    Text(
+                      DateFormat('EEEE', 'ja').format(now),
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: isDark ? Colors.grey[400] : Colors.grey[600],
+                      ),
+                    ),
+                  ],
+                ),
               ),
-            ),
-
-            // 右側：時刻表示（テキストスケーリングを無効化）
-            TextScaleUtils.noScaling(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  // 時刻
-                  Text(
-                    DateFormat('HH:mm:ss').format(now),
-                    style: const TextStyle(
-                      fontSize: 28,
-                      fontWeight: FontWeight.bold,
-                      fontFeatures: [FontFeature.tabularFigures()],
-                    ),
-                  ),
-
-                  // 日付
-                  Text(
-                    DateFormat('yyyy-MM-dd').format(now),
-                    style: TextStyle(
-                      fontSize: 13,
-                      color: isDark ? Colors.grey[400] : Colors.grey[600],
-                    ),
-                  ),
-
-                  // 曜日
-                  Text(
-                    DateFormat('EEEE', 'ja').format(now),
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: isDark ? Colors.grey[400] : Colors.grey[600],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
+            ],
+          ),
         ),
       ),
     );
-  }
-
-  /// UTCオフセットをフォーマット
-  String _formatOffset(tz.TZDateTime dateTime) {
-    final offset = dateTime.timeZoneOffset;
-    final hours = offset.inHours;
-    final minutes = offset.inMinutes.remainder(60).abs();
-
-    final sign = hours >= 0 ? '+' : '';
-    if (minutes == 0) {
-      return 'UTC$sign$hours';
-    }
-    return 'UTC$sign$hours:${minutes.toString().padLeft(2, '0')}';
   }
 
   /// エラー時の表示
