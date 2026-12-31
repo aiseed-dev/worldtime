@@ -61,3 +61,6 @@ packages/*/pubspec.lock
 
 # ストア用の動画（YouTube に上げる）
 /doc/store/*.mp4
+
+# download_tzdb.py が clone する IANA のソース（登録すると、宛先のないサブモジュールになる）
+scripts/timezone_data/data/tzdb/
