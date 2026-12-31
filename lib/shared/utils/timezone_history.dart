@@ -105,6 +105,18 @@ List<TimezonePeriod> getTimezonePeriods(String timezone) {
   }
 }
 
+/// 今から 1 年の間に使う、UTC との差（小さい順）。夏時間のある地点では 2 つになる
+List<Duration> getUpcomingOffsets(String timezone, {DateTime? now}) {
+  final from = (now ?? DateTime.now()).millisecondsSinceEpoch;
+  final until = from + const Duration(days: 365).inMilliseconds;
+  return {
+    for (final p in getTimezonePeriods(timezone))
+      if ((p.end == null || p.end! > from) &&
+          (p.start == null || p.start! < until))
+        p.zone.offset,
+  }.toList()..sort();
+}
+
 bool _sameZone(tz.TimeZone a, tz.TimeZone b) =>
     a.offset == b.offset &&
     a.abbreviation == b.abbreviation &&

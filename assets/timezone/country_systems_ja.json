@@ -1,0 +1,834 @@
+{
+ "source": "法令、政府の資料、IANA tz database の注釈などで確かめて書いたもの。確かめられなかったことは書かない",
+ "checked": "2026-12-31",
+ "countries": {
+  "AR": {
+   "points": [
+    {
+     "title": "全国がUTC-03",
+     "text": "今は、全国が1年を通してUTC-03です。2007年の法律には夏時間の決まりが残っていますが、2009年3月を最後に使っていません。"
+    },
+    {
+     "title": "州で分かれた2008年",
+     "text": "2008年の夏時間では、西部を中心に12の州が、時計を進めませんでした。サンルイス州は2009年に、州だけの時刻を使いました。地点ごとの記録が分かれているのは、こうした違いがあるためです。"
+    }
+   ],
+   "sources": [
+    {
+     "name": "アルゼンチン法律 第26.350号",
+     "url": "https://servicios.infoleg.gob.ar/infolegInternet/anexos/135000-139999/136191/norma.htm"
+    },
+    {
+     "name": "IANA tz database の注釈",
+     "url": "https://data.iana.org/time-zones/tzdb/"
+    }
+   ]
+  },
+  "AU": {
+   "points": [
+    {
+     "title": "時刻は州が決める",
+     "text": "国全体の時刻を決める法律はありません。それぞれの州と準州が、標準時も、夏時間を使うかどうかも、自分で決めています。"
+    },
+    {
+     "title": "標準時は1895年から",
+     "text": "州ごとの法律で、1895年のうちに順に始まりました。クイーンズランドは1月、ニューサウスウェールズ、ビクトリア、南オーストラリアは2月、西オーストラリアは12月です。"
+    },
+    {
+     "title": "30分ずれた中部の時刻",
+     "text": "南オーストラリアは、初めはUTC+09でした。東の州より1時間遅いのは商売に不利だとして、1899年5月に30分進め、UTC+09:30になりました。ノーザンテリトリーも同じ時刻です。"
+    },
+    {
+     "title": "夏時間は南東部だけ",
+     "text": "使うのは、ニューサウスウェールズ、ビクトリア、南オーストラリア、タスマニアの各州と首都特別地域です。クイーンズランド州は1992年の住民投票で、西オーストラリア州は2009年までに4回の住民投票で、いずれも反対が上回りました。"
+    },
+    {
+     "title": "例外の地域",
+     "text": "ニューサウスウェールズ州のブロークンヒルは、隣の南オーストラリアの時刻を使います。ロード・ハウ島の夏時間は、30分だけ進めます。ユークラ周辺のUTC+08:45は、公式には認められていない時刻です。"
+    }
+   ],
+   "sources": [
+    {
+     "name": "クイーンズランド州 標準時法（1894年）",
+     "url": "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/act-1894-014"
+    },
+    {
+     "name": "西オーストラリア州 標準時法（1895年）",
+     "url": "https://www.legislation.wa.gov.au/legislation/prod/filestore.nsf/FileURL/mrdoc_2123.htm/$FILE/Standard%20Time%20Act%201895%20-%20%5B01-c0-05%5D.html"
+    },
+    {
+     "name": "南オーストラリア州 標準時法（1898年）",
+     "url": "https://www.legislation.sa.gov.au/_legislation-documents/lz/c/a/the-standard-time-act-1898/2009.02.25_1899.05.01/1898.699.un.pdf"
+    },
+    {
+     "name": "クイーンズランド州政府",
+     "url": "https://statements.qld.gov.au/statements/48575"
+    },
+    {
+     "name": "西オーストラリア州選挙管理委員会",
+     "url": "https://www.elections.wa.gov.au/elections/state-referendums/past-referendums"
+    },
+    {
+     "name": "ABCニュース",
+     "url": "https://www.abc.net.au/news/2019-04-08/this-remote-stretch-of-desert-has-its-own-custom-time-zone/10981000"
+    },
+    {
+     "name": "IANA tz database の注釈",
+     "url": "https://data.iana.org/time-zones/tzdb/"
+    }
+   ]
+  },
+  "BR": {
+   "points": [
+    {
+     "title": "1914年に4つの時間帯",
+     "text": "1913年の政令で、国を4つの時間帯に分け、1914年1月1日から使い始めました。時間帯の境界は、国の法律で決めます。"
+    },
+    {
+     "title": "住民が元に戻したアクレ州",
+     "text": "2008年の法律で、アクレ州などはUTC-05からUTC-04に変わりました。2010年の住民投票で約57%がこの変更に反対し、2013年の法律でUTC-05に戻りました。"
+    },
+    {
+     "title": "夏時間は2019年に廃止",
+     "text": "夏時間は大統領の政令で決めていました。2019年4月の政令で、国じゅうで廃止されました。"
+    }
+   ],
+   "sources": [
+    {
+     "name": "ブラジル政令 第2.784号（1913年）",
+     "url": "https://legis.senado.leg.br/norma/603068/publicacao/15684991"
+    },
+    {
+     "name": "ブラジル法律 第11.662号、第12.876号",
+     "url": "https://planalto.gov.br/ccivil_03/_Ato2007-2010/2008/Lei/L11662.htm"
+    },
+    {
+     "name": "ブラジル政令 第9.772号（2019年）",
+     "url": "https://www.planalto.gov.br/ccivil_03/_Ato2019-2022/2019/Decreto/D9772.htm"
+    },
+    {
+     "name": "IANA tz database の注釈",
+     "url": "https://data.iana.org/time-zones/tzdb/"
+    }
+   ]
+  },
+  "CA": {
+   "points": [
+    {
+     "title": "州と準州が決める",
+     "text": "標準時も夏時間も、州と準州がそれぞれの法律や規則で決めています。そのため、同じ国の中でも、制度が大きく違います。"
+    },
+    {
+     "title": "2026年に切り替えをやめた地域",
+     "text": "ブリティッシュコロンビア州の大部分（UTC-07）、アルバータ州とノースウエスト準州（UTC-06）、マニトバ州とオンタリオ州の北西部（UTC-05）です。どこも、夏の時刻を1年中使うことにしました。"
+    },
+    {
+     "title": "名前も州が決める",
+     "text": "アルバータ州は「アルバータ時間」、ノースウエスト準州は「ノースウエスト準州時間」と名付けました。マニトバ州の「マニトバ標準時」は、前の夏の時刻と同じです。"
+    },
+    {
+     "title": "前から切り替えのない地域",
+     "text": "サスカチュワン州は、中部標準時（UTC-06）を1年中使うと法律で決めています。ユーコン準州は2020年に切り替えをやめ、UTC-07にしました。"
+    },
+    {
+     "title": "今も切り替える地域",
+     "text": "オンタリオ州とケベック州の大部分、大西洋側の4つの州、ヌナブト準州の大部分です。ケベック州は2026年10月に、切り替えをやめる法案を出すと発表しました。"
+    }
+   ],
+   "sources": [
+    {
+     "name": "ブリティッシュコロンビア州の規則と政府の案内",
+     "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96238_01"
+    },
+    {
+     "name": "アルバータ州政府",
+     "url": "https://www.alberta.ca/albertas-new-time-system-abt"
+    },
+    {
+     "name": "マニトバ州 公式時刻法",
+     "url": "https://web2.gov.mb.ca/laws/statutes/ccsm/o030.php?lang=en"
+    },
+    {
+     "name": "サスカチュワン州 時刻法（2026年）",
+     "url": "https://docs.legassembly.sk.ca/legdocs/Bills/30L2S/Bill30-58.pdf"
+    },
+    {
+     "name": "ケベック州政府",
+     "url": "https://www.quebec.ca/nouvelles/actualites/details/le-gouvernement-du-quebec-souhaite-mettre-fin-au-changement-dheure-72823"
+    },
+    {
+     "name": "IANA tz database の注釈",
+     "url": "https://data.iana.org/time-zones/tzdb/"
+    }
+   ]
+  },
+  "CL": {
+   "points": [
+    {
+     "title": "標準時は法律、夏時間は政令",
+     "text": "標準時は、1947年の法律でUTC-04と決められています。夏時間は、内務省の政令で決めます。今の政令は2029年4月までの分です。"
+    },
+    {
+     "title": "南部は1年中UTC-03",
+     "text": "マガジャネス州は2016年12月から、アイセン州は2025年から、冬も時計を戻しません。アイセン州では、先に行った意見の調査で、参加者の約94%が賛成しました。"
+    },
+    {
+     "title": "本土と同時に変えるイースター島",
+     "text": "イースター島の標準時はUTC-06です。夏時間の切り替えは、本土と同じ瞬間に行います。"
+    }
+   ],
+   "sources": [
+    {
+     "name": "チリ官報 政令第98号（2026年）",
+     "url": "https://www.diariooficial.interior.gob.cl/publicaciones/2026/07/02/44489-B/01/2833942.pdf"
+    },
+    {
+     "name": "チリ官報 政令第93号（2025年）",
+     "url": "https://www.diariooficial.interior.gob.cl/publicaciones/2025/03/20/44104/01/2624263.pdf"
+    },
+    {
+     "name": "IANA tz database の注釈",
+     "url": "https://data.iana.org/time-zones/tzdb/"
+    }
+   ]
+  },
+  "CN": {
+   "points": [
+    {
+     "title": "全国で1つの時刻",
+     "text": "広い国ですが、公式の時刻は北京時間（UTC+08）だけです。国家授時センターが作り、放送しています。"
+    },
+    {
+     "title": "かつての5つの時間帯",
+     "text": "1918年に、中央観象台が全国を5つの時間帯に分ける案を出しました。実際に使われたのは、主に海沿いの地域です。1949年より後に、北京時間へまとまりました。"
+    },
+    {
+     "title": "6年間の夏時間",
+     "text": "夏時間は1986年から1991年まで、毎年行われました。1992年に、国務院が取りやめを決めました。"
+    },
+    {
+     "title": "新疆の2つの時刻",
+     "text": "新疆ウイグル自治区では、北京時間とともに、2時間遅い新疆時間（UTC+06）も使われています。"
+    }
+   ],
+   "sources": [
+    {
+     "name": "新華社",
+     "url": "https://www.xinhuanet.com/politics/2015-10/28/c_1116958394.htm"
+    },
+    {
+     "name": "中国科学院 国家授時センター",
+     "url": "https://lssf.cas.cn/sszs/gykj/cdbssxt/"
+    },
+    {
+     "name": "IANA tz database の注釈",
+     "url": "https://data.iana.org/time-zones/tzdb/"
+    }
+   ]
+  },
+  "CY": {
+   "points": [
+    {
+     "title": "島の中で時刻が分かれた1年",
+     "text": "2016年に、北部はトルコに合わせて、冬も時計を戻しませんでした。そのため島の南北で1時間の差ができました。2017年10月に北部が冬の時刻へ戻り、今は同じ時刻です。"
+    },
+    {
+     "title": "EUでそろえているのは夏時間の日だけ",
+     "text": "夏時間の始まりと終わりの日は、EUの決まりで全部の加盟国が同じです。標準時をどれにするかは、それぞれの国が決めます。切り替えをやめる案が2018年に出ましたが、まだ決まっていません。"
+    }
+   ],
+   "sources": [
+    {
+     "name": "EU指令 2000/84/EC",
+     "url": "https://www.boe.es/doue/2001/031/L00021-00022.pdf"
+    },
+    {
+     "name": "IANA tz database の注釈",
+     "url": "https://data.iana.org/time-zones/tzdb/"
+    }
+   ]
+  },
+  "DE": {
+   "points": [
+    {
+     "title": "1893年に全国で統一",
+     "text": "1893年4月1日に、東経15度の太陽の時刻（今のUTC+01）を、全国の法律上の時刻と決めました。"
+    },
+    {
+     "title": "時刻を作る研究所",
+     "text": "今の法律では、中央ヨーロッパ時間が法律上の時刻です。国立の計量研究所PTBが、その時刻を作って知らせています。"
+    },
+    {
+     "title": "スイスに囲まれた町",
+     "text": "ビュージンゲンは、スイスに囲まれたドイツの町です。ドイツが夏時間を始めた1980年は、スイスに合わせて時計を進めませんでした。スイスも翌年に始めたので、今は国内のほかの場所と同じ時刻です。"
+    },
+    {
+     "title": "EUでそろえているのは夏時間の日だけ",
+     "text": "夏時間の始まりと終わりの日は、EUの決まりで全部の加盟国が同じです。標準時をどれにするかは、それぞれの国が決めます。切り替えをやめる案が2018年に出ましたが、まだ決まっていません。"
+    }
+   ],
+   "sources": [
+    {
+     "name": "ドイツ 単位・時刻法",
+     "url": "https://www.gesetze-im-internet.de/me_einhg/BJNR007090969.html"
+    },
+    {
+     "name": "ドイツ 1893年の時刻統一法",
+     "url": "https://de.wikisource.org/wiki/Gesetz,_betreffend_die_Einf%C3%BChrung_einer_einheitlichen_Zeitbestimmung"
+    },
+    {
+     "name": "ドイツ物理工学研究所（PTB）",
+     "url": "https://www.ptb.de/cms/en/ptb/fachabteilungen/abt4/fb-44/ag-441/realisation-of-legal-time-in-germany.html"
+    },
+    {
+     "name": "EU指令 2000/84/EC",
+     "url": "https://www.boe.es/doue/2001/031/L00021-00022.pdf"
+    },
+    {
+     "name": "IANA tz database の注釈",
+     "url": "https://data.iana.org/time-zones/tzdb/"
+    }
+   ]
+  },
+  "EC": {
+   "points": [
+    {
+     "title": "本土と島の2つの時刻",
+     "text": "本土はUTC-05、ガラパゴス諸島はUTC-06です。"
+    },
+    {
+     "title": "1度だけの夏時間",
+     "text": "1992年11月に、電力不足のため時計を1時間進めました。翌年2月ごろに元へ戻し、それからは行っていません。当時の大統領の名前から「シストの時刻」と呼ばれました。"
+    }
+   ],
+   "sources": [
+    {
+     "name": "El Comercio",
+     "url": "https://www.elcomercio.com/afull/modificacion-husohorario-ecuador-presidentes-decreto.html"
+    },
+    {
+     "name": "IANA tz database の注釈",
+     "url": "https://data.iana.org/time-zones/tzdb/"
+    }
+   ]
+  },
+  "ES": {
+   "points": [
+    {
+     "title": "公式の時刻は国が決める",
+     "text": "憲法で、公式の時刻を決めるのは国の仕事とされています。グリニッジを基準にした時刻は、1901年1月1日に始まりました。"
+    },
+    {
+     "title": "戻さなかった1時間",
+     "text": "1940年3月16日に、ヨーロッパのほかの国に合わせて、時計を1時間進めました。命令には、元に戻す日は後で示すと書かれていましたが、戻さないまま今に続いています。"
+    },
+    {
+     "title": "カナリア諸島は1時間遅い",
+     "text": "1922年3月1日から、カナリア諸島の公式の時刻は、本土より1時間遅れています。"
+    },
+    {
+     "title": "EUでそろえているのは夏時間の日だけ",
+     "text": "夏時間の始まりと終わりの日は、EUの決まりで全部の加盟国が同じです。標準時をどれにするかは、それぞれの国が決めます。切り替えをやめる案が2018年に出ましたが、まだ決まっていません。"
+    }
+   ],
+   "sources": [
+    {
+     "name": "スペイン官報 1940年3月7日の命令",
+     "url": "https://www.boe.es/datos/pdfs/BOE//1940/068/A01675-01676.pdf"
+    },
+    {
+     "name": "スペイン勅令 236/2002",
+     "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2002-4221"
+    },
+    {
+     "name": "スペイン国立天文台",
+     "url": "http://astronomia.ign.es/rknowsys-theme/images/webAstro/paginas/documentos/Anuario/lahoraoficialenespana.pdf"
+    },
+    {
+     "name": "EU指令 2000/84/EC",
+     "url": "https://www.boe.es/doue/2001/031/L00021-00022.pdf"
+    }
+   ]
+  },
+  "GL": {
+   "points": [
+    {
+     "title": "自治政府が決める",
+     "text": "標準時は議会が、夏時間は自治政府が決めます。2023年より前は、標準時を決めるのはデンマークの仕事で、グリーンランドの標準時を定めた法律はありませんでした。"
+    },
+    {
+     "title": "2023年に1時間進めた",
+     "text": "2023年3月25日に、大部分の地域の標準時が、UTC-03からUTC-02になりました。2024年からは、ヨーロッパと同じ日に夏時間を行っています。"
+    },
+    {
+     "title": "2027年に元へ戻す予定",
+     "text": "2026年11月に、標準時をUTC-03に戻す法律が議会を通りました。2027年10月31日に、時計を2時間戻します。このアプリの時刻には、まだ入っていません。"
+    },
+    {
+     "title": "例外の地域",
+     "text": "デンマークシャウンの観測所はUTC+00で、夏時間はありません。ピツフィクの米軍基地はUTC-04で、アメリカと同じ日に夏時間を行います。"
+    }
+   ],
+   "sources": [
+    {
+     "name": "グリーンランド議会・自治政府の法案資料",
+     "url": "https://ina.gl/media/5s1jp3mg/pkt86_em2024_tidens_bestemmelse_bem_da.pdf"
+    },
+    {
+     "name": "ArcticToday",
+     "url": "https://www.arctictoday.com/greenland-shifts-its-clocks-closer-to-north-america-and-further-from-denmark/"
+    },
+    {
+     "name": "IANA tz database の注釈",
+     "url": "https://data.iana.org/time-zones/tzdb/"
+    }
+   ]
+  },
+  "ID": {
+   "points": [
+    {
+     "title": "大統領の決定で決める",
+     "text": "今の3つの時間帯は、1987年の大統領決定第41号で決められ、1988年1月1日に始まりました。1963年の決定に代わるものです。"
+    },
+    {
+     "title": "州ごとに分ける",
+     "text": "西部（WIB、UTC+07）はスマトラ、ジャワ、西・中カリマンタン、中部（WITA、UTC+08）は南・東カリマンタン、スラウェシ、バリなど、東部（WIT、UTC+09）はマルク、パプアです。"
+    },
+    {
+     "title": "時間帯を移った地域",
+     "text": "1988年に、バリは西部から中部へ、西・中カリマンタンは中部から西部へ移りました。バリの変更は、観光のためとされています。"
+    }
+   ],
+   "sources": [
+    {
+     "name": "インドネシア大統領決定1987年第41号",
+     "url": "https://www.peraturan.go.id/files/kp41-1987.pdf"
+    },
+    {
+     "name": "detikTravel",
+     "url": "https://travel.detik.com/travel-news/d-5897434/mengenal-pembagian-waktu-di-indonesia-wib-wita-wit/amp"
+    },
+    {
+     "name": "Viva",
+     "url": "https://www.viva.co.id/bisnis/317786-indonesia-pernah-ubah-9-kali-zona-waktu?page=all"
+    },
+    {
+     "name": "IANA tz database の注釈",
+     "url": "https://data.iana.org/time-zones/tzdb/"
+    }
+   ]
+  },
+  "KI": {
+   "points": [
+    {
+     "title": "国の中の日付をそろえた",
+     "text": "以前は、国の中を日付変更線が通り、東の島と西の島で日付が違っていました。1995年1月1日から国じゅうが同じ日付になるように、東の島は1日飛ばしました。"
+    },
+    {
+     "title": "世界で最も進んだ時刻",
+     "text": "この変更で、ライン諸島はUTC+14になりました。ギルバート諸島はUTC+12、フェニックス諸島はUTC+13です。"
+    }
+   ],
+   "sources": [
+    {
+     "name": "IANA tz database の注釈",
+     "url": "https://data.iana.org/time-zones/tzdb/"
+    }
+   ]
+  },
+  "KZ": {
+   "points": [
+    {
+     "title": "政府の決定で決める",
+     "text": "時間帯は、政府の決定で決めます。もとになるのは2000年の決定第1749号で、これを改正して変えてきました。"
+    },
+    {
+     "title": "2024年に全国を統一",
+     "text": "2024年3月1日から、全国がUTC+05になりました。それまでUTC+06だったアスタナやアルマトイなどは、時計を1時間戻しました。"
+    },
+    {
+     "title": "夏時間は2005年に廃止",
+     "text": "最後に時計を切り替えたのは2004年の秋です。2005年3月の政府の決定で、夏時間はなくなりました。"
+    }
+   ],
+   "sources": [
+    {
+     "name": "カザフスタン政府決定2024年第20号、2000年第1749号",
+     "url": "https://primeminister.kz/ru/decisions/19012024-20"
+    },
+    {
+     "name": "IANA tz database の注釈",
+     "url": "https://data.iana.org/time-zones/tzdb/"
+    }
+   ]
+  },
+  "MA": {
+   "points": [
+    {
+     "title": "2026年にUTC+00へ戻した",
+     "text": "2018年からは、ラマダンの間を除いてUTC+01を使っていました。2026年6月の政令で、9月20日に時計を1時間戻し、UTC+00になりました。"
+    },
+    {
+     "title": "ラマダンの切り替えもなくなった",
+     "text": "これまでは、ラマダンの間だけ時計を1時間戻していました。1年中UTC+00になったので、この切り替えもなくなりました。"
+    }
+   ],
+   "sources": [
+    {
+     "name": "モロッコ政令 第2.26.530号（2026年）の報道",
+     "url": "https://fr.hespress.com/480202-maroc-le-retour-a-lheure-gmt-officiellement-acte-a-partir-du-20-septembre.html"
+    },
+    {
+     "name": "IANA tz database の注釈",
+     "url": "https://data.iana.org/time-zones/tzdb/"
+    }
+   ]
+  },
+  "MH": {
+   "points": [
+    {
+     "title": "米軍基地の島だけ違った日付",
+     "text": "クワジェリン環礁は、1969年から、国のほかの島と違うアメリカ側の日付を使っていました。1993年8月21日の土曜日を飛ばして、国のほかの島とそろえました。"
+    }
+   ],
+   "sources": [
+    {
+     "name": "IANA tz database の注釈",
+     "url": "https://data.iana.org/time-zones/tzdb/"
+    }
+   ]
+  },
+  "MN": {
+   "points": [
+    {
+     "title": "西の3県だけ1時間遅い",
+     "text": "バヤン・ウルギー、ホブド、オブスの西部3県はUTC+07、そのほかはUTC+08です。"
+    },
+    {
+     "title": "夏時間は内閣が決める",
+     "text": "夏時間は何度か始まっては終わりました。2015年に内閣の決定で復活しましたが、2017年2月に、健康への影響や、飛行機と鉄道の時刻の変更を理由に取りやめました。"
+    }
+   ],
+   "sources": [
+    {
+     "name": "モンゴル政府",
+     "url": "https://mongolia.gov.mn/news/view/16192"
+    },
+    {
+     "name": "IANA tz database の注釈",
+     "url": "https://data.iana.org/time-zones/tzdb/"
+    }
+   ]
+  },
+  "MX": {
+   "points": [
+    {
+     "title": "国の議会が決める",
+     "text": "2001年に最高裁判所が、時間帯を決めるのは国の議会だと判断しました。州の議会は、時間帯を変えたいときに、国の議会へ案を出せます。"
+    },
+    {
+     "title": "2022年に夏時間を廃止",
+     "text": "2022年10月28日に公布された法律で、国の大部分は夏時間をやめました。"
+    },
+    {
+     "title": "アメリカとの国境だけは続ける",
+     "text": "バハ・カリフォルニア州と、国境沿いの決められた市町村は、アメリカと同じ日に時計を切り替えます。"
+    },
+    {
+     "title": "4つの時間帯",
+     "text": "中部（UTC-06）、太平洋（UTC-07）、北西部（UTC-08）、南東部（UTC-05）です。南東部は、カンクンのあるキンタナ・ロー州だけです。"
+    }
+   ],
+   "sources": [
+    {
+     "name": "メキシコ 時間帯法（2022年）",
+     "url": "https://sdv.com.mx/compendio/ley-de-los-husos-horarios-en-los-estados-unidos-mexicanos/articulo-3/"
+    },
+    {
+     "name": "メキシコ国立自治大学の論文",
+     "url": "https://ijpc245.juridicas.unam.mx/index.php/cuestiones-constitucionales/article/download/18054/18362/25253"
+    },
+    {
+     "name": "IANA tz database の注釈",
+     "url": "https://data.iana.org/time-zones/tzdb/"
+    }
+   ]
+  },
+  "MY": {
+   "points": [
+    {
+     "title": "1982年に全国を統一",
+     "text": "1981年の標準時法で、1982年1月1日から全国がUTC+08になりました。それまで、半島部はUTC+07:30、ボルネオ島のサバ州とサラワク州はUTC+08でした。"
+    },
+    {
+     "title": "11時30分から新年へ",
+     "text": "半島部では、1981年12月31日の午後11時30分に、時計を30分進めました。"
+    },
+    {
+     "title": "変えるのは国王の告示",
+     "text": "同じ法律で、UTCとの差は、国王が官報で変えられると決められています。"
+    }
+   ],
+   "sources": [
+    {
+     "name": "マレーシア標準時法（1981年、法律第261号）",
+     "url": "https://lawplayer.com/my/act/act-261"
+    },
+    {
+     "name": "IANA tz database の注釈",
+     "url": "https://data.iana.org/time-zones/tzdb/"
+    }
+   ]
+  },
+  "NZ": {
+   "points": [
+    {
+     "title": "1868年に全国で統一",
+     "text": "1868年11月2日に、全国で同じ時刻を使い始めました。グリニッジより11時間30分進んだ時刻でした。"
+    },
+    {
+     "title": "法律で決めた標準時",
+     "text": "1974年の時刻法で、標準時はUTC+12と決められています。夏時間の期間は、総督が政令で決めます。"
+    },
+    {
+     "title": "45分ずれたチャタム諸島",
+     "text": "同じ法律で、チャタム諸島は本土の標準時より45分進んだ時刻と決められています。"
+    }
+   ],
+   "sources": [
+    {
+     "name": "ニュージーランド時刻法（1974年）",
+     "url": "https://www.webexhibits.org/daylightsaving/newZealand.html"
+    },
+    {
+     "name": "IANA tz database の注釈",
+     "url": "https://data.iana.org/time-zones/tzdb/"
+    }
+   ]
+  },
+  "PF": {
+   "points": [
+    {
+     "title": "3つの時刻",
+     "text": "タヒチなどはUTC-10、マルキーズ諸島はUTC-09:30、ガンビエ諸島はUTC-09です。夏時間はありません。"
+    },
+    {
+     "title": "本国とは別に決める",
+     "text": "フランスの2017年の政令は、海外の地域の時刻を、それぞれの地域の当局が決めるものとしています。"
+    }
+   ],
+   "sources": [
+    {
+     "name": "ニューカレドニア経済社会環境評議会の意見書（2020年）",
+     "url": "https://cese.nc/sites/default/files/avis-et-voeux/2020/13-%20AVIS%2017-2020.pdf"
+    },
+    {
+     "name": "IANA tz database の注釈",
+     "url": "https://data.iana.org/time-zones/tzdb/"
+    }
+   ]
+  },
+  "PG": {
+   "points": [
+    {
+     "title": "自治州が自分で決めた時刻",
+     "text": "国の大部分はUTC+10です。ブーゲンビル自治州は、州の議会で決めて、2014年12月28日に時計を1時間進め、UTC+11になりました。"
+    }
+   ],
+   "sources": [
+    {
+     "name": "RNZ（ニュージーランド公共ラジオ）",
+     "url": "https://www.rnz.co.nz/international/pacific-news/262713/png's-bougainville-adopts-new-time-zone"
+    },
+    {
+     "name": "IANA tz database の注釈",
+     "url": "https://data.iana.org/time-zones/tzdb/"
+    }
+   ]
+  },
+  "PS": {
+   "points": [
+    {
+     "title": "内閣が毎年決める",
+     "text": "夏時間の始まりと終わりは、内閣が決めて発表します。ラマダンと重なる年は、始まりを遅らせることがあります。2025年は4月12日に始まりました。"
+    },
+    {
+     "title": "ガザとヨルダン川西岸",
+     "text": "2つの地域で、切り替えの日が違った年もあります。2008年、2010年、2011年がそうです。"
+    }
+   ],
+   "sources": [
+    {
+     "name": "Al-Quds",
+     "url": "https://alquds.com/en/posts/261963"
+    },
+    {
+     "name": "IANA tz database の注釈",
+     "url": "https://data.iana.org/time-zones/tzdb/"
+    }
+   ]
+  },
+  "PT": {
+   "points": [
+    {
+     "title": "1912年にグリニッジを基準に",
+     "text": "1911年の政令で、1912年1月1日から、グリニッジを基準にした時刻を使い始めました。"
+    },
+    {
+     "title": "中央ヨーロッパの時刻を試した3年半",
+     "text": "1992年9月に、ヨーロッパのほかの国と時刻をそろえようとして、時計を1時間進めた時刻にしました。子どもの睡眠など、暮らしへの悪い影響があったため、1996年に元へ戻しました。"
+    },
+    {
+     "title": "島は自分の政令で決める",
+     "text": "アゾレス諸島は、地域の政令で、本土より1時間遅いUTC-01を標準時と決めています。マデイラ諸島にも地域の政令があり、時刻は本土と同じです。"
+    },
+    {
+     "title": "EUでそろえているのは夏時間の日だけ",
+     "text": "夏時間の始まりと終わりの日は、EUの決まりで全部の加盟国が同じです。標準時をどれにするかは、それぞれの国が決めます。切り替えをやめる案が2018年に出ましたが、まだ決まっていません。"
+    }
+   ],
+   "sources": [
+    {
+     "name": "ポルトガル政令 124/92、17/96",
+     "url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/17-1996-621299"
+    },
+    {
+     "name": "アゾレス地域政令 16/96/A",
+     "url": "https://diariodarepublica.pt/dr/detalhe/decreto-legislativo-regional/16-1996-407285"
+    },
+    {
+     "name": "EU指令 2000/84/EC",
+     "url": "https://www.boe.es/doue/2001/031/L00021-00022.pdf"
+    },
+    {
+     "name": "IANA tz database の注釈",
+     "url": "https://data.iana.org/time-zones/tzdb/"
+    }
+   ]
+  },
+  "RU": {
+   "points": [
+    {
+     "title": "モスクワ時間が基準",
+     "text": "2011年の連邦法で、各地の時刻は、モスクワ時間との差で決めています。"
+    },
+    {
+     "title": "時間帯の変更には法律がいる",
+     "text": "どの地域がどの時間帯かは、連邦法に書かれています。そのため、地域が時間帯を変えるには、国の法律を改正します。2016年には、アルタイ地方などがこの方法で変わりました。"
+    },
+    {
+     "title": "1919年に時間帯を導入",
+     "text": "時間帯の制度は、1919年の布告で作られ、その年の7月1日に始まりました。"
+    },
+    {
+     "title": "夏の時刻から冬の時刻へ",
+     "text": "2011年に、時計を夏の時刻のままにして、切り替えをやめました。2014年10月26日に時計を1時間戻し、今は冬の時刻を1年中使っています。"
+    }
+   ],
+   "sources": [
+    {
+     "name": "ロシア連邦法 第107-FZ号（2011年）",
+     "url": "https://rulaws.ru/laws/Federalnyy-zakon-ot-03.06.2011-N-107-FZ/"
+    },
+    {
+     "name": "ロシア大統領府",
+     "url": "http://www.kremlin.ru/acts/news/46279"
+    },
+    {
+     "name": "IANA tz database の注釈",
+     "url": "https://data.iana.org/time-zones/tzdb/"
+    }
+   ]
+  },
+  "UA": {
+   "points": [
+    {
+     "title": "全国がキーウ時間",
+     "text": "1996年の内閣の決定で、全国の時刻はキーウ時間（UTC+02、夏はUTC+03）と決められています。"
+    },
+    {
+     "title": "切り替えをやめる法案",
+     "text": "2024年7月に、議会が切り替えをやめる法案を可決しました。大統領が署名していないため、法律にはなっていません。2026年も夏時間を行いました。"
+    },
+    {
+     "title": "クリミアの時刻",
+     "text": "クリミアでは、ロシアの支配の下で、2014年3月30日からモスクワ時間が使われています。"
+    }
+   ],
+   "sources": [
+    {
+     "name": "ウクライナ内閣決定 第509号（1996年）",
+     "url": "https://www.me.gov.ua/News/Print/e4e8e0fc-f62e-478b-923f-5a9cd5bae09b?lang=uk-UA"
+    },
+    {
+     "name": "ウクライナの法律専門紙 Sud.ua",
+     "url": "https://sud.ua/uk/news/ukraine/368237-zymovyi-chas-2026-koly-perevodyty-hodynnyky-ta-chy-bude-perekhid-tsiiei-oseni"
+    },
+    {
+     "name": "IANA tz database の注釈",
+     "url": "https://data.iana.org/time-zones/tzdb/"
+    }
+   ]
+  },
+  "US": {
+   "points": [
+    {
+     "title": "鉄道が始め、法律が追いかけた",
+     "text": "1883年に、鉄道会社が標準時を使い始めました。国の法律になったのは、1918年の標準時法からです。"
+    },
+    {
+     "title": "時間帯の境界は国が決める",
+     "text": "境界は、運輸長官が規則で定めます。判断の基準は、商業の便利さです。インディアナ州では、2006年に8つの郡が中部時間へ移り、そのうち6つは後で東部時間に戻りました。"
+    },
+    {
+     "title": "夏時間は「やめる」ことだけ選べる",
+     "text": "1966年の統一時間法で、夏時間の始まりと終わりの日が全国でそろいました。州は、法律を作れば夏時間を使わないことを選べますが、始まりや終わりの日を変えることはできません。"
+    },
+    {
+     "title": "夏時間を使わない地域",
+     "text": "ハワイ州と、アリゾナ州です。ただしアリゾナ州の中でも、ナバホ・ネイションは夏時間を使います。プエルトリコやグアムなどの海外の領土も使いません。"
+    },
+    {
+     "title": "夏の時刻を1年中使う案",
+     "text": "2026年7月14日に、下院が308対117で法案を可決しました。上院では12月15日に採決なしで通そうとしましたが、反対があり、法律になっていません。"
+    }
+   ],
+   "sources": [
+    {
+     "name": "合衆国法典 第15編 260〜267条",
+     "url": "https://www.law.cornell.edu/uscode/text/15/260a"
+    },
+    {
+     "name": "アメリカ運輸省の規則（2006年、連邦官報）",
+     "url": "https://www.govinfo.gov/content/pkg/FR-2006-01-20/pdf/06-563.pdf"
+    },
+    {
+     "name": "アメリカ議会図書館",
+     "url": "https://blogs.loc.gov/law/2024/11/whose-time-is-it-anyway-a-brief-history-of-standardized-time-zones-in-the-united-states/"
+    },
+    {
+     "name": "アメリカ下院 投票記録",
+     "url": "https://clerk.house.gov/Votes/2026238"
+    },
+    {
+     "name": "IANA tz database の注釈",
+     "url": "https://data.iana.org/time-zones/tzdb/"
+    }
+   ]
+  },
+  "UZ": {
+   "points": [
+    {
+     "title": "東西の差がなくなった",
+     "text": "ソ連の時代は、西のサマルカンドと東のタシケントで1時間の差がありました。1991年から同じ時刻になり、今は全国がUTC+05です。夏時間も、1991年を最後に行っていません。"
+    }
+   ],
+   "sources": [
+    {
+     "name": "IANA tz database の注釈",
+     "url": "https://data.iana.org/time-zones/tzdb/"
+    }
+   ]
+  }
+ }
+}
