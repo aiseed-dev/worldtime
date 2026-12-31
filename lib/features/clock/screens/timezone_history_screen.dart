@@ -4,6 +4,8 @@ import 'package:timezone/timezone.dart' show TimeZone;
 import 'package:worldtime/core/constants/layout_breakpoints.dart';
 import 'package:worldtime/core/services/timezone_database.dart';
 import 'package:worldtime/core/services/timezone_notes_service.dart';
+import 'package:worldtime/core/services/timezone_shared_records.dart';
+import 'package:worldtime/features/clock/widgets/timezone_notes_card.dart';
 import 'package:worldtime/shared/utils/timezone_history.dart';
 import 'package:worldtime/shared/utils/timezone_utils.dart';
 import 'package:worldtime/shared/widgets/timezone_label.dart';
@@ -25,11 +27,17 @@ class _TimezoneHistoryScreenState extends State<TimezoneHistoryScreen> {
   ).reversed.toList();
   List<TimezoneNote> _notes = const [];
 
+  /// 記録を借りている、元の地点の名前。自分の記録があれば null
+  String? _sharedWith;
+
   @override
   void initState() {
     super.initState();
     TimezoneNotesService.notesFor(widget.timezone).then((notes) {
       if (mounted) setState(() => _notes = notes);
+    });
+    TimezoneSharedRecords.sourceNameOf(widget.timezone).then((source) {
+      if (mounted) setState(() => _sharedWith = source);
     });
   }
 
@@ -63,38 +71,34 @@ class _TimezoneHistoryScreenState extends State<TimezoneHistoryScreen> {
                 'タイムゾーンデータ${version == null ? '' : ' $version'}',
                 style: muted,
               ),
+              if (_sharedWith != null) ...[
+                const SizedBox(height: 12),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Icon(
+                      Icons.info_outline,
+                      size: 20,
+                      color: theme.colorScheme.primary,
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        '下の一覧は、$_sharedWithの記録です。'
+                        '1970年以後の時刻が同じなので、1つにまとめられています。'
+                        'それより前は、この地点の実際の時刻と違うことがあります。',
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          height: 1.6,
+                          color: theme.colorScheme.onSurface,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
               if (_notes.isNotEmpty) ...[
                 const SizedBox(height: 16),
-                Card(
-                  margin: EdgeInsets.zero,
-                  child: Padding(
-                    padding: const EdgeInsets.all(16),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        for (final (i, note) in _notes.indexed) ...[
-                          if (i > 0) const SizedBox(height: 16),
-                          Text(
-                            note.title,
-                            style: theme.textTheme.bodyLarge?.copyWith(
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                          const SizedBox(height: 4),
-                          Text(
-                            note.text,
-                            style: theme.textTheme.bodyMedium?.copyWith(
-                              height: 1.6,
-                              color: theme.colorScheme.onSurface,
-                            ),
-                          ),
-                        ],
-                        const SizedBox(height: 12),
-                        Text('タイムゾーンデータの注釈の要約', style: muted),
-                      ],
-                    ),
-                  ),
-                ),
+                TimezoneNotesCard(notes: _notes, footer: 'タイムゾーンデータの注釈の要約'),
               ],
               const SizedBox(height: 16),
               if (_items.isEmpty)

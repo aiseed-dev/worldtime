@@ -5,10 +5,14 @@ import 'dart:convert';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter/material.dart';
 import 'package:timezone/timezone.dart' as tz;
+import 'package:worldtime/core/services/country_time_system_service.dart';
+import 'package:worldtime/features/clock/screens/country_history_screen.dart';
+import 'package:worldtime/features/clock/screens/timezone_history_screen.dart';
 import 'package:worldtime/shared/widgets/speak_button.dart';
 import 'package:worldtime/features/favorites/models/favorite_data.dart';
 import 'package:worldtime/features/clock/widgets/country_timezone_clock.dart';
 import 'package:worldtime/shared/services/tts_service.dart';
+import 'package:worldtime/shared/utils/timezone_history.dart';
 import 'package:worldtime/shared/utils/timezone_utils.dart';
 import 'location_detail_screen.dart';
 
@@ -26,6 +30,7 @@ class _CountryDetailScreenState extends State<CountryDetailScreen> {
   final Map<String, Map<String, dynamic>> _locationDataCache = {};
   bool _isLoading = true;
   bool _loadError = false;
+  bool _hasTimeSystem = false;
   final TtsService _ttsService = TtsService.instance;
 
   @override
@@ -147,9 +152,9 @@ class _CountryDetailScreenState extends State<CountryDetailScreen> {
             'アマゾン地域はマイナス4時間、最西端のアクレ州はマイナス5時間です。'
             'サマータイムは2019年に廃止されました。';
       case 'CA':
-        return '6つの主要なタイムゾーンがあり、東西で5時間半の時差があります。'
+        return '州や準州が時刻を決めていて、東西の時差は、冬は3時間半、夏は4時間半です。'
             'ニューファンドランドは30分単位のオフセットを採用しています。'
-            'サスカチュワン州やユーコン準州など、サマータイムを採用していない地域もあります。';
+            'ブリティッシュコロンビア州の大部分、アルバータ州、マニトバ州などは、2026年に時計の切り替えをやめました。';
       case 'ID':
         return '東西約5100キロに広がる島国で、3つのタイムゾーンがあります。'
             'ジャカルタなど西部はUTCプラス7時間、バリ島など中部はプラス8時間、'
@@ -187,9 +192,14 @@ class _CountryDetailScreenState extends State<CountryDetailScreen> {
         }
       }
 
+      final system = await CountryTimeSystemService.systemOf(
+        widget.countryCode,
+      );
+
       if (!mounted) return;
       setState(() {
         _countryData = data;
+        _hasTimeSystem = system != null;
         _isLoading = false;
       });
     } catch (e) {
@@ -234,6 +244,11 @@ class _CountryDetailScreenState extends State<CountryDetailScreen> {
       ),
       body: ListView(
         children: [
+          // 変更の歴史（国の制度と、地域ごとの記録）への入口。
+          // このアプリの特徴なので、時計の多い国でも見えるように最初に置く
+          const SizedBox(height: 8),
+          _buildHistoryTile(),
+
           // セクション1: タイムゾーン一覧（時計表示）
           _buildTimezonesSection(),
 
@@ -469,6 +484,59 @@ class _CountryDetailScreenState extends State<CountryDetailScreen> {
     );
   }
 
+  /// 変更の歴史への入口
+  Widget _buildHistoryTile() => Card(
+    margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+    clipBehavior: Clip.antiAlias,
+    child: ListTile(
+      leading: Icon(
+        Icons.history,
+        color: Theme.of(context).colorScheme.primary,
+      ),
+      title: const Text('変更の歴史'),
+      subtitle: Text(_hasTimeSystem ? '国の制度の特徴と、時刻の変更の記録' : '時刻の変更の記録'),
+      trailing: const Icon(Icons.chevron_right),
+      onTap: _openHistory,
+    ),
+  );
+
+  /// 制度の説明がなく、地点も 1 つだけの国は、その地点の歴史をすぐに開く
+  void _openHistory() {
+    final groups = [
+      for (final group in _countryData!['timezones'] as List)
+        (
+          title: (group['comment'] ?? '').toString().trim(),
+          places: [
+            for (final zone in group['timezones'] as List)
+              (
+                timezone: zone['name'] as String,
+                name:
+                    (_locationDataCache[zone['name']]?['name'] ??
+                            _formatTimezoneName(zone['name'] as String))
+                        as String,
+              ),
+          ],
+        ),
+    ];
+    final places = [for (final group in groups) ...group.places];
+    final nameJa = _countryData!['name_ja'].toString();
+
+    Navigator.push(
+      context,
+      MaterialPageRoute<void>(
+        builder: (_) => places.length == 1 && !_hasTimeSystem
+            ? TimezoneHistoryScreen(timezone: places.first.timezone)
+            : CountryHistoryScreen(
+                countryCode: widget.countryCode,
+                countryName: nameJa.isNotEmpty
+                    ? nameJa
+                    : _countryData!['name_en'].toString(),
+                groups: groups,
+              ),
+      ),
+    );
+  }
+
   /// 地点データから日本語名を読み込み
   Future<Map<String, dynamic>?> _loadLocationName(String timezoneName) async {
     try {
@@ -651,7 +719,9 @@ class _CountryDetailScreenState extends State<CountryDetailScreen> {
                                       timezoneName,
                                       style: TextStyle(
                                         fontWeight: FontWeight.w500,
-                                        color: Theme.of(context).colorScheme.primary,
+                                        color: Theme.of(
+                                          context,
+                                        ).colorScheme.primary,
                                       ),
                                     ),
                                     if (tzComment.isNotEmpty)
@@ -686,7 +756,9 @@ class _CountryDetailScreenState extends State<CountryDetailScreen> {
   }
 
   Widget _buildOffsetInfo(Map<String, dynamic> group) {
-    final offsets = group['offset'] as List;
+    // 国データの写しは制度が変わると古くなるので、タイムゾーンのデータから出す
+    final timezone = (group['timezones'] as List).first['name'] as String;
+    final offsets = getUpcomingOffsets(timezone);
 
     return Row(
       children: [
@@ -698,19 +770,7 @@ class _CountryDetailScreenState extends State<CountryDetailScreen> {
         const SizedBox(width: 8),
         Flexible(
           child: Text(
-            offsets
-                .map((o) {
-                  final totalMinutes = (o as int) ~/ 60000;
-                  final hours = totalMinutes ~/ 60;
-                  final minutes = totalMinutes.abs() % 60;
-                  final sign = hours >= 0 ? '+' : '';
-                  if (minutes == 0) {
-                    return 'UTC$sign$hours';
-                  } else {
-                    return 'UTC$sign$hours:${minutes.toString().padLeft(2, '0')}';
-                  }
-                })
-                .join(' / '),
+            offsets.map(formatUtcOffset).join(' / '),
             overflow: TextOverflow.ellipsis,
           ),
         ),

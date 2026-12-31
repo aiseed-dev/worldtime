@@ -7,12 +7,11 @@
     {
       "comment": "",
       "offset": [
-        0,
-        3600000
+        0
       ],
-      "hasDst": true,
-      "end": 1771156800000,
-      "next_end": 1774177200000,
+      "hasDst": false,
+      "end": null,
+      "next_end": null,
       "timezones": [
         {
           "name": "Africa/El_Aaiun",

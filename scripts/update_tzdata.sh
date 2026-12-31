@@ -72,7 +72,14 @@ echo "Encoding .tzf (rules expanded until $EXPAND_UNTIL_YEAR)..."
     --output-10y "$WORK/latest_10y.tzf" >/dev/null
 )
 
+# ほかの地点の記録で代わりにしている地点の一覧（例: Europe/Stockholm → Europe/Berlin）。
+# 1970 年より前は実際と違うことがあるため、歴史の画面で「どこの記録か」を示すのに使う
+awk '$1 == "Link" || $1 == "L" { print $3, $2 }' "$WORK/src/rearguard.zi" | LC_ALL=C sort \
+  | awk 'BEGIN { printf "{" } { printf "%s\n \"%s\": \"%s\"", (NR > 1 ? "," : ""), $1, $2 } END { print "\n}" }' \
+  > "$WORK/shared_records.json"
+
 mkdir -p "$OUT_DIR"
+cp "$WORK/shared_records.json" "$OUT_DIR/shared_records.json"
 cp "$WORK/latest_all.tzf" "$OUT_DIR/latest_all.tzf"
 echo "$VERSION" > "$OUT_DIR/VERSION"
 echo "Done: $OUT_DIR/latest_all.tzf ($VERSION)"
