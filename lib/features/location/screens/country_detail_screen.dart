@@ -455,7 +455,6 @@ class _CountryDetailScreenState extends State<CountryDetailScreen> {
           final locationData = _locationDataCache[timezoneName];
           final displayName =
               locationData?['name'] ?? _formatTimezoneName(timezoneName);
-          final isDst = _checkIsDst(timezoneName);
 
           return InkWell(
             onTap: () => _navigateToLocationDetail(timezoneName),
@@ -463,8 +462,6 @@ class _CountryDetailScreenState extends State<CountryDetailScreen> {
               timezoneName: timezoneName,
               displayName: displayName,
               comment: group['comment'] ?? '',
-              hasDst: group['hasDst'] ?? false,
-              isDst: isDst,
             ),
           );
         }),
@@ -491,17 +488,6 @@ class _CountryDetailScreenState extends State<CountryDetailScreen> {
       return parts.last.replaceAll('_', ' ');
     }
     return timezoneName;
-  }
-
-  /// 現在サマータイム中かチェック
-  bool _checkIsDst(String timezoneName) {
-    try {
-      final location = tz.getLocation(timezoneName);
-      final now = tz.TZDateTime.now(location);
-      return now.timeZone.isDst;
-    } catch (e) {
-      return false;
-    }
   }
 
   /// 地点詳細画面に遷移

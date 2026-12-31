@@ -6,6 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:worldtime/features/clock/models/clock_type.dart';
 import 'package:worldtime/core/services/notification_service.dart';
 import 'package:worldtime/core/services/settings_service.dart';
+import 'package:worldtime/core/services/timezone_database.dart';
 import 'package:worldtime/shared/services/tts_service.dart';
 
 class AboutScreen extends StatefulWidget {
@@ -451,9 +452,7 @@ class _AboutScreenState extends State<AboutScreen> {
                 size: 20,
               ),
               title: const Text('音声読み上げを有効にする'),
-              subtitle: Text(
-                _ttsService.isEnabled ? '有効' : '無効',
-              ),
+              subtitle: Text(_ttsService.isEnabled ? '有効' : '無効'),
               value: _ttsService.isEnabled,
               onChanged: (value) async {
                 await _ttsService.setEnabled(value);
@@ -492,13 +491,26 @@ class _AboutScreenState extends State<AboutScreen> {
             ),
             const SizedBox(height: 12),
             Text(
-              'World Clockは、世界中の時間を簡単に確認できるアプリです。'
-              'お気に入りの都市を登録して時差を一目で確認できます。'
-              'リマインダー機能を使えば、異なるタイムゾーンでのイベントも簡単に管理できます。',
+              'タイムゾーンがわかる世界時計です。'
+              'タイムゾーンデータは、世界の時間帯と夏時間の決まりを、'
+              '過去の変更も含めて記録した公開データで、IANAという団体が配布しています。'
+              'このアプリの時刻、時差、夏時間は、すべてこのデータから計算しています。',
               style: Theme.of(context).textTheme.bodyMedium,
             ),
             const SizedBox(height: 16),
-            _buildFeature(context, Icons.public, '世界時計', 'お気に入りの都市の現在時刻を表示'),
+            _buildFeature(
+              context,
+              Icons.dataset_outlined,
+              '使っているタイムゾーンデータ',
+              TimezoneDatabase.version ?? '版を確認できませんでした',
+            ),
+            const SizedBox(height: 8),
+            _buildFeature(
+              context,
+              Icons.public,
+              '都市ごとの詳細',
+              'IANAのタイムゾーン名、UTCとの差、夏時間の切り替え、変更の歴史',
+            ),
             const SizedBox(height: 8),
             _buildFeature(
               context,

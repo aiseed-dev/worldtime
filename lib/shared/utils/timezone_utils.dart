@@ -97,10 +97,6 @@ String formatOffset(int offset) {
       : '$sign${hours.toString().padLeft(2, '0')}:${minutes.toString().padLeft(2, '0')}';
 }
 
-String timezoneText(tz.TimeZone timezone) {
-  return utcOffsetText(timezone.abbreviation, timezone.offset.inMilliseconds);
-}
-
 String utcOffsetText(String abbr, int offset) {
   if (abbr.startsWith('+') || abbr.startsWith('-')) {
     return 'UTC$abbr';
@@ -120,12 +116,16 @@ bool hasTimeChange(String timezone) {
 }
 
 /// タイムゾーン情報（UTCオフセット + DST情報）を取得
-TimezoneDisplayInfo getTimezoneDisplayInfo(String timezone) {
+///
+/// [millisecondsSinceEpoch] を省くと今の時点で調べる
+TimezoneDisplayInfo getTimezoneDisplayInfo(
+  String timezone, [
+  int? millisecondsSinceEpoch,
+]) {
   try {
+    final at = millisecondsSinceEpoch ?? DateTime.now().millisecondsSinceEpoch;
     final tzLocation = tz.getLocation(timezone);
-    final tzInstant = tzLocation.lookupTimeZone(
-      DateTime.now().millisecondsSinceEpoch,
-    );
+    final tzInstant = tzLocation.lookupTimeZone(at);
     final timeZone = tzInstant.timeZone;
     final offset = timeZone.offset.inMilliseconds;
     final abbr = timeZone.abbreviation;
@@ -137,8 +137,7 @@ TimezoneDisplayInfo getTimezoneDisplayInfo(String timezone) {
     if (isDst) {
       hasDst = true;
     } else {
-      if (end <
-          DateTime.now().millisecondsSinceEpoch + 365 * 24 * 60 * 60 * 1000) {
+      if (end < at + 365 * 24 * 60 * 60 * 1000) {
         final nextTzInstant = tzLocation.lookupTimeZone(end);
         hasDst = nextTzInstant.timeZone.isDst;
       }
@@ -205,6 +204,18 @@ String? getTimeDifferenceString(
 }
 
 /// タイムゾーン表示情報
+/// 表示している時刻が、どの種類の時間か
+enum ZoneTimeKind {
+  /// 夏時間のない地域の標準時間
+  standard,
+
+  /// 夏時間
+  daylight,
+
+  /// 夏時間のある地域の、今は標準時間
+  standardWithDaylight,
+}
+
 class TimezoneDisplayInfo {
   final String utcOffsetText;
   final bool hasDst;
@@ -215,6 +226,12 @@ class TimezoneDisplayInfo {
     required this.hasDst,
     required this.isDst,
   });
+
+  ZoneTimeKind get kind => isDst
+      ? ZoneTimeKind.daylight
+      : hasDst
+      ? ZoneTimeKind.standardWithDaylight
+      : ZoneTimeKind.standard;
 }
 
 String formatOffsetJA(Duration offsetDifference) {

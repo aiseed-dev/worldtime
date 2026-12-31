@@ -12,6 +12,7 @@ import 'package:worldtime/features/clock/widgets/digital_clock_widget.dart';
 import 'package:worldtime/features/clock/widgets/analog_clock_widget.dart';
 import 'package:worldtime/features/settings/widgets/ntp_check_dialog.dart';
 import 'package:worldtime/shared/widgets/sky_background.dart';
+import 'package:worldtime/shared/widgets/timezone_label.dart';
 
 /// タイムゾーンヘッダー（時計と詳細情報を統合）
 class TimezoneHeaderWidget extends StatefulWidget {
@@ -96,7 +97,7 @@ class _TimezoneHeaderWidgetState extends State<TimezoneHeaderWidget>
         _timezoneName != newTimezoneName ||
         _timeDifferenceString != newTimeDifferenceString ||
         _timezoneInfo?.utcOffsetText != newTimezoneInfo.utcOffsetText ||
-        _timezoneInfo?.isDst != newTimezoneInfo.isDst) {
+        _timezoneInfo?.kind != newTimezoneInfo.kind) {
       setState(() {
         _dateString = newDateString;
         _timezoneName = newTimezoneName;
@@ -161,29 +162,13 @@ class _TimezoneHeaderWidgetState extends State<TimezoneHeaderWidget>
                       forceShowSeconds: true,
                     ),
                     const SizedBox(height: 8),
-                    // DSTインジケーター
-                    if (_timezoneInfo != null)
-                      Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          // UTCオフセット
-                          Flexible(
-                            child: Text(
-                              // 夏時間のある地点では、今どちらかを言葉で出す
-                              _timezoneInfo!.isDst
-                                  ? '${_timezoneInfo!.utcOffsetText} 夏時間'
-                                  : _timezoneInfo!.hasDst
-                                  ? '${_timezoneInfo!.utcOffsetText} 標準時間'
-                                  : _timezoneInfo!.utcOffsetText,
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 14,
-                                fontWeight: FontWeight.w500,
-                              ),
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ),
-                        ],
+                    // 時間帯（夏時間かどうかは色で見分ける）
+                    if (_timezoneInfo case final info?)
+                      TimezoneLabel(
+                        text: info.utcOffsetText,
+                        kind: info.kind,
+                        onSky: true,
+                        showName: true,
                       ),
                     // nameEn
                     if (widget.location.nameEn != null) ...[

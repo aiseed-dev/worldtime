@@ -2,8 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:timezone/timezone.dart' as tz;
 import 'package:flutter/services.dart';
+import 'package:worldtime/core/services/timezone_database.dart';
 import 'package:worldtime/core/theme/app_theme.dart';
+import 'package:worldtime/features/clock/screens/timezone_history_screen.dart';
 import 'package:worldtime/shared/utils/timezone_utils.dart';
+import 'package:worldtime/shared/widgets/timezone_label.dart';
 import 'package:worldtime/core/utils/text_scale_utils.dart';
 
 /// サマータイム&タイムゾーン情報表示
@@ -33,27 +36,7 @@ class DstScheduleWidget extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Flexible(
-                      child: TextScaleUtils.clampedScaling(
-                        maxScaleFactor: 1.1,
-                        child: Text(
-                          'サマータイム&タイムゾーン',
-                          style: Theme.of(context).textTheme.bodyLarge
-                              ?.copyWith(fontWeight: FontWeight.bold),
-                        ),
-                      ),
-                    ),
-                    IconButton(
-                      icon: const Icon(Icons.copy),
-                      tooltip:
-                          'IANAが管理するtz databaseの過去から$tzDataLastYear年までのタイムゾーン遷移をTSV形式でコピー',
-                      onPressed: () => _copyAllDataToClipboard(context),
-                    ),
-                  ],
-                ),
+                _buildHeader(context),
                 const SizedBox(height: 16),
                 Text(
                   current.timeZone.isDst
@@ -61,6 +44,7 @@ class DstScheduleWidget extends StatelessWidget {
                       : 'サマータイムを実施していません。',
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),
+                _buildHistoryButton(context),
               ],
             ),
           ),
@@ -81,28 +65,7 @@ class DstScheduleWidget extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Flexible(
-                    child: TextScaleUtils.clampedScaling(
-                      maxScaleFactor: 1.0,
-                      child: Text(
-                        'サマータイム&タイムゾーン',
-                        style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ),
-                  ),
-                  IconButton(
-                    icon: const Icon(Icons.copy),
-                    tooltip:
-                        'IANAが管理するtz databaseの過去から$tzDataLastYear年までのタイムゾーン遷移をTSV形式でコピー',
-                    onPressed: () => _copyAllDataToClipboard(context),
-                  ),
-                ],
-              ),
+              _buildHeader(context),
               const SizedBox(height: 16),
               ListView.separated(
                 shrinkWrap: true,
@@ -126,6 +89,7 @@ class DstScheduleWidget extends StatelessWidget {
                   );
                 },
               ),
+              _buildHistoryButton(context),
             ],
           ),
         ),
@@ -134,6 +98,70 @@ class DstScheduleWidget extends StatelessWidget {
       return const SizedBox.shrink();
     }
   }
+
+  /// 見出しと、データの出どころ（tzdata の版）
+  Widget _buildHeader(BuildContext context) {
+    final theme = Theme.of(context);
+    final version = TimezoneDatabase.version;
+
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(
+          child: TextScaleUtils.clampedScaling(
+            maxScaleFactor: 1.3,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'サマータイム&タイムゾーン',
+                  style: theme.textTheme.bodyLarge?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  version == null ? 'タイムゾーンデータ' : 'タイムゾーンデータ $version',
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        IconButton(
+          icon: const Icon(Icons.copy),
+          tooltip: '過去から$tzDataLastYear年までの切り替えを、表の形式（TSV）でコピー',
+          onPressed: () => _copyAllDataToClipboard(context),
+        ),
+      ],
+    );
+  }
+
+  /// 変更の歴史の画面を開く
+  Widget _buildHistoryButton(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(top: 8),
+    // カード全体が 1 つのボタンとして読み上げられないように分ける
+    child: Semantics(
+      container: true,
+      child: ListTile(
+        contentPadding: EdgeInsets.zero,
+        leading: Icon(
+          Icons.history,
+          color: Theme.of(context).colorScheme.primary,
+        ),
+        title: const Text('変更の歴史'),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: () => Navigator.push(
+          context,
+          MaterialPageRoute<void>(
+            builder: (_) => TimezoneHistoryScreen(timezone: timezone),
+          ),
+        ),
+      ),
+    ),
+  );
 
   /// 全データをTSV形式でクリップボードにコピー
   Future<void> _copyAllDataToClipboard(BuildContext context) async {
@@ -196,12 +224,17 @@ class DstScheduleWidget extends StatelessWidget {
     final abbr = instant.timeZone.abbreviation;
     final offset = _formatOffset(instant.timeZone.offset.inMilliseconds);
     final isDst = instant.timeZone.isDst;
+    // ほかの画面の時間帯と同じ色にする。ここには言葉も添えて、色の意味がわかるようにする
+    final zoneStyle = Theme.of(context).textTheme.bodySmall?.copyWith(
+      color: TimezoneLabel.colorOf(
+        getTimezoneDisplayInfo(timezone, start).kind,
+        onDark: isDark,
+      ),
+    );
 
     return Container(
       color: isCurrent
-          ? (isDark
-                ? AppTheme.currentRowDark
-                : AppTheme.currentRowLight)
+          ? (isDark ? AppTheme.currentRowDark : AppTheme.currentRowLight)
           : null,
       child: ListTile(
         contentPadding: EdgeInsets.zero,
@@ -241,24 +274,21 @@ class DstScheduleWidget extends StatelessWidget {
                         Flexible(
                           child: Text(
                             abbr,
-                            style: Theme.of(context).textTheme.bodySmall,
+                            style: zoneStyle,
                             overflow: TextOverflow.ellipsis,
                           ),
                         ),
                         if (isDst)
                           Padding(
                             padding: const EdgeInsets.only(left: 4),
-                            child: Text(
-                              '夏時間',
-                              style: Theme.of(context).textTheme.bodySmall,
-                            ),
+                            child: Text('夏時間', style: zoneStyle),
                           ),
                       ],
                     ),
                     // 2行目: UTCオフセット
                     Text(
                       'UTC$offset',
-                      style: Theme.of(context).textTheme.bodySmall,
+                      style: zoneStyle,
                       overflow: TextOverflow.ellipsis,
                     ),
                   ],

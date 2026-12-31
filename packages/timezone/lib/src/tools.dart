@@ -59,7 +59,23 @@ FilteredLocationDatabase filterTimeZoneData(
       i++;
     }
 
-    if (i < transitionsCount) {
+    if (i == 0 && l.transitionAt[0] > TZDateTime.minMillisecondsSinceEpoch) {
+      // Nothing is filtered out before the first transition, so keep that
+      // transition (usually from LMT to the first standard time) and the zone
+      // that was in effect before it.
+      newTransitionAt.add(TZDateTime.minMillisecondsSinceEpoch);
+      newTransitionZone.add(
+        l.zones.indexOf(l.timeZone(l.transitionAt[0] - 1)),
+      );
+      report.newTransitionsCount++;
+
+      while (i < transitionsCount && l.transitionAt[i] <= dateTo) {
+        newTransitionAt.add(l.transitionAt[i]);
+        newTransitionZone.add(l.transitionZone[i]);
+        i++;
+        report.newTransitionsCount++;
+      }
+    } else if (i < transitionsCount) {
       newTransitionAt.add(TZDateTime.minMillisecondsSinceEpoch);
       newTransitionZone.add(l.transitionZone[i]);
       i++;

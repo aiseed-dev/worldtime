@@ -325,7 +325,7 @@ class _InfoTab extends StatelessWidget {
               icon: Icons.explore_outlined,
               label: '緯度/経度',
               value:
-                  '${location.latitude.toStringAsFixed(4)}°${location.latitude >= 0 ? 'N' : 'S'}, ${location.longitude.abs().toStringAsFixed(4)}°${location.longitude >= 0 ? 'E' : 'W'}',
+                  '${location.latitude.abs().toStringAsFixed(4)}°${location.latitude >= 0 ? 'N' : 'S'}, ${location.longitude.abs().toStringAsFixed(4)}°${location.longitude >= 0 ? 'E' : 'W'}',
               isDark: isDark,
             ),
             // メモは null または空文字の場合は非表示

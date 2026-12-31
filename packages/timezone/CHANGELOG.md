@@ -9,6 +9,9 @@ Fork of 0.11.2 used by the worldtime app.
   (srawlins/timezone#212).
 - `tool/encode_tzf.dart`: new `--expand-until-year` option (default 2100,
   `none` disables it).
+- `filterTimeZoneData` no longer drops the first transition of each location
+  (e.g. from LMT to JST in 1887 UTC for Asia/Tokyo) when nothing is filtered
+  out before it.
 - Fix the size of leap second records when reading TZif files (8 bytes in
   version 1 data, 12 bytes in version 2+ data).
 
