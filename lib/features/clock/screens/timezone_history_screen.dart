@@ -144,6 +144,16 @@ String _zoneText(TimeZone zone) {
 String _dateTime(DateTime time) =>
     DateFormat('yyyy-MM-dd (E) HH:mm:ss', 'ja').format(time);
 
+/// 時計を動かした量と向き（18分59秒戻す、1時間進める）
+String _clockChange(Duration change) {
+  final seconds = change.inSeconds.abs();
+  final h = seconds ~/ 3600;
+  final m = seconds ~/ 60 % 60;
+  final s = seconds % 60;
+  return '${h > 0 ? '$h時間' : ''}${m > 0 ? '$m分' : ''}${s > 0 ? '$s秒' : ''}'
+      '${change.isNegative ? '戻す' : '進める'}';
+}
+
 /// 標準時の変更
 class _StandardTile extends StatelessWidget {
   final StandardTimeChange item;
@@ -178,7 +188,9 @@ class _StandardTile extends StatelessWidget {
           Text(
             before == after
                 ? _dateTime(after)
-                : '${_dateTime(before)}\n→ ${_dateTime(after)}',
+                // 戻すときは日時が逆に並んで見えるので、向きを言葉で書く
+                : '時計を${_clockChange(after.difference(before))}\n'
+                      '${_dateTime(before)}\n→ ${_dateTime(after)}',
             style: theme.textTheme.bodySmall,
           ),
         ],

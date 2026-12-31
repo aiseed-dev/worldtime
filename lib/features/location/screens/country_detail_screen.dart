@@ -510,10 +510,12 @@ class _CountryDetailScreenState extends State<CountryDetailScreen> {
             for (final zone in group['timezones'] as List)
               (
                 timezone: zone['name'] as String,
-                name:
-                    (_locationDataCache[zone['name']]?['name'] ??
-                            _formatTimezoneName(zone['name'] as String))
-                        as String,
+                name: placeNameWithState(
+                  (_locationDataCache[zone['name']]?['name'] ??
+                          _formatTimezoneName(zone['name'] as String))
+                      as String,
+                  _locationDataCache[zone['name']]?['state_name'] as String?,
+                ),
               ),
           ],
         ),

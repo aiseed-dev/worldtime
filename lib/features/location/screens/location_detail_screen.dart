@@ -21,6 +21,7 @@ import 'package:worldtime/features/clock/widgets/time_table_widget.dart';
 import 'package:worldtime/features/clock/widgets/time_converter_widget.dart';
 import 'package:worldtime/features/favorites/widgets/favorite_button_widget.dart';
 import 'package:worldtime/features/ephemeris/widgets/ephemeris_tab_widget.dart';
+import 'country_detail_screen.dart';
 
 class LocationDetailScreen extends StatefulWidget {
   final FavoriteData location;
@@ -288,6 +289,17 @@ class _InfoTab extends StatelessWidget {
 
   /// 地点情報カードを構築
   Widget _buildInfoCard(BuildContext context, bool isDark) {
+    // 国コードのない地点（以前に保存したものなど）では、押せないようにする
+    final countryCode = location.countryCode ?? '';
+    final openCountry = countryCode.isEmpty
+        ? null
+        : () => Navigator.push(
+            context,
+            MaterialPageRoute<void>(
+              builder: (_) => CountryDetailScreen(countryCode: countryCode),
+            ),
+          );
+
     return Card(
       margin: const EdgeInsets.all(16),
       child: Padding(
@@ -302,6 +314,7 @@ class _InfoTab extends StatelessWidget {
               label: '国/住所',
               value: location.address ?? '',
               isDark: isDark,
+              onTap: openCountry,
             ),
             const Divider(height: 1),
             _buildInfoRow(
@@ -310,6 +323,7 @@ class _InfoTab extends StatelessWidget {
               label: 'Address (English)',
               value: location.addressEn ?? '',
               isDark: isDark,
+              onTap: openCountry,
             ),
             const Divider(height: 1),
             _buildInfoRow(
@@ -345,15 +359,16 @@ class _InfoTab extends StatelessWidget {
     );
   }
 
-  /// カード内の情報行を構築
+  /// カード内の情報行を構築。[onTap] があれば、押せることを矢印で示す
   Widget _buildInfoRow({
     required BuildContext context,
     required IconData icon,
     required String label,
     required String value,
     required bool isDark,
+    VoidCallback? onTap,
   }) {
-    return Padding(
+    final row = Padding(
       padding: const EdgeInsets.symmetric(vertical: 12.0),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -381,6 +396,23 @@ class _InfoTab extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+    if (onTap == null) return row;
+    return Semantics(
+      container: true,
+      button: true,
+      child: InkWell(
+        onTap: onTap,
+        child: Row(
+          children: [
+            Expanded(child: row),
+            Icon(
+              Icons.chevron_right,
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
+            ),
+          ],
+        ),
       ),
     );
   }

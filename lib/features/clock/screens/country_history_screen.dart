@@ -12,6 +12,20 @@ typedef CountryHistoryGroup = ({
   List<({String timezone, String name})> places,
 });
 
+/// 都市名に州名を添える（モンティチェロ（ケンタッキー州））
+///
+/// 名前に「（ハワイ）」などが付いていれば、かっこを重ねずに 1 つにまとめる。
+String placeNameWithState(String name, String? stateName) {
+  final state = stateName?.trim() ?? '';
+  if (state.isEmpty) return name;
+  final match = RegExp(r'^(.+)（(.+)）$').firstMatch(name);
+  if (match == null) return '$name（$state）';
+  final note = match[2]!;
+  return state.startsWith(note)
+      ? '${match[1]}（$state）'
+      : '${match[1]}（$note、$state）';
+}
+
 /// 国の時刻の制度の特徴と、地域ごとの変更の歴史
 class CountryHistoryScreen extends StatefulWidget {
   final String countryCode;
