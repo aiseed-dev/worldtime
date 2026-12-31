@@ -144,6 +144,13 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('夏時間は4年だけ'), findsOneWidget);
       expect(find.text('1888年　標準時の開始'), findsOneWidget);
+      expect(
+        find.text(
+          '時計を18分59秒戻す\n'
+          '1888-01-01 (日) 00:18:59\n→ 1888-01-01 (日) 00:00:00',
+        ),
+        findsOneWidget,
+      );
 
       await tester.tap(find.text('1948年　夏時間'));
       await tester.pumpAndSettle();
@@ -162,6 +169,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.text('UTC-11 → UTC+13'), findsOneWidget);
+    expect(find.textContaining('時計を24時間進める'), findsOneWidget);
     expect(find.text('9月〜翌年4月、1時間進める'), findsWidgets);
     expect(find.textContaining('+14 UTC+14'), findsNothing);
   });
@@ -221,6 +229,30 @@ void main() {
       expect(system.sources, isNotEmpty, reason: code);
     }
     expect(await CountryTimeSystemService.systemOf('JP'), isNull);
+  });
+
+  test('都市名に州名を添え、かっこは重ねない', () {
+    expect(placeNameWithState('モンティチェロ', 'ケンタッキー州'), 'モンティチェロ（ケンタッキー州）');
+    expect(placeNameWithState('ホノルル（ハワイ）', 'ハワイ州'), 'ホノルル（ハワイ州）');
+    expect(placeNameWithState('バイーア（サルバドール）', 'バイーア州 '), 'バイーア（サルバドール、バイーア州）');
+    expect(placeNameWithState('東京', ''), '東京');
+    expect(placeNameWithState('東京', null), '東京');
+  });
+
+  test('日本語の州名の欄に、英語が入っていない', () {
+    for (final file
+        in Directory('assets/locations')
+            .listSync(recursive: true)
+            .whereType<File>()
+            .where((f) => f.path.endsWith('.json'))) {
+      final json = jsonDecode(file.readAsStringSync());
+      if (json is! Map) continue;
+      expect(
+        json['state_name'] ?? '',
+        isNot(contains(RegExp('[A-Za-z]'))),
+        reason: file.path,
+      );
+    }
   });
 
   test('国の画面のまとまりは、今のタイムゾーンのデータと合っている', () {
@@ -303,6 +335,18 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(seconds: 1));
       expect(find.byType(screen), findsOneWidget);
+      if (code == 'US') {
+        await tester.scrollUntilVisible(
+          find.text('モンティチェロ（ケンタッキー州）'),
+          400,
+          scrollable: find
+              .descendant(
+                of: find.byType(CountryHistoryScreen),
+                matching: find.byType(Scrollable),
+              )
+              .first,
+        );
+      }
     });
   }
 }
