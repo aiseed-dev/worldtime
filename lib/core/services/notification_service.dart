@@ -31,9 +31,8 @@ class NotificationService {
     }
 
     try {
-      const androidSettings = AndroidInitializationSettings(
-        '@mipmap/ic_launcher',
-      );
+      // 色つきのアプリのアイコンを使うと、ステータスバーでは白く塗りつぶされる
+      const androidSettings = AndroidInitializationSettings('ic_notification');
 
       const iosSettings = DarwinInitializationSettings(
         requestAlertPermission: false,
