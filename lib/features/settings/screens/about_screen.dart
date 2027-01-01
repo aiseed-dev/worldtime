@@ -78,22 +78,32 @@ class _AboutScreenState extends State<AboutScreen> {
     }
   }
 
-  Future<void> _openPrivacyPolicy() async {
-    const url = 'https://time-j.net/app/privacy/';
+  Future<void> _openPrivacyPolicy() => _openUrl(
+    'https://time-j.net/app/privacy/',
+    failureMessage: 'プライバシーポリシーを開けませんでした',
+  );
 
-    final uri = Uri.parse(url);
+  Future<void> _openSourceCode() => _openUrl(
+    'https://github.com/aiseed-dev/worldtime',
+    failureMessage: 'ソースコードのページを開けませんでした',
+  );
+
+  Future<void> _openUrl(String url, {required String failureMessage}) async {
     // Android 11以降はパッケージ可視性の制限で canLaunchUrl が https に対して
     // false を返すことがあるため、直接 launchUrl を呼んで結果で判定する
     var launched = false;
     try {
-      launched = await launchUrl(uri, mode: LaunchMode.externalApplication);
+      launched = await launchUrl(
+        Uri.parse(url),
+        mode: LaunchMode.externalApplication,
+      );
     } catch (e) {
-      debugPrint('Error launching privacy policy URL: $e');
+      debugPrint('Error launching $url: $e');
     }
     if (!launched && mounted) {
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text('プライバシーポリシーを開けませんでした')));
+      ).showSnackBar(SnackBar(content: Text(failureMessage)));
     }
   }
 
@@ -186,6 +196,22 @@ class _AboutScreenState extends State<AboutScreen> {
 
           const SizedBox(height: 16),
 
+          // ソースコード
+          Card(
+            child: ListTile(
+              leading: Icon(
+                Icons.code,
+                color: Theme.of(context).colorScheme.primary,
+              ),
+              title: const Text('ソースコード'),
+              subtitle: const Text('GNU AGPL v3 で公開しています'),
+              trailing: const Icon(Icons.open_in_new),
+              onTap: _openSourceCode,
+            ),
+          ),
+
+          const SizedBox(height: 16),
+
           // OSSライセンス
           Card(
             child: ListTile(
@@ -233,7 +259,7 @@ class _AboutScreenState extends State<AboutScreen> {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'All rights reserved.',
+                  'GNU AGPL v3',
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     color: Colors.grey,
                     fontSize: 11,

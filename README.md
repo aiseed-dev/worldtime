@@ -82,7 +82,26 @@ iOS風の縦型セクションインデックスにより、大量の都市や�
 
 ## 📄 ライセンス
 
-Copyright © 2025 Yasuhiro Niji. All Rights Reserved.
+Copyright © 2025-2027 Yasuhiro Niji
 
-本ソフトウェアの著作権は作者が保持しています。
-将来的にGPLベースのデュアルライセンスでの公開を予定しています。
+このアプリのソースコードは、[GNU Affero General Public License バージョン 3](LICENSE)（AGPL-3.0-only）で公開しています。
+著作権者は、ストアで配る版などを、別の条件でも配布することがあります（デュアルライセンス）。
+
+次のものには AGPL ではなく、それぞれの元のライセンスが適用されます。
+
+| もの | 場所 | 作者とライセンス |
+|---|---|---|
+| timezone パッケージ（修正版） | `packages/timezone/` | timezone project authors、BSD 2-Clause |
+| タイムゾーンのデータ | `assets/timezone/` など | IANA Time Zone Database、パブリックドメイン |
+| 国の地図 | `assets/country/maps/` | CIA World Factbook、パブリックドメイン |
+| タイムゾーンの地図（アメリカ） | `assets/country/timezone_maps/US.png` | Wikimedia Commons、パブリックドメイン |
+| タイムゾーンの地図（オーストラリア） | `assets/country/timezone_maps/AU.png` | Tmaj333w、CC BY-SA 4.0 |
+| タイムゾーンの地図（ブラジル） | `assets/country/timezone_maps/BR.png` | Hamjamguy & Heitordp、CC BY-SA 4.0 |
+| タイムゾーンの地図（カナダ） | `assets/country/timezone_maps/CA.png` | MapGrid、CC BY-SA 4.0 |
+| タイムゾーンの地図（インドネシア） | `assets/country/timezone_maps/ID.png` | Flix11、CC BY-SA 4.0 |
+| タイムゾーンの地図（メキシコ） | `assets/country/timezone_maps/MX.png` | RicHard-59、CC BY-SA 4.0 |
+| タイムゾーンの地図（ロシア） | `assets/country/timezone_maps/RU.png` | Sycewicz、CC BY-SA 4.0 |
+| 国旗の一部（ID が `flag-icons-` で始まるもの） | `assets/images/flags/` | [flag-icons](https://github.com/lipis/flag-icons)、MIT |
+| 地点の標高 | `assets/locations/` の `elevation` | Open-Meteo（Copernicus DEM GLO-90） |
+
+タイムゾーンの地図の元のページは [note.md](script/data/country/multi_timezone/note.md) にあります。
