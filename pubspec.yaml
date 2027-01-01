@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.2.0+19
+version: 1.2.0+20
 
 environment:
   sdk: ^3.12.0
@@ -50,9 +50,7 @@ dependencies:
   sqflite: ^2.4.8
   sqflite_common_ffi: ^2.4.8
   flutter_native_splash: ^2.4.8
-  # 次の 3 つ（flutter_local_notifications 23、speech_to_text 7.5、app_links 7.1 以降）は、
-  # Android 側を AGP 9.1.1 以上 / compileSdk 37 / 組み込みの Kotlin に移すまで、
-  # Android ではビルドできない見込み（iOS を先に更新した。Android の移行は未着手）
+  # flutter_local_notifications 23 は、Android 側に AGP 9.1.1 以上と compileSdk 37 を必要とする
   flutter_local_notifications: ^23.2.0
   path: any
   url_launcher: ^6.3.3
