@@ -1,6 +1,7 @@
 // lib/widgets/timezone_header_widget.dart
 import 'dart:async';
 import 'dart:io' show Platform;
+import 'dart:math' as math;
 import 'package:intl/intl.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
@@ -13,6 +14,26 @@ import 'package:worldtime/features/clock/widgets/analog_clock_widget.dart';
 import 'package:worldtime/features/settings/widgets/ntp_check_dialog.dart';
 import 'package:worldtime/shared/widgets/sky_background.dart';
 import 'package:worldtime/shared/widgets/timezone_label.dart';
+
+const double _analogMaxSize = 140;
+const double _analogMinSize = 88;
+const double _clockGap = 16;
+
+const TextStyle _timeStyle = TextStyle(
+  color: Colors.white,
+  fontSize: 40,
+  fontWeight: FontWeight.bold,
+);
+
+/// 時刻の横に置くアナログ時計の大きさ。小さくなりすぎるときは null（下に置く）
+double? analogClockSizeBeside({
+  required double maxWidth,
+  required double textWidth,
+}) {
+  final room = maxWidth - textWidth - _clockGap;
+  if (room < _analogMinSize) return null;
+  return math.min(room, _analogMaxSize);
+}
 
 /// タイムゾーンヘッダー（時計と詳細情報を統合）
 class TimezoneHeaderWidget extends StatefulWidget {
@@ -121,6 +142,113 @@ class _TimezoneHeaderWidgetState extends State<TimezoneHeaderWidget>
   @override
   void onAppInactive() {}
 
+  /// デジタル時刻の横にアナログ時計を置く。
+  /// 横に置く幅がない画面では、アナログ時計を下の中央に置く。
+  Widget _buildClocks() {
+    final info = _timezoneInfo;
+    final label = info == null
+        ? null
+        : TimezoneLabel(
+            text: info.utcOffsetText,
+            kind: info.kind,
+            onSky: true,
+            showName: true,
+          );
+    final nameEn = widget.location.nameEn;
+    final texts = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        // 日付
+        Text(
+          _dateString,
+          style: const TextStyle(
+            fontSize: 16,
+            fontWeight: FontWeight.bold,
+            color: Colors.white,
+          ),
+        ),
+        const SizedBox(height: 4),
+        // 時刻（メイン一覧と同じ40px固定）
+        DigitalClockWidget(
+          timezone: widget.location.timezone,
+          textStyle: _timeStyle,
+          dateFormat: DateFormat('HH:mm:ss'),
+          forceShowSeconds: true,
+        ),
+        const SizedBox(height: 8),
+        // 時間帯（夏時間かどうかは色で見分ける）
+        ?label,
+        // 長い英語名は折り返す
+        if (nameEn != null) ...[
+          const SizedBox(height: 8),
+          Text(
+            nameEn,
+            style: const TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+              color: Colors.white,
+            ),
+          ),
+        ],
+      ],
+    );
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final base = DefaultTextStyle.of(context).style;
+        final textWidth = math.max(
+          _widthOf(
+            '00:00:00',
+            base.merge(DigitalClockWidget.baseStyle).merge(_timeStyle),
+          ),
+          label == null
+              ? 0.0
+              : _widthOf(label.displayText, base.merge(label.textStyle)),
+        );
+        final besideSize = analogClockSizeBeside(
+          maxWidth: constraints.maxWidth,
+          textWidth: textWidth,
+        );
+        Widget clock(double size) => AnalogClockWidget(
+          timezone: widget.location.timezone,
+          size: size,
+          forceShowSeconds: true,
+          onSky: true,
+        );
+
+        if (besideSize != null) {
+          return Row(
+            children: [
+              Expanded(child: texts),
+              const SizedBox(width: _clockGap),
+              clock(besideSize),
+            ],
+          );
+        }
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            texts,
+            const SizedBox(height: 16),
+            Center(child: clock(_analogMaxSize)),
+          ],
+        );
+      },
+    );
+  }
+
+  double _widthOf(String text, TextStyle style) {
+    final painter = TextPainter(
+      text: TextSpan(text: text, style: style),
+      textDirection: Directionality.of(context),
+      textScaler: TextScaler.noScaling,
+      maxLines: 1,
+    )..layout();
+    final width = painter.width;
+    painter.dispose();
+    return width.ceilToDouble();
+  }
+
   @override
   Widget build(BuildContext context) {
     // 空の色の上に載せるので、文字はテーマによらず白
@@ -134,67 +262,8 @@ class _TimezoneHeaderWidgetState extends State<TimezoneHeaderWidget>
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // 上側：時刻情報と時計（縦一列。横並びをやめることで
-              // デジタル40px・アナログ時計とも固定サイズのまま全画面幅で収まる）
-              TextScaleUtils.noScaling(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // 日付
-                    Text(
-                      _dateString,
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.white,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    // 時刻（メイン一覧と同じ40px固定）
-                    DigitalClockWidget(
-                      timezone: widget.location.timezone,
-                      textStyle: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 40,
-                        fontWeight: FontWeight.bold,
-                      ),
-                      dateFormat: DateFormat('HH:mm:ss'),
-                      forceShowSeconds: true,
-                    ),
-                    const SizedBox(height: 8),
-                    // 時間帯（夏時間かどうかは色で見分ける）
-                    if (_timezoneInfo case final info?)
-                      TimezoneLabel(
-                        text: info.utcOffsetText,
-                        kind: info.kind,
-                        onSky: true,
-                        showName: true,
-                      ),
-                    // nameEn
-                    if (widget.location.nameEn != null) ...[
-                      const SizedBox(height: 8),
-                      Text(
-                        widget.location.nameEn!,
-                        style: TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.white,
-                        ),
-                      ),
-                    ],
-                    const SizedBox(height: 16),
-                    // アナログ時計（中央寄せ・固定サイズ・秒針を常に表示）
-                    Center(
-                      child: AnalogClockWidget(
-                        timezone: widget.location.timezone,
-                        size: 140,
-                        forceShowSeconds: true,
-                        onSky: true,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+              // 上側：時刻情報とアナログ時計
+              TextScaleUtils.noScaling(child: _buildClocks()),
               const SizedBox(height: 24),
               // 下側：詳細情報
               Column(

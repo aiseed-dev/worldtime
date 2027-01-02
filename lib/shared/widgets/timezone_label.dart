@@ -47,6 +47,16 @@ class TimezoneLabel extends StatelessWidget {
     ZoneTimeKind.standardWithDaylight => '標準時間',
   };
 
+  /// 画面に出す文字（並べ方を決めるときに幅を測るのにも使う）
+  String get displayText {
+    final name = nameOf(kind);
+    return name != null && showName ? '$text $name' : text;
+  }
+
+  /// 色を除いた文字の形
+  TextStyle get textStyle =>
+      TextStyle(fontSize: fontSize, fontWeight: FontWeight.w500);
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -55,13 +65,9 @@ class TimezoneLabel extends StatelessWidget {
         (onSky ? Colors.white : theme.colorScheme.onSurfaceVariant);
     final name = nameOf(kind);
     final label = Text(
-      name != null && showName ? '$text $name' : text,
+      displayText,
       semanticsLabel: name == null ? text : '$text、$name',
-      style: TextStyle(
-        color: color,
-        fontSize: fontSize,
-        fontWeight: FontWeight.w500,
-      ),
+      style: textStyle.copyWith(color: color),
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
     );
