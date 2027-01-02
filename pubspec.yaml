@@ -90,14 +90,10 @@ dev_dependencies:
 
   # アイコン設定（ファイルの最後に追加）
 flutter_launcher_icons:
-  android: true
+  # Android のアイコンは res/drawable/ic_launcher_*.xml に、iPhone と同じ絵で作ってある
+  android: false
   # iOS のアイコンは ios/Runner/AppIcon.icon（Icon Composer）で作る
   ios: false
-
-  # Android用：透明背景 + 青い背景色を指定
-  image_path: "assets/icon/app_icon_ios.png"
-  adaptive_icon_foreground: "assets/icon/app_icon_android.png"
-  adaptive_icon_background: "#2196F3"
 
   # デスクトップ対応（追加）
   windows:

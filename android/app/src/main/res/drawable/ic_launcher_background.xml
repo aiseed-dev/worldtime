@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 左上が昼、右下が夜（iPhone の night.svg と同じ）。iPhone と違って時計に影が付かないので、
+     白い輪が見えるように、昼の下の色だけ少し濃くしてある -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="1536"
+    android:viewportHeight="1536">
+    <path android:pathData="M0,0H1536V1536H0Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="0"
+                android:startY="256"
+                android:endX="0"
+                android:endY="1280"
+                android:startColor="#FF1F7FD6"
+                android:endColor="#FF3994D8" />
+        </aapt:attr>
+    </path>
+    <path
+        android:fillColor="#FF141D50"
+        android:pathData="M1536,0V1536H0Z" />
+</vector>

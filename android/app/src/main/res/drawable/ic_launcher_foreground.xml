@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- iPhone のアイコン（ios/Runner/AppIcon.icon の ring.svg と hands.svg）と同じ絵。
+     1024 の図を、108dp のうち必ず見える中央の 72dp に合わせる（1536 = 1024 × 108 / 72）。
+     単色のアイコンにも使う -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="1536"
+    android:viewportHeight="1536">
+    <group
+        android:translateX="256"
+        android:translateY="256">
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:fillType="evenOdd"
+            android:pathData="M146 512A366 366 0 1 1 878 512A366 366 0 1 1 146 512ZM198 512A314 314 0 1 0 826 512A314 314 0 1 0 198 512Z" />
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:fillType="nonZero"
+            android:pathData="M528.6 487.0L368.6 381.0A30 30 0 0 0 335.4 431.0L495.4 537.0A30 30 0 0 0 528.6 487.0Z" />
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:fillType="nonZero"
+            android:pathData="M527.0 538.0L739.0 416.0A30 30 0 0 0 709.0 364.0L497.0 486.0A30 30 0 0 0 527.0 538.0Z" />
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:fillType="nonZero"
+            android:pathData="M464 512A48 48 0 1 1 560 512A48 48 0 1 1 464 512Z" />
+    </group>
+</vector>
